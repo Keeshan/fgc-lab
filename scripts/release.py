@@ -4,7 +4,7 @@
   python3 scripts/release.py --exe fgc-lab.exe --version v1.0.0 --exe-source <id> --out dist
   python3 scripts/release.py --reuse <earlier zip> --exe-source <id> --exe fgc-lab.exe
 
-The zip holds fgc-lab-<version>/ with the exe and, as app/, everything committed under src/, your notes and edits included.
+The zip, fgc-lab.zip, holds fgc-lab/ with the exe and, as app/, everything committed under src/, your notes and edits included.
 Each version unzips into a folder of its own, so it never writes over an earlier one.
 
 app/manifest.json lists what was shipped, with a hash of each file, and the commit it is from. The app's Update button compares it with what is
@@ -68,7 +68,7 @@ def main():
     app = pathlib.Path(a.root) / 'src'
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    top = f'fgc-lab-{a.version}/'
+    top = 'fgc-lab/'
     files = {}
     for path in sorted(app.rglob('*')):
         name = path.relative_to(app).as_posix()
@@ -83,16 +83,11 @@ def main():
     if a.commit:
         manifest['commit'] = a.commit
     files['manifest.json'] = (json.dumps(manifest, indent=1) + '\n').encode()
-    zipped = out / f'fgc-lab-{a.version}.zip'
+    zipped = out / 'fgc-lab.zip'
     with zipfile.ZipFile(zipped, 'w', zipfile.ZIP_DEFLATED) as z:
         z.write(a.exe, top + 'fgc-lab.exe')
         for name, data in files.items():
             z.writestr(f'{top}app/{name}', data, zipfile.ZIP_DEFLATED)
-    # The same files under a plain folder name, for people downloading by hand. Update only takes the one above:
-    # installed copies look for the versioned folder.
-    with zipfile.ZipFile(zipped) as z, zipfile.ZipFile(out / 'fgc-lab.zip', 'w', zipfile.ZIP_DEFLATED) as plain:
-        for name in z.namelist():
-            plain.writestr('fgc-lab/' + name.removeprefix(top), z.read(name), zipfile.ZIP_DEFLATED)
     # What the Update button asks a release: which source its exe was built from.
     (out / 'exe-source.txt').write_text(a.exe_source + '\n')
     (out / f'{zipped.name}.sha256').write_text(f'{hashlib.sha256(zipped.read_bytes()).hexdigest()}  {zipped.name}\n')

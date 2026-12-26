@@ -37,7 +37,7 @@ jobs:
           fi
           source=$(git rev-parse HEAD:src-tauri)
           build=true
-          if [ "$PUBLISH" = true ] && gh release download --repo "$GITHUB_REPOSITORY" --pattern 'fgc-lab-*.zip' --output old.zip \
+          if [ "$PUBLISH" = true ] && gh release download --repo "$GITHUB_REPOSITORY" --pattern 'fgc-lab.zip' --output old.zip \
               && python3 scripts/release.py --reuse old.zip --exe-source "$source" --exe fgc-lab.exe; then
             build=false
           fi
@@ -79,8 +79,8 @@ jobs:
         run: |
           python scripts/release.py --exe src-tauri/target/release/fgc-lab.exe --exe-source "$SOURCE" --version v0.0.0 --out trial
           npm install --no-save playwright
-          python -m zipfile -e trial/fgc-lab-v0.0.0.zip unzipped
-          node tests/e2e/windows.js unzipped/fgc-lab-v0.0.0 shots
+          python -m zipfile -e trial/fgc-lab.zip unzipped
+          node tests/e2e/windows.js unzipped/fgc-lab shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

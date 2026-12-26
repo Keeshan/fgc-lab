@@ -131,9 +131,9 @@ pub fn latest() -> Result<Release, String> {
             .filter(|url| url.starts_with(&format!("https://api.github.com/repos/{REPO}/releases/assets/")))
             .ok_or_else(|| format!("Release {tag} has no {name}."))
     };
-    let zip = asset(format!("fgc-lab-{tag}.zip"))?;
+    let zip = asset("fgc-lab.zip".to_string())?;
     let exe = asset("exe-source.txt".to_string())?;
-    let sum = asset(format!("fgc-lab-{tag}.zip.sha256"))?;
+    let sum = asset("fgc-lab.zip.sha256".to_string())?;
     Ok(Release { tag, zip, sum, exe })
 }
 
@@ -170,19 +170,16 @@ pub fn manifest(path: &Path) -> Option<Manifest> {
 }
 
 /// Unpacks the release into `into`, taking nothing but the exe and files under app/.
-fn unpack(zip: Vec<u8>, tag: &str, into: &Path) -> Result<(), String> {
+fn unpack(zip: Vec<u8>, into: &Path) -> Result<(), String> {
     let damaged = || "The download is damaged.".to_string();
     let mut archive = zip::ZipArchive::new(io::Cursor::new(zip)).map_err(|_| damaged())?;
-    let top = format!("fgc-lab-{tag}/");
     let mut total = 0;
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i).map_err(|_| damaged())?;
         if entry.is_dir() {
             continue;
         }
-        // A release's folder is `fgc-lab-v1.2.3` or plain `fgc-lab`.
-        let inside = entry.name().strip_prefix(&top).or_else(|| entry.name().strip_prefix("fgc-lab/"));
-        let name = inside.ok_or_else(damaged)?.to_string();
+        let name = entry.name().strip_prefix("fgc-lab/").ok_or_else(damaged)?.to_string();
         let ok = name == "fgc-lab.exe" || name.strip_prefix("app/").is_some_and(update::safe);
         if !ok || entry.is_symlink() {
             return Err("The download holds a file it shouldn't. Nothing was installed.".into());
@@ -209,7 +206,7 @@ fn fetch(release: &Release, into: &Path) -> Result<Manifest, String> {
     if into.exists() {
         fs::remove_dir_all(into).map_err(|e| e.to_string())?;
     }
-    unpack(zip, &release.tag, into)?;
+    unpack(zip, into)?;
     let found = manifest(&into.join("app/manifest.json")).ok_or("The release has no list of its files.")?;
     if found.version != release.tag {
         return Err("The release is labelled one version and holds another. Nothing was installed.".into());
