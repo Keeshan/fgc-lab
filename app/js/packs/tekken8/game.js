@@ -19,7 +19,6 @@ PackFiles.add("tekken8/game.js",
 "stances":{"BT":"Back turned (BT)","SS":"Side step (SS)","WR":"While running (WR)","DSS":"Dragon Sign Stance (DSS)","FC":"Crouching (FC)","hFC":"Crouching (FC)","OTG":"On a grounded opponent (OTG)"},
 "sides":{"left":["Left","SSL"],"right":["Right","SSR"],"either":["Either way","SS"]},
 "rules":{"rulebook":"tekken8","mechanics":["sidestep","duck","throws","stances"]},
-"tip":"See it twice, react on the 3rd. 30 minutes drills, 30 minutes ghost or CPU.",
 "defence":["Block","Duck","Low parry"],
 "movement":["Sidestep left","Sidestep right","Backdash"]
 },

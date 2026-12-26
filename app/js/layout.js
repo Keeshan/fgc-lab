@@ -6,7 +6,7 @@
     ['Already open', [['top.filter', 'Filter at the top'], ['top.howto', 'How to practice'], ['top.beating', 'Beating your opponent'], ['top.combos', 'Combos and punishes']]],
     ['Opened move, not behind Why', [['move.timing', 'Timing and string endings'], ['move.players', 'Your advice, your pick and listed punishes'],
       ['move.ideas', 'More ideas from the frames'], ['move.used', 'Frames of the moves in your response']]],
-    ['Everywhere', [['all.links', 'Underline glossary words'], ['all.sample', 'Sample tags']]],
+    ['Everywhere', [['all.links', 'Underline glossary words']]],
   ];
   // Text colours you can change: [saved name, the CSS colour it sets, label, default].
   const COLORS = [['text', '--text', 'Main text', '#ffffff'], ['dim', '--dim', 'Quieter text', '#aab2c5'],

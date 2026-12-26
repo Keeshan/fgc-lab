@@ -8,6 +8,13 @@ const { chromium } = require('playwright');
 const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), require('../app/js/games.js').built.tekken8.moves);
 (async () => {
   const browser = await chromium.launch();
+  // The app ships no notes: each page here is handed the tests' matchup, unless it asks for the app as it comes.
+  const fresh = browser.newContext.bind(browser);
+  browser.newContext = async (options) => {
+    const made = await fresh(options);
+    await made.addInitScript((data) => { window.Sample = data; }, require('./sample.js'));
+    return made;
+  };
   const context = await browser.newContext({ offline: true, colorScheme: 'light', acceptDownloads: true });
   const page = await context.newPage();
   const errors = [], outside = [];
@@ -86,7 +93,6 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   console.log('ok   R150 R153 R156 the menu in order, Practice and Moves only show, Edit opens where you are');
   await hasNot(/Start here|Sample\n|Get away from him/);
   await has(/Furious Rush[\s\S]*How to practice[\s\S]*Beating Law[\s\S]*Notes[\s\S]*More/);
-  await has(/samples, not tested advice/);
   await move('Furious Rush').locator('.what').click();
   await has(/Block, throw uf\+2[\s\S]*To try: Block it, then punish with[\s\S]*Why, and more ideas/);
   await hasNot(/On block|Ducking|Players punish/);
@@ -258,7 +264,6 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   await page.click('[aria-label="Search"]');
   await page.fill('[aria-label="Search moves or responses"]', 'furious');
   assert.equal(await rows(), 1);
-  assert.match(await move('Furious Rush').innerText(), /Sample/);
   await move('Furious Rush').locator('.what').click();
   await has(/Level[\s\S]*Block[\s\S]*To try[\s\S]*Read \(i10\): Duck the high hit[\s\S]*After 1,1 they can end with[\s\S]*gamble[\s\S]*on block, yours is i1[0-2]/);
   await hasNot(/Heat Engager/);
@@ -1201,6 +1206,38 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
     assert.ok(await q.locator('#update').evaluate((e) => e.hidden) && await q.locator('#send').evaluate((e) => e.hidden));
     await plain.close();
     ok('R169 the browser has no Update button');
+  }
+
+  // ---- R177 R178: as the app comes, with no notes. The app's own picks show, and nothing is left of a sample.
+  {
+    const context = await fresh({ offline: true });
+    const p = await context.newPage();
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await p.goto('file://' + path.resolve(__dirname, '../app/index.html'));
+    await p.locator('body[data-ready]').waitFor();
+    for (const game of ['sf6', 'tekken8']) {
+      await p.selectOption('#game', game);
+      for (const tab of ['moves', 'practice']) {
+        await p.click('#tab-' + tab);
+        const shown = await p.locator('#main').innerText();
+        assert.ok(shown.length > 200, `${game} ${tab}`);
+        assert.doesNotMatch(shown, /Sample|samples|Duck after|See it twice|undefined|NaN/);
+      }
+      assert.ok(await p.locator('.list .theirs').count() > 10, game);
+    }
+    // What an earlier version left in this browser: unchanged starter notes go, one you changed stays.
+    const starter = require('./sample.js'), Store = require('../app/js/store.js');
+    const mine = JSON.parse(JSON.stringify(starter));
+    mine.moves.find((m) => m.id === 's14').responses = [{ text: 'my own words', alt: '' }];
+    await p.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify({ data, rev: 3, exportedRev: 0, file: '' })), [Store.KEY, mine]);
+    await p.reload();
+    await p.locator('body[data-ready]').waitFor();
+    const left = JSON.parse(await p.evaluate((key) => localStorage.getItem(key), Store.KEY)).data;
+    assert.deepEqual([left.moves.map((m) => m.id), left.notes.length], [['s14'], 0]);
+    assert.match(await p.locator('#main').innerText(), /my own words/);
+    await context.close();
+    ok('R177 R178 no notes ship, practice still answers, and only your own are kept');
   }
 
   for (const f of ['js/app.js', 'index.html']) assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, '../app', f), 'utf8'), /showModal|<dialog|window\.(alert|confirm|prompt)/);
