@@ -1,0 +1,74 @@
+// Drawing the screen that is up, and the menu.
+const TABS = { practice: practiceTab, moves: movesTab };
+function render() {
+  dress();
+  const backup = store.dirty();
+  $('status').textContent = folder ? 'Kept in the app’s files' : backup ? 'Not backed up since your last change' : store.file ? 'Backed up to ' + store.file : 'Changes are kept on this device';
+  $('status').classList.toggle('unsaved', backup && !folder);
+  $('more').classList.toggle('dot', backup && !folder);
+  for (const tab in TABS) $('tab-' + tab).setAttribute('aria-selected', String(view.tab === tab));
+  const editing = screen === 'edit';
+  $('more').hidden = document.querySelector('header nav').hidden = editing;
+  $('editing').hidden = !editing;
+  $('editing').textContent = editing ? `Edit ${game.name}` : '';
+  const games = [...Object.keys(Games.built).map((id) => [id, gameName(id)]), ...loaded().map((p) => [p.id, p.name || p.id])];
+  $('game').replaceChildren(...games.map(([id, name]) => h('option', { value: id }, name)));
+  $('game').value = game.id;
+  $('game').disabled = !!draft;
+  // Only a game you loaded, a copy included, can be removed.
+  $('remove-game').hidden = Games.preloaded(game.id);
+  $('cancel').hidden = $('done').hidden = !editing;
+  $('problem').hidden = !store.problem;
+  $('problem').textContent = store.problem;
+  for (const tab in TABS) if (screen) $('tab-' + tab).setAttribute('aria-selected', 'false');
+  // Where the notes about larger storage matter: once there is a game of your own.
+  drawDisk();
+  $('shelf').textContent = !shelf.database && loaded().length ? NO_DATABASE : '';
+  let { find, controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
+  if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { screen = ''; ui = {}; render(); }, { class: 'end' }))];
+  else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
+  $('finder').replaceChildren(...(find ? [find] : []));
+  $('controls').replaceChildren(...controls.filter(Boolean));
+  // The wiki gives no game version for its moves, so what is said is when they were read.
+  const { name: from, site, licence, fetched, patch, patched } = rows.source || {};
+  const credit = h('p', { class: 'dim small credit' }, [from && `Frame data: ${from}${site ? ` (${site})` : ''}${licence ? `, ${licence}` : ''}${fetched ? `, fetched ${fetched}` : ''}.`,
+    from && (patch ? `Newest game patch the wiki listed then: ${patch} (${patched}). It gives no version for the moves themselves.` : 'It gives no game version.'),
+    licence && 'Changed from the wiki: markup removed and values reshaped.', game.caution,
+    `Unofficial fan tool${game.owner ? `, not affiliated with ${game.owner}` : ''}.`].filter(Boolean).join(' '));
+  $('main').replaceChildren(...body.flat(Infinity).filter(Boolean), ...(screen ? [] : [credit]));
+  L.paint(current(), document.documentElement.style);
+  if (!screen) { linkWords($('main')); linkWords($('controls')); }
+}
+const SCREENS = { edit: editScreen, settings: settingsScreen, open: openScreen_, new: newScreen };
+const menu = (open) => {
+  $('menu').hidden = !open;
+  $('more').setAttribute('aria-expanded', String(open));
+  // The two ways to save are tucked away again each time.
+  if (!open) { $('saving').hidden = true; $('save').setAttribute('aria-expanded', 'false'); }
+};
+$('more').addEventListener('click', () => menu($('menu').hidden));
+for (const tab in TABS) $('tab-' + tab).addEventListener('click', () => { view.tab = tab; view.open = ''; screen = ''; ui = {}; menu(false); redraw(); });
+
+// ---- changing games and advice rules
+const NO_DATABASE = 'This browser won’t let the app use its larger storage, so your games are kept in the smaller one, about 5 MB with your notes.';
+function openScreen(name) {
+  menu(false);
+  screen = name;
+  ui = {};
+  render();
+  window.scrollTo(0, 0);
+}
+$('new').addEventListener('click', () => openScreen('new'));
+$('edit').addEventListener('click', () => startEditing());
+$('settings').addEventListener('click', () => openScreen('settings'));
+$('cancel').addEventListener('click', stopEditing);
+$('done').addEventListener('click', () => finishEditing());
+// The Windows app has its folder already, so Open goes straight to the file.
+$('open').addEventListener('click', () => { if (hosted) $('chosen').click(); else openScreen('open'); });
+// Reads the game again after its pack changed, staying where you are.
+function reenter() {
+  const id = game.id;
+  remember();
+  enter(id);
+  render();
+}

@@ -66,7 +66,7 @@ pub fn label(version: &str, commit: Option<&str>) -> String {
 }
 
 pub fn version_js(label: &str) -> Vec<u8> {
-    format!("// Which version this is. tools/release.py writes the number into the release.\nwindow.APP_VERSION = \"{label}\";\n").into_bytes()
+    format!("// Which version this is. scripts/release.py writes the number into the release.\nwindow.APP_VERSION = \"{label}\";\n").into_bytes()
 }
 
 /// SHA-1 in hex. Only to tell git's files apart, as git does. Std has none.
@@ -457,7 +457,7 @@ pub fn apply(app: &Path, exe: &Path, old: &Manifest, new: &Manifest, hash: Hash)
     Ok(kept)
 }
 
-/// Copies every file of the app that you changed or added since `installed` into app/.send/app/, as laid out in the
+/// Copies every file of the app that you changed or added since `installed` into app/.send/src/, as laid out in the
 /// repository, and returns their paths in app/. Files you deleted are not carried.
 pub fn gather(app: &Path, installed: &Manifest, hash: Hash) -> io::Result<Vec<String>> {
     fn walk(dir: &Path, at: &str, found: &mut Vec<String>) -> io::Result<()> {
@@ -488,7 +488,7 @@ pub fn gather(app: &Path, installed: &Manifest, hash: Hash) -> io::Result<Vec<St
     for path in found {
         let bytes = fs::read(app.join(&path))?;
         if installed.files.get(&path) != Some(&hash_of(&bytes, hash)) {
-            put(&out.join("app").join(&path), &bytes)?;
+            put(&out.join("src").join(&path), &bytes)?;
             changed.push(path);
         }
     }
@@ -709,12 +709,12 @@ mod tests {
         write(app.join("manifest.json"), "m");
         let changed = gather(&app, &old, sum).unwrap();
         assert_eq!(changed, ["js/packs/files.js", "js/packs/t/characters/a.js", "js/packs/t/game.js", "js/packs/t/matchups/x/vs-a.js"]);
-        assert_eq!(read(app.join(SEND).join("app/js/packs/t/characters/a.js")), "my combo");
-        assert!(!app.join(SEND).join("app/.app-data").exists() && !app.join(SEND).join("app/index.html").exists());
+        assert_eq!(read(app.join(SEND).join("src/js/packs/t/characters/a.js")), "my combo");
+        assert!(!app.join(SEND).join("src/.app-data").exists() && !app.join(SEND).join("src/index.html").exists());
         // Gathered afresh each time.
         write(app.join("js/packs/t/characters/a.js"), "a");
         assert!(!gather(&app, &old, sum).unwrap().contains(&"js/packs/t/characters/a.js".to_string()));
-        assert!(!app.join(SEND).join("app/js/packs/t/characters/a.js").exists());
+        assert!(!app.join(SEND).join("src/js/packs/t/characters/a.js").exists());
         fs::remove_dir_all(base).unwrap();
     }
 

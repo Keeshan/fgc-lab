@@ -1,4 +1,4 @@
-//! File access, limited to the app folder beside the exe (R141). The page's side is app/js/files.js.
+//! File access, limited to the app folder beside the exe (R141). The page's side is app/js/core/files.js.
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};

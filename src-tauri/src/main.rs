@@ -107,7 +107,7 @@ fn main() {
                 .data_directory(folder.join(".app-data"))
                 // Only the app's own page is ever shown.
                 .on_navigation(|url| url.as_str().starts_with(HOME.trim_end_matches("index.html")));
-            // For tests/e2e-windows.js only: it drives the window through this port. Unset, there is no port.
+            // For tests/e2e/windows.js only: it drives the window through this port. Unset, there is no port.
             // The first flags are the ones the window has anyway, which giving any argument would replace.
             let window = match std::env::var("FGC_LAB_TEST_PORT").ok().and_then(|p| p.parse::<u16>().ok()) {
                 Some(port) => window.additional_browser_args(&format!(
