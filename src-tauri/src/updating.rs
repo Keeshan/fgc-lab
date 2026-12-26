@@ -24,6 +24,19 @@ fn report(app: &Path, value: Value) {
     let _ = fs::write(app.join(update::WORK).join("report.json"), value.to_string());
 }
 
+/// The files an update left as yours: sending one would undo what that release changed in it.
+fn kept_before(app: &Path) -> Vec<String> {
+    fs::read(app.join(update::WORK).join("kept.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+}
+
+fn remember(app: &Path, kept: &[String]) {
+    let mut all = kept_before(app);
+    all.extend(kept.iter().cloned());
+    all.sort();
+    all.dedup();
+    let _ = fs::write(app.join(update::WORK).join("kept.json"), json!(all).to_string());
+}
+
 /// Held while an update is being put in, so that a second start leaves it alone.
 fn lock(app: &Path) -> Option<fs::File> {
     let mut how = fs::OpenOptions::new();
@@ -75,7 +88,10 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
         return Start::Run;
     }
     match update::apply(app, exe, &old, &new, github::sha256) {
-        Ok(kept) => report(app, json!({ "version": new.version, "kept": kept })),
+        Ok(kept) => {
+            remember(app, &kept);
+            report(app, json!({ "version": new.version, "kept": kept }));
+        }
         Err(e) => {
             let _ = update::rollback(app, exe);
             report(app, json!({ "failed": format!("The update couldn't be installed, so nothing changed: {e}") }));
@@ -169,4 +185,41 @@ pub fn update_ready(app: State<App>) -> Option<Value> {
     let found = fs::read(&path).ok().and_then(|b| serde_json::from_slice(&b).ok());
     let _ = fs::remove_file(path);
     found
+}
+
+/// Gathers what you changed or added, and says what on GitHub an upload of it could write over.
+#[tauri::command]
+pub async fn send_collect(app: State<'_, App>) -> Result<Value, String> {
+    let folder = app.0.clone();
+    let current = installed(&folder).ok_or("This copy wasn't installed from a release, so what you changed can't be told.")?;
+    away(move || {
+        let manifest = github::manifest(&folder.join("manifest.json")).ok_or("The list of this release's files can't be read.")?;
+        let files = update::gather(&folder, &manifest, github::sha256).map_err(|e| format!("The files couldn't be gathered: {e}"))?;
+        if files.is_empty() {
+            return Ok(json!({ "files": files }));
+        }
+        let kept: Vec<String> = kept_before(&folder).into_iter().filter(|f| files.contains(f)).collect();
+        let found = github::latest().and_then(|r| Ok((r.tag, github::moved_since(&current)?)));
+        Ok(match found {
+            Ok((latest, moved)) => {
+                let newer = (update::version(&latest) > update::version(&current)).then_some(latest);
+                let both: Vec<&String> = files.iter().filter(|f| moved.as_ref().is_some_and(|m| m.contains(&format!("app/{f}")))).collect();
+                json!({ "files": files, "newer": newer, "moved": moved.is_some(), "both": both, "kept": kept })
+            }
+            // Without an answer from GitHub nothing is known to be safe, and it is said.
+            Err(why) => json!({ "files": files, "unchecked": why, "kept": kept }),
+        })
+    })
+    .await
+}
+
+/// Opens the gathered folder and GitHub's upload page. Nothing is sent by the app itself.
+#[tauri::command]
+pub fn send_open(app: State<App>) -> Result<(), String> {
+    let folder = app.0.join(update::SEND);
+    // Explorer opens a web address in your default browser.
+    for what in [folder.into_os_string(), github::upload_page().into()] {
+        Command::new("explorer").arg(what).spawn().map_err(|e| e.to_string())?;
+    }
+    Ok(())
 }
