@@ -601,6 +601,19 @@
     return touched ? data : { ...data, moves: data.moves.filter((m) => !held.moves.includes(m)), notes: data.notes.filter((n) => !held.notes.includes(n)) };
   }
 
-  const api = { FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS };
+  // Earlier versions came with starter notes, which a browser kept as your data. Those you never changed, ticked
+  // or practised are taken out. Each is known by a mark of what it said, not by its words.
+  const STARTER = new Map('s17:15gvxh4 s26:1mnbvv9 s29:1mnbvv9 s14:j2c65 s16:1fsiiwm s8:1xdx433 s24:1xdx433 s48:12687yr s49:1xdx433 s83:1xdx433 s28:e1yp3u s31:e1yp3u s38:k63n9a s85:1ys41ts s75:ym5f4m s6:1ceuuc4 s12:1grumic s-glossary0:4pg0c6 s-glossary1:43t7u8 s-rules0:e2kxkf s-rules1:1ke8gv6 s-rules2:qiz1k2 s-rules3:52e54t s-rules4:xx3dl0 s-lessons0:3etspu s-lessons1:2j31xm s-lessons2:zffwn1 s-lessons3:1xso18z s-lessons4:1ib5v86'.split(' ').map((s) => s.split(':')));
+  const fnv = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+  function withoutStarter(data) {
+    const used = new Set([...data.focus, ...Object.keys(data.progress), ...(data.sets || []).flatMap((s) => s.ids || [])]);
+    const untouched = (id, said) => STARTER.get(id) === fnv(said) && !used.has(id);
+    const moves = data.moves.filter((m) => !(m.sample && m.by === 'Law' && m.vs === 'Jin'
+      && untouched(m.id, JSON.stringify([m.group, m.responses.map((r) => [r.text, r.alt || '']), m.notes || '', m.frames, m.unconfirmed]))));
+    const notes = data.notes.filter((n) => !(n.sample && n.them === 'Law' && n.me === 'Jin' && untouched(n.id, n.text)));
+    return moves.length === data.moves.length && notes.length === data.notes.length ? data : { ...data, moves, notes };
+  }
+
+  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS };
   if (typeof module !== 'undefined') module.exports = api; else root.Split = api;
 })(this);

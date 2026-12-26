@@ -35,6 +35,8 @@
   const warnings = new Set();
   // The Windows app, which needs no folder picking.
   const hosted = window.__TAURI__ && window.__TAURI__.core;
+  // The app comes with no notes of anyone's. The tests hand it a matchup to work with.
+  const example = window.Sample || M.empty();
   // Set while the browser's copy of a game is also in its files, so the files win.
   const IN_FILES = 'matchup-in-files:', BEFORE = 'matchup-before-files:', ASIDE = 'matchup-set-aside:';
   const note = (key, value) => { try { if (value === null) storage.removeItem(key); else storage.setItem(key, value); return true; } catch (e) { return false; } };
@@ -89,19 +91,24 @@
     C = window.Catalog.for(game, S);
     rows = window.Pack.rows(game.moves);
     SIDES = game.sides;
-    TIP = game.tip || 'See it twice, react on the 3rd.';
+    TIP = game.tip || '';
     GROUPS = game.groups || M.GROUPS;
     window.Terms.use(game.terms);
     const first = game.id === Games.FIRST, own = game.id;
     // Before you write anything of your own, what the repo holds is shown. With the folder, only the files are.
     const repo = Games.preloaded(own) && Games.built[own];
     const kept = repo && repo.yours ? repo.data : M.empty();
-    const sample = folder ? M.empty() : !first ? kept : repo.yours ? Split.withExample(kept, window.Sample) : window.Sample;
+    const sample = folder ? M.empty() : !first ? kept : repo.yours ? Split.withExample(kept, example) : example;
     store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own),
       hold: () => held(), saved: () => changed(own) });
     // What the files hold is your data, a change still waiting to be written included.
     const now = disk.get(own);
     if (folder && now && now.data && now.state !== 'nocopy') store.use(now.data);
+    // In the browser only: where there are files, they are yours as they stand.
+    if (first && !window.Sample && !hosted && !folder && stored(IN_FILES + own) === null) {
+      const left = Split.withoutStarter(store.data);
+      if (left !== store.data) store.use(left);
+    }
     // Saved copies from before the Heat Smash note had its command: link it to its frame data.
     if (first) for (const m of store.data.moves) if (m.by === 'Law' && m.name === 'Heat Smash' && !m.input) m.input = 'H.2+3';
     // Always start on the full list, not on the practice screen you left.
@@ -120,11 +127,7 @@
   const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; enter(id); };
   const { h, button, bar, card, tag, select, textarea, field, remove } = window.UI;
   const shows = (key) => L.shows(current(), key);
-  const sampleTag = (x) => tag(x.sample && shows('all.sample'), 'Sample', 'sample');
-  const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine'), sampleTag(x)];
-  // Said once, so samples are labelled even with the tags off.
-  const sampleLine = (items) => !shows('all.sample') && items.some((x) => x.sample)
-    ? h('p', { class: 'dim small' }, 'Some starter notes are samples, not tested advice.') : null;
+  const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine')];
   // Glossary words are underlined under Why, or everywhere if you ask.
   const linkWords = (node) => (shows('all.links') ? [node] : node.querySelectorAll('.why')).forEach(window.Terms.link);
   // No pop-ups: messages and editing are part of the page.
@@ -321,7 +324,7 @@
   function howTo() {
     const d = current();
     return [h('p', {}, `React from ${react()} frames. Lows from ${react() - 3} are borderline. Faster is a guess.`),
-      d.guide ? h('p', { class: 'said lines' }, d.guide) : null, h('p', {}, d.tip || TIP)];
+      d.guide ? h('p', { class: 'said lines' }, d.guide) : null, d.tip || TIP ? h('p', {}, d.tip || TIP) : null];
   }
   // Your advice rules, then those that came with the game.
   const adviceRules = () => {
@@ -542,7 +545,7 @@
       h('div', { class: 'duo' },
         tick ? tickBox(m) : h('span', { class: 'tick' }),
         h('button', { type: 'button', class: 'what theirs', 'aria-expanded': String(open), onclick: toggleOpen(m) },
-          h('span', { class: 'name' }, num(m), cutName.has(m) ? '↳ ' + cutName.get(m) : m.name || '—', h('span', { class: 'chevron' }, open ? ' ▾' : ' ›'), starred(view.them, m.input) ? h('span', { class: 'key', title: 'Key move' }, ' ★') : null, sampleTag(m)),
+          h('span', { class: 'name' }, num(m), cutName.has(m) ? '↳ ' + cutName.get(m) : m.name || '—', h('span', { class: 'chevron' }, open ? ' ▾' : ' ›'), starred(view.them, m.input) ? h('span', { class: 'key', title: 'Key move' }, ' ★') : null),
           h('span', { class: 'command' }, h('span', { class: 'input' }, m.input || '—'), chips(g.level)),
           theirFrames(m),
           dataOf.get(m) ? S.evade(dataOf.get(m), framesOf(view.me)).filter(fact).map(([what]) => h('span', { class: 'fact' }, what)) : null),
@@ -577,7 +580,7 @@
     const five = g && shown(g);
     return h('div', { class: 'move full' + band },
       h('button', { type: 'button', class: 'what', 'aria-expanded': String(open), onclick: toggleOpen(m) },
-        h('span', { class: 'title' }, num(m), h('b', { class: 'name' }, m.name || m.input || '—'), starred(by, m.input) ? h('span', { class: 'key', title: 'Key move' }, '★') : null, tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed'), sampleTag(m),
+        h('span', { class: 'title' }, num(m), h('b', { class: 'name' }, m.name || m.input || '—'), starred(by, m.input) ? h('span', { class: 'key', title: 'Key move' }, '★') : null, tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed'),
           g ? C.properties(g.tags).filter(([c]) => ['he', 'hs', 'hb', 'ra', 'hom', 'pc', 'armor', 'invuln'].includes(c)).map(([, label]) => h('em', {}, label)) : null),
         h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g ? chips(g.level) : null,
           g && corrected(by, m.input) ? h('span', { class: 'dim small' }, 'edited') : null),
@@ -725,8 +728,7 @@
         list,
         punishes(who),
         combos(who),
-        fold('movemore', 'More', window.Terms.panel()),
-        sampleLine(moves)],
+        fold('movemore', 'More', window.Terms.panel()),],
     };
   }
 
@@ -806,8 +808,7 @@
         foldAs('top.howto', 'howto', 'How to practice', howTo()),
         beating(them),
         writing(),
-        fold('more', 'More', filtered ? null : h('div', { class: 'row' }, filter), window.Terms.panel()),
-        sampleLine([...moves, ...data.notes])],
+        fold('more', 'More', filtered ? null : h('div', { class: 'row' }, filter), window.Terms.panel()),],
     };
   }
 
@@ -1499,7 +1500,7 @@
     // A corrected value is written into its move. Until the file holds it, it stays in your data as well, so it
     // is in the browser's copy and in what you can download.
     const next = Split.unfolded(d.pack, d.data) ? folded(d) : { pack: d.pack, data: d.data };
-    const data = d.id === Games.FIRST ? Split.withoutExample(next.data, window.Sample) : next.data;
+    const data = d.id === Games.FIRST ? Split.withoutExample(next.data, example) : next.data;
     const done = sync.save(d.id, next.pack, data, d.screen, force).then((result) => {
       // A later write still waiting keeps it "saving".
       if (--d.queued && result.state === 'saved') return;
@@ -1533,7 +1534,7 @@
     // A change that never reached its file is not written over what is there now: it is kept, and offered.
     if (stored(IN_FILES + id) === '0') {
       const left = Store.create(storage, M.empty(), undefined, { id, moves: () => (got && got.pack) || packOf(id) });
-      if (left.raw && !Split.same(Split.withoutExample(left.data, window.Sample), Split.withoutExample(got ? got.data : M.empty(), window.Sample))
+      if (left.raw && !Split.same(Split.withoutExample(left.data, example), Split.withoutExample(got ? got.data : M.empty(), example))
         && !keepCopy(ASIDE + id, left.exportText())) lost = left.exportText();
     }
     const pack = got ? got.pack : (old && old.pack) || mine;
@@ -1560,7 +1561,7 @@
     }
     if (Store.check(JSON.stringify(d.data)) || window.Pack.check(d.pack)) return void disk.set(id, { id, state: 'unreadable', path: `js/packs/${id}` });
     M.recase(d.data, window.Pack.rows(d.pack));
-    if (id === Games.FIRST) d.data = Split.withExample(d.data, window.Sample);
+    if (id === Games.FIRST) d.data = Split.withExample(d.data, example);
     disk.set(id, d);
     // Files laid out as before are written again the new way.
     const writing = sources.length || keys.length || !got || got.old;

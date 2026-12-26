@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const M = require('../app/js/model.js');
 const I = require('../app/js/import.js');
 const Store = require('../app/js/store.js');
-const sample = require('../app/js/sample.js');
+const sample = require('./sample.js');
 const fs = require('fs');
 
 const mem = (init) => { const m = new Map(Object.entries(init || {})); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -89,7 +89,7 @@ test('design: unreadable or newer data is never overwritten; failed saves are re
   assert.match(full.problem, /Saving failed/);
 });
 test('R19 only the data module touches storage', () => {
-  for (const f of ['model.js', 'import.js', 'sample.js']) assert.doesNotMatch(fs.readFileSync(__dirname + '/../app/js/' + f, 'utf8'), /localStorage/);
+  for (const f of ['model.js', 'import.js']) assert.doesNotMatch(fs.readFileSync(__dirname + '/../app/js/' + f, 'utf8'), /localStorage/);
   assert.equal(fs.readFileSync(__dirname + '/../app/js/app.js', 'utf8').match(/window\.localStorage/g).length, 1);
 });
 
@@ -121,7 +121,7 @@ test('STD-010 importing over existing data changes nothing already there', () =>
   assert.deepEqual(d.moves.slice(0, before.length).map(JSON.stringify), before);
 });
 test('STD-001 STD-002 no remote addresses and no secrets in the app', () => {
-  for (const f of ['index.html', 'css/app.css', 'js/app.js', 'js/model.js', 'js/import.js', 'js/store.js', 'js/sample.js', 'js/frames.js', 'js/pack.js', 'js/packs/files.js', 'js/packs/tekken8/game.js', 'js/packs/sf6/game.js', 'js/split.js', 'js/sync.js', 'js/files.js', 'js/packfiles.js', 'js/games.js', 'js/rules.js', 'js/editor.js', 'js/rulebooks/shared.js', 'js/rulebooks/sf6.js', 'js/suggest.js', 'js/terms.js', 'js/ui.js', 'js/layout.js', 'js/catalog.js']) {
+  for (const f of ['index.html', 'css/app.css', 'js/app.js', 'js/model.js', 'js/import.js', 'js/store.js', 'js/frames.js', 'js/pack.js', 'js/packs/files.js', 'js/packs/tekken8/game.js', 'js/packs/sf6/game.js', 'js/split.js', 'js/sync.js', 'js/files.js', 'js/packfiles.js', 'js/games.js', 'js/rules.js', 'js/editor.js', 'js/rulebooks/shared.js', 'js/rulebooks/sf6.js', 'js/suggest.js', 'js/terms.js', 'js/ui.js', 'js/layout.js', 'js/catalog.js']) {
     // The Windows app's own channel to itself is the one address allowed.
     const text = fs.readFileSync(__dirname + '/../app/' + f, 'utf8').replace('connect-src ipc: http://ipc.localhost;', '');
     assert.doesNotMatch(text, /https?:\/\/|fetch\(|XMLHttpRequest/, f);
@@ -132,7 +132,7 @@ test('STD-001 STD-002 no remote addresses and no secrets in the app', () => {
 test('opening a file replaces the data; a bad file changes nothing', () => {
   const mem = () => { const m = {}; return { getItem: (k) => m[k] || null, setItem: (k, v) => { m[k] = v; } }; };
   const Store = require('../app/js/store.js');
-  const sample = require('../app/js/sample.js');
+  const sample = require('./sample.js');
   const storage = mem();
   const s = Store.create(storage, sample);
   s.change((d) => d.moves.pop());
@@ -1234,4 +1234,14 @@ print(json.dumps([was, ids(), packfile.read(game / 'characters/law.js')['retired
   const Split = require('../app/js/split.js');
   assert.equal(Split.ids({ characters: [{ name: 'Law', moves: [{ input: '1' }] }] }).characters[0].moves[0].id, was['1']);
   fs2.rmSync(dir, { recursive: true });
+});
+test('R177 nothing under app/ holds the starter notes, a practice tip or a matchup of anyone', () => {
+  const app = __dirname + '/../app';
+  const said = [...sample.notes.map((n) => n.text), ...sample.moves.flatMap((m) => m.responses.map((r) => r.text)), 'See it twice'].filter((t) => t.length >= 12);
+  for (const f of fs.readdirSync(app, { recursive: true })) {
+    assert.doesNotMatch(f, /matchups|unplaced|sample/, f);
+    if (!fs.statSync(`${app}/${f}`).isFile()) continue;
+    const text = fs.readFileSync(`${app}/${f}`, 'utf8');
+    for (const t of said) assert.ok(!text.includes(t), `${f}: ${t}`);
+  }
 });

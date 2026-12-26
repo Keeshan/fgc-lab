@@ -84,7 +84,6 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .tag { display: inline-block; font-size: 11px; border-radius: 6px; padding: 1px 6px; margin-left: 6px; border: 1px solid currentColor; color: var(--dim); }
 .tag.unconfirmed { color: var(--amber); }
 .tag.mine { color: var(--green); }
-.tag.sample { color: var(--blue); }
 details { margin: 8px 0; }
 summary { padding: 10px 0; color: var(--blue); }
 #problem { background: var(--red); color: #000; padding: 10px 16px; }
