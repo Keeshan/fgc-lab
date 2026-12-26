@@ -1,6 +1,8 @@
 # FGC Lab
 
-Personal proof of concept. Not accepting contributions until it is done.
+> [!IMPORTANT]
+> **Proof of concept.** This app is being built to try out **arki**, a Claude Code plugin I am working on.
+> It is a personal project: not accepting contributions until the proof of concept is done.
 
 Matchup practice for fighting games. It comes with Tekken 8 and Street Fighter 6: frame data, movelists and matchups.
 
