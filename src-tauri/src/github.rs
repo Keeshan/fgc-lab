@@ -14,6 +14,9 @@ use std::time::Duration;
 const REPO: &str = "Keeshan/fgc-lab";
 const MAX_ZIP: u64 = 200_000_000;
 const MAX_FILE: u64 = 20_000_000;
+/// Where the repository keeps what is app/ on your PC. A main laid out some other way is never read in part:
+/// the whole latest release is taken instead.
+const SOURCE: &str = "src/";
 const MAX_UNPACKED: u64 = 500_000_000;
 
 pub fn sha256(bytes: &[u8]) -> String {
@@ -42,6 +45,7 @@ pub struct Release {
     pub tag: String,
     zip: String,
     sum: String,
+    exe: String,
 }
 
 fn api(path: &str) -> Result<Value, String> {
@@ -61,7 +65,7 @@ pub struct Head {
     pub commit: String,
     /// The source the exe is built from: the git hash of src-tauri/.
     pub exe: String,
-    /// Each file of app/ and its git hash.
+    /// Each file of src/, the repository's copy of app/, and its git hash.
     pub files: BTreeMap<String, String>,
 }
 
@@ -79,7 +83,7 @@ pub fn head() -> Result<Head, String> {
         if path == "src-tauri" && kind == "tree" {
             exe = Some(hex(&entry["sha"])?);
         }
-        let Some(name) = path.strip_prefix("app/") else { continue };
+        let Some(name) = path.strip_prefix(SOURCE) else { continue };
         if kind == "tree" {
             continue;
         }
@@ -93,20 +97,20 @@ pub fn head() -> Result<Head, String> {
     Ok(Head { commit: sha, exe: exe.ok_or("main holds no source for the program.")?, files })
 }
 
-/// The source the exe of a release was built from.
-pub fn exe_of(tag: &str) -> Result<String, String> {
-    let listing = api(&format!("git/trees/{tag}"))?;
-    let found = listing["tree"].as_array().and_then(|all| all.iter().find(|e| e["path"].as_str() == Some("src-tauri")));
-    hex(&found.ok_or("The release holds no source for the program.")?["sha"])
+/// The source the exe of a release was built from, as the release says. Its tag can't be asked: the tag's
+/// src-tauri/ holds a marker that main's doesn't (see the workflow).
+pub fn exe_of(release: &Release) -> Result<String, String> {
+    let said = String::from_utf8(download(&release.exe, 100)?).map_err(|_| "The release’s program can’t be told.".to_string())?;
+    hex(&Value::from(said.trim()))
 }
 
-/// One file of app/ at a commit. Not an API call, so it doesn't count towards the limit.
+/// One file of src/ at a commit, named as it is in app/. Not an API call, so it doesn't count towards the limit.
 pub fn raw(commit: &str, path: &str) -> Result<Vec<u8>, String> {
     let named: String = path.bytes().map(|b| match b {
         b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' | b'/' => (b as char).to_string(),
         _ => format!("%{b:02X}"),
     }).collect();
-    download(&format!("https://raw.githubusercontent.com/{REPO}/{commit}/app/{named}"), MAX_FILE)
+    download(&format!("https://raw.githubusercontent.com/{REPO}/{commit}/{SOURCE}{named}"), MAX_FILE)
 }
 
 fn get(url: &str, accept: &str) -> Result<ureq::Response, String> {
@@ -128,8 +132,9 @@ pub fn latest() -> Result<Release, String> {
             .ok_or_else(|| format!("Release {tag} has no {name}."))
     };
     let zip = asset(format!("fgc-lab-{tag}.zip"))?;
+    let exe = asset("exe-source.txt".to_string())?;
     let sum = asset(format!("fgc-lab-{tag}.zip.sha256"))?;
-    Ok(Release { tag, zip, sum })
+    Ok(Release { tag, zip, sum, exe })
 }
 
 /// Where you add files by hand, signed in to GitHub in your own browser.

@@ -152,7 +152,7 @@ fn installed(app: &Path) -> Option<github::Manifest> {
 }
 
 /// What the last check found, so that the download is of exactly that commit of main.
-static FOUND: Mutex<Option<(update::Plan, github::Head, github::Release)>> = Mutex::new(None);
+static FOUND: Mutex<Option<(update::Plan, Option<github::Head>, github::Release)>> = Mutex::new(None);
 
 #[tauri::command]
 pub async fn update_check(app: State<'_, App>) -> Result<Value, String> {
@@ -160,15 +160,21 @@ pub async fn update_check(app: State<'_, App>) -> Result<Value, String> {
     let current = installed(&folder).ok_or("This copy wasn’t installed from a release, so it can’t update itself.")?;
     away(move || {
         let release = github::latest()?;
-        let head = github::head()?;
         let newer = update::version(&release.tag) > update::version(&current.version);
-        // Asked for only when main was written for another exe than yours.
-        let released = if current.exe == head.exe { None } else { Some(github::exe_of(&release.tag)?) };
-        let differs = update::differs(&folder, &current, &head.files);
-        let plan = update::plan(&current.exe, &head.exe, released.as_deref(), newer, differs);
-        let latest = match plan {
-            update::Plan::Release => release.tag.clone(),
-            _ => update::label(&release.tag, Some(&head.commit)),
+        let (plan, head) = match github::head() {
+            Ok(head) => {
+                // Asked for only when main was written for another exe than yours.
+                let released = if current.exe == head.exe { None } else { Some(github::exe_of(&release)?) };
+                let differs = update::differs(&folder, &current, &head.files);
+                (update::plan(&current.exe, &head.exe, released.as_deref(), newer, differs), Some(head))
+            }
+            // A main this version can't read, laid out anew say, still leaves the release to take.
+            Err(_) if newer => (update::Plan::Release, None),
+            Err(why) => return Err(why),
+        };
+        let latest = match (&plan, &head) {
+            (update::Plan::Release, _) | (_, None) => release.tag.clone(),
+            (_, Some(head)) => update::label(&release.tag, Some(&head.commit)),
         };
         let said = json!({
             "current": update::label(&current.version, current.commit.as_deref()),
@@ -191,6 +197,7 @@ pub async fn update_get(app: State<'_, App>) -> Result<String, String> {
         let current = installed(&folder).ok_or("The list of this copy’s files can’t be read.")?;
         match plan {
             update::Plan::Main(with_exe) => {
+                let head = head.ok_or("Tap Update again.")?;
                 github::stage_main(&folder, &current, &head, &release, with_exe)?;
                 Ok(update::label(&release.tag, Some(&head.commit)))
             }
@@ -244,7 +251,7 @@ pub async fn send_collect(app: State<'_, App>) -> Result<Value, String> {
         Ok(match found {
             Ok((latest, moved)) => {
                 let newer = (update::version(&latest) > update::version(&current.version)).then_some(latest);
-                let both: Vec<&String> = files.iter().filter(|f| moved.as_ref().is_some_and(|m| m.contains(&format!("app/{f}")))).collect();
+                let both: Vec<&String> = files.iter().filter(|f| moved.as_ref().is_some_and(|m| m.contains(&format!("src/{f}")))).collect();
                 json!({ "files": files, "newer": newer, "moved": moved.is_some(), "both": both, "kept": kept })
             }
             // Without an answer from GitHub nothing is known to be safe, and it is said.

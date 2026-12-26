@@ -1,10 +1,9 @@
 name: windows app
-# Runs only by hand or on a v* tag: nothing is built by merging, and nothing runs for pull requests.
+# Runs only by hand: nothing is built by merging, and nothing runs for pull requests.
 # A release whose src-tauri/ is unchanged reuses the last exe and runs on Linux only (about 1 to 2 minutes).
 # Otherwise, or where there is no release yet, the exe is built on Windows (about 4 to 6 minutes).
+# A release is tagged on a commit of its own, never pushed to main: see the release job.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       release:
@@ -16,7 +15,7 @@ concurrency:
   group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: true
 env:
-  VERSION: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.release || 'dev' }}
+  VERSION: ${{ inputs.release || 'dev' }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -30,7 +29,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-          PUBLISH: ${{ startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && inputs.release != '') }}
+          PUBLISH: ${{ github.ref == 'refs/heads/main' && inputs.release != '' }}
         run: |
           # The app's Update button only takes versions written like this.
           if [ "$PUBLISH" = true ] && ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -39,7 +38,7 @@ jobs:
           source=$(git rev-parse HEAD:src-tauri)
           build=true
           if [ "$PUBLISH" = true ] && gh release download --repo "$GITHUB_REPOSITORY" --pattern 'fgc-lab-*.zip' --output old.zip \
-              && python3 tools/release.py --reuse old.zip --exe-source "$source" --exe fgc-lab.exe; then
+              && python3 scripts/release.py --reuse old.zip --exe-source "$source" --exe fgc-lab.exe; then
             build=false
           fi
           { echo "build=$build"; echo "publish=$PUBLISH"; echo "source=$source"; } >> "$GITHUB_OUTPUT"
@@ -78,10 +77,10 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
           SOURCE: ${{ needs.plan.outputs.source }}
         run: |
-          python tools/release.py --exe src-tauri/target/release/fgc-lab.exe --exe-source "$SOURCE" --version v0.0.0 --out trial
+          python scripts/release.py --exe src-tauri/target/release/fgc-lab.exe --exe-source "$SOURCE" --version v0.0.0 --out trial
           npm install --no-save playwright
           python -m zipfile -e trial/fgc-lab-v0.0.0.zip unzipped
-          node tests/e2e-windows.js unzipped/fgc-lab-v0.0.0 shots
+          node tests/e2e/windows.js unzipped/fgc-lab-v0.0.0 shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -106,5 +105,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SOURCE: ${{ needs.plan.outputs.source }}
         run: |
-          python3 tools/release.py --exe exe/fgc-lab.exe --exe-source "$SOURCE" --version "$VERSION" --commit "$GITHUB_SHA" --out dist
-          gh release create "$VERSION" dist/*.zip dist/*.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+          python3 scripts/release.py --exe exe/fgc-lab.exe --exe-source "$SOURCE" --version "$VERSION" --commit "$GITHUB_SHA" --out dist
+          # Copies of v1.4.0 take main's files when src-tauri/ on main is what a release's tag holds, and main has
+          # no app/ for them any more. This marker, only on the tag, makes them take the whole release instead.
+          echo "$VERSION" > src-tauri/RELEASED
+          git add src-tauri/RELEASED
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Release $VERSION"
+          git tag "$VERSION"
+          git push origin "refs/tags/$VERSION"
+          gh release create "$VERSION" dist/*.zip dist/*.sha256 dist/exe-source.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "$VERSION" --generate-notes

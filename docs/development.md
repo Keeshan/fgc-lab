@@ -1,0 +1,29 @@
+# Development
+
+Plain JavaScript, HTML and CSS. No build step: open `src/index.html`.
+
+## Layout
+
+| Folder | Holds |
+|---|---|
+| `src/index.html`, `src/css/` | the page |
+| `src/js/core/` | your data: model, files, storage, packs |
+| `src/js/advice/` | what the app suggests |
+| `src/js/screens/` | what you see |
+| `src/js/ui/` | small pieces the screens are made of |
+| `src/js/packs/` | the games |
+| `src-tauri/` | the Windows exe |
+| `scripts/` | the release zip, data imports, a one-page build |
+| `tests/` | `unit/`, `browser/`, `e2e/` (the built exe, in the workflow), `fixtures/` |
+
+The scripts are classic ones, so the page works from disk. Those in `screens/` share one scope and load in the order `index.html` names them, `boot.js` last. A new one needs a name added to the check at the top of `boot.js`, so that a broken update is rolled back.
+
+## Test
+
+Needed only for tests: Node 22 and `npm install`.
+
+```bash
+npm test
+```
+
+The tests run on a copy without the matchup files committed to `src/`, which are someone's own notes.
