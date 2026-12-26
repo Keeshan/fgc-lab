@@ -4,7 +4,7 @@
 
 ## Update
 
-**•••**, **Update** gets the app's files as they are on `main` (in `src/`): a change committed there needs no release. Nothing goes online until you tap it. It downloads only the files that changed, checks each against git's hash, and says **Restart to finish**. The menu shows the latest release and the commit, such as `v1.4.0 · 92182bb`.
+**•••**, **Update** gets the app's files as they are on `main` (in `src/`): a change committed there needs no release. The app also looks as it opens and offers an update if there is one; nothing is downloaded until you say. It downloads only the files that changed, checks each against git's hash, and says **Restart to finish**. The menu shows the latest release and the commit, such as `v1.4.0 · 92182bb`.
 
 The exe comes only from releases. When `src-tauri/` on `main` is not what your exe was built from, Update takes the new exe from the latest release. If no release has it yet, `main`'s files wait for one, so the app never gets files written for an exe it doesn't have. GitHub allows 60 checks of this kind an hour without a sign-in; one Update uses a few.
 

@@ -1,5 +1,5 @@
 // Updating the Windows app, and sending your files to GitHub.
-// ---- updating the Windows app. Nothing goes online until you tap Update.
+// ---- updating the Windows app. It looks for an update as it opens; nothing is downloaded until you say.
 $('version').textContent = `Version ${window.APP_VERSION}`;
 // A message that stays until you answer it.
 const tell = (message, answers = [['OK', () => {}]]) => ask(message, answers);
@@ -67,7 +67,14 @@ if (hosted) {
 // The app is up: an update that was just installed is kept. Then what it did is said.
 async function updated() {
   const done = await hosted.invoke('update_ready');
-  if (!done) return;
+  if (!done) return offer();
   if (done.failed) return tell(done.failed);
   tell(`Updated to ${done.version}.${done.kept.length ? ` Your own version was kept of: ${done.kept.join(', ')}.` : ''}`);
+}
+// Says nothing unless there is something newer: offline and copies not made by a release stay quiet.
+async function offer() {
+  if (window.APP_VERSION.startsWith('v0.0.0')) return;
+  const found = await hosted.invoke('update_check').catch(() => null);
+  if (!found || !found.newer || updating) return;
+  ask(`${found.latest} is available.`, [['Update', () => $('update').click()], ['Later', () => {}]]);
 }

@@ -1195,7 +1195,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     const later = await run({ update_check: { current: 'v1.0.0 · 1111111', latest: 'v1.0.0 · 2222222', newer: false, waiting: true } });
     await later.tap();
     await later.says('You have v1.0.0 · 1111111. GitHub has changes that need a new program: they come with the next release.');
-    assert.deepEqual(later.asked, ['update_ready', 'update_check'], 'nothing is downloaded');
+    assert.deepEqual(later.asked, ['update_ready', 'update_check', 'update_check'], 'nothing is downloaded');
     await later.context.close();
     ok('R171 changes that need a new program wait for its release');
 
@@ -1204,9 +1204,16 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await on.says('v1.1.0 is ready. Restart to finish.');
     await on.p.click('#note button:text-is("Restart")');
     await on.p.waitForTimeout(100);
-    assert.deepEqual(on.asked, ['update_ready', 'update_check', 'update_get', 'update_restart']);
+    assert.deepEqual(on.asked, ['update_ready', 'update_check', 'update_check', 'update_get', 'update_restart']);
     await on.context.close();
     ok('R169 R171 Update downloads and restarts, with no sign-in');
+
+    const offered = await run({ update_check: [{ current: 'v1.0.0', latest: 'v1.1.0', newer: true }] });
+    await offered.says('v1.1.0 is available.');
+    await offered.p.click('#note button:text-is("Later")');
+    assert.deepEqual(offered.asked, ['update_ready', 'update_check'], 'nothing is downloaded until you say');
+    await offered.context.close();
+    ok('a newer version is offered as the app opens');
 
     const sent = await run({ send_collect: [{ files: [] }, { files: ['js/a.js'], newer: null, moved: false, both: [], kept: [] },
       { files: ['js/a.js'], newer: 'v1.1.0', moved: true, both: ['js/a.js'], kept: [] }] });
@@ -1218,7 +1225,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await send();
     await sent.says('v1.1.0 is out: tap Update first.');
     await sent.says('write over newer work in: js/a.js');
-    assert.deepEqual(sent.asked, ['update_ready', 'send_collect', 'send_collect', 'send_open', 'send_collect'], 'a warning opens nothing until you say');
+    assert.deepEqual(sent.asked, ['update_ready', 'update_check', 'send_collect', 'send_collect', 'send_open', 'send_collect'], 'a warning opens nothing until you say');
     await sent.context.close();
     ok('R175 Send to GitHub gathers, warns, and opens the upload page');
 
