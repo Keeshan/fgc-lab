@@ -1041,7 +1041,7 @@ test('R144 R145 the release zip holds everything in app/, your notes included', 
   fs2.writeFileSync(path2.join(dir, 'src/.app-data/profile'), 'private');
   fs2.writeFileSync(path2.join(dir, 'x.exe'), 'exe');
   execFileSync('python3', ['-B', tool, '--root', dir, '--exe', path2.join(dir, 'x.exe'), '--exe-source', 'abc', '--version', 'v1', '--out', out]);
-  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab.zip'), path2.join(out, 'full')]);
+  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab.zip'), path2.join(out, 'full/fgc-lab')]);
   const held = everyFile(path2.join(out, 'full/fgc-lab'));
   assert.ok(held['fgc-lab.exe'] && held['app/index.html'] && held['app/js/packs/sf6/game.js']);
   assert.match(held['app/js/packs/tekken8/matchups/jin/vs-law.js'], /secretnote/);
@@ -1064,7 +1064,7 @@ test('R144 R145 the release zip holds everything in app/, your notes included', 
   // R171: the commit, shown with the version, and each file as git knows it, to tell what main has changed since.
   const commit = 'abcdef0123456789abcdef0123456789abcdef01';
   execFileSync('python3', ['-B', tool, '--root', dir, '--exe', path2.join(dir, 'x.exe'), '--exe-source', 'abc', '--version', 'v2', '--commit', commit, '--out', out]);
-  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab.zip'), path2.join(out, 'two')]);
+  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab.zip'), path2.join(out, 'two/fgc-lab')]);
   const two = everyFile(path2.join(out, 'two/fgc-lab')), second = JSON.parse(two['app/manifest.json']);
   assert.equal(second.commit, commit);
   assert.match(two['app/js/version.js'], /APP_VERSION = "v2 · abcdef0"/);

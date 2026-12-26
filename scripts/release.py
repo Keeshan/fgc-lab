@@ -4,7 +4,7 @@
   python3 scripts/release.py --exe fgc-lab.exe --version v1.0.0 --exe-source <id> --out dist
   python3 scripts/release.py --reuse <earlier zip> --exe-source <id> --exe fgc-lab.exe
 
-The zip, fgc-lab.zip, holds fgc-lab/ with the exe and, as app/, everything committed under src/, your notes and edits included.
+The zip, fgc-lab.zip, holds the exe and, as app/, everything committed under src/, your notes and edits included.
 Each version unzips into a folder of its own, so it never writes over an earlier one.
 
 app/manifest.json lists what was shipped, with a hash of each file, and the commit it is from. The app's Update button compares it with what is
@@ -45,11 +45,9 @@ def bare(name, data):
 def reuse(old, source, exe):
     """Takes the exe out of an earlier release, if it was built from this source."""
     with zipfile.ZipFile(old) as z:
-        for name in z.namelist():
-            top, _, rest = name.partition('/')
-            if rest == 'app/manifest.json' and json.loads(z.read(name)).get('exe') == source:
-                pathlib.Path(exe).write_bytes(z.read(f'{top}/fgc-lab.exe'))
-                return True
+        if 'app/manifest.json' in z.namelist() and json.loads(z.read('app/manifest.json')).get('exe') == source:
+            pathlib.Path(exe).write_bytes(z.read('fgc-lab.exe'))
+            return True
     return False
 
 
@@ -68,7 +66,6 @@ def main():
     app = pathlib.Path(a.root) / 'src'
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    top = 'fgc-lab/'
     files = {}
     for path in sorted(app.rglob('*')):
         name = path.relative_to(app).as_posix()
@@ -85,9 +82,9 @@ def main():
     files['manifest.json'] = (json.dumps(manifest, indent=1) + '\n').encode()
     zipped = out / 'fgc-lab.zip'
     with zipfile.ZipFile(zipped, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.write(a.exe, top + 'fgc-lab.exe')
+        z.write(a.exe, 'fgc-lab.exe')
         for name, data in files.items():
-            z.writestr(f'{top}app/{name}', data, zipfile.ZIP_DEFLATED)
+            z.writestr(f'app/{name}', data, zipfile.ZIP_DEFLATED)
     # What the Update button asks a release: which source its exe was built from.
     (out / 'exe-source.txt').write_text(a.exe_source + '\n')
     (out / f'{zipped.name}.sha256').write_text(f'{hashlib.sha256(zipped.read_bytes()).hexdigest()}  {zipped.name}\n')
