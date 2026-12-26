@@ -279,3 +279,7 @@ header nav[hidden] { display: none; }
 .option input { flex: none; margin-top: 4px; }
 .options > input { width: 100%; }
 .drill .answer code { margin-left: 8px; }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.versus.heads { max-width: 696px; margin: 8px auto 0; padding: 0 12px; }
+.versus > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .versus { grid-template-columns: 1fr; gap: 6px; } .versus.heads { display: none; } }

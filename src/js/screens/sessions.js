@@ -75,10 +75,11 @@ function sessionsEditor() {
     h('div', { class: 'row tools' }, chip),
     finder(`Search ${view.them}’s moves`, sortedBy(moves.filter((m) => !ui.punish || punishes(m)), (m) => m.number), (m) => `${m.number} ${m.name} ${searched(m)} ${m.input}`, row)];
 }
-// ---- practising a session: every move and your answers, on one screen
+// ---- practising a session: theirs on the left, your answers on the right
 function sessionRun(s, moves) {
   const known = mineByCommand();
-  return s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).map((m) => card('drill',
-    h('div', {}, num(m), m.name, ' ', h('span', { class: 'frames' }, quick(m))), h('div', { class: 'input' }, m.input),
-    answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t)))));
+  const heads = h('div', { class: 'versus heads' }, h('b', {}, `${view.them} does`), h('b', {}, 'You answer'));
+  return [heads, s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).map((m) => card('drill versus',
+    h('div', {}, h('div', {}, num(m), m.name), h('div', { class: 'input' }, m.input), h('span', { class: 'frames' }, quick(m))),
+    h('div', {}, answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t))))))];
 }

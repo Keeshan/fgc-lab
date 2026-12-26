@@ -26,6 +26,6 @@ const ready = (async () => {
     else if (folder && await Files.allowed(folder.handle)) { folder.files = await Files.folder(folder.handle); await connectFolder(); }
   } catch (e) { /* stays unconnected */ }
   // Only a version whose files can be read says so: otherwise the one before comes back.
-  if (hosted && folder && folder.state === 'on') await updated().catch(() => {});
+  if (hosted && folder && folder.state === 'on') updated().catch(() => {});
   document.body.dataset.ready = '1';
 })();
