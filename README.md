@@ -1,6 +1,6 @@
 # FGC Lab
 
-Personal proof of concept. Not accepting contributions.
+Personal proof of concept. Not accepting contributions until it is done.
 
 Matchup practice for fighting games. It comes with Tekken 8 and Street Fighter 6: frame data, movelists and matchups.
 
