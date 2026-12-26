@@ -88,6 +88,11 @@ def main():
         z.write(a.exe, top + 'fgc-lab.exe')
         for name, data in files.items():
             z.writestr(f'{top}app/{name}', data, zipfile.ZIP_DEFLATED)
+    # The same files under a plain folder name, for people downloading by hand. Update only takes the one above:
+    # installed copies look for the versioned folder.
+    with zipfile.ZipFile(zipped) as z, zipfile.ZipFile(out / 'fgc-lab.zip', 'w', zipfile.ZIP_DEFLATED) as plain:
+        for name in z.namelist():
+            plain.writestr('fgc-lab/' + name.removeprefix(top), z.read(name), zipfile.ZIP_DEFLATED)
     # What the Update button asks a release: which source its exe was built from.
     (out / 'exe-source.txt').write_text(a.exe_source + '\n')
     (out / f'{zipped.name}.sha256').write_text(f'{hashlib.sha256(zipped.read_bytes()).hexdigest()}  {zipped.name}\n')

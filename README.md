@@ -10,7 +10,7 @@ Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
 
 ## Get it
 
-**Windows:** download the zip from the [latest release](https://github.com/Keeshan/fgc-lab/releases/latest), unzip it anywhere and run `fgc-lab.exe`. It isn't signed, so Windows may warn the first time: **More info**, **Run anyway**. Later versions: **•••**, **Update**. No account is needed.
+**Windows:** download [fgc-lab.zip](https://github.com/Keeshan/fgc-lab/releases/latest/download/fgc-lab.zip), unzip it anywhere and run `fgc-lab.exe`. It isn't signed, so Windows may warn the first time: **More info**, **Run anyway**. Later versions: **•••**, **Update**. No account is needed.
 
 **Anywhere else:** download the source and open `src/index.html` in a browser. It runs offline, with no server.
 
