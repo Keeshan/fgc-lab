@@ -96,7 +96,12 @@
         when: 'When you expect this move', level: gamble ? 'hard' : 'medium', why: with_(i.why, i.input) });
     }
     for (const t of (res && res.throws) || []) {
-      add({ text: t.input, name: t.name, reward: `${t.damage} damage`, risk: t.risk || t.note, when: 'As a mix-up, close up', level: 'medium', why: `Throw starting in ${t.frames}. ${t.note}` });
+      // Fast enough for what they left open, it is a punish: one they may still break, unlike a strike.
+      const fits = minus && t.slowest <= minus && !/^Can.t be broken$/.test(t.note);
+      add({ text: t.input, name: t.name, reward: `${t.damage} damage`,
+        risk: t.risk || (fits ? `${t.note}: a strike punish can’t be escaped` : t.note),
+        when: minus && t.slowest <= minus ? `As a punish, right after you block it (${data.block} on block)` : 'As a mix-up, close up',
+        level: 'medium', why: `Throw starting in ${t.frames}${minus && t.slowest <= minus ? ', fast enough to punish' : ''}. ${t.note}` });
     }
     for (const c of (res && res.crushes) || []) for (const i of c.moves) {
       add({ text: i.input, name: i.name, reward: worth(i.input), risk: 'Mistimed, you are hit', when: 'When you read it coming', level: 'hard', why: with_(i.why, i.input) });
