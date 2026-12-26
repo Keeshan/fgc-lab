@@ -2,9 +2,12 @@
 // ---- sessions of the matchup on screen
 const sessionsOf = (data) => (data.sets || []).filter((s) => s.me === view.me && s.them === view.them);
 // The cards for one of their moves, the recommended one first.
+// Your power crushes you can start at any time: not from a stance, from Heat or as part of a string.
+const myCrushes = () => (game.moves[view.me] || []).filter((x) => /(^| )pc/.test(x.tags || '') && !x.follows && !x.command.includes('.'))
+  .map((x) => ({ input: x.command, name: x.name }));
 function cardsFor(m) {
   const data = dataOf.get(m), book = game.rules.rulebook;
-  return window.Answers.options({ move: m, data, advice: data ? advise(m) : null, rows: mineByCommand(), stop: (l) => S.stop(l), damage: (d) => S.damage(d),
+  return window.Answers.options({ move: m, data, advice: data ? advise(m) : null, rows: mineByCommand(), crushes: myCrushes(), stop: (l) => S.stop(l), damage: (d) => S.damage(d),
     combo: (input) => (input ? comboOf(view.me, input) : ''), rulebook: book, off: R.offFor(book, game.rules.mechanics, current().off, view.me, view.them, m.input) });
 }
 // What a session holds for a move. Where nothing was chosen, the recommended answer is the choice.

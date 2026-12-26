@@ -8,7 +8,7 @@
 
   // about: { move, data (their frame data or undefined), advice (from advise()), rows (your moves, by command),
   // stop (how to stop a hit level), damage (reads a damage value), combo (your combo from a move), rulebook, off }
-  function options({ move, data, advice, rows, stop, damage, combo, rulebook, off = new Set() }) {
+  function options({ move, data, advice, rows, stop, damage, combo, rulebook, crushes = [], off = new Set() }) {
     const out = [], seen = new Set();
     const add = (card) => { if (card.text && !seen.has(card.text)) { seen.add(card.text); out.push(card); } };
     const mine = (input) => { const r = input && rows.get(input); return r ? { name: r[1], startup: startup(r[4]), damage: damage(r[3]), block: r[5] } : null; };
@@ -55,6 +55,25 @@
         risk: block > 0 ? `They stay ahead (+${block}): a slow button loses` : low ? 'Crouching loses to mids' : duck ? 'Ducking loses to mids' : 'Throws and lows beat a standing guard',
         when: 'When unsure, or while you learn their habits', level: 'easy',
         why: block === null ? 'On-block frames are not listed' : `${data.block} on block`, unverified: block === null });
+    }
+    // Nothing to punish: what you can try once you've blocked it, and what beats each try.
+    if (rulebook === 'tekken8' && !grab && block !== null && block > -10) {
+      const turn = block > 0 ? `they are +${block}, so they act first` : block < 0 ? `you are ${-block} ahead` : 'neither is ahead';
+      const next = (what, card) => add({ text: `Block, then ${what}`, when: `After you block it: ${turn}`, ...card });
+      const attack = (input, name, level, card) => next(input, { name, reward: worth(input), level, ...card });
+      for (const [input, beats, loses] of [['1', 'A fast check that stops their slower moves', 'Ducking also beats it'], ['df+1', 'A safe mid that catches ducking', 'A sidestep also beats it']]) {
+        const m = mine(input);
+        if (!m || m.startup === null) continue;
+        attack(input, m.name, 'easy', { why: beats,
+          risk: block > 0 ? `It lands like an i${m.startup + block}: their faster moves beat it. ${loses}` : `${loses}, and so does a power crush` });
+      }
+      next('sidestep', { reward: 'Straight attacks miss and you can punish', risk: 'Homing and tracking moves hit you', level: 'medium',
+        why: 'The data does not say which side to step', unverified: true });
+      next('back dash (b,b)', { reward: 'Their short moves miss, then you punish', risk: 'Long pokes still reach', level: 'medium',
+        why: 'Reach is not in the data', unverified: true });
+      next('duck', { reward: 'Their high or throw misses and you hit from crouch', risk: 'A mid hits you', level: 'medium', why: 'For when they like a jab or a throw next' });
+      for (const c of crushes.slice(0, 2)) attack(c.input, c.name, 'hard', { risk: 'Lows, throws and blocking beat it',
+        why: 'Power crush: it takes their mid or high and hits back' });
     }
     const last = hit[hit.length - 1] || '';
     if (rulebook === 'tekken8' && !grab && last.endsWith('l') && !off.has('parry') && !/unparryable|cannot be (low )?parried/i.test(data.notes || '')) {

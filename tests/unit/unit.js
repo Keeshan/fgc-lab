@@ -288,6 +288,17 @@ test('R186 the answers offered fit the move: nothing to punish or parry unless t
   assert.equal(cards({ level: 'm' }).find((c) => c.text === 'Block it').unverified, true);
 });
 
+test('R188 a move you can’t punish offers what to try next, with what beats it', () => {
+  const { options } = require('../../src/js/advice/answers.js');
+  const rows = new Map([['1', ['1', 'Jab', 'h', '5', 'i10', '+1', '+8', '', '']]]);
+  const cards = (block) => options({ move: { responses: [] }, data: { level: 'm', block }, advice: { res: null, ways: [], mine: [], extras: [], words: (t) => t },
+    rows, stop: () => 'Block it', damage: (d) => d, combo: () => '', rulebook: 'tekken8', crushes: [{ input: 'd+1', name: 'Crush' }] });
+  const plus = cards('+1');
+  assert.deepEqual(plus.map((c) => c.text), ['Block it', 'Block, then 1', 'Block, then sidestep', 'Block, then back dash (b,b)', 'Block, then duck', 'Block, then d+1']);
+  assert.match(plus[1].risk, /i11/);
+  assert.ok(!cards('-12').some((c) => c.text.startsWith('Block, then')));
+});
+
 test('R53 to R55 responses name real moves; grounded notes; knockdowns', () => {
   const { refs, grounded, COMMON } = require('../../src/js/advice/suggest.js');
   const rows = [['uf+2', 'Kick', 'm', '20', 'i15', '-13', '+20d', '', ''], ['1', 'Jab', 'h', '7', 'i10', '+1', '+8', '', '* Can hit grounded']];
