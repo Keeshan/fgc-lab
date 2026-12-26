@@ -26,7 +26,7 @@ fn said(e: ureq::Error) -> String {
         ureq::Error::Status(404, _) => "There is no release to download yet.".into(),
         ureq::Error::Status(403 | 429, _) => "GitHub is busy with your connection. Try again in an hour.".into(),
         ureq::Error::Status(code, _) => format!("GitHub said no ({code})."),
-        ureq::Error::Transport(_) => "GitHub couldn't be reached. Check you are online.".into(),
+        ureq::Error::Transport(_) => "GitHub couldn’t be reached. Check you are online.".into(),
     }
 }
 
@@ -46,7 +46,7 @@ fn get(url: &str, accept: &str) -> Result<ureq::Response, String> {
 
 pub fn latest() -> Result<Release, String> {
     let v: Value = get(&format!("https://api.github.com/repos/{REPO}/releases/latest"), "application/vnd.github+json")?
-        .into_json().map_err(|_| "GitHub's answer can't be read.".to_string())?;
+        .into_json().map_err(|_| "GitHub’s answer can’t be read.".to_string())?;
     let tag = text(&v, "tag_name");
     if update::version(&tag).is_none() {
         return Err(format!("The latest release has no version number this app knows: {tag}"));
@@ -71,8 +71,8 @@ pub fn upload_page() -> String {
 /// The files changed on main since the release `tag`. None when main hasn't moved.
 pub fn moved_since(tag: &str) -> Result<Option<Vec<String>>, String> {
     let v: Value = get(&format!("https://api.github.com/repos/{REPO}/compare/{tag}...main"), "application/vnd.github+json")?
-        .into_json().map_err(|_| "GitHub's answer can't be read.".to_string())?;
-    if v["ahead_by"].as_u64().ok_or("GitHub's answer can't be read.")? == 0 {
+        .into_json().map_err(|_| "GitHub’s answer can’t be read.".to_string())?;
+    if v["ahead_by"].as_u64().ok_or("GitHub’s answer can’t be read.")? == 0 {
         return Ok(None);
     }
     Ok(Some(v["files"].as_array().map(|all| all.iter().map(|f| text(f, "filename")).collect()).unwrap_or_default()))
@@ -124,10 +124,10 @@ fn unpack(zip: Vec<u8>, tag: &str, into: &Path) -> Result<(), String> {
 
 /// Downloads and checks a release and leaves it ready for the next start. Nothing of the app changes yet.
 pub fn stage(app: &Path, release: &Release) -> Result<(), String> {
-    let sums = String::from_utf8(download(&release.sum, 1000)?).map_err(|_| "The checksum can't be read.".to_string())?;
+    let sums = String::from_utf8(download(&release.sum, 1000)?).map_err(|_| "The checksum can’t be read.".to_string())?;
     let zip = download(&release.zip, MAX_ZIP)?;
     if sums.split_whitespace().next() != Some(sha256(&zip).as_str()) {
-        return Err("The download doesn't match its checksum. Nothing was installed.".into());
+        return Err("The download doesn’t match its checksum. Nothing was installed.".into());
     }
     let work = app.join(update::WORK);
     let _ = fs::remove_file(work.join("go"));
