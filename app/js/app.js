@@ -1676,12 +1676,6 @@
         }
         return line(d.state, d.state === 'saving' ? 'Saving…' : 'Saved in the files.');
       });
-      const files = sync ? sync.changed() : [];
-      if (files.length) {
-        out.push(h('div', { class: 'diskline changed' }, h('details', { open: files.length <= 4 },
-          h('summary', {}, `${files.length} file${files.length > 1 ? 's' : ''} changed. Commit with git.`),
-          h('ul', {}, files.map((f) => h('li', {}, f))))));
-      }
       const held_ = copies(ASIDE + game.id);
       if (held_.length) {
         const aside = held_.length === 1 ? held_[0] : `[${held_.join(',\n')}]`;
@@ -1974,6 +1968,7 @@
     const call = hosted.invoke;
     tell('Looking for an update…', []);
     const found = await call('update_check');
+    if (found.waiting) return tell(`You have ${found.current}. GitHub has changes that need a new program: they come with the next release.`);
     if (!found.newer) return tell(`You have the newest version, ${found.current}.`);
     tell(`Downloading ${found.latest}…`, []);
     const tag = await call('update_get');

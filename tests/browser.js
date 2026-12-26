@@ -1091,7 +1091,13 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
     const done = () => p.click('#done');
     await (await notesOfFirst()).fill('typed in the app');
     await done();
-    await said('1 file changed');
+    // The write is on its way: wait for the file, then for the app to say so.
+    const written = async (file, re) => {
+      const there = () => { try { return re.test(read(file)); } catch (e) { return false; } };
+      for (let tries = 0; tries < 100 && !there(); tries++) await p.waitForTimeout(100);
+      await said('Saved in the files.');
+    };
+    await written(ALISA, /typed in the app/);
     assert.match(read(ALISA), /typed in the app/);
     assert.equal(status(), ` M app/${ALISA}\n`);
     assert.match(git('diff', '--numstat'), /^1\t1\t/);
@@ -1101,7 +1107,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
     await card().locator('[aria-label="Your answer"]').fill('private answer');
     await done();
     // The example's command that matches no move waits in unplaced.js, so that is a file too.
-    await said('4 files changed');
+    await written(MATCHUP, /private answer/);
     assert.match(read(MATCHUP), /private answer/);
     assert.equal(status(), ` M app/js/packs/files.js\n M app/${ALISA}\n?? app/${MATCHUP}\n?? app/js/packs/tekken8/unplaced.js\n`);
     assert.ok(!read(ALISA).includes('private answer'));
@@ -1175,6 +1181,13 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
     await none.says('You have the newest version, v1.0.0.');
     await none.context.close();
     ok('R169 the Update button says when there is nothing newer, and the version is shown');
+
+    const later = await run({ update_check: { current: 'v1.0.0 · 1111111', latest: 'v1.0.0 · 2222222', newer: false, waiting: true } });
+    await later.tap();
+    await later.says('You have v1.0.0 · 1111111. GitHub has changes that need a new program: they come with the next release.');
+    assert.deepEqual(later.asked, ['update_ready', 'update_check'], 'nothing is downloaded');
+    await later.context.close();
+    ok('R171 changes that need a new program wait for its release');
 
     const on = await run({ update_check: { current: 'v1.0.0', latest: 'v1.1.0', newer: true }, update_get: 'v1.1.0' });
     await on.tap();

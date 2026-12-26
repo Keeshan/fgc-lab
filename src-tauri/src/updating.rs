@@ -5,6 +5,7 @@ use serde_json::{json, Value};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, State};
 
@@ -34,6 +35,9 @@ fn remember(app: &Path, kept: &[String]) {
     all.extend(kept.iter().cloned());
     all.sort();
     all.dedup();
+    if let Some(installed) = github::manifest(&app.join("manifest.json")) {
+        all = update::still_yours(app, all, &installed, github::sha256);
+    }
     let _ = fs::write(app.join(update::WORK).join("kept.json"), json!(all).to_string());
 }
 
@@ -90,9 +94,10 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
     if fs::remove_file(work.join("go")).is_err() {
         return Start::Run;
     }
+    let name = update::label(&new.version, new.commit.as_deref());
     let kept = match update::apply(app, exe, &old, &new, github::sha256) {
         Ok(kept) => {
-            report(app, json!({ "version": new.version, "kept": kept }));
+            report(app, json!({ "version": name, "kept": kept }));
             kept
         }
         Err(e) => {
@@ -132,7 +137,7 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
         std::thread::sleep(Duration::from_millis(500));
     }
     let so = if back { "so the version you had is back" } else { "and the old one couldn’t be put back yet: close the app and open it again" };
-    report(app, json!({ "failed": format!("{} didn’t open properly, {so}.", new.version) }));
+    report(app, json!({ "failed": format!("{name} didn’t open properly, {so}.") }));
     drop(held);
     open_again(exe);
     Start::Leave
@@ -142,17 +147,37 @@ async fn away<T: Send + 'static>(work: impl FnOnce() -> Result<T, String> + Send
     tauri::async_runtime::spawn_blocking(work).await.map_err(|e| e.to_string())?
 }
 
-fn installed(app: &Path) -> Option<String> {
-    github::manifest(&app.join("manifest.json")).map(|m| m.version)
+fn installed(app: &Path) -> Option<github::Manifest> {
+    github::manifest(&app.join("manifest.json"))
 }
+
+/// What the last check found, so that the download is of exactly that commit of main.
+static FOUND: Mutex<Option<(update::Plan, github::Head, github::Release)>> = Mutex::new(None);
 
 #[tauri::command]
 pub async fn update_check(app: State<'_, App>) -> Result<Value, String> {
-    let current = installed(&app.0).ok_or("This copy wasn’t installed from a release, so it can’t update itself.")?;
+    let folder = app.0.clone();
+    let current = installed(&folder).ok_or("This copy wasn’t installed from a release, so it can’t update itself.")?;
     away(move || {
-        let latest = github::latest()?.tag;
-        let newer = update::version(&latest) > update::version(&current);
-        Ok(json!({ "current": current, "latest": latest, "newer": newer }))
+        let release = github::latest()?;
+        let head = github::head()?;
+        let newer = update::version(&release.tag) > update::version(&current.version);
+        // Asked for only when main was written for another exe than yours.
+        let released = if current.exe == head.exe { None } else { Some(github::exe_of(&release.tag)?) };
+        let differs = update::differs(&folder, &current, &head.files);
+        let plan = update::plan(&current.exe, &head.exe, released.as_deref(), newer, differs);
+        let latest = match plan {
+            update::Plan::Release => release.tag.clone(),
+            _ => update::label(&release.tag, Some(&head.commit)),
+        };
+        let said = json!({
+            "current": update::label(&current.version, current.commit.as_deref()),
+            "latest": latest,
+            "newer": matches!(plan, update::Plan::Main(_) | update::Plan::Release),
+            "waiting": plan == update::Plan::Wait,
+        });
+        *FOUND.lock().map_err(|e| e.to_string())? = Some((plan, head, release));
+        Ok(said)
     })
     .await
 }
@@ -161,12 +186,20 @@ pub async fn update_check(app: State<'_, App>) -> Result<Value, String> {
 pub async fn update_get(app: State<'_, App>) -> Result<String, String> {
     let folder = app.0.clone();
     away(move || {
-        let release = github::latest()?;
-        if update::version(&release.tag) <= installed(&folder).and_then(|v| update::version(&v)) {
-            return Err("There is nothing newer.".into());
+        let found = FOUND.lock().map_err(|e| e.to_string())?.take();
+        let (plan, head, release) = found.ok_or("Tap Update again.")?;
+        let current = installed(&folder).ok_or("The list of this copy’s files can’t be read.")?;
+        match plan {
+            update::Plan::Main(with_exe) => {
+                github::stage_main(&folder, &current, &head, &release, with_exe)?;
+                Ok(update::label(&release.tag, Some(&head.commit)))
+            }
+            update::Plan::Release => {
+                github::stage(&folder, &release)?;
+                Ok(release.tag)
+            }
+            _ => Err("There is nothing newer.".into()),
         }
-        github::stage(&folder, &release)?;
-        Ok(release.tag)
     })
     .await
 }
@@ -202,16 +235,15 @@ pub async fn send_collect(app: State<'_, App>) -> Result<Value, String> {
     let folder = app.0.clone();
     let current = installed(&folder).ok_or("This copy wasn’t installed from a release, so what you changed can’t be told.")?;
     away(move || {
-        let manifest = github::manifest(&folder.join("manifest.json")).ok_or("The list of this release’s files can’t be read.")?;
-        let files = update::gather(&folder, &manifest, github::sha256).map_err(|e| format!("The files couldn’t be gathered: {e}"))?;
+        let files = update::gather(&folder, &current, github::sha256).map_err(|e| format!("The files couldn’t be gathered: {e}"))?;
         if files.is_empty() {
             return Ok(json!({ "files": files }));
         }
         let kept: Vec<String> = kept_before(&folder).into_iter().filter(|f| files.contains(f)).collect();
-        let found = github::latest().and_then(|r| Ok((r.tag, github::moved_since(&current)?)));
+        let found = github::latest().and_then(|r| Ok((r.tag, github::moved_since(current.commit.as_deref().unwrap_or(&current.version))?)));
         Ok(match found {
             Ok((latest, moved)) => {
-                let newer = (update::version(&latest) > update::version(&current)).then_some(latest);
+                let newer = (update::version(&latest) > update::version(&current.version)).then_some(latest);
                 let both: Vec<&String> = files.iter().filter(|f| moved.as_ref().is_some_and(|m| m.contains(&format!("app/{f}")))).collect();
                 json!({ "files": files, "newer": newer, "moved": moved.is_some(), "both": both, "kept": kept })
             }

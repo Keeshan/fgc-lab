@@ -106,5 +106,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SOURCE: ${{ needs.plan.outputs.source }}
         run: |
-          python3 tools/release.py --exe exe/fgc-lab.exe --exe-source "$SOURCE" --version "$VERSION" --out dist
+          python3 tools/release.py --exe exe/fgc-lab.exe --exe-source "$SOURCE" --version "$VERSION" --commit "$GITHUB_SHA" --out dist
           gh release create "$VERSION" dist/*.zip dist/*.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes

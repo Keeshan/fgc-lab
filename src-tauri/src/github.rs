@@ -1,9 +1,11 @@
-//! Fetching the latest release of this app from its public repository, with no sign-in. The only part that goes
-//! online, and only when asked.
+//! Fetching this app's files from main, and its exe from the latest release, of its public repository, with no
+//! sign-in. The only part that goes online, and only when asked.
 
-use crate::update::{self, Manifest};
+pub use crate::update::Manifest;
+use crate::update;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::{self, Read};
 use std::path::Path;
@@ -11,6 +13,7 @@ use std::time::Duration;
 
 const REPO: &str = "Keeshan/fgc-lab";
 const MAX_ZIP: u64 = 200_000_000;
+const MAX_FILE: u64 = 20_000_000;
 const MAX_UNPACKED: u64 = 500_000_000;
 
 pub fn sha256(bytes: &[u8]) -> String {
@@ -23,7 +26,7 @@ fn agent() -> ureq::Agent {
 
 fn said(e: ureq::Error) -> String {
     match e {
-        ureq::Error::Status(404, _) => "There is no release to download yet.".into(),
+        ureq::Error::Status(404, _) => "GitHub doesn’t have what the app asked for. There may be no release yet.".into(),
         ureq::Error::Status(403 | 429, _) => "GitHub is busy with your connection. Try again in an hour.".into(),
         ureq::Error::Status(code, _) => format!("GitHub said no ({code})."),
         ureq::Error::Transport(_) => "GitHub couldn’t be reached. Check you are online.".into(),
@@ -34,10 +37,76 @@ fn text(v: &Value, key: &str) -> String {
     v[key].as_str().unwrap_or_default().to_string()
 }
 
+#[derive(Clone)]
 pub struct Release {
     pub tag: String,
     zip: String,
     sum: String,
+}
+
+fn api(path: &str) -> Result<Value, String> {
+    get(&format!("https://api.github.com/repos/{REPO}/{path}"), "application/vnd.github+json")?
+        .into_json().map_err(|_| "GitHub’s answer can’t be read.".to_string())
+}
+
+/// 40 hex characters, as GitHub names a commit, a tree and a file.
+fn hex(v: &Value) -> Result<String, String> {
+    v.as_str().filter(|s| s.len() == 40 && s.bytes().all(|b| b.is_ascii_hexdigit()))
+        .map(String::from).ok_or_else(|| "GitHub’s answer can’t be read.".to_string())
+}
+
+/// main as it was at one moment: everything after is read at this commit.
+#[derive(Clone)]
+pub struct Head {
+    pub commit: String,
+    /// The source the exe is built from: the git hash of src-tauri/.
+    pub exe: String,
+    /// Each file of app/ and its git hash.
+    pub files: BTreeMap<String, String>,
+}
+
+/// Two calls of the API, which GitHub limits to 60 an hour without a sign-in.
+pub fn head() -> Result<Head, String> {
+    let commit = api("commits/main")?;
+    let (sha, tree) = (hex(&commit["sha"])?, hex(&commit["commit"]["tree"]["sha"])?);
+    let listing = api(&format!("git/trees/{tree}?recursive=1"))?;
+    if listing["truncated"].as_bool() != Some(false) {
+        return Err("main holds more files than GitHub will list.".into());
+    }
+    let (mut exe, mut files) = (None, BTreeMap::new());
+    for entry in listing["tree"].as_array().ok_or("GitHub’s answer can’t be read.")? {
+        let (path, kind) = (text(entry, "path"), text(entry, "type"));
+        if path == "src-tauri" && kind == "tree" {
+            exe = Some(hex(&entry["sha"])?);
+        }
+        let Some(name) = path.strip_prefix("app/") else { continue };
+        if kind == "tree" {
+            continue;
+        }
+        // Only ordinary files: no links, no other repositories.
+        if !text(entry, "mode").starts_with("100") || entry["size"].as_u64().unwrap_or(u64::MAX) > MAX_FILE {
+            return Err("main holds a file this app can't take. Nothing was installed.".into());
+        }
+        files.insert(name.to_string(), hex(&entry["sha"])?);
+    }
+    update::check_tree(&files)?;
+    Ok(Head { commit: sha, exe: exe.ok_or("main holds no source for the program.")?, files })
+}
+
+/// The source the exe of a release was built from.
+pub fn exe_of(tag: &str) -> Result<String, String> {
+    let listing = api(&format!("git/trees/{tag}"))?;
+    let found = listing["tree"].as_array().and_then(|all| all.iter().find(|e| e["path"].as_str() == Some("src-tauri")));
+    hex(&found.ok_or("The release holds no source for the program.")?["sha"])
+}
+
+/// One file of app/ at a commit. Not an API call, so it doesn't count towards the limit.
+pub fn raw(commit: &str, path: &str) -> Result<Vec<u8>, String> {
+    let named: String = path.bytes().map(|b| match b {
+        b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' | b'/' => (b as char).to_string(),
+        _ => format!("%{b:02X}"),
+    }).collect();
+    download(&format!("https://raw.githubusercontent.com/{REPO}/{commit}/app/{named}"), MAX_FILE)
 }
 
 fn get(url: &str, accept: &str) -> Result<ureq::Response, String> {
@@ -68,7 +137,7 @@ pub fn upload_page() -> String {
     format!("https://github.com/{REPO}/upload/main")
 }
 
-/// The files changed on main since the release `tag`. None when main hasn't moved.
+/// The files changed on main since `tag`, a release or a commit. None when main hasn't moved.
 pub fn moved_since(tag: &str) -> Result<Option<Vec<String>>, String> {
     let v: Value = get(&format!("https://api.github.com/repos/{REPO}/compare/{tag}...main"), "application/vnd.github+json")?
         .into_json().map_err(|_| "GitHub’s answer can’t be read.".to_string())?;
@@ -91,7 +160,8 @@ pub fn manifest(path: &Path) -> Option<Manifest> {
     let v: Value = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
     let hashes = |key: &str| v[key].as_object()?.iter().map(|(k, s)| Some((k.clone(), s.as_str()?.to_string()))).collect::<Option<_>>();
     let (version, exe) = (v["version"].as_str()?.to_string(), v["exe"].as_str()?.to_string());
-    Some(Manifest { version, exe, files: hashes("files")?, bare: hashes("bare").unwrap_or_default() })
+    let commit = v["commit"].as_str().map(String::from);
+    Some(Manifest { version, exe, files: hashes("files")?, bare: hashes("bare").unwrap_or_default(), commit, blobs: hashes("blobs").unwrap_or_default() })
 }
 
 /// Unpacks the release into `into`, taking nothing but the exe and files under app/.
@@ -122,24 +192,51 @@ fn unpack(zip: Vec<u8>, tag: &str, into: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Downloads and checks a release and leaves it ready for the next start. Nothing of the app changes yet.
-pub fn stage(app: &Path, release: &Release) -> Result<(), String> {
+/// Downloads a release, checks it and unpacks it into `into`.
+fn fetch(release: &Release, into: &Path) -> Result<Manifest, String> {
     let sums = String::from_utf8(download(&release.sum, 1000)?).map_err(|_| "The checksum can’t be read.".to_string())?;
     let zip = download(&release.zip, MAX_ZIP)?;
     if sums.split_whitespace().next() != Some(sha256(&zip).as_str()) {
         return Err("The download doesn’t match its checksum. Nothing was installed.".into());
     }
-    let work = app.join(update::WORK);
-    let _ = fs::remove_file(work.join("go"));
-    let new = work.join("new");
-    if new.exists() {
-        fs::remove_dir_all(&new).map_err(|e| e.to_string())?;
+    if into.exists() {
+        fs::remove_dir_all(into).map_err(|e| e.to_string())?;
     }
-    unpack(zip, &release.tag, &new)?;
-    let found = manifest(&new.join("app/manifest.json")).ok_or("The release has no list of its files.")?;
+    unpack(zip, &release.tag, into)?;
+    let found = manifest(&into.join("app/manifest.json")).ok_or("The release has no list of its files.")?;
     if found.version != release.tag {
         return Err("The release is labelled one version and holds another. Nothing was installed.".into());
     }
-    // Written last: only a whole download is ever installed.
-    fs::write(work.join("go"), &release.tag).map_err(|e| e.to_string())
+    Ok(found)
+}
+
+// Written last: only a whole download is ever installed.
+fn ready(app: &Path, tag: &str) -> Result<(), String> {
+    fs::write(app.join(update::WORK).join("go"), tag).map_err(|e| e.to_string())
+}
+
+/// Leaves a whole release ready for the next start. Nothing of the app changes yet.
+pub fn stage(app: &Path, release: &Release) -> Result<(), String> {
+    let work = app.join(update::WORK);
+    let _ = fs::remove_file(work.join("go"));
+    fetch(release, &work.join("new"))?;
+    ready(app, &release.tag)
+}
+
+/// Leaves main's files ready for the next start, with the latest release's exe when main needs that one.
+pub fn stage_main(app: &Path, installed: &Manifest, head: &Head, release: &Release, with_exe: bool) -> Result<(), String> {
+    let work = app.join(update::WORK);
+    let exe = if with_exe { &head.exe } else { &installed.exe };
+    let new = update::stage_main(app, installed, &head.files, &release.tag, &head.commit, exe, &mut |path| raw(&head.commit, path), sha256)?;
+    if with_exe {
+        let from = work.join("release");
+        if &fetch(release, &from)?.exe != exe {
+            return Err("The release's program isn't the one main needs. Nothing was installed.".into());
+        }
+        fs::rename(from.join("fgc-lab.exe"), work.join("new/fgc-lab.exe")).map_err(|e| e.to_string())?;
+        fs::remove_dir_all(from).map_err(|e| e.to_string())?;
+    }
+    let said = serde_json::json!({ "version": new.version, "exe": new.exe, "commit": new.commit, "files": new.files, "bare": new.bare, "blobs": new.blobs });
+    fs::write(work.join("new/app/manifest.json"), format!("{said:#}\n")).map_err(|e| e.to_string())?;
+    ready(app, &release.tag)
 }

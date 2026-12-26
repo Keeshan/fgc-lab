@@ -64,8 +64,10 @@ async function open(folder) {
     await page.locator('#main .editmove .movehead').first().click();
     await page.locator('#main .editmove.editing [aria-label="Your answer"]').fill('written by the Windows app');
     await page.click('#done');
-    await page.locator('#disk', { hasText: 'changed. Commit with git.' }).waitFor();
     const matchup = path.join(install, 'app/js/packs/tekken8/matchups/jin/vs-law.js');
+    const written = () => fs.existsSync(matchup) && fs.readFileSync(matchup, 'utf8').includes('written by the Windows app');
+    for (let tries = 0; tries < 100 && !written(); tries++) await wait(200);
+    await page.locator('#disk', { hasText: 'Saved in the files.' }).waitFor();
     assert.match(fs.readFileSync(matchup, 'utf8'), /written by the Windows app/);
     await page.screenshot({ path: path.join(shots, 'saved.png') });
     ok('R131 an edit reaches its file');

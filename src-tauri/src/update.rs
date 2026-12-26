@@ -27,6 +27,10 @@ pub struct Manifest {
     pub files: BTreeMap<String, String>,
     /// For each game.js shipped with settings in it: the hash of the file without them.
     pub bare: BTreeMap<String, String>,
+    /// The commit of main the files are from. None in releases made before this was noted.
+    pub commit: Option<String>,
+    /// The git hash of each file as it is in that commit.
+    pub blobs: BTreeMap<String, String>,
 }
 
 /// "v1.2.3" as numbers, or None.
@@ -48,6 +52,189 @@ pub fn safe(path: &str) -> bool {
                 && !part.contains(['\\', ':', '\0', '<', '>', '"', '|', '?', '*'])
         })
         && ![".app-data", WORK, SEND].iter().any(|own| path.split('/').next().is_some_and(|p| p.eq_ignore_ascii_case(own)))
+}
+
+/// The version file is written by the release, or by an update from main: it is never taken from main.
+pub const VERSION_FILE: &str = "js/version.js";
+
+/// "v1.2.3 · 0a1b2c3": the release and the commit.
+pub fn label(version: &str, commit: Option<&str>) -> String {
+    match commit.and_then(|c| c.get(..7)) {
+        Some(short) => format!("{version} · {short}"),
+        None => version.to_string(),
+    }
+}
+
+pub fn version_js(label: &str) -> Vec<u8> {
+    format!("// Which version this is. tools/release.py writes the number into the release.\nwindow.APP_VERSION = \"{label}\";\n").into_bytes()
+}
+
+/// SHA-1 in hex. Only to tell git's files apart, as git does. Std has none.
+fn sha1(data: &[u8]) -> String {
+    let mut h: [u32; 5] = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+    let mut all = data.to_vec();
+    all.push(0x80);
+    while all.len() % 64 != 56 {
+        all.push(0);
+    }
+    all.extend_from_slice(&(data.len() as u64 * 8).to_be_bytes());
+    for block in all.chunks(64) {
+        let mut w = [0u32; 80];
+        for (i, word) in block.chunks(4).enumerate() {
+            w[i] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
+        }
+        for i in 16..80 {
+            w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+        }
+        let [mut a, mut b, mut c, mut d, mut e] = h;
+        for (i, word) in w.iter().enumerate() {
+            let (f, k) = match i {
+                0..=19 => ((b & c) | (!b & d), 0x5A827999),
+                20..=39 => (b ^ c ^ d, 0x6ED9EBA1),
+                40..=59 => ((b & c) | (b & d) | (c & d), 0x8F1BBCDC),
+                _ => (b ^ c ^ d, 0xCA62C1D6),
+            };
+            let next = a.rotate_left(5).wrapping_add(f).wrapping_add(e).wrapping_add(k).wrapping_add(*word);
+            (e, d, c, b, a) = (d, c, b.rotate_left(30), a, next);
+        }
+        for (into, x) in h.iter_mut().zip([a, b, c, d, e]) {
+            *into = into.wrapping_add(x);
+        }
+    }
+    h.iter().map(|x| format!("{x:08x}")).collect()
+}
+
+/// The hash git gives a file holding these bytes.
+pub fn blob(bytes: &[u8]) -> String {
+    let mut all = format!("blob {}\0", bytes.len()).into_bytes();
+    all.extend_from_slice(bytes);
+    sha1(&all)
+}
+
+/// This PC's copy, as the bytes main holds, if it says the same. Line ends may differ.
+fn same_as(app: &Path, path: &str, sha: &str) -> Option<Vec<u8>> {
+    let local = fs::read(app.join(path)).ok()?;
+    if blob(&local) == sha {
+        return Some(local);
+    }
+    let plain = unix(&local);
+    (blob(&plain) == sha).then_some(plain)
+}
+
+/// What an update is to do. The exe comes only from releases, and main's app/ is only taken with the exe it was
+/// written for: the one built from main's src-tauri/.
+#[derive(Debug, PartialEq)]
+pub enum Plan {
+    Nothing,
+    /// Files from main. True: with the exe out of the latest release.
+    Main(bool),
+    /// The latest release as a whole: main needs an exe that isn't released.
+    Release,
+    /// main has changes that need an exe no release has yet.
+    Wait,
+}
+
+/// `installed`, `main` and `released` say which source the exe was built from: yours, main's and the latest release's.
+pub fn plan(installed: &str, main: &str, released: Option<&str>, newer_release: bool, differs: bool) -> Plan {
+    if installed == main {
+        if differs || newer_release { Plan::Main(false) } else { Plan::Nothing }
+    } else if released == Some(main) {
+        Plan::Main(true)
+    } else if newer_release {
+        Plan::Release
+    } else if differs {
+        Plan::Wait
+    } else {
+        Plan::Nothing
+    }
+}
+
+/// Refuses a listing of main's app/ that could harm the app. `tree` is path in app/ and git hash.
+pub fn check_tree(tree: &BTreeMap<String, String>) -> Result<(), String> {
+    let mut seen = BTreeSet::new();
+    if tree.keys().any(|p| !safe(p) || !seen.insert(p.to_lowercase())) {
+        return Err("main holds a file this app can't take. Nothing was installed.".into());
+    }
+    if !tree.contains_key("index.html") {
+        return Err("main holds no app. Nothing was installed.".into());
+    }
+    Ok(())
+}
+
+fn taken(path: &str) -> bool {
+    path != VERSION_FILE && path != "manifest.json"
+}
+
+/// Whether main's files are other than the ones installed.
+pub fn differs(app: &Path, installed: &Manifest, tree: &BTreeMap<String, String>) -> bool {
+    tree.iter().filter(|(p, _)| taken(p)).any(|(path, sha)| match installed.blobs.get(path) {
+        Some(was) => was != sha,
+        None => same_as(app, path, sha).is_none(),
+    }) || installed.files.keys().any(|p| taken(p) && !tree.contains_key(p))
+}
+
+/// Lays main's files out in app/.update/new, as `apply` takes them, and returns their manifest. Only what has
+/// changed since it was installed is laid out, and only what this PC hasn't already got is fetched.
+pub fn stage_main(
+    app: &Path,
+    installed: &Manifest,
+    tree: &BTreeMap<String, String>,
+    version: &str,
+    commit: &str,
+    exe: &str,
+    fetch: &mut dyn FnMut(&str) -> Result<Vec<u8>, String>,
+    hash: Hash,
+) -> Result<Manifest, String> {
+    let failed = |e: io::Error| format!("The download couldn't be kept: {e}");
+    check_tree(tree)?;
+    let staged = app.join(WORK).join("new");
+    gone(fs::remove_file(app.join(WORK).join("go"))).map_err(failed)?;
+    gone(fs::remove_dir_all(&staged)).map_err(failed)?;
+    let mut new = Manifest { version: version.into(), exe: exe.into(), commit: Some(commit.into()), ..Manifest::default() };
+    for (path, sha) in tree.iter().filter(|(p, _)| taken(p)) {
+        new.blobs.insert(path.clone(), sha.clone());
+        let unchanged = installed.blobs.get(path) == Some(sha)
+            // A file of the app itself that has gone is put back. A game's file you took away stays away.
+            && (app.join(path).is_file() || (path.starts_with("js/packs/") && path != LIST));
+        if unchanged {
+            if let Some(sum) = installed.files.get(path) {
+                new.files.insert(path.clone(), sum.clone());
+                if let Some(bare) = installed.bare.get(path) {
+                    new.bare.insert(path.clone(), bare.clone());
+                }
+                continue;
+            }
+        }
+        let bytes = match same_as(app, path, sha) {
+            Some(bytes) => bytes,
+            None => {
+                let bytes = fetch(path)?;
+                if &blob(&bytes) != sha {
+                    return Err("A downloaded file is damaged. Nothing was installed.".into());
+                }
+                bytes
+            }
+        };
+        put(&staged.join("app").join(path), &bytes).map_err(failed)?;
+        new.files.insert(path.clone(), hash_of(&bytes, hash));
+        if game(path).is_some() {
+            if let Some((bare, _)) = std::str::from_utf8(&unix(&bytes)).ok().and_then(settings) {
+                new.bare.insert(path.clone(), hash(bare.as_bytes()));
+            }
+        }
+    }
+    let said = version_js(&label(version, Some(commit)));
+    put(&staged.join("app").join(VERSION_FILE), &said).map_err(failed)?;
+    new.files.insert(VERSION_FILE.into(), hash_of(&said, hash));
+    Ok(new)
+}
+
+/// Of the files an update kept as yours, those that still differ from what is installed. One you sent to
+/// GitHub and then got back from main is no longer yours alone.
+pub fn still_yours(app: &Path, kept: Vec<String>, installed: &Manifest, hash: Hash) -> Vec<String> {
+    kept.into_iter()
+        .filter(|path| fs::read(app.join(path)).map_or(true, |b| installed.files.get(path) != Some(&hash_of(&b, hash))))
+        .collect()
 }
 
 fn unix(bytes: &[u8]) -> Vec<u8> {
@@ -201,7 +388,12 @@ pub fn apply(app: &Path, exe: &Path, old: &Manifest, new: &Manifest, hash: Hash)
         if !safe(path) {
             return Err(bad("a path outside the app"));
         }
-        let bytes = fs::read(staged.join("app").join(path))?;
+        let bytes = match fs::read(staged.join("app").join(path)) {
+            Ok(bytes) => bytes,
+            // An update from main lays out only what changed.
+            Err(e) if e.kind() == io::ErrorKind::NotFound && new.commit.is_some() && old.files.get(path) == Some(sum) => continue,
+            Err(e) => return Err(e),
+        };
         if &hash_of(&bytes, hash) != sum {
             return Err(bad("a downloaded file is damaged"));
         }
@@ -360,7 +552,7 @@ mod tests {
         base
     }
     fn manifest(version: &str, exe: &str, files: &[(&str, &str)]) -> Manifest {
-        Manifest { version: version.into(), exe: exe.into(), files: files.iter().map(|(p, t)| (p.to_string(), sum(t.as_bytes()))).collect(), bare: BTreeMap::new() }
+        Manifest { version: version.into(), exe: exe.into(), files: files.iter().map(|(p, t)| (p.to_string(), sum(t.as_bytes()))).collect(), ..Manifest::default() }
     }
     fn write(path: PathBuf, text: &str) {
         put(&path, text.as_bytes()).unwrap();
@@ -523,6 +715,86 @@ mod tests {
         write(app.join("js/packs/t/characters/a.js"), "a");
         assert!(!gather(&app, &old, sum).unwrap().contains(&"js/packs/t/characters/a.js".to_string()));
         assert!(!app.join(SEND).join("app/js/packs/t/characters/a.js").exists());
+        fs::remove_dir_all(base).unwrap();
+    }
+
+    const A: &str = "0123456789abcdef0123456789abcdef01234567";
+
+    fn tree(files: &[(&str, &str)]) -> BTreeMap<String, String> {
+        files.iter().map(|(p, t)| (p.to_string(), blob(t.as_bytes()))).collect()
+    }
+
+    #[test]
+    fn a_file_is_known_as_git_knows_it() {
+        assert_eq!(blob(b""), "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391");
+        assert_eq!(blob(b"hello\n"), "ce013625030ba8dba906f756967f9e9ca394464a");
+        assert_eq!(blob(&[b'a'; 1000]).len(), 40);
+    }
+
+    #[test]
+    fn mains_files_are_taken_only_with_the_exe_they_were_written_for() {
+        assert_eq!(plan("x1", "x1", None, false, false), Plan::Nothing);
+        assert_eq!(plan("x1", "x1", None, false, true), Plan::Main(false));
+        assert_eq!(plan("x1", "x1", Some("x0"), true, false), Plan::Main(false));
+        assert_eq!(plan("x1", "x2", Some("x2"), false, true), Plan::Main(true));
+        assert_eq!(plan("x1", "x3", Some("x2"), true, true), Plan::Release);
+        assert_eq!(plan("x1", "x2", Some("x1"), false, true), Plan::Wait);
+        assert_eq!(plan("x1", "x2", None, false, false), Plan::Nothing);
+    }
+
+    #[test]
+    fn only_what_changed_on_main_is_fetched_and_yours_is_kept() {
+        let base = folder("main");
+        let (app, exe) = (base.join("app"), base.join("fgc-lab.exe"));
+        let shipped = [("index.html", "one"), ("css/app.css", "css"), ("js/a.js", "a"), ("js/old.js", "o"), ("js/version.js", "v")];
+        for (path, text) in shipped {
+            write(app.join(path), text);
+        }
+        let mut old = manifest("v1.0.0", "x1", &shipped);
+        old.blobs = tree(&shipped[..4]);
+        write(app.join("manifest.json"), "old");
+        write(app.join("css/app.css"), "mine");
+        // Sent to GitHub, so main now has it too.
+        write(app.join("js/a.js"), "sent");
+        let main = [("index.html", "two"), ("css/app.css", "css2"), ("js/a.js", "sent"), ("js/packs/t/vs-b.js", "new")];
+        let mut asked = Vec::new();
+        let mut fetch = |path: &str| {
+            asked.push(path.to_string());
+            Ok(main.iter().find(|(p, _)| *p == path).unwrap().1.as_bytes().to_vec())
+        };
+        assert!(differs(&app, &old, &tree(&main)));
+        let new = stage_main(&app, &old, &tree(&main), "v1.0.0", A, "x1", &mut fetch, sum).unwrap();
+        assert_eq!(asked, ["css/app.css", "index.html", "js/packs/t/vs-b.js"]);
+        write(app.join(WORK).join("new/app/manifest.json"), "new");
+        let kept = apply(&app, &exe, &old, &new, sum).unwrap();
+        assert_eq!(kept, ["css/app.css"]);
+        for (path, text) in [("index.html", "two"), ("css/app.css", "mine"), ("js/a.js", "sent"), ("js/old.js", "gone"), ("js/packs/t/vs-b.js", "new")] {
+            assert_eq!(read(app.join(path)), text, "{path}");
+        }
+        assert!(read(app.join("js/version.js")).contains("v1.0.0 · 0123456"));
+        finish(&app).unwrap();
+        // What was sent is no longer yours alone, and only the edit is left to send.
+        assert_eq!(still_yours(&app, vec!["css/app.css".into(), "js/a.js".into()], &new, sum), ["css/app.css"]);
+        write(app.join("manifest.json"), "m");
+        assert_eq!(gather(&app, &new, sum).unwrap(), ["css/app.css"]);
+        // Nothing more to take: nothing is fetched.
+        assert!(!differs(&app, &new, &tree(&main)));
+        let mut none = |path: &str| -> Result<Vec<u8>, String> { panic!("fetched {path}") };
+        stage_main(&app, &new, &tree(&main), "v1.0.0", A, "x1", &mut none, sum).unwrap();
+        fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn a_wrong_or_unsafe_download_from_main_is_refused() {
+        let base = folder("refused");
+        let app = base.join("app");
+        let old = manifest("v1.0.0", "x1", &[]);
+        let mut wrong = |_: &str| Ok(b"other".to_vec());
+        assert!(stage_main(&app, &old, &tree(&[("index.html", "one")]), "v1.0.0", A, "x1", &mut wrong, sum).is_err());
+        assert!(!app.join(WORK).join("go").exists());
+        for bad in [&[("index.html", "a"), ("../x", "b")][..], &[("index.html", "a"), ("Index.html", "b")], &[("js/a.js", "a")]] {
+            assert!(check_tree(&tree(bad)).is_err(), "{bad:?}");
+        }
         fs::remove_dir_all(base).unwrap();
     }
 
