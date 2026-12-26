@@ -63,6 +63,21 @@ pub fn latest() -> Result<Release, String> {
     Ok(Release { tag, zip, sum })
 }
 
+/// Where you add files by hand, signed in to GitHub in your own browser.
+pub fn upload_page() -> String {
+    format!("https://github.com/{REPO}/upload/main")
+}
+
+/// The files changed on main since the release `tag`. None when main hasn't moved.
+pub fn moved_since(tag: &str) -> Result<Option<Vec<String>>, String> {
+    let v: Value = get(&format!("https://api.github.com/repos/{REPO}/compare/{tag}...main"), "application/vnd.github+json")?
+        .into_json().map_err(|_| "GitHub's answer can't be read.".to_string())?;
+    if v["ahead_by"].as_u64().ok_or("GitHub's answer can't be read.")? == 0 {
+        return Ok(None);
+    }
+    Ok(Some(v["files"].as_array().map(|all| all.iter().map(|f| text(f, "filename")).collect()).unwrap_or_default()))
+}
+
 fn download(url: &str, max: u64) -> Result<Vec<u8>, String> {
     let mut bytes = Vec::new();
     get(url, "application/octet-stream")?.into_reader().take(max + 1).read_to_end(&mut bytes).map_err(|_| "The download stopped part way.".to_string())?;

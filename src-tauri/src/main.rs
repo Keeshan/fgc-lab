@@ -94,7 +94,9 @@ fn main() {
             updating::update_check,
             updating::update_get,
             updating::update_restart,
-            updating::update_ready
+            updating::update_ready,
+            updating::send_collect,
+            updating::send_open
         ])
         .setup(move |app| {
             let url = WebviewUrl::CustomProtocol(HOME.parse()?);

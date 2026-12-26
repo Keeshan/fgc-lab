@@ -8,6 +8,8 @@ use std::path::{Path, PathBuf};
 
 /// The folder for an update, inside the app folder so that nothing is kept outside it (R143).
 pub const WORK: &str = ".update";
+/// Where the files to send to GitHub are gathered, inside the app folder too (R143).
+pub const SEND: &str = ".send";
 const LIST: &str = "js/packs/files.js";
 const END: &str = "\n});\n";
 const SETTINGS: &str = ",\n\"settings\":";
@@ -45,7 +47,7 @@ pub fn safe(path: &str) -> bool {
                 && !part.ends_with(' ')
                 && !part.contains(['\\', ':', '\0', '<', '>', '"', '|', '?', '*'])
         })
-        && ![".app-data", WORK].iter().any(|own| path.split('/').next().is_some_and(|p| p.eq_ignore_ascii_case(own)))
+        && ![".app-data", WORK, SEND].iter().any(|own| path.split('/').next().is_some_and(|p| p.eq_ignore_ascii_case(own)))
 }
 
 fn unix(bytes: &[u8]) -> Vec<u8> {
@@ -263,6 +265,44 @@ pub fn apply(app: &Path, exe: &Path, old: &Manifest, new: &Manifest, hash: Hash)
     Ok(kept)
 }
 
+/// Copies every file of the app that you changed or added since `installed` into app/.send/app/, as laid out in the
+/// repository, and returns their paths in app/. Files you deleted are not carried.
+pub fn gather(app: &Path, installed: &Manifest, hash: Hash) -> io::Result<Vec<String>> {
+    fn walk(dir: &Path, at: &str, found: &mut Vec<String>) -> io::Result<()> {
+        for entry in fs::read_dir(dir)? {
+            let entry = entry?;
+            let Ok(name) = entry.file_name().into_string() else { continue };
+            // Hidden files, and what Windows or an unfinished write leaves about, are never yours to send.
+            if name.starts_with('.') || name.ends_with(".writing") || ["thumbs.db", "desktop.ini"].contains(&name.to_lowercase().as_str()) {
+                continue;
+            }
+            let path = format!("{at}{name}");
+            // A link is not followed: it could lead out of the app.
+            let kind = entry.file_type()?;
+            if kind.is_dir() {
+                walk(&entry.path(), &format!("{path}/"), found)?;
+            } else if kind.is_file() && path != "manifest.json" && safe(&path) {
+                found.push(path);
+            }
+        }
+        Ok(())
+    }
+    let out = app.join(SEND);
+    gone(fs::remove_dir_all(&out))?;
+    let mut found = Vec::new();
+    walk(app, "", &mut found)?;
+    found.sort();
+    let mut changed = Vec::new();
+    for path in found {
+        let bytes = fs::read(app.join(&path))?;
+        if installed.files.get(&path) != Some(&hash_of(&bytes, hash)) {
+            put(&out.join("app").join(&path), &bytes)?;
+            changed.push(path);
+        }
+    }
+    Ok(changed)
+}
+
 /// Whether an update was started and not yet finished.
 pub fn pending(app: &Path) -> bool {
     app.join(WORK).join("journal").is_file()
@@ -468,6 +508,21 @@ mod tests {
         assert!(apply(&app, &exe, &old, &new, sum).is_err());
         rollback(&app, &exe).unwrap();
         assert_eq!(everything(&base), was);
+        fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn only_what_you_changed_or_added_is_gathered() {
+        let (base, app, _, old, _) = setup("send");
+        write(app.join("manifest.json"), "m");
+        let changed = gather(&app, &old, sum).unwrap();
+        assert_eq!(changed, ["js/packs/files.js", "js/packs/t/characters/a.js", "js/packs/t/game.js", "js/packs/t/matchups/x/vs-a.js"]);
+        assert_eq!(read(app.join(SEND).join("app/js/packs/t/characters/a.js")), "my combo");
+        assert!(!app.join(SEND).join("app/.app-data").exists() && !app.join(SEND).join("app/index.html").exists());
+        // Gathered afresh each time.
+        write(app.join("js/packs/t/characters/a.js"), "a");
+        assert!(!gather(&app, &old, sum).unwrap().contains(&"js/packs/t/characters/a.js".to_string()));
+        assert!(!app.join(SEND).join("app/js/packs/t/characters/a.js").exists());
         fs::remove_dir_all(base).unwrap();
     }
 

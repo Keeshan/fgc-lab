@@ -67,7 +67,7 @@ def main():
     for path in sorted(app.rglob('*')):
         name = path.relative_to(app).as_posix()
         # .app-data is the exe's own browser profile and .update its downloads: never part of the app.
-        if path.is_file() and not name.startswith(('.app-data/', '.update/')) and name != 'manifest.json':
+        if path.is_file() and not name.startswith(('.app-data/', '.update/', '.send/')) and name != 'manifest.json':
             files[name] = path.read_bytes()
     files['js/version.js'] = VERSION_JS.format(json.dumps(a.version)).encode()
     manifest = {'version': a.version, 'exe': a.exe_source, 'files': {n: digest(data) for n, data in files.items()},

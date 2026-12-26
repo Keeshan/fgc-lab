@@ -1180,11 +1180,25 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
     await on.context.close();
     ok('R169 R171 Update downloads and restarts, with no sign-in');
 
+    const sent = await run({ send_collect: [{ files: [] }, { files: ['js/a.js'], newer: null, moved: false, both: [], kept: [] },
+      { files: ['js/a.js'], newer: 'v1.1.0', moved: true, both: ['js/a.js'], kept: [] }] });
+    const send = async () => { await sent.p.click('#more'); await sent.p.click('#send'); };
+    await send();
+    await sent.says('Nothing to send');
+    await send();
+    await sent.says('Drag its app folder onto the GitHub page');
+    await send();
+    await sent.says('v1.1.0 is out: tap Update first.');
+    await sent.says('write over newer work in: js/a.js');
+    assert.deepEqual(sent.asked, ['update_ready', 'send_collect', 'send_collect', 'send_open', 'send_collect'], 'a warning opens nothing until you say');
+    await sent.context.close();
+    ok('R175 Send to GitHub gathers, warns, and opens the upload page');
+
     const plain = await browser.newContext({ offline: true });
     const q = await plain.newPage();
     await q.goto('file://' + path.join(app, 'index.html'));
     await q.locator('body[data-ready]').waitFor();
-    assert.ok(await q.locator('#update').evaluate((e) => e.hidden));
+    assert.ok(await q.locator('#update').evaluate((e) => e.hidden) && await q.locator('#send').evaluate((e) => e.hidden));
     await plain.close();
     ok('R169 the browser has no Update button');
   }

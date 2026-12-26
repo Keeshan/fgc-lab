@@ -27,6 +27,7 @@ Every matchup lists the opponent's moves on the left, with hit levels and on blo
 | **Edit** | the one editor, with **Done** and **Cancel** |
 | **Settings** | **Advice** (rules, react frames, reaction guide, practice tip), **Look** (colours, themes, what shows), **Reset to original** |
 | **Update** | Windows app only: gets the latest release (below) |
+| **Send to GitHub** | Windows app only: gathers your changes for you to upload (below) |
 | **Delete** | removes a game pack you made or opened, with Undo and its backup |
 
 ## Edit
@@ -89,6 +90,12 @@ git push
 A file you edited or added (notes, moves, matchups, settings) is never written over or deleted: yours stays, and the app names the ones the release had changed. `app/.app-data` is never touched. If the new version doesn't open within a minute, the one you had comes back.
 
 A clone can't update itself this way: use `git pull`.
+
+### Send to GitHub
+
+**•••**, **Send to GitHub** copies the files you changed or added since your release into `app/.send/`, then opens that folder and the [upload page](https://github.com/Keeshan/fgc-lab/upload/main). Drag the `app` folder onto the page and commit. The app holds no sign-in: your browser does that.
+
+Tap **Update** first. An upload replaces whole files, so the app warns you when GitHub has newer work. Files you deleted are not deleted there.
 
 ## Work on files (Chrome or Edge)
 

@@ -1978,14 +1978,47 @@
     const tag = await call('update_get');
     const restart = () => {
       // A change still on its way to its file would be lost.
-      if (draft || [...disk.values()].some((d) => ['saving', 'failed', 'ask'].includes(d.state))) {
+      if (unsaved()) {
         return tell('Something isn’t saved yet. Save it, then restart.', [['Restart', restart], ['Later', () => {}]]);
       }
       call('update_restart').catch((e) => tell(String(e)));
     };
     tell(`${tag} is ready. Restart to finish.`, [['Restart', restart], ['Later', () => {}]]);
   }
+  // A change still on its way to its file.
+  const unsaved = () => !!draft || [...disk.values()].some((d) => ['saving', 'failed', 'ask'].includes(d.state));
+  async function send() {
+    if (unsaved()) return tell('Something isn’t saved yet. Save it, then send.');
+    tell('Gathering your changes…', []);
+    const found = await hosted.invoke('send_collect');
+    const count = found.files.length;
+    if (!count) return tell('Nothing to send: you haven’t changed or added any file.');
+    const open = async () => {
+      try {
+        await hosted.invoke('send_open');
+        tell(`${count} ${count === 1 ? 'file is' : 'files are'} in the folder that opened. Drag its app folder onto the GitHub page, then press Commit changes. `
+          + `Each file replaces the whole file on GitHub. Files you deleted stay there.${count > 100 ? ' GitHub takes 100 files at a time: drag in parts.' : ''}`);
+      } catch (e) { tell(String(e)); }
+    };
+    const warnings = [
+      found.newer && `${found.newer} is out: tap Update first.`,
+      found.moved && 'GitHub has changes newer than your copy.',
+      found.both && found.both.length && `Uploading would write over newer work in: ${found.both.join(', ')}.`,
+      found.kept && found.kept.length && `An update kept your version of ${found.kept.join(', ')}: uploading undoes what it changed.`,
+      found.unchecked && `GitHub couldn’t be checked for newer work (${found.unchecked}). Tap Update first.`,
+    ].filter(Boolean);
+    if (!warnings.length) return open();
+    tell(`Warning. ${warnings.join(' ')}`, [['Cancel', () => {}], ['Open anyway', open]]);
+  }
   if (hosted) {
+    $('send').hidden = false;
+    $('send').addEventListener('click', async () => {
+      menu(false);
+      if (updating) return;
+      updating = true;
+      try { await send(); } catch (e) { tell(String(e)); }
+      updating = false;
+    });
     $('update').hidden = false;
     $('update').addEventListener('click', async () => {
       menu(false);
