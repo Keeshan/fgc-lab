@@ -1,0 +1,6723 @@
+Alisa	(character)	817847397708
+Alisa	2+3	16d2306308f2
+Alisa	H.2+3	8986ae4fe002
+Alisa	H.d+1+2	c30306b4a14b
+Alisa	H.f,F+2,1+2	12833c7cefcf
+Alisa	H.f+1+4	0490fc6f4cad
+Alisa	R.df+1+2	708284aadb4d
+Alisa	1	bc07e36c11d4
+Alisa	1,1	76992bf49ec9
+Alisa	1,2	6b1ff7b7fcd7
+Alisa	1,2,2	95bcf399e745
+Alisa	1,2,d+2	65c2be6f6812
+Alisa	1,2,d+2*	4fe74e13a23f
+Alisa	1+2	7b7284c0008d
+Alisa	1+2+3	9195fe1404ce
+Alisa	1+2+3+4	66bf6fb0169f
+Alisa	1+2+4	63252e5de144
+Alisa	1+3	4aa09f452082
+Alisa	2	719484504250
+Alisa	2,2	ef28b4c668a7
+Alisa	2,3	89d40d260cdf
+Alisa	2,3,3	b12da997cdda
+Alisa	2,3,4	248259a2341c
+Alisa	2+4	4d5b9da403a0
+Alisa	3	4e7c92fb3ba0
+Alisa	3,2	66e4856759ec
+Alisa	3,f+2	7e6296d0c346
+Alisa	4	f1382639cdf1
+Alisa	f+1+2	da33a6d67b6b
+Alisa	f+2	b50e87592a80
+Alisa	f+2,1	389f7abd10af
+Alisa	f+2,3	c858bce19f2b
+Alisa	f+2,3,3	0710195a05ca
+Alisa	f+3	48bb985caf54
+Alisa	f+3,1+2	d5acae789777
+Alisa	f+3,2	942c49e7419e
+Alisa	f+3+4	d83288000169
+Alisa	f+4	57a1e7fc1260
+Alisa	f+4,1	5aa59f68069f
+Alisa	f+4,1,4	eac5d0ddc0f9
+Alisa	df+1	811a4c70dec1
+Alisa	df+1,1	2ea814c3d19a
+Alisa	df+1,1,2	4487c288393c
+Alisa	df+1,4	96ddfc690df0
+Alisa	df+2	99a9d9d369ff
+Alisa	df+3	7bfbeba7dd59
+Alisa	df+3,3	cb38d9fe671d
+Alisa	df+4	93f71f519df3
+Alisa	d+1+2	d276ae4e9ee7
+Alisa	d+2	d19b9cb1ef59
+Alisa	d+2,4	bfa9a3ab2ee4
+Alisa	d+3	378e04f9460a
+Alisa	d+3+4	f253d5fd8874
+Alisa	d+4	01d5627032b9
+Alisa	d+4,1+2	7ffc5fd7e357
+Alisa	db+1	451416419d45
+Alisa	db+2	d424e0a524da
+Alisa	db+2,2	52e80ef21a4d
+Alisa	db+3	5810add1d869
+Alisa	db+4	6ca179da5d20
+Alisa	b+1	beebf8512eec
+Alisa	b+1,1+2	cf34c16e40d8
+Alisa	b+1+2	4a7edc7543d4
+Alisa	b+1+3	535330dcbf41
+Alisa	b+1+3,P	07c2ffabb988
+Alisa	b+2	eb44085b2873
+Alisa	b+2,1	5f3b70784c2e
+Alisa	b+2,3	e7189c72eff9
+Alisa	b+2,4	c4211d3ecb5d
+Alisa	b+3	bd53cc21a43c
+Alisa	b+3+4	892b7b3725c1
+Alisa	b+3+4,3+4	8161e7708e1f
+Alisa	b+4	a9057f9023ce
+Alisa	b+4,3	b4bf865a64ca
+Alisa	b+4,4	d6be9f2a9665
+Alisa	ub+1	a03fd183135e
+Alisa	ub+2	14c1459d201e
+Alisa	ub+3+4	fceb12465901
+Alisa	ub+3+4,1+2	3a4b9392f1f4
+Alisa	ub+4	955d50221b46
+Alisa	ub+4,1	c0180278986f
+Alisa	ub+4,1,1	1765ece69662
+Alisa	ub+4,1,1,2	d3bbfd7baeb1
+Alisa	ub+4,1,1,2,1	f504163725f2
+Alisa	ub+4,1,1,2,1,1	d34689d21073
+Alisa	ub+4,1,1,2,1,1,3+4	8b029c4b95e5
+Alisa	ub+4,1,1,2,1,1,3+4,3	112aa2995487
+Alisa	ub+4,1,1,2,1,1,3+4,3,2	4b147752b0b1
+Alisa	ub+4,1,1,2,1,1,3+4,3,2,2	e2c813db6b6a
+Alisa	u+1+2	6a95ddf88c75
+Alisa	uf+1	de2815eede2e
+Alisa	uf+1+2	2eb823eb04b5
+Alisa	uf+2	3410d32e6d78
+Alisa	uf+3	fae79c8f78e3
+Alisa	uf+3,2	661ff70ec37b
+Alisa	uf+3+4	ab56f2bbda38
+Alisa	uf+4	0bd80d2ddc4a
+Alisa	uf+4,4	209f02e834da
+Alisa	Back throw	fef53d70394e
+Alisa	CLK(Two spins).3	056619a33549
+Alisa	Left throw	23e193e8e7e8
+Alisa	Right throw	125181b5afef
+Alisa	b,B+1+4	c2ae155bca49
+Alisa	b,B+2+3	816067e39b4f
+Alisa	f,F+1+2	48ce6b51f31e
+Alisa	f,F+2	c4753b1ca625
+Alisa	f,F+2,3	a7e34a03f4e1
+Alisa	f,F+3	da57b2e82d9f
+Alisa	f,F+3,4	7d9d6b24ca51
+Alisa	f,F+3,4,4	e268035df9c5
+Alisa	f,F+4	9a6bc2873f2a
+Alisa	f,f,F+1+2	717ef9e6862c
+Alisa	f,f,F+2	e0a5e18c8f65
+Alisa	f,f,F+3	c9b78dd1e1f5
+Alisa	f,f,F+3,4	90da7bfd1a46
+Alisa	ub,b	c88f55c64c1e
+Alisa	ws1	a07552bd550b
+Alisa	ws1,2	3966fc5efbc4
+Alisa	ws1,2,3	0784073ea2db
+Alisa	ws1+2	71f504423488
+Alisa	ws1+2*	4be86fa59ef8
+Alisa	ws1+2**	359e45bd149d
+Alisa	ws2	56aff9fe9869
+Alisa	ws3	79e292182151
+Alisa	ws4	22b97faa07e8
+Alisa	FC.d+1	6d5e5e4d8e6f
+Alisa	FC.d+2	ec18992b589c
+Alisa	FC.d+3	73a26fbfd3d9
+Alisa	FC.d+4	9cffaab75ed0
+Alisa	FC.db+1+2	66112908f889
+Alisa	hFC.1+2	03365c590a8a
+Alisa	BKP.1	0c86bd9453bb
+Alisa	BKP.1+2	fdba960640c7
+Alisa	BKP.2	ee6096d42772
+Alisa	BKP.3	d6516834f95e
+Alisa	BKP.4	7c0c42534f95
+Alisa	CLK.3	21b4c3a9a43b
+Alisa	CLK.B	303853b5f5da
+Alisa	CLK.d+3	24f525c2f422
+Alisa	DBT.1	22a87321511b
+Alisa	DBT.1+2	53c4f16ecf8c
+Alisa	DBT.2	f8391cd47e46
+Alisa	DBT.2,1	ca071b81dcd3
+Alisa	DBT.3	6460157ccda1
+Alisa	DBT.4	ce6b6232835d
+Alisa	DBT.f+1	faccbc964509
+Alisa	DBT.f+1+2	8fa9d5d4d45e
+Alisa	DBT.f+2	6d2bd5cc6fde
+Alisa	DBT.f+2,2	28becab6d9ee
+Alisa	DES.1	9bfe7d98355f
+Alisa	DES.1+2	1e5eb2c675d0
+Alisa	DES.2	7e4113dad946
+Alisa	DES.2,1	76fb218d330b
+Alisa	DES.3	d8b468d4da19
+Alisa	DES.BT.1	36ab4620bf58
+Alisa	DES.b,b	6bdd27855cbe
+Alisa	DES.b+2	fe3241d9b5fb
+Alisa	DES.b+2,1	de3b70d50166
+Alisa	DES.b+3	418b0adeab7a
+Alisa	DES.d+1	0e912bbc1335
+Alisa	DES.d+2	226989faac9a
+Alisa	DES.d+3	b3865721475d
+Alisa	DES.d+3,1	9b4a3da79106
+Alisa	DES.f,f	f7c65ea7b366
+Alisa	DES.f+1	dea169f353fc
+Alisa	DES.f+1+2	1c96fcf8ef64
+Alisa	DES.f+1+2,1+2	60c4a314b8b6
+Alisa	DES.f+2	e8fa71c47a14
+Alisa	DES.f+2,1	eeafb20157b4
+Alisa	DES.f+2,1,2	4f5c4c9d3cbc
+Alisa	DES.f+3	8b731a521382
+Alisa	DES.uf+1+2	089f7ba82653
+Alisa	DES.uf+2	d36951649daf
+Alisa	FUFT.1+2	dcb8b40435dc
+Alisa	FUFT.1+2,3	abc35ae4eac8
+Alisa	OTG.db+1+2	5cc50150a621
+Alisa	SBT.1	e5133764f054
+Alisa	SBT.1,2	68bbfae0cfba
+Alisa	SBT.1,2,1	3c342e2557ec
+Alisa	SBT.1,2,1,3+4	8ecb3385e433
+Alisa	SBT.1+2	596149a0030e
+Alisa	SBT.2	a71cf9949864
+Alisa	SBT.3	49770db41d4b
+Alisa	SBT.4	daed7862d1cd
+Alisa	SBT.D	0e00c480c641
+Alisa	SS.4	87eb2c1659f1
+Alisa	SS.4,1+2	b4a2e947bafb
+Alisa	BT.4	58cb9cc718b0
+Alisa	(Back to wall).b,b,UB	28af898e16cd
+Anna	(character)	20cb9719eed3
+Anna	2+3	6082c345da55
+Anna	H.1,2,1,2	85292b268beb
+Anna	H.2+3	90407a5db002
+Anna	H.CJM.3,2	b88c4b99f1f8
+Anna	H.FC.df+2,1	51cdea443be0
+Anna	H.f,f,F+3,2	ca954a1842a1
+Anna	H.uf+3,1	45fb8fc64301
+Anna	H.uf+3,2	d9012646896c
+Anna	R.df+1+2	0f0b450b16d3
+Anna	1	bc07e36c11d4
+Anna	1,2	9dce7bdcdd19
+Anna	1,2,1	e82079d7acc0
+Anna	1,2,1,2	c8531bbe0250
+Anna	1,2,1,4	36c02051f341
+Anna	1,2,2	38fc03c2383a
+Anna	1,2,4	6a0bd7e2fac0
+Anna	1,2,uf+1+2	011a039b7ce4
+Anna	1,4	b25f1a0f5451
+Anna	1+2	7ae9157a868c
+Anna	1+3	fe7a10d53883
+Anna	2	abc073477a9e
+Anna	2,2	c8b81b508c77
+Anna	2,3	25afe4ee750e
+Anna	2,4	d5940053e350
+Anna	2,uf+1+2	1f108ce083fd
+Anna	2+4	70716ae8d1bc
+Anna	3	b4e2eca87cff
+Anna	3,2	3d28016a7142
+Anna	3+4	b2c4127d573c
+Anna	4	f59bc6102741
+Anna	4,2	e1cb63ea6072
+Anna	4,2,1+2	b3d4c24b376d
+Anna	f+1+2	3eafd0873970
+Anna	f+2	6bc4d50153da
+Anna	f+2,3	c6807d052402
+Anna	f+3	a8d55fbc6844
+Anna	df+1	0438af05a35c
+Anna	df+1,2	0fab88f02da3
+Anna	df+1,2,3	41908bc7afed
+Anna	df+1,2,4	df31c27382a8
+Anna	df+2	684c8460f55e
+Anna	df+3	8e6237802265
+Anna	df+3,1	3da0ae6f8b15
+Anna	df+3,1,1	e17882607c97
+Anna	df+3,1,2	affda89d5d8a
+Anna	df+3,1,4	e1a20b7933d2
+Anna	df+3,2	79c550dbe7b8
+Anna	df+3,2,1	8b774b4f714c
+Anna	df+3,2,1,2	943dd1be342f
+Anna	df+3,2,1,2,4	bb424de72cd1
+Anna	df+3,2,1,2,4,1	4cf2619d69a9
+Anna	df+3,2,1,2,4,1,2	6563c8f1bbe0
+Anna	df+3,2,1,2,4,1,2,2	ab8877f7c28d
+Anna	df+3,2,1,2,4,1,2,2,3+4	d1b279593854
+Anna	df+3,2,1,2,4,1,2,2,3+4,2	5b867f58952f
+Anna	df+3,2,2	c750c04529c2
+Anna	df+3,2,4	9f9abd5d021a
+Anna	df+3,2,uf+1+2	be5b1c9d337b
+Anna	df+3,3+4	438d4117489c
+Anna	df+4	61116368d7cd
+Anna	d+1	f7aa02ba465f
+Anna	d+1,4	15cfa515f15c
+Anna	d+1+2	7c241eff570a
+Anna	d+2	b616381c22d4
+Anna	d+3	377ad6d4b9ef
+Anna	d+3,2	45273a2ef5f1
+Anna	d+3,4	bbb35ff501fd
+Anna	d+3,4,1	dd8d99212611
+Anna	d+4	6adeed8e2381
+Anna	d+4,1	13c23a60b860
+Anna	d+4,1~4	fe0314ec654b
+Anna	db+1	0b7d7a751b1f
+Anna	db+1,2	4f77be744351
+Anna	db+1,4	cf521dc102b4
+Anna	db+1+2	1da3a9a657f6
+Anna	db+2	d56e96b7ddf6
+Anna	db+3	063662133fd1
+Anna	db+3+4	704ae4715570
+Anna	db+3+4,4	2022bea8d543
+Anna	db+4	ccc8b751e31d
+Anna	b+1	c92d92e31312
+Anna	b+1,2	e5c0e80e5721
+Anna	b+1,2,2	4e9d87aa3ba4
+Anna	b+1+2	19a23894a965
+Anna	b+1+3	0d482a24fef0
+Anna	b+2	33c529b4708c
+Anna	b+2,2	82e88fccd2bc
+Anna	b+3	490459a24924
+Anna	b+4	264484a149ef
+Anna	ub+1+2	6f73afd049e3
+Anna	uf+1	13dc7950f6b4
+Anna	uf+1,3	8c8098d39434
+Anna	uf+1,3,3+4	fa62425dd22a
+Anna	uf+1+2	f28ba8409da4
+Anna	uf+2	50fd4c9ddf47
+Anna	uf+3	257aa8c31021
+Anna	uf+3+4	8dcc209108f7
+Anna	uf+4	5a8c0456946e
+Anna	Back throw	946f8c1edb78
+Anna	Left throw	8eafb6a2a6b3
+Anna	Right throw	09c26d2652dd
+Anna	f,F+1+2	9e337196c533
+Anna	f,F+1+2*	d07d04e183ae
+Anna	f,F+2	dfa1e1ed48fe
+Anna	f,F+3	90bf653389a0
+Anna	f,F+3,2	0c1e149cda99
+Anna	f,F+3,3	ff0d874c917d
+Anna	f,F+3+4	20805da94cdd
+Anna	f,F+4	245335814ba3
+Anna	f,f,F+2	7ba20f2ecc71
+Anna	f,f,F+2,4	f419bfa25abc
+Anna	f,f,F+3	b655cc5f0de6
+Anna	f,f,F+3,2	5c506fc56580
+Anna	f,f,F+4	184d81f90868
+Anna	qcf+1	0cc23fbef239
+Anna	qcf+2	431b6c5030be
+Anna	qcf+2,1	7a5f3d21f78c
+Anna	ub,b	af9beee510c1
+Anna	ws1	14fa8c5160ed
+Anna	ws1,2	b5a03f2dc709
+Anna	ws1+2	04ab6d64324c
+Anna	ws2	8f6f49407cba
+Anna	ws3	76b606f73ef1
+Anna	ws4	7a8f2ada645d
+Anna	FC.df+1	0e3699aeb9a0
+Anna	FC.df+2	9734726858f0
+Anna	CJM.1	0d97190061a4
+Anna	CJM.1+2	14fe2efa39a0
+Anna	CJM.2	2f3998a649e9
+Anna	CJM.2,1	d8765d1b016a
+Anna	CJM.3	3dbe7bbd1c9e
+Anna	CJM.3,2	5f6fc0c670c2
+Anna	CJM.4	9902ca21937a
+Anna	CJM.P	c96478c76a05
+Anna	CJM.d+3	029f0b669c0f
+Anna	CJM.d+3,3	6bc3409e5dd7
+Anna	CJM.df	0d99f5622117
+Anna	CJM.f+3	79b5ac849bd4
+Anna	CJM.uf+1	c8dcb51b1ced
+Anna	CJM.uf+2	99f922bb1282
+Anna	CJM.uf+3	10512dba437b
+Anna	CJM.uf+4	3738b1f6d465
+Anna	HAM.1	aaef8f7792dc
+Anna	HAM.1+2	3a4336e8b912
+Anna	HAM.1+3	88372692bcc4
+Anna	HAM.1+3,1	7fe04fc4d76b
+Anna	HAM.1+3,2	1faf6737f04c
+Anna	HAM.2	c997362f6bad
+Anna	HAM.2,1	38374b0af01a
+Anna	HAM.2,1,2	c0955fa469d0
+Anna	HAM.2,2	00d29ac1130e
+Anna	HAM.3	13c9e471a005
+Anna	HAM.4	b900db68d497
+Anna	HAM.b+3	1c0f6b546e04
+Anna	OTG.d+3+4	b79887c6763e
+Anna	ROLL.3	03924cbfe96b
+Anna	ROLL.4	fdc2bb9441d9
+Anna	SS.1+2	6aefa70112d6
+Anna	SS.2	23fe892212d0
+Anna	SS.3	b8ebfcd527e8
+Anna	TOM.1	cc3d466f01b2
+Anna	TOM.2	f021eecd80a4
+Anna	TOM.3	4cd3a296da5d
+Anna	TOM.4	41fcdd92cb88
+Anna	BT.1	e9f99793782e
+Armor King	(character)	a5f8c7101b86
+Armor King	2+3	e793f901d204
+Armor King	H.2+3	2d1b968502f9
+Armor King	H.BAD.3,2	cb6fa412fb27
+Armor King	H.db+2,1	2306d08e8e68
+Armor King	H.f,n,d,df+1+2	48d899f6bb9f
+Armor King	H.ub+1	ec3e87c7bd11
+Armor King	H.ub+1+2*	8451c035873e
+Armor King	R.df+1+2	ba4c56d3e356
+Armor King	1	bc07e36c11d4
+Armor King	1,2	33da769ed2e8
+Armor King	1,2,1	2a64c4f91c9a
+Armor King	1+2	ecee369fff8c
+Armor King	1+2,2	abbb18e2a04b
+Armor King	1+2,4	fcfde9f1f1f3
+Armor King	1+3	305fe5b1477e
+Armor King	1+3+4	687d513672f0
+Armor King	2	70d49ee7907f
+Armor King	2,1	281cfed888ae
+Armor King	2+4	5c342e3d93b8
+Armor King	2+4,d+1+2	7020a1455fb6
+Armor King	3	9f009b399a7f
+Armor King	3,4	41084ede027c
+Armor King	3,4,1	4abb04928251
+Armor King	3+4	5834be4f283c
+Armor King	3+4,1	fe2c72c7ea5d
+Armor King	3+4,1+2	759b6dfe78b4
+Armor King	3+4,2	621c35f7f400
+Armor King	3+4(hold)	641d374acb47
+Armor King	4	9cda3840e9dc
+Armor King	4,3	6f50746ceb05
+Armor King	f+1+2	ef0b9089c8c8
+Armor King	f+1+4	a9dd17d30ebb
+Armor King	f+2	78a39a3e449d
+Armor King	f+2,1	e49a068b1974
+Armor King	f+3	cde116c5ed7b
+Armor King	f+3,2	1961a85f7b40
+Armor King	f+3,2,1	75e6fc26e945
+Armor King	f+3+4	e020301cb768
+Armor King	f+3+4,P	e5a8a6d21623
+Armor King	f+4	9854158c46ae
+Armor King	df+1	bc6e9d798204
+Armor King	df+1,2	3cb1334d4375
+Armor King	df+2	ac58e2ff225b
+Armor King	df+2,1	61ac389f4ed3
+Armor King	df+2+3	2ef05d1ae958
+Armor King	df+3	90da7baab470
+Armor King	df+3+4	7b71b357ca7a
+Armor King	df+4	dcb9f470180a
+Armor King	d+1	d5a605c44cec
+Armor King	d+1,4	60d4d5bdb79b
+Armor King	d+1+3	46ace7565992
+Armor King	d+2	88c2ba977a61
+Armor King	d+2,4	1c17aca956f9
+Armor King	d+2,4,3	a6d220334b18
+Armor King	d+2+3	d8c7637c9fc5
+Armor King	d+2+4	4853791b05f2
+Armor King	d+3	98ce937f628c
+Armor King	d+3+4	e45f4dbcdbbc
+Armor King	d+3+4,1	c9f0f73e40f0
+Armor King	d+3+4,3	26f7300b2db1
+Armor King	d+4	fa2c29a8d022
+Armor King	db+1+2	50d5fc5bee09
+Armor King	db+2	4dbd43e0a0e6
+Armor King	db+2,3	a08225527e46
+Armor King	db+2,4	0b8084be4457
+Armor King	db+2,4,2	19804a67749b
+Armor King	db+3	78fdcd86577a
+Armor King	db+3+4	568795cb7221
+Armor King	db+4	a79168d257a2
+Armor King	b+1	a253f09fb92b
+Armor King	b+1,2	1d258ae6ad9e
+Armor King	b+1+2	59db0b254533
+Armor King	b+1+3	fa569739c248
+Armor King	b+1+3,2	404d21c5d3dc
+Armor King	b+2	8bcca84d9c84
+Armor King	b+2,1	e3bc73885944
+Armor King	b+2,1,2	487705e2926b
+Armor King	b+3	f33af3af9d03
+Armor King	b+3+4	52f3500bfdcd
+Armor King	b+4	f30cc6afa2ae
+Armor King	b+4,1+2	e1d33a3c874f
+Armor King	ub+1	2e271e73ed46
+Armor King	ub+1+2	5e132527d0bc
+Armor King	ub+1+2*	f2880cb32747
+Armor King	ub+4	9df54d7b328b
+Armor King	u+1+2	97032b894a82
+Armor King	u+1+2*	53e57fc51fde
+Armor King	uf+1	5fc6925a7886
+Armor King	uf+1+2	54a63a03587f
+Armor King	uf+2	7f91477cfda8
+Armor King	uf+2,1	59f02445f970
+Armor King	uf+3	81973d520781
+Armor King	uf+3+4	bbfeed955f95
+Armor King	uf+4	744f454175ad
+Armor King	b,B+2+3	503ee1d74c75
+Armor King	db,n,f+2+4	f06b8d2efe68
+Armor King	f,F+2	d864ae63031d
+Armor King	f,F+3	66548ea822ae
+Armor King	f,F+3+4	34c3627eb921
+Armor King	f,F+4	13b665e74450
+Armor King	f,f,F+2+4	f05cfbc30e48
+Armor King	f,f,F+3	573503cd984f
+Armor King	f,f,F+3+4	c69ba3fb58b0
+Armor King	f,f,n,2	14a06bef4081
+Armor King	f,hcf+1	a6fe4713164a
+Armor King	f,n,d,DF+3	7a85d572e0fd
+Armor King	f,n,d,DF+4	cc84325b9e17
+Armor King	f,n,d,df	3ec93168e0ea
+Armor King	f,n,d,df+1	05a5b813bdf0
+Armor King	f,n,d,df+1+2	6f2ad1de1f4a
+Armor King	f,n,d,df+1+3	b8d96730e766
+Armor King	f,n,d,df+2	9477644b951e
+Armor King	qcb+1+2	233efeaa02de
+Armor King	uf,n,4	9f369c10b4b1
+Armor King	ws1	a1963d85982a
+Armor King	ws2	4a8733fd0782
+Armor King	ws3	b22823aa137e
+Armor King	ws3,1	bfc720d00feb
+Armor King	ws4	f02c1de179a7
+Armor King	FC.df+2	d6613c61e27e
+Armor King	hFC.1	6c965b9c3a68
+Armor King	hFC.1+2	ba7973740f4d
+Armor King	hFC.2	2c199fc6ccd2
+Armor King	hFC.3	2780bcb070cd
+Armor King	hFC.4	367e40ceb98b
+Armor King	AIR.BAD.2+4	6afa0288da0d
+Armor King	AIR.f,f,F+2+4	913d0656f756
+Armor King	AIR.f,hcf+1	83a4609c03c2
+Armor King	BAD.1	aa0a2562dc66
+Armor King	BAD.1,2	62130f336e15
+Armor King	BAD.1,4	441eaa09a765
+Armor King	BAD.1+2	04cb0f15a5a8
+Armor King	BAD.2	e79260130c38
+Armor King	BAD.2,3	75ba38bc3e03
+Armor King	BAD.2,4	a703ce09cc5d
+Armor King	BAD.2+4	d6f86f6109d4
+Armor King	BAD.3	ecf6a29e9706
+Armor King	BAD.4	d6d9073e837f
+Armor King	BAD.db+1+2	172a5ab49bb4
+Armor King	BM.2,1,2,1	6d23979dabe9
+Armor King	CH.ws2,2	00a59ebfb4c4
+Armor King	DMD.1	81475817e359
+Armor King	DMD.1+2	1ad8b4367671
+Armor King	DMD.1+2,1	61277471ef62
+Armor King	DMD.1+2,2	331ee10d9ab2
+Armor King	DMD.2	4a38962bbf5a
+Armor King	DMD.2,1	8a58344321c3
+Armor King	DMD.2,2	153b23a2f37b
+Armor King	FDFA.db+1+3	11dfa4ec751d
+Armor King	FDFL.db+1+3	f5e97e4234f1
+Armor King	FDFT.db+1+3	28705eab7d13
+Armor King	FUFA.db+1+3	9f6cdc115cf5
+Armor King	FUFL.db+1+3	28aac995728a
+Armor King	FUFT.b+3+4	04a1eda268ef
+Armor King	FUFT.db+1+3	d5bf46ca582a
+Armor King	OTG.d+4	4cbbc3c5e7ca
+Armor King	OTG.d+4,4	7cdb027ac300
+Armor King	OTG.d+4,4,3+4	072860162879
+Armor King	OTG.d+4,4,4	7562f8dfe145
+Armor King	OTG.db+2+4	1bd78fe09b89
+Armor King	SS.2	b207c3ddb156
+Armor King	SS.4	55c55f2afbe2
+Armor King	UT.1+2	ce95f2d85630
+Armor King	UT.2,1,2,1	45e903efbac3
+Armor King	WALL.1+3	86ae6d096d73
+Armor King	BT.1+4	59913422f0e3
+Armor King	BT.3	1572eb3f56db
+Armor King	BT.4	bca20967f8a4
+Armor King	(2 steps or more) wr4	4840a860eec6
+Armor King	(Back Throw)	88e1f42e9c34
+Armor King	(Back to wall).b,b,UB	3dc12e234a45
+Armor King	(Left Side Throw)	a7a6994ecc18
+Armor King	(Right Side Throw)	c1e1eb6c98af
+Asuka	(character)	5a5d0f926ce4
+Asuka	2+3	f3ebb61d577d
+Asuka	H.2+3	232ba2483a6c
+Asuka	R.df+1+2	044af1c1544e
+Asuka	1	27648e7339b3
+Asuka	1,1	54647f9354d3
+Asuka	1,1,3	7657c5eee135
+Asuka	1,2	3cb9784f80a4
+Asuka	1,2,3	5f15cf3ebcfe
+Asuka	1,2,3*	3097daa28c1b
+Asuka	1,2,4	74bd7cc69859
+Asuka	1,3	e888b923fd74
+Asuka	1+2	ca632b826575
+Asuka	1+2+3+4	44eeb7ee0479
+Asuka	1+2+3+4,1+2	0cbcc488fbed
+Asuka	1+3	a5ded2fddc62
+Asuka	1+4	33d4de9fac44
+Asuka	1+4,2	b4500e62a553
+Asuka	1+4,2,4	cd8327ce2077
+Asuka	1+4,2,d+4	e01621c2fe07
+Asuka	1+4,3	66f80f6940ae
+Asuka	2	62fad86901d9
+Asuka	2,1	1f2dff593a58
+Asuka	2,1,2	988858242e66
+Asuka	2,1,d+1+2	1cce48749be5
+Asuka	2,3	71e3e1de5a8b
+Asuka	2+4	b0a1045dbc20
+Asuka	3	80af34f0999d
+Asuka	3,1	c2dc03c7bd63
+Asuka	3+4	90956fcfadb4
+Asuka	4	528f1e6e95df
+Asuka	f+1	7e1048ef62d1
+Asuka	f+1,3	a45380e76a41
+Asuka	f+1,4	3a99ba41161f
+Asuka	f+1+2	23101b257592
+Asuka	f+1+3	c67d0683b656
+Asuka	f+2	4a623f65b58b
+Asuka	f+2,NWG.1+2	7c9fa16b064c
+Asuka	f+2+3	fc7322f314f2
+Asuka	f+3	af968bddd237
+Asuka	f+3*	749c665db933
+Asuka	f+3**	d661a109433d
+Asuka	f+3+4	e3fe8e85f5a1
+Asuka	f+4	3fa68970e264
+Asuka	df+1	c34087602477
+Asuka	df+1,2	b46c4c7d3f08
+Asuka	df+1,4	ef52e3b18cae
+Asuka	df+2	02a59ba938ea
+Asuka	df+2+3	10879c507891
+Asuka	df+3	75710c13d969
+Asuka	df+3+4	96f90072c7b3
+Asuka	df+4	fd6e6ea2ffc2
+Asuka	d+1+2	770520241c0b
+Asuka	d+2	7897e19d541b
+Asuka	d+3+4	dcdee9ca862e
+Asuka	db+1	e96fe409902c
+Asuka	db+1,2	6e9416ecc181
+Asuka	db+1,4	cc200e789ffe
+Asuka	db+1+2	fd3e2cb9abe5
+Asuka	db+2	f0a9aa124b7e
+Asuka	db+3	4836fd1bc350
+Asuka	db+4	cba8a08e42d0
+Asuka	db+4,1+4	68946cf7acd4
+Asuka	db+4,3	1dbedf827d5d
+Asuka	db+4,4	3cae8fbe5767
+Asuka	db+4,4,4	4233f4299e19
+Asuka	b+1	b20ee64d02dc
+Asuka	b+1+3	d225f44095bf
+Asuka	b+1+3*	0a23f6fe97bb
+Asuka	b+1+4	e016487522ab
+Asuka	b+1+4,3	0fa533a7f967
+Asuka	b+1+4,4	ae734761f809
+Asuka	b+2	40ab4909adf1
+Asuka	b+2,1	e064dc432453
+Asuka	b+2,1+2	af87da154de4
+Asuka	b+2,1+2,4	02b66d77d99b
+Asuka	b+2,4	cbefc6743adc
+Asuka	b+2+3	18854ff643c9
+Asuka	b+3	1df5d8b71952
+Asuka	b+3,2	7f1363ab7524
+Asuka	b+3,4	58dba9e73d0a
+Asuka	b+4	1e957cee9c60
+Asuka	b+4,2	fff092c50020
+Asuka	b+4,2,3	abd8a9715733
+Asuka	ub+1+2	c8b7524fe94b
+Asuka	ub+4	4d87879b9970
+Asuka	u+1+2	124642f4d5c4
+Asuka	u+4	f4c556dee337
+Asuka	uf+1	9f4d16bfe50f
+Asuka	uf+1,2	311d0b24aa59
+Asuka	uf+1,NWG.2	f6f1881f87e7
+Asuka	uf+1+2	c643c9e0d189
+Asuka	uf+2	424b905ece79
+Asuka	uf+3	743141adb562
+Asuka	uf+4	ab43c47e4142
+Asuka	Back throw	9f29923a8925
+Asuka	Left throw	910178200ba3
+Asuka	Right throw	4325bc427dec
+Asuka	f,F+1	dfd5938912e8
+Asuka	f,F+1+2	368539637a2c
+Asuka	f,F+2	f3d47bb09944
+Asuka	f,F+2,1	0ca69a50d29d
+Asuka	f,F+2,1+2	75dd60718193
+Asuka	f,F+2,3	6edc862a6df9
+Asuka	f,F+2,3*	8a2a2ec8aae4
+Asuka	f,F+3	fd3e37ea875e
+Asuka	f,F+4	613fc0640ce7
+Asuka	f,f,F+1+2	d9f03c953273
+Asuka	f,f,F+3	12d65a139a32
+Asuka	ub,b	daca3a4e4b47
+Asuka	ws1	fefd485efba4
+Asuka	ws1,4	f84dfe188732
+Asuka	ws1+2	ab13897e9256
+Asuka	ws2	88a63cfa173c
+Asuka	ws2,1	5696634b63c1
+Asuka	ws2,1,1	65ee7e6dc187
+Asuka	ws2,1,1,1	14ec0cd785f3
+Asuka	ws2,1,1,1,2	dea7bfb4457b
+Asuka	ws2,1,1,1,2,1	9a922f4973b2
+Asuka	ws2,1,1,1,2,1,4	61b1d7b8ee86
+Asuka	ws2,1,1,1,2,1,4,3	3e3e5c98526b
+Asuka	ws2,1,1,1,2,1,4,3,3+4	11e56d42ce33
+Asuka	ws2,1,1,1,2,1+4	fe588001628b
+Asuka	ws2,1,1,1,2,1+4,1	66d3c6b68b06
+Asuka	ws2,1,1,1,2,1+4,1,3+4	bdd3fdb3c5fe
+Asuka	ws2,1,1,3	87a35b5c90c6
+Asuka	ws2,1+2	0fd89497c538
+Asuka	ws3	a942241797ba
+Asuka	ws4	679943114f11
+Asuka	FC.db+1+2	98df8dedb2d6
+Asuka	FC.df+2	f7c05b5e8e99
+Asuka	FC.df+3	93f2d29d7922
+Asuka	FC.df+3*	7d449e96b788
+Asuka	hFC.1	c037b2610d77
+Asuka	hFC.2	5e2787972ba1
+Asuka	hFC.3	5a14bec2f09e
+Asuka	hFC.3+4	01a637d19593
+Asuka	hFC.4	5c4062c0a0f5
+Asuka	DST.2	0cf169194de9
+Asuka	DST.4	68c23501fe3a
+Asuka	NWG.f,F+1+2	14b72662f2e3
+Asuka	NWG.f,f,F+1+2	e1d1da0c2fa4
+Asuka	NWG.u+1+2	a7b2c287da9d
+Asuka	SS.2	12c82f7dd18f
+Asuka	SS.4	55c2574cfca0
+Asuka	Tackle.2,1,2,1	852bd3e996de
+Asuka	(Back to wall).b,b,UB	a13f73b57b3a
+Azucena	(character)	725de47a00ad
+Azucena	2+3	ae5357fbcdb8
+Azucena	H.2+3	f678326bdc9b
+Azucena	H.2+3+4	8673641b0521
+Azucena	H.LIB.1,2,F	ba1c53ff0cba
+Azucena	H.LIB.P (High)	e46ff9888879
+Azucena	H.LIB.P (Low)	49c05f9b7173
+Azucena	H.LIB.d+3+4	1ece0c673e3f
+Azucena	H.b+1,1,2,F	a766a72ed24a
+Azucena	H.b+2,F	7afc00b10d53
+Azucena	H.f+3+4	8b42f6f05790
+Azucena	R.df+1+2	3eb35c5f2ed8
+Azucena	1	8ea7b37b842a
+Azucena	1,1	c72a0e2edf70
+Azucena	1,2	e6503206c2b6
+Azucena	1+2	d2ad84817a16
+Azucena	1+2+3+4	94e8872545ed
+Azucena	1+2+3+4,3+4	5adaa0854c3f
+Azucena	1+3	a942cf4d2c25
+Azucena	1+3+4	a438ec616212
+Azucena	1+3+4*	39326900358e
+Azucena	2	53e8119b97a1
+Azucena	2,1	87ad99f85525
+Azucena	2,1,2	61d690cfe8cd
+Azucena	2+3+4	bcdf60c6bf1d
+Azucena	2+4	f97267a696c1
+Azucena	3	a878fc277ff1
+Azucena	3,2	9767b69e8bab
+Azucena	3,3	b7275f724d30
+Azucena	4	72da040b7eb4
+Azucena	4,1	5cd9996a87cd
+Azucena	4,3	0f204d61ac8b
+Azucena	f+1+2	cf2afca861a8
+Azucena	f+2	39cc903921fe
+Azucena	f+2,1	782f68219567
+Azucena	f+2,1,4	f24de7ad84a5
+Azucena	f+3	3da072cb28d4
+Azucena	f+3,2	db2fe211c93c
+Azucena	f+3,4	e2aa8d18b3c9
+Azucena	f+3+4	14766b7d95e2
+Azucena	f+3+4*	62828b4034e3
+Azucena	f+4	152e10a6d945
+Azucena	f+4,4	923ec5e99aaa
+Azucena	f+4,4~2	2fb24b38a217
+Azucena	f+4,4~3	471b76562705
+Azucena	df+1	66a3915032c5
+Azucena	df+1,4	164ac226be59
+Azucena	df+1,4,1	15adce3cd39c
+Azucena	df+1,4,1~2	d277b95a67e3
+Azucena	df+2	e5a384fbe4ab
+Azucena	df+3	c232b1934e12
+Azucena	df+4	2a4690d0eadd
+Azucena	df+4,1	7f0c7db4e1ca
+Azucena	d+1	9544151c4d14
+Azucena	d+1+2	ecdb4f576d33
+Azucena	d+1+3	8fb939a6d2b8
+Azucena	d+2	bb72a412db2e
+Azucena	d+2,3	0c371310095c
+Azucena	d+3	624e157864d0
+Azucena	d+3,3	01a518cdbaa0
+Azucena	d+3,3,4	8335720ff02f
+Azucena	d+4	af46692ad51c
+Azucena	d+4,1	7d5399fc6c3c
+Azucena	d+4,1~2	b248119d90ba
+Azucena	db+1	74b3bc733d59
+Azucena	db+1+2	01ede5cf63d4
+Azucena	db+2	c602ab61e543
+Azucena	db+3	ca511fbe2178
+Azucena	db+3,4	897afef61f7d
+Azucena	db+3+4	05af842eab74
+Azucena	db+4	512a1791cd07
+Azucena	b+1	2916a72691a6
+Azucena	b+1,1	7ddb8eee4289
+Azucena	b+1,1,2	af08e2dd863e
+Azucena	b+2	c449fd2d4bde
+Azucena	b+3	c86fdbe9f032
+Azucena	b+3+4	e82e2652b452
+Azucena	b+3+4*	85d541b10fd8
+Azucena	b+4	b19e4609f580
+Azucena	b+4,3	34004e918da7
+Azucena	b+4,3,4	cfb60529700f
+Azucena	b+4,3,4,3	8268331b720c
+Azucena	uf+1	db907a1a5e3d
+Azucena	uf+1,P	7ca8ab7e8331
+Azucena	uf+1+2	b71b0c349dc7
+Azucena	uf+2	eb6a78046fac
+Azucena	uf+3	96f7f5e70114
+Azucena	uf+3,4	076b72ca5e98
+Azucena	uf+3+4	601c6863e589
+Azucena	uf+4	554832241df4
+Azucena	Back throw	bf6c9f7f3269
+Azucena	Left throw	14e3e06bc7b3
+Azucena	Right throw	88dc44a89ccb
+Azucena	UB,b	042b32a73f84
+Azucena	f,F+3	dbfe69cc8298
+Azucena	f,F+4	8093e4d46b78
+Azucena	f,f,F+3	5daec521779f
+Azucena	f,f,F+3,2	893f487f7d13
+Azucena	ws1	201f360d88df
+Azucena	ws2	b5c14e348866
+Azucena	ws3	b74941322d45
+Azucena	ws4	6dc089b4878d
+Azucena	ws4,1	b41ebd982e98
+Azucena	ws4,1,3	8842d805b880
+Azucena	FC.d+1	be49e9bf5287
+Azucena	FC.d+2	4f23bd5ba56f
+Azucena	FC.d+3	18d083082712
+Azucena	FC.d+4	c7067a2d0786
+Azucena	FC.df+3	f46979ddeee0
+Azucena	FC.df+4	906194e15fec
+Azucena	hFC.1+2	c301ba14febf
+Azucena	LIB.1	55cf14c59e2f
+Azucena	LIB.1,2	d7792886de7c
+Azucena	LIB.1+2	9d4027d5531e
+Azucena	LIB.2	ca9c3b253ae0
+Azucena	LIB.3	864747f1556e
+Azucena	LIB.3,1	34f56894d604
+Azucena	LIB.3+4	91bc38f3985c
+Azucena	LIB.4	c22aab3a3bd3
+Azucena	LIB.4,1	fccba21c9b8d
+Azucena	LIB.4,1,2	2b297d5045f6
+Azucena	LIB.4,2	f356059e13a8
+Azucena	LIB.B	da2461724447
+Azucena	LIB.F	edc64abed9fc
+Azucena	LIB.P (High)	f1d40ed216eb
+Azucena	LIB.P (Low)	2e44ba4efece
+Azucena	LIB.U_D	21401584e3e6
+Azucena	LIB.b,b	e3322db85680
+Azucena	LIB.d+3	08cb7618e532
+Azucena	LIB.d+4	253f4cab0f23
+Azucena	LIB.d+4,4	eaf8b6338b1f
+Azucena	LIB.f,f	75ac6e3e3f8f
+Azucena	SS.4	ae99a442901b
+Azucena	Tackle.1+2	0e74bfb31704
+Azucena	Tackle.2,1,2,1	e1094ebd9ab4
+Azucena	BT.1	6ef531a7d680
+Azucena	BT.1,2	407a65dbd55b
+Azucena	BT.1,4	e012db39f6ef
+Azucena	BT.1+2	3e65023a79df
+Azucena	BT.2	fedbea233290
+Azucena	BT.2:2	9c4bd34794c1
+Azucena	BT.3	7aae8a37ce22
+Azucena	BT.3+4	a955d3d355ec
+Azucena	BT.4	ab781677734e
+Azucena	BT.4,3	96d7057765c1
+Azucena	BT.b+1+2	e9d5bc04a11d
+Azucena	BT.b+3	39e8f4b4f81f
+Azucena	BT.b+3+4	b58b16b9bfea
+Azucena	BT.f+3+4	65f7b44a5f30
+Azucena	(Back to wall).b,b,UB	8ae327a44350
+Bob	(character)	d5f4376641bf
+Bob	H.2+3	6641fa35a1ff
+Bob	H.BAL.1,4	39acabe64e45
+Bob	H.df+3+4	613ce5999b82
+Bob	H.f+2,1+2	9c9f38a85320
+Bob	H.f+2,1+2,1	6634c4e076bf
+Bob	H.uf+1,2,2	8688fd2fa7f9
+Bob	R.df+1+2	28cebc2c0946
+Bob	1	bc07e36c11d4
+Bob	1,1	bc55c587328c
+Bob	1,1,2	21c5eadb014c
+Bob	1,2	9a5345891b83
+Bob	1,2,2	702088720018
+Bob	1,4	6b298e981090
+Bob	1,d+4	8a3bb8427547
+Bob	1+2	f8a849568b90
+Bob	1+2,1+2	f4f990323b16
+Bob	1+2+3+4	4326e70dd2f8
+Bob	1+2+3+4*	b186e1fca326
+Bob	1+3	2b0ff3a8e2de
+Bob	2	9425cf9c989c
+Bob	2,1	89ddc290354f
+Bob	2,1,4	b16d72e2419f
+Bob	2+4	403abf77d705
+Bob	3	568b36cf4613
+Bob	3,1	04bb33f6fdf0
+Bob	3,1,1	d57df3fe34e8
+Bob	3,2	edbd3462020f
+Bob	3,3	50f8758bd665
+Bob	3+4	55227f7d09d5
+Bob	3+4,4	b3a250e42c9b
+Bob	3+4,4,2	e8d680abf789
+Bob	4	fd90d25686a3
+Bob	4,3	5c50f39cc810
+Bob	4,3,4	9b4708547b82
+Bob	4,4	45494e86822a
+Bob	f+1+2	0e3b5b3391b7
+Bob	f+2	defb82310b9d
+Bob	f+2,3	8c1d73e896a9
+Bob	f+3	5795dc225c31
+Bob	f+3,4	2bfc6fba2fb4
+Bob	f+3+4	1ec594c7e42f
+Bob	f+4	12d6e6051186
+Bob	df+1	ae16b427fba3
+Bob	df+1,2	8fe54a08fade
+Bob	df+1,d+1	1f699658ceb1
+Bob	df+2	ec4de34fcedc
+Bob	df+3	5e36734bd3d0
+Bob	df+4	b7180b748e19
+Bob	df+4,3	3630a7fd9e20
+Bob	df+4,4	da6854f5950e
+Bob	d+1	420155810ab8
+Bob	d+1+2	54ded89e0dc6
+Bob	d+1+2,2	eb49c46462bf
+Bob	d+1+2,2,1	8327bc3cbc09
+Bob	d+2	5133aa2d93aa
+Bob	d+2,1	3629115f1dfb
+Bob	d+2,1,2	45e8e19e4a57
+Bob	d+2,1,2,2	8d29322d4e28
+Bob	d+2,3	2d55b5df90e7
+Bob	d+2,4	a2cfb1584dc5
+Bob	d+3	3c04b38e3cdd
+Bob	d+3,4	743bfa14c5fc
+Bob	d+3+4	26bd000360f1
+Bob	d+4	5b1cb8b138d9
+Bob	d+4,3	0589fce09fae
+Bob	d+4,3,4	361c356d45c8
+Bob	db+1	dd05d1d246d0
+Bob	db+1+2	acf5e58a4139
+Bob	db+2	8eea6dd08647
+Bob	db+3	19b9f9ceffed
+Bob	db+3+4	084da6d84a4e
+Bob	db+3+4,4	9c2968a436d3
+Bob	db+4	446e0d94713b
+Bob	db+4,4	7bf8b817a9b4
+Bob	db+4,4,3	7c76b22b19c3
+Bob	db+4,4,3,3	b2e611348836
+Bob	b+1	129082efa258
+Bob	b+1,2	1646ef43cf48
+Bob	b+1+2	4e6c25d1f864
+Bob	b+1+2,1	83463871acd7
+Bob	b+1+2,1,2	2d891f3042e3
+Bob	b+1+3	ed9539e80370
+Bob	b+2	c0e2f1fc64ee
+Bob	b+2,1	484522747c35
+Bob	b+2,2	fb6f56da1989
+Bob	b+2,2,4	27042a4aebdf
+Bob	b+2,2,4,4	267c1cf37d9b
+Bob	b+3	19c80f506e35
+Bob	b+3+4	759f4ac723d2
+Bob	b+4	0e6d5a1a4d1d
+Bob	b+4,3	301615cb92b0
+Bob	b+4,4	a9c6770ec5ec
+Bob	ub+1	295574d0148b
+Bob	ub+3+4	3c07b769bc35
+Bob	ub+3+4,4	f1f8a9c095f7
+Bob	ub+4	966ec2519c28
+Bob	ub+4,1	d7b55fd0510b
+Bob	u+1+2	b049c32a877c
+Bob	u+1+2,1+2	48af35c16afb
+Bob	u+1+2,4	3c8d85c42a59
+Bob	u+3	d4d38547aebe
+Bob	u+3+4	7c60896084c8
+Bob	uf+1	737a9b054dee
+Bob	uf+1,2	f91cd4451e76
+Bob	uf+1+2	62bdbe93b57e
+Bob	uf+3	0e3f9f1c06df
+Bob	uf+3+4	500643e83981
+Bob	uf+3+4,4	9ce029cf2b9e
+Bob	uf+4	933a6dea5ef4
+Bob	Back Throw	34ace3310e83
+Bob	Left Throw	5c8578b872f1
+Bob	Right Throw	961fcf60d00c
+Bob	b,B+1+4	3a37d3026626
+Bob	b,B+1+4,2	ec6bdf9adc9f
+Bob	b,B+2+3	f1d4270dea76
+Bob	f,F+2	6f98b4ca0af9
+Bob	f,F+3	71ce58a585a2
+Bob	f,F+4	2094b427a2b0
+Bob	f,F+4,4	d3acb5072e2a
+Bob	f,f,F+3	803704ec0d60
+Bob	f,f,F+3+4	db3df9a16815
+Bob	f,n,d,DF+4	e5d0235fb48c
+Bob	f,n,d,DF+4,1+2	e64055a5f921
+Bob	f,n,d,df	dd5674f758c4
+Bob	f,n,d,df+1	a45428beb62e
+Bob	f,n,d,df+1+2	65c765b6c225
+Bob	f,n,d,df+1+2*	5843c4b42990
+Bob	f,n,d,df+2	784e3257a8ff
+Bob	f,n,d,df+3	ef4122372f97
+Bob	f,n,d,df+3,2	d95bd6a23a69
+Bob	f,n,d,df+3,4	e5ca65866da7
+Bob	uf,n,4	85d4a32bdc48
+Bob	ws1	9de620faca9c
+Bob	ws1,2	955fc6c722ce
+Bob	ws1,3	aed786fdaca2
+Bob	ws1+2	b9878dd35862
+Bob	ws2	a7da0d7694aa
+Bob	ws2,1	c9e6190cf7cd
+Bob	ws2,2	7e293a18ccbc
+Bob	ws3	3b65af1bf748
+Bob	ws3,3+4	95f7c05be0ec
+Bob	ws4	e1e6aff9e408
+Bob	FC.db+1+2	3328d4c2ef58
+Bob	FC.db+1+2:3	f18bea08a504
+Bob	FC.df+2	0487970e9e4b
+Bob	FC.df+2,1	6f424f8dd5f0
+Bob	FC.df+2,1,1+2	3adbe145a274
+Bob	FC.df+4	52107f239c01
+Bob	hFC.1	b3895dd3cb3c
+Bob	hFC.2	2c199fc6ccd2
+Bob	hFC.3	44904a8ac521
+Bob	hFC.4	3f2c980aaa41
+Bob	BAL.1	bb82f5bae667
+Bob	BAL.1,2	1042f798db71
+Bob	BAL.2	3ad2eab472fe
+Bob	BAL.3	8b7b5737a1b2
+Bob	BAL.3+4	a75d23622c94
+Bob	BAL.4	8a81a476dcbd
+Bob	SS.1+2	fb5e408eaac9
+Bob	BT.d+2	32a96ccdd3a7
+Bob	(back to wall).b,b,UB	7cfc9e00c1a5
+Bryan	(character)	713afab2e9ed
+Bryan	H.2+3	ead8eb72395e
+Bryan	R.df+1+2	2a39b8626fac
+Bryan	1	bc07e36c11d4
+Bryan	1,2	722be1236ad6
+Bryan	1,2,1	285f21eb087a
+Bryan	1,2,3	b50af4b63695
+Bryan	1,2,4	6634145441b5
+Bryan	1,4	921556ebe8c3
+Bryan	1,4,2	e48d5198dba5
+Bryan	1,4,2,1	c062f7bcf7b0
+Bryan	1,4,2,1,2	b0184947ff27
+Bryan	1,4,2,1,4	1fae27baf0d1
+Bryan	1,4,2,4	05b05728162b
+Bryan	1,4,3	df12aa84d6bc
+Bryan	1,4,3,3	1ff19ae487cc
+Bryan	1+2	2c93be8b96b1
+Bryan	1+2,1	b0b097f5f659
+Bryan	1+2,2	5de61837b090
+Bryan	1+2+3+4	68c212f6f1d1
+Bryan	1+3	4fb439dc0b42
+Bryan	1+3+4	0da2babd7b06
+Bryan	2	70d49ee7907f
+Bryan	2,3	3715bc7c054d
+Bryan	2+4	8d29f964d5d2
+Bryan	3	7a66ab220cd6
+Bryan	3,2	59cfd9abfbc9
+Bryan	3,2,1	9d725fa6cff4
+Bryan	3,2,1,2	f41f362a75dd
+Bryan	3,2,1,4	2982e9b18106
+Bryan	3,3	0bfc376f7ab1
+Bryan	3,3,2	c3d511686906
+Bryan	3,3,4	87d5793f7b31
+Bryan	3+4	b3ee4602f46b
+Bryan	3+4,SNE.2	087a6198662c
+Bryan	3+4,SNE.2*	f0fa91c43bad
+Bryan	4	ae6979609fa9
+Bryan	4,1	f062f48d5bc8
+Bryan	4,3	1495937d1114
+Bryan	4,3,4	f0b2af2d1ce7
+Bryan	4,3,4*	2ff60cfc65d3
+Bryan	4,3,f+4	19807c365f64
+Bryan	f+1+2	72a06dbb0bcd
+Bryan	f+2	928f8e53948e
+Bryan	f+2,1	a80feed780cd
+Bryan	f+2,1,4	10a8d5e4260d
+Bryan	f+2,1,SNE.2	3968835c252f
+Bryan	f+2,1,SNE.2,3	fef2bb7598a1
+Bryan	f+2,1,SNE.2,3,2	d1d0ff227d3d
+Bryan	f+3	019db1f2c92f
+Bryan	f+4	415d9da9e40b
+Bryan	f+4,1	89f88a227684
+Bryan	DF+1	3c6c814595b3
+Bryan	DF+1,1	94b5b182602f
+Bryan	DF+1,1,1	2ef0eda067d4
+Bryan	DF+1,1,1,1	e493ce89a567
+Bryan	DF+1,2	b36e8875484f
+Bryan	df+2	aeebddda1a48
+Bryan	df+2,1	eea950d0b40c
+Bryan	df+2,3	b61c94271b0f
+Bryan	df+3	2e38cec5b804
+Bryan	df+4	58dd7feae01e
+Bryan	d+1+2	e3bc2026f0b4
+Bryan	d+1+2,3	e9cac7a8428c
+Bryan	d+1+2~2	8f5f6f325f7d
+Bryan	d+2	e33e045f4185
+Bryan	d+2,3	21be1c8fbf06
+Bryan	d+3	3d7ad8492373
+Bryan	d+3,2	2e08c125fd0b
+Bryan	d+3+4	b151c4df3a95
+Bryan	d+3+4,2	80fc482773ba
+Bryan	d+4	71680a7e8d69
+Bryan	db+1+2	ec1a73b402c3
+Bryan	db+2	706c329ce1e9
+Bryan	db+3	fff99090c36a
+Bryan	b+1	c9a5acd12d83
+Bryan	b+1+3	3d5db29ca398
+Bryan	b+1+3,P.2	4144d6d5b8d4
+Bryan	b+1+4	2c7b6e408e67
+Bryan	b+1+4*	7bdf46f42aa9
+Bryan	b+2	77b8fe588f92
+Bryan	b+2,1	161e7a4a439c
+Bryan	b+2,1,2	15c64c89c071
+Bryan	b+2,1,4	4736f8e410c2
+Bryan	b+2,4	82768b5a665d
+Bryan	b+3	7590f4ed171e
+Bryan	b+3,1+2	10e2dba533e3
+Bryan	b+3,2	2d2d85473313
+Bryan	b+3,2,1	81873ab774c9
+Bryan	b+3,2,1,2	f6e1ce5270ee
+Bryan	b+3,2,1,4	3e6badad0533
+Bryan	b+3,4	9703a4c11072
+Bryan	b+3,4,1	fb15b723282d
+Bryan	b+3,4,1,2	34bc646b7333
+Bryan	b+3,4,1,2,1	558ab5af06eb
+Bryan	b+3,4,1,2,1,4	3bdf40570a4c
+Bryan	b+3,4,1,2,1,4,2	25ddbc16b716
+Bryan	b+3,4,1,2,1,4,2,1	4bfb896fff48
+Bryan	b+3,4,1,2,1,4,2,1,4	05ce07b2eac2
+Bryan	b+3,4,1,2,1,4,2,1,4,2	153fb39548ff
+Bryan	b+4	595b7d2337a9
+Bryan	ub+1+2	d9dfab4f73c4
+Bryan	ub+1+2,1	fc81db354891
+Bryan	ub+1+2,1,2	a62b43c2be77
+Bryan	ub+1+2,1,2,1	d851a5c63a4f
+Bryan	ub+1+2,1,2,1,2	b006ffc2864f
+Bryan	ub+1+2,1,2,1,2,1	88c7cc2f6edf
+Bryan	ub+1+2,1,2,1,2,1,2	dbe197e7f2e3
+Bryan	ub+1+2,1,2,1,2,1,2,1	57a4a5a742bb
+Bryan	ub+1+2,1,2,1,2,1,2,1,2	bcd48e92d934
+Bryan	ub+1+2,1,2,1,2,1,2,1,2,1	49f70787a92a
+Bryan	ub+1+2,1,2,1,2,1,2,1,2,1,4	44093d852137
+Bryan	uf+1	176aac6cc656
+Bryan	uf+1+2	45e25be5b5c7
+Bryan	uf+2	5fcbaea6529d
+Bryan	uf+2,2	2a706f9379bb
+Bryan	uf+2,2,2	07e73572911c
+Bryan	uf+2,2,2,3	70449f0b30bc
+Bryan	uf+2,2,2,SNE.2	010883598583
+Bryan	uf+2,2,2,SNE.2,2	37b5c92bf4f2
+Bryan	uf+2,2,2,SNE.2,2,3	75f48c2bcc4f
+Bryan	uf+3	7e89957637f1
+Bryan	uf+3+4	82da7dca2323
+Bryan	uf+4	0160a4efa287
+Bryan	Back throw	a9d1881f0a9e
+Bryan	Left throw	3da2b9b38286
+Bryan	Right throw	2a167418d174
+Bryan	b,B+4	1e9cd64ef1ec
+Bryan	b,df+4	138bfcd3c416
+Bryan	d,db,b	872016d9fd84
+Bryan	f,F+2	7da5317cd1e6
+Bryan	f,F+3	c02cb46a8a28
+Bryan	f,F+3*	a0649613d7c8
+Bryan	f,F+4	4636f968efab
+Bryan	f,f,F+3	b06e3b2382a3
+Bryan	f,n,b+2	b15348438791
+Bryan	qcf	5f017d64edf9
+Bryan	uf,n,4	a88e0317e298
+Bryan	ws1	be2095373f5c
+Bryan	ws2	8045e3a6042c
+Bryan	ws3	f8b735474ccd
+Bryan	ws3,4	2df7774836a0
+Bryan	ws4	5a33d64b65c6
+Bryan	FC.db+1+2	698efbfcb861
+Bryan	FC.df+2	9a72e56b7c6e
+Bryan	FC.df+2,1	f4dc19350164
+Bryan	FC.df+4	ec2b9e1831d3
+Bryan	SLS.1+2	c25ae6b04131
+Bryan	SLS.2	ab28c1570905
+Bryan	SLS.2,1	cca71e38291c
+Bryan	SLS.2,2	de79dd168ce1
+Bryan	SLS.2,4	2b5b67122fb1
+Bryan	SLS.4	145491806e32
+Bryan	SLS.4,1	539ed0d2ba56
+Bryan	SLS.4,1,2	d9c8207bf30d
+Bryan	SLS.4,1,4	b6a3d4543d19
+Bryan	SNE.FC.df+3	91084201f227
+Bryan	SNE.b+1+2	887ba55e4fa2
+Bryan	SNE.f,F+1+2	3c1128a3ed6a
+Bryan	SNE.f,F+1+2,P	80b871295170
+Bryan	SS.1	76b95e2bd338
+Bryan	SS.2	171ffdfc5343
+Bryan	SS.2,1	768b3aaa3949
+Bryan	SWA.1	50770daa9b00
+Bryan	SWA.2	bedf486d115c
+Bryan	SWA.2,4	0ad0c01be2cd
+Bryan	SWA.3	b56a359d0a23
+Bryan	SWA.4	f4e6ac0b1c39
+Bryan	(Back to wall).b,b,UB	32768e73e5a9
+Claudio	(character)	8f0fc2370e7a
+Claudio	2+3	b7006e1d9e80
+Claudio	H.2+3	e8e1c6cff9c9
+Claudio	R.df+1+2	8deb9c9aa441
+Claudio	1	ef37870e1880
+Claudio	1,2	8c26a79a0a85
+Claudio	1,3	a2de419f5f99
+Claudio	1+2	58e34e19663c
+Claudio	1+2,1+2	fccd5353416f
+Claudio	1+2,1+2,2	47d0cd315b1a
+Claudio	1+2+3+4	f6eb59e3643a
+Claudio	1+3	b7c167ea939a
+Claudio	2	c75d08d26b40
+Claudio	2,1	ae91744051f0
+Claudio	2,1,2	dcbf472b049e
+Claudio	2+4	f2e05108808d
+Claudio	3	284665c87e4c
+Claudio	3,2	066562b51a7c
+Claudio	3+4	0756edc64e7a
+Claudio	4	4db6f2084c3f
+Claudio	4,3	14cdf636de9f
+Claudio	4,STB.2	c1e3a38aba43
+Claudio	f+1+2	9a605725b535
+Claudio	f+1+2,1+2	502f1c375c79
+Claudio	f+1+2,STB.1+2	52c24b166e18
+Claudio	f+2	d67bde81ecd8
+Claudio	f+2,1	f2e3c8ea2b7f
+Claudio	f+2,1,1+2	da9ec9da85de
+Claudio	f+2,2	c2652ecce6e9
+Claudio	f+3	286d8c5bfed5
+Claudio	f+3+4	98c56286e44a
+Claudio	f+4	2199fdf5be05
+Claudio	df+1	15b8d7146091
+Claudio	df+1,2	2ebf1d7a19ad
+Claudio	df+2	3580a3b387d7
+Claudio	df+3	7117320380c0
+Claudio	df+3,1	7ab977453cd5
+Claudio	df+3,2	df2dc2ab06c4
+Claudio	df+4	48ceb7d82993
+Claudio	d+1	a560e3a8abbe
+Claudio	d+1,2	455f2bf38eec
+Claudio	d+1,STB.2	0b9fe5b8fe27
+Claudio	d+1+2	4d9576882460
+Claudio	d+2	8febe0506acc
+Claudio	d+2,2	283f2f4da6cd
+Claudio	d+3	c6328755f428
+Claudio	d+4	4681541a7176
+Claudio	db+1	a4df6c9f2e88
+Claudio	db+1+2	aa7fabee455f
+Claudio	db+2	296f73cd5c18
+Claudio	db+2,1	67ec84c900f0
+Claudio	db+3	fb02e822e13f
+Claudio	db+4	d721be5d1b12
+Claudio	db+4,3	4e4224188857
+Claudio	b+1	2556675f6b1a
+Claudio	b+1+2	75a7b2e680a9
+Claudio	b+2	c23ee68af3ec
+Claudio	b+3	3f4d810ade3f
+Claudio	b+3,n,3	b45a5e7f3fd9
+Claudio	b+3+4	5a4e9b926cf4
+Claudio	b+4	97cc5684a603
+Claudio	b+4,1	49223c916a3e
+Claudio	b+4,2	c04e2a5b86b2
+Claudio	b+4,3	45e78689a747
+Claudio	b+4,3,2	319cd67ab3d2
+Claudio	b+4,3,STB.2	9eb312582392
+Claudio	b+4,4	5f49d1812762
+Claudio	ub+2	bb432ae1d769
+Claudio	uf+1+2	cd0f85ee6565
+Claudio	uf+2	514cb5b33ccd
+Claudio	uf+3	2de01e6d06fd
+Claudio	uf+3+4	6fbd7484bf7f
+Claudio	uf+3+4,2	34ce4a6110f1
+Claudio	uf+4	9ae473e70f23
+Claudio	Back throw	0585da4be796
+Claudio	Left throw	ef0497f28c93
+Claudio	Right throw	0eaac282a27d
+Claudio	b,B+2+3	3184edd11a06
+Claudio	f,F+2	0092d691d83d
+Claudio	f,F+2,1+2	dd4a69656095
+Claudio	f,F+2,2	2773b9c2313e
+Claudio	f,F+3	fb7f3972d53b
+Claudio	f,F+3,2	51715b3407ba
+Claudio	f,F+3,2*	b4517888f5d2
+Claudio	f,F+3,STB.2	12e0f0717359
+Claudio	f,F+3,STB.2*	ee7c36b4898f
+Claudio	f,F+4	fb360f20a04a
+Claudio	f,f,F+2	7620e896d6e5
+Claudio	uf,n,4	b501014a6da0
+Claudio	ws1	a923df4e84db
+Claudio	ws1,1	e42f7f5a6179
+Claudio	ws1,2	6526c61c4dc9
+Claudio	ws1,STB.2	09f0c46693c4
+Claudio	ws2	f1d8693091b3
+Claudio	ws3	8ab7eb1cedf8
+Claudio	ws4	51c50e0e39da
+Claudio	SS.4	f250a02631cf
+Claudio	STB.db+1+2	19fafdcd7b81
+Claudio	STB.f,f,F+1+2	a2adb74b8f7a
+Claudio	(back to wall).b,b,ub	c16c5e405602
+Clive	(character)	5103d33bb27b
+Clive	2+3	ea7fe1745d0a
+Clive	H.2+3	83bcbe7c6060
+Clive	H.PHX.2,1+2	aaa5fab2cf2f
+Clive	H.PHX.2+3	6a30bb6992a2
+Clive	H.df+1,1	3fa0f7c69e4a
+Clive	H.df+1,1,1	b19741150016
+Clive	H.df+1,1,2	0015357b5c80
+Clive	H.df+1,1,2,1	6b47f5b5d7d1
+Clive	H.f+2,2,1	b9e744696251
+Clive	H.f+2,2,1*	e19c3faeda2a
+Clive	H.u+1+2	0348455b9b51
+Clive	H.u+1+2,1	b6232bc33ce4
+Clive	H.u+1+2,2	fad1d1f89b22
+Clive	H.u+1+2,2,1	35a7c06e046a
+Clive	R.df+1+2	13c939d48d2e
+Clive	1	dbc6a3ff1a27
+Clive	1,1	eed1baf7e067
+Clive	1,2	acda15885fda
+Clive	1,f+2	5a2ae81d8f23
+Clive	1+2	6acb68c85d34
+Clive	1+2+3+4	6db49ba5496d
+Clive	1+3	13eb3ad11bdf
+Clive	1+4	74849492e1e1
+Clive	2	cd008495a220
+Clive	2,1	97bb4230c2ef
+Clive	2,2	cd5f23deb958
+Clive	2,2,1	c138784f65f4
+Clive	2,2,1+2	b036457c19cf
+Clive	2,2,2	c936cf8f2595
+Clive	2+4	3a318cbbd077
+Clive	3	4f33592aba37
+Clive	3,2	9093a53ea94e
+Clive	3,3	6ebb0515486e
+Clive	3+4	840af162b93a
+Clive	3+4,P	3e9ff31f1aa3
+Clive	4	5899731fc7f8
+Clive	4,2	3880c31ab708
+Clive	4,4	7c0e45fb0262
+Clive	f+1+2	22342fc97713
+Clive	f+2	1aaddaeac9ea
+Clive	f+2,1	55b208900c49
+Clive	f+2,2	6e30efd2676f
+Clive	f+2,2,1+2	53086d276d72
+Clive	f+2,2,2	8073e4bd2139
+Clive	f+3	ded0f117123b
+Clive	f+4	cb0a34e06859
+Clive	df+1	c5321fafae61
+Clive	df+1,2	34b8242cc82a
+Clive	df+1,2,1	b16e204b1701
+Clive	df+1,4	22ae80ca0eca
+Clive	df+1,4,3	545ec408f1ec
+Clive	df+2	4467abc3c508
+Clive	df+2,2	a29986725482
+Clive	df+2,2,2	c75c312dc0ee
+Clive	df+3	2c34b46d5316
+Clive	df+3,1	2f968e5da3ac
+Clive	df+4	721e7f67caba
+Clive	d+1	7646b77eac7f
+Clive	d+1+2	f7750fd6050d
+Clive	d+2	743a7a42e58c
+Clive	d+3	33fcbccd2590
+Clive	d+4	95179f9c9d84
+Clive	db+1	8068f68ebf16
+Clive	db+1,1	a64f1e924091
+Clive	db+1+2	cdf2d89e6119
+Clive	db+1+2,1	c770df538aa4
+Clive	db+2	a6778623faf7
+Clive	db+2,1	71363a00a1e9
+Clive	db+2,1*	75f6a5404299
+Clive	db+4	3451c8cf4a0d
+Clive	b+1	b50cf0eb9308
+Clive	b+1+2	7f86231ea056
+Clive	b+2	30aa0c2c9024
+Clive	b+3	7d94bbcc36ff
+Clive	b+3,P	6d5825ee132e
+Clive	b+3,P,1+2	0219716e6d04
+Clive	b+3,P,2	c305240da078
+Clive	b+4	b880fa455565
+Clive	uf+1+2	20b9078e2b29
+Clive	uf+2	47d9ef8d7ec8
+Clive	uf+2,2	35f62155d37d
+Clive	Back throw	ec704b533c60
+Clive	Left throw	a7db8f4f2f7b
+Clive	Right throw	e9dcb065cb6c
+Clive	b,B+1+4	7cb32d8114db
+Clive	f,F+1+2	12a4d430fbef
+Clive	f,F+2	d4d065c546a3
+Clive	f,f,F+2	6cb22b2ce92b
+Clive	qcf+1	04558637e414
+Clive	qcf+1*	288d2843b39a
+Clive	uf	5bec453fe3ff
+Clive	ws1	e800ba3acea3
+Clive	ws1,2	1f64e91ab57a
+Clive	ws2	0a194a25bc92
+Clive	ws3	4aefa4da15f6
+Clive	ws4	84604e9d9f23
+Clive	FC.1	e7ebc3655223
+Clive	FC.df+2	884ae8c811f0
+Clive	CH.f,F+1+2	2744724916e2
+Clive	GAR.1	b3810b561cd0
+Clive	GAR.2	279abd9ef4cd
+Clive	GAR.2,2	6133ddce0d8c
+Clive	GAR.3	87015c649c36
+Clive	GAR.4	ba120be7bf11
+Clive	PHX.1	032ca1322b50
+Clive	PHX.1+2	67fe59500784
+Clive	PHX.1+4	f6dff953d879
+Clive	PHX.2	97cb0c6fff9a
+Clive	PHX.2,1	9eef4311a1e2
+Clive	PHX.2,2	1beff453d143
+Clive	PHX.3	45e6fdc70f97
+Clive	PHX.3,1+2	814d856b474f
+Clive	PHX.3,2	c5af56fe67b5
+Clive	PHX.3+4	2182bdaeaae5
+Clive	PHX.4	2b0686ca3d10
+Clive	SS.1+2	a17bde24355f
+Clive	SS.2	c46103f22f34
+Clive	SS.2,1	704062218167
+Clive	WOL.1	5c48879ded27
+Clive	WOL.2	c0556c071dee
+Clive	WOL.3	e53ed9514a68
+Clive	WOL.4	95075e7df139
+Devil Jin	(character)	d4a1a26f0c13
+Devil Jin	2+3	f9d65677c9d8
+Devil Jin	H.2+3	2fc002ca21bb
+Devil Jin	H.4~3,1+2	d7311ab4451c
+Devil Jin	H.MCR.1+2	a211e149ea64
+Devil Jin	H.b,f+2,1,4,1+2	a7cfd98603e5
+Devil Jin	H.f,n,d,DF+4,3	c6022c1cce33
+Devil Jin	H.f,n,d,df+1+2,1+2	625ca1608eea
+Devil Jin	H.uf+3+4,1+2	f6eb75311252
+Devil Jin	R.df+1+2	fdc09e41220c
+Devil Jin	1	16f992eee96c
+Devil Jin	1,1	315eed69821d
+Devil Jin	1,1,2	fdb0758e8701
+Devil Jin	1,2	ae9dcbd8d33d
+Devil Jin	1,2,2	4d0153d8c5d9
+Devil Jin	1,2,3	16a08985cb07
+Devil Jin	1,2,3,4	804baa1db2f6
+Devil Jin	1,2,4	3a5aed749025
+Devil Jin	1+2	37c55b3ff649
+Devil Jin	1+2+3+4	02cdd2e8005f
+Devil Jin	1+3	064394fcf11d
+Devil Jin	1+4	61a7f71b576d
+Devil Jin	1+4,2	f6668891a2ff
+Devil Jin	2	f44f471231a4
+Devil Jin	2,2	8aebd00de4c5
+Devil Jin	2+4	760f405ccdd1
+Devil Jin	3	448894a479fd
+Devil Jin	3,1	f5ba15ae060e
+Devil Jin	3,1,2	1bf112bb239a
+Devil Jin	3,1,4	598c192bb3b8
+Devil Jin	3,1,f,F	01edc905c100
+Devil Jin	3+4	4a3a95b046ca
+Devil Jin	4	a00c6fa7de0d
+Devil Jin	4~3	2817e2ec73dc
+Devil Jin	f+2	aa47f0489428
+Devil Jin	f+2,4	05df47d0f9a5
+Devil Jin	f+3	c26dfc51c53b
+Devil Jin	f+4	0592b93add99
+Devil Jin	f+4,3	0b52c3fd79ed
+Devil Jin	df+1	f7490e8bf7ed
+Devil Jin	df+1,2	ff8ccd75c86e
+Devil Jin	df+1,4	16b6b0396b74
+Devil Jin	df+2	e69ce3399849
+Devil Jin	df+2+3	0304ccc53f50
+Devil Jin	df+3	899aa8f86c11
+Devil Jin	df+3,2	dfde9347139e
+Devil Jin	df+3,2,4	e93d647b07b7
+Devil Jin	df+4	c789e751c1ad
+Devil Jin	df+4,4	061842a3786e
+Devil Jin	d+1	83cf6623dcc4
+Devil Jin	d+2	5370e08d9103
+Devil Jin	d+3	278439477b13
+Devil Jin	d+3+4	b9964771b413
+Devil Jin	d+4	63e1a9e2260b
+Devil Jin	db+1	7444a1d2d2d8
+Devil Jin	db+1+2	08a38540d1c0
+Devil Jin	db+1+2*	a97ed0166c41
+Devil Jin	db+1+2**	10959b8e61e8
+Devil Jin	db+1+4	3a6d1e26c9ba
+Devil Jin	db+2	65d236f8eaeb
+Devil Jin	db+3	583cbcbd409a
+Devil Jin	b+1	64f63551308c
+Devil Jin	b+1,2	d5e5635584ee
+Devil Jin	b+1+2	0046d88d9935
+Devil Jin	b+1+3	933417851fdc
+Devil Jin	b+1+4	59f1ae2b1749
+Devil Jin	b+2	f09fff04a003
+Devil Jin	b+2,1	26dadb16ccf3
+Devil Jin	b+2,3	ea130382c3e1
+Devil Jin	b+3	ac6a3922d5bb
+Devil Jin	b+4	6b6fdc53f40d
+Devil Jin	u+1+2	0a13ad3dc463
+Devil Jin	u+4	3a4c7a349d49
+Devil Jin	uf+1	16850f948269
+Devil Jin	uf+1+2	ff35d10d5210
+Devil Jin	uf+2	2a963a2789c0
+Devil Jin	uf+3	7a3ad3b882ad
+Devil Jin	uf+3+4	d97013b743d7
+Devil Jin	uf+4	f0f5a7d8b1db
+Devil Jin	Back Throw	96e6a2e4c968
+Devil Jin	Left Throw	c35e151ed105
+Devil Jin	Right Throw	f36a3bc5ceee
+Devil Jin	b,f+1+2	a510af4a0081
+Devil Jin	b,f+1+2,2	e158cc7f59bc
+Devil Jin	b,f+2	1bd406fa8e02
+Devil Jin	b,f+2,1	e581835a2d1a
+Devil Jin	b,f+2,1,2	b0705945f435
+Devil Jin	b,f+2,1,4	33c5100a08b5
+Devil Jin	b,f+2,1,df+2	5a9e7f6b7437
+Devil Jin	b,f+2,3	d89af948bdd8
+Devil Jin	f,F+2	60cc2b8fca5c
+Devil Jin	f,F+4	7d4b32485e4d
+Devil Jin	f,f,F+3	3909d5aad3cf
+Devil Jin	f,hcf+1+2	8329c175310d
+Devil Jin	f,n,d,DF+3	fbae801dca5f
+Devil Jin	f,n,d,DF+4	6cbb6b7c4b81
+Devil Jin	f,n,d,DF+4,1+2	859dcdd87e4a
+Devil Jin	f,n,d,DF+4,4	940f56beb8c9
+Devil Jin	f,n,d,df	221cf1655282
+Devil Jin	f,n,d,df,UF	112cff6bfdef
+Devil Jin	f,n,d,df#2	5e2903552f26
+Devil Jin	f,n,d,df+1	69b66fadd165
+Devil Jin	f,n,d,df+1,UF	d17c1629ed0d
+Devil Jin	f,n,d,df+1+2	ef7ec3ce1f21
+Devil Jin	f,n,d,df+2	7c6fe90c6ab9
+Devil Jin	f,n,d,df+3	57302f55fb0c
+Devil Jin	qcb+1+3	1b9282e3aa19
+Devil Jin	ws1	f785a28f2954
+Devil Jin	ws1,1	9d179ffdc4ce
+Devil Jin	ws1,2	ef86be4b2233
+Devil Jin	ws1,4	64e53cfce199
+Devil Jin	ws2	c5fa1c062134
+Devil Jin	ws3	4a6f326d1426
+Devil Jin	ws4	4eadfac2eb88
+Devil Jin	ws4,4	878385a5b3b4
+Devil Jin	FLY.1	148058cf1a18
+Devil Jin	FLY.1+2	ff70d5e613cc
+Devil Jin	FLY.2	63a7151a7d6f
+Devil Jin	FLY.3	cb01620f1c80
+Devil Jin	FLY.4	e4f803cf17d9
+Devil Jin	FLY.4,1	afe583d3acf6
+Devil Jin	FLY.4,2	f2fa90395e41
+Devil Jin	FLY.4,2,1	04983058ed24
+Devil Jin	FLY.4,2,1,UF	f4bf1c99c4c2
+Devil Jin	FLY.4,2,1+2	b9840b2ebc5b
+Devil Jin	FLY.f+1+2	4fd911fc2f98
+Devil Jin	FUFT.u+3+4	dadb66f9dc24
+Devil Jin	MCR.1	7f0c0cd60aea
+Devil Jin	MCR.1+2	ab18d5144a5e
+Devil Jin	MCR.2	dc7253e3c5ef
+Devil Jin	MCR.2,2	f00a4f83dc17
+Devil Jin	MCR.3	14c475f1e4d2
+Devil Jin	MCR.4	206ccd8daa74
+Devil Jin	MCR.4,1	2767e77a1e16
+Devil Jin	MCR.4,2	82835bcc0d32
+Devil Jin	MCR.4,2,1	e9e19c78c691
+Devil Jin	MCR.4,2,1,UF	f878bf9a4e44
+Devil Jin	MCR.4,2,1+2	171bbac7e8d0
+Devil Jin	OTG.d+1+2	3f78c527598e
+Devil Jin	SS.2	96fb7fb58fe6
+Devil Jin	SS.2,U	0e0ffd375cde
+Devil Jin	(back to wall).b,b,UB	37add75f51d7
+Dragunov	(character)	396ad1fa66e7
+Dragunov	2+3	f3ebb61d577d
+Dragunov	H.2+3	6965ab1c9034
+Dragunov	H.2+3,db+1+2	c070b675f488
+Dragunov	H.FC.df+1,1+2	394552f31896
+Dragunov	H.f,f,F+2,1+2	705749ce3bc3
+Dragunov	R.df+1+2	f68cf60f5884
+Dragunov	1	f9e7d365ceaf
+Dragunov	1,1	91a42665625d
+Dragunov	1,1,3	1566435d49e9
+Dragunov	1,2	a617c63bc4ac
+Dragunov	1,2,1	cdf7d08a5072
+Dragunov	1,3	836a6007c390
+Dragunov	1,3,1	d8b126282174
+Dragunov	1,3,2	0cb2160c8b6c
+Dragunov	1,3,2~1+2	794b506c67e0
+Dragunov	1+2	1485ec44ebd4
+Dragunov	1+2+3+4	d7386aca2c28
+Dragunov	1+3	a6cbeb57a583
+Dragunov	2	9160cebd1f1d
+Dragunov	2,1	8de63f692351
+Dragunov	2,1,3	30d8ab3caf76
+Dragunov	2,1,4	9eda2269899c
+Dragunov	2+4	a23509004569
+Dragunov	3	98cebb4cd58d
+Dragunov	3,1	ec8fce050dfc
+Dragunov	3,1,2	c3ae6f8a8efb
+Dragunov	3,1,4	1526d0a46bb5
+Dragunov	3+4	92bbed355063
+Dragunov	4	5376e9369ac8
+Dragunov	4,1	ccc728635637
+Dragunov	4,3	d1bb566d96fc
+Dragunov	4,4	d39e3426c1bc
+Dragunov	f+1+2	1c9936a6e81c
+Dragunov	f+1+4	76d5f34dd749
+Dragunov	f+2	aa1760c09ba8
+Dragunov	f+2,4	5232fc380459
+Dragunov	f+2+3	721078fb03d1
+Dragunov	f+3	60ee46aef13c
+Dragunov	f+3,1+2	70751dcec410
+Dragunov	f+3,3	41cede0ca0cc
+Dragunov	f+3+4	ee12d509392e
+Dragunov	f+4	c79f65f58e5f
+Dragunov	f+4,3	95bb363a10b2
+Dragunov	f+4,4	126eaf70da64
+Dragunov	f+4,4,3	d045c9145301
+Dragunov	f+4,d+4	e32d744a4709
+Dragunov	df+1	5d27489ad27d
+Dragunov	df+1,4	d8e63ecde529
+Dragunov	df+2	ddcf392f8017
+Dragunov	df+3	6b5be28fd709
+Dragunov	df+3+4	fbee9585c58c
+Dragunov	df+4	ebbd80b71e18
+Dragunov	d+1	740e9e60c004
+Dragunov	d+1+2	9369f34039bc
+Dragunov	d+1+3	e34bdd14d3aa
+Dragunov	d+2	c21551b6b282
+Dragunov	d+3	f21a39bb7e42
+Dragunov	d+3,2	533dc81c7da5
+Dragunov	d+3,2,1+2	65159f9b67dd
+Dragunov	d+3,4	777636d93d11
+Dragunov	d+4	1b505d782766
+Dragunov	d+4,1	774d73407c8f
+Dragunov	d+4,1,3	5bd4be0b9a34
+Dragunov	d+4,4	f76680d95b8f
+Dragunov	db+2	6668d079962a
+Dragunov	db+2,1	666263f8bc0c
+Dragunov	db+2,1,2	827420e4fb83
+Dragunov	db+3	d942c99829cb
+Dragunov	db+3~1+2	eca6a36c4810
+Dragunov	db+3+4	1218225ac5df
+Dragunov	b+1	f9e581928959
+Dragunov	b+1,2	27e0cd233f53
+Dragunov	b+1+2	48b8c672bced
+Dragunov	b+1+3	325b1164ccc2
+Dragunov	b+2	db01d5601120
+Dragunov	b+2,1	bdc349a79b5e
+Dragunov	b+2,1,3	cc62d405df47
+Dragunov	b+3	f3c3d68f36c8
+Dragunov	b+3+4	ddabb1f4ac9d
+Dragunov	b+3+4:1+2	be8e9ca25219
+Dragunov	b+4	ce15f2f7f8d3
+Dragunov	b+4,2	537dc010e3cc
+Dragunov	b+4,2,1	8a53faee4b7d
+Dragunov	b+4,2,1+2	dd36abdae842
+Dragunov	b+4,3	038cedacb010
+Dragunov	ub+1	1d6e2131d900
+Dragunov	ub+1+2	a726d1867856
+Dragunov	ub+2	2bb14f676365
+Dragunov	ub+3	c8fec74e83ed
+Dragunov	ub+4	555573f4a3db
+Dragunov	u+3	e87184a0f541
+Dragunov	u+4	e2ae89712f84
+Dragunov	uf+1	a0a0f1be443f
+Dragunov	uf+1+2	6a5b2b495ef1
+Dragunov	uf+2	a7443a9226d3
+Dragunov	uf+3	3f078e7a3a27
+Dragunov	uf+3+4	a638e03f138a
+Dragunov	uf+4	2b95d9ba6bb8
+Dragunov	Back throw	1a6f76c7410d
+Dragunov	Left throw	b85ac28d365a
+Dragunov	Right throw	feb23c6698ec
+Dragunov	SNK	54354e8cf7df
+Dragunov	f,F+2	5afc903a7ec3
+Dragunov	f,F+3	4a9e64b29e2b
+Dragunov	f,F+4	9f0a61638dc2
+Dragunov	f,f,F+2	ed28e89cdc10
+Dragunov	f,f,F+4	35f4b9188e37
+Dragunov	qcb+2	a4446f537af6
+Dragunov	uf,n,4	5447db419fe5
+Dragunov	ws1	a49558c7924d
+Dragunov	ws1,2	00e22dba5e91
+Dragunov	ws1,3	66e6092bd51e
+Dragunov	ws1+2	09371eac5a15
+Dragunov	ws2	1fdf5a33ee55
+Dragunov	ws3	bacb4b9389c0
+Dragunov	ws4	de8aa80e5407
+Dragunov	FC.df+1	899ca80067cf
+Dragunov	FC.df+1,4	b4f9c1a4c491
+Dragunov	FDFA.1+2	7226421d7531
+Dragunov	FDFA.1+2,1+2	034ce9baeaa3
+Dragunov	FDFT.3	6e477e6b8715
+Dragunov	OTG.db+3	a478b04ff75e
+Dragunov	PGR.1+2	46298e8bbc45
+Dragunov	PGR.2	d61e5e27f276
+Dragunov	PGR.3	0e8f28ec24e8
+Dragunov	SNK.1	d4d3a2eaee6a
+Dragunov	SNK.2	a69387ba354e
+Dragunov	SNK.3	7dd31178045d
+Dragunov	SNK.3+4	147dc75ec58e
+Dragunov	SNK.4	a06015e20cda
+Dragunov	SS.2	4b4be6ae684f
+Dragunov	SS.2,1+2	b9f71faf58f1
+Dragunov	SS.2,1+2,1+2	5f488d06f636
+Dragunov	SS.2,1+2,4	615c1244cd23
+Dragunov	SS.2,3	3526764c44e9
+Dragunov	Tackle.1	4506efeb750e
+Dragunov	Tackle.1+2	a83bff4bf64e
+Dragunov	Tackle.2	7e23843cc7db
+Dragunov	WR.F+3	a78ca9e8090a
+Dragunov	BT.d+3	dc57f277d5ff
+Dragunov	(During enemy wall stun).f,f,F+4	2d50516a9e90
+Eddy	(character)	cf30e824d10e
+Eddy	2+3	3e17dbd88fc7
+Eddy	H.2+3	53a6a8654268
+Eddy	H.3+4	f9d9b4c570d4
+Eddy	H.qcf+4	00ed8963a521
+Eddy	R.df+1+2	9f7cd71758f5
+Eddy	1	bc07e36c11d4
+Eddy	1,2	68033f853811
+Eddy	1,2,3	29d940246acc
+Eddy	1,2,4	69793234256c
+Eddy	1,2,4~3	66108db506c0
+Eddy	1,2,4~4	568b67e03878
+Eddy	1,3	32b887522862
+Eddy	1+2	21f4e2300e9a
+Eddy	1+2+3+4	1a7f89da1cae
+Eddy	1+3	5219c06db2e1
+Eddy	2	798c53db7511
+Eddy	2,1	036b398badd5
+Eddy	2,1,4	88b7dd45b76b
+Eddy	2,3	fc14d45d4f48
+Eddy	2+4	390a1046dba6
+Eddy	3	4c5db9aa9565
+Eddy	3,3	21be27502e2c
+Eddy	4	e9ae28549c92
+Eddy	4,4	b5a189e15f02
+Eddy	f+1+2	9da5e0154a29
+Eddy	f+2	4d6abf6397a4
+Eddy	f+2,4	818a8ea17e8c
+Eddy	f+3	fe0744bb40b1
+Eddy	f+3,4	4cc218498baa
+Eddy	f+3+4	74d6e8dab5b9
+Eddy	f+4	4421c5a875c2
+Eddy	f+4,3	9612dd2504ae
+Eddy	f+4,3,3+4	afbc40c6ad2c
+Eddy	f+4,3+4	7e9283ab0bc9
+Eddy	df+1	1a8235e863de
+Eddy	df+1,3	f7665fc50427
+Eddy	df+2	5d0a67b4bb29
+Eddy	df+3	d3acd2e96442
+Eddy	df+3+4	8de1714409c3
+Eddy	df+4	b1e1bcd9e943
+Eddy	d+1+3	f4197b0567a2
+Eddy	d+2	0c4e0fc9b452
+Eddy	d+2,3	431c875a23eb
+Eddy	d+2+4	f745e86d575a
+Eddy	d+3	e0ef37a004b7
+Eddy	d+3+4	025040aea91a
+Eddy	d+4	caafeb65b1c1
+Eddy	d+4,3	24920e8976b6
+Eddy	db+1+2	27c35c95b5a6
+Eddy	db+2	f76e9fc3fd45
+Eddy	db+2,3	b8d9e28d3cdb
+Eddy	db+3	0210c2ac2473
+Eddy	db+3+4	d87a6f125b36
+Eddy	db+3+4,4	fd4b2e698d88
+Eddy	db+3+4,4,3	b0157fb9b9da
+Eddy	db+4	f20f183d7f4c
+Eddy	db+4,4	6d34295f1d32
+Eddy	b+1	99ff28a5c3c9
+Eddy	b+1,4	3f730bb41c9c
+Eddy	b+1,4,3	eed48864c1c2
+Eddy	b+1,4,3,3+4	687eb1609f81
+Eddy	b+1,4,3+4	39f7de4682d8
+Eddy	b+1+2	adc7eea9d287
+Eddy	b+2	3164a3926903
+Eddy	b+2,3	2a541a50e7a9
+Eddy	b+2,3,3	556fab225ca7
+Eddy	b+2,4	7aa171a30ce2
+Eddy	b+3	adae3c103f50
+Eddy	b+3,3	d11e837dd933
+Eddy	b+3+4	784e39cd017b
+Eddy	b+4	5355f653bedb
+Eddy	b+4,4	85821c1d3234
+Eddy	b+4,4,3	99902bd4fd8d
+Eddy	ub+3	4dc473f5b5b5
+Eddy	ub+4	c822e5d6c6d7
+Eddy	u+1+2	40a2c2a75378
+Eddy	u+3	e82dd0b33644
+Eddy	u+4	58a35f41ae6f
+Eddy	u+4~3	b0b2d3ccd183
+Eddy	u+4~4	30a694b3044c
+Eddy	uf+1	8a07453c3766
+Eddy	uf+1,3	79172f0143ae
+Eddy	uf+1,4	e5281c109c53
+Eddy	uf+1+2	94d0427b2120
+Eddy	uf+2	ea1b7b893570
+Eddy	uf+3	b9eaed3ec1a3
+Eddy	uf+3,3	172e83a95e6e
+Eddy	uf+3,4	d3bdd8f92da9
+Eddy	uf+3+4	3afe692f8e1e
+Eddy	uf+4	1acaf3574916
+Eddy	Back throw	d42a976be77c
+Eddy	Left throw	88f3ab9e5d1d
+Eddy	MD1.HSP.3+4	4b17ee4dd89a
+Eddy	MD1.HSP.b+4	b7d868e5eabe
+Eddy	MD2.HSP.3+4	6e8d7c804051
+Eddy	MD2.HSP.b+4	c648073c43fc
+Eddy	Right throw	f00ff16fec6e
+Eddy	b,B+2+3	21990462f27b
+Eddy	b,ub	40aa842d5957
+Eddy	f,F+3	f8e1ae17f5bd
+Eddy	f,F+3+4	91603fb1df4f
+Eddy	f,F+4	224fa29d1c2e
+Eddy	f,f,F+3	e841977ed872
+Eddy	qcb+4	15c4e0770d65
+Eddy	uf,n,4	bd7994750a30
+Eddy	ws1	f15b98f95bfb
+Eddy	ws1,3	915b324c8b19
+Eddy	ws1,4	50cbcef292e7
+Eddy	ws2	5aa434c1783b
+Eddy	ws3	5d340618dc75
+Eddy	ws3+4	954b93825a54
+Eddy	ws4	3e1ef26b1350
+Eddy	ws4,4	6156372b28e5
+Eddy	ws4,4,4	f623ed0eba24
+Eddy	ws4,4,4,3	819e07b5f037
+Eddy	FC.4	bf4106601553
+Eddy	FC.df+3	55a31f7172ad
+Eddy	FC.df+4	3c8b7a9544eb
+Eddy	FUFT.b+3+4	c92330acc716
+Eddy	HSP.1	e350ca9f8763
+Eddy	HSP.1+2	22376a12018e
+Eddy	HSP.1+3	179c95becd20
+Eddy	HSP.2	b3c18701da23
+Eddy	HSP.2,3	9d64bb4c0ab4
+Eddy	HSP.3	563530dc7494
+Eddy	HSP.3,3	9fcbe426a1e7
+Eddy	HSP.3,3,3	8fdfd93c1694
+Eddy	HSP.4	f4d31576855b
+Eddy	HSP.4,2	449b6b517d36
+Eddy	HSP.4,2~3	317c4966cb72
+Eddy	HSP.b+3	b5d09c862b64
+Eddy	HSP.n,d	326aec39dcfb
+Eddy	HSP.n,f	1acf0055f40d
+Eddy	RLX.1	cb4953dc6a05
+Eddy	RLX.1,3	2418fcd48ef6
+Eddy	RLX.1+2	de1294edcb93
+Eddy	RLX.2	1fbfbbd348ff
+Eddy	RLX.2,4	508f171eddf5
+Eddy	RLX.2,4,4	e1a6664d18e8
+Eddy	RLX.3	91ded2989d14
+Eddy	RLX.3,3	fe330a22987c
+Eddy	RLX.3+4	a00379a56a7a
+Eddy	RLX.4	2cab8e90d405
+Eddy	RLX.4,3	369863e88cde
+Eddy	RLX.4,3+4	4f07e3fe9a88
+Eddy	RLX.n,d	cfbc7a1e2b39
+Eddy	RLX.n,f	fbe8099ef433
+Eddy	RLX.uf+1+2	b118c85d3139
+Eddy	SS.3	e20c71efd296
+Eddy	SS.3+4	909d81436d78
+Eddy	SS.4	ec21ab536558
+Eddy	(back to wall).b,b,UB	7cfc9e00c1a5
+Fahkumram	(character)	cd3cf2ed5ce3
+Fahkumram	H.2+3	03c44e5d588a
+Fahkumram	R.df+1+2	5f11f1e0b089
+Fahkumram	1	bc07e36c11d4
+Fahkumram	1,1	eb9157794be0
+Fahkumram	1,2	f68b3ce6d9b9
+Fahkumram	1,2,1	7509538fed82
+Fahkumram	1,2,1,4	150f4576ce70
+Fahkumram	1,2,4	a3bd8f1ba131
+Fahkumram	1,2,4,3	986e80f2e151
+Fahkumram	1,2,4,3~4	6e99454575f6
+Fahkumram	1,2,4,3~4*	18efccc2f7a3
+Fahkumram	1,2,4,3~4*~B	6adc3dc699ae
+Fahkumram	1,2,4,4	52c129178663
+Fahkumram	1,4	9635dcf93243
+Fahkumram	1+2+3+4	4326e70dd2f8
+Fahkumram	1+3	0e5cb84dc05d
+Fahkumram	2	0b55b7775f4b
+Fahkumram	2,1	4098e14a1027
+Fahkumram	2,3	90f583cccde6
+Fahkumram	2+4	d7e865680d3d
+Fahkumram	3	8bfa2d810f4a
+Fahkumram	3,1	f31662aa59e7
+Fahkumram	3,1,2	ad087230dbbc
+Fahkumram	3,1,4	670b1fedcf0c
+Fahkumram	3,1,d+4	9920ad2cfbef
+Fahkumram	3,4	08018d0a2eeb
+Fahkumram	3,4:4	e64ff8ddfe35
+Fahkumram	3,4~3	4d03385f862a
+Fahkumram	3,4~3*	f69b4dc6d93e
+Fahkumram	3,4~3*~B	398afd2bc73d
+Fahkumram	3,4~4	ba2b254a01f7
+Fahkumram	3+4	e7bd592b6a63
+Fahkumram	4	60b108871752
+Fahkumram	4,3	edaf6c9965ec
+Fahkumram	4,3~4	6d9cbb1bb307
+Fahkumram	4,3~4*	13dc2c8b6124
+Fahkumram	4,3~4*~B	e219e6db44b7
+Fahkumram	4,4	b3345f9c8d54
+Fahkumram	f+1+2	9db1fbc87fbc
+Fahkumram	f+2	b2e03bd2b614
+Fahkumram	f+2,1	007937d6586d
+Fahkumram	f+2,1,GRF.2	74ecf9839193
+Fahkumram	f+3	842d36ecd4ed
+Fahkumram	f+3,2	52f668547e7a
+Fahkumram	f+3,2,1	d667505eed47
+Fahkumram	f+3,2,4	1d3fcb415224
+Fahkumram	f+3,2,4:4	fc3510ab020d
+Fahkumram	f+3,2,4~3	b995664d0628
+Fahkumram	f+3,2,4~3*	7838e3f2ff3b
+Fahkumram	f+3,2,4~3*~B	9da05097e8db
+Fahkumram	f+3,2,4~4	f8025140cb49
+Fahkumram	f+3+4	e85c85f4dc7c
+Fahkumram	f+4	e54d304e194c
+Fahkumram	df+1	4a577cfd93b0
+Fahkumram	df+1,2	ac8e823c0b26
+Fahkumram	df+1,4	33cb7f0a0134
+Fahkumram	df+1,4:4	91055fa4ba16
+Fahkumram	df+1,4~3	338ff7fca913
+Fahkumram	df+1,4~3*	4d89f872cc4a
+Fahkumram	df+1,4~3*~B	0dfa72782379
+Fahkumram	df+1,4~4	25ae2d46452d
+Fahkumram	df+2	d4076138e1ba
+Fahkumram	df+2,1	3025804921b1
+Fahkumram	df+2,3	a5543caf8ec8
+Fahkumram	df+3	c463ac2e3693
+Fahkumram	df+3~3	b87217173f28
+Fahkumram	df+3~4	43cf0040aeca
+Fahkumram	df+3+4	d2d42ee91ade
+Fahkumram	df+3+4,GRF.3	f2ebef88bcc6
+Fahkumram	df+4	53fab90e997e
+Fahkumram	df+4,1	7402481dd707
+Fahkumram	df+4,3	74b0f48fb980
+Fahkumram	d+1	6f5317b340b0
+Fahkumram	d+2	b01367ebea95
+Fahkumram	d+3	eb686cfedbc8
+Fahkumram	d+3,4	d735f65407d8
+Fahkumram	d+3,4,3	e0942dfdd819
+Fahkumram	d+3,4,3~4	31437f73264d
+Fahkumram	d+3,4,3~4*	9e793b2f8c42
+Fahkumram	d+3,4,3~4*~B	1045c9006ac6
+Fahkumram	d+3,4,4	c8d95bdc73b3
+Fahkumram	d+4	2b0624eb72e4
+Fahkumram	d+4 (counterhit)	775516dda9d0
+Fahkumram	db+1	f3f17774327e
+Fahkumram	db+2	d0e6d5a55515
+Fahkumram	db+2,2	bc62c1a40bb5
+Fahkumram	db+2,2,3	d4e5a1070764
+Fahkumram	db+2,2,3,4	826fa162d331
+Fahkumram	db+2,2,3,4,3	abc5514ce5d9
+Fahkumram	db+2,2,3,4,3,4	e4f1e535ee23
+Fahkumram	db+2,2,3,4,3,4,3	38c56dc53721
+Fahkumram	db+2,2,3,4,3,4,3,2	697dad209398
+Fahkumram	db+2,2,3,4,3,4,3,2,3	d5f0785e8e75
+Fahkumram	db+2,2,3,4,3,4,3,2,3,2	33fa318f57f5
+Fahkumram	db+3+4	03958fa9f348
+Fahkumram	db+4	c31d24740b87
+Fahkumram	b+1	ce226853a2a2
+Fahkumram	b+1+3	a7db9538bfed
+Fahkumram	b+1+4	80b23b6c8e59
+Fahkumram	b+2	d59a79dc5d93
+Fahkumram	b+2,1	6e342e5b6fab
+Fahkumram	b+2+4	b2971d2094df
+Fahkumram	b+3	16529b75f363
+Fahkumram	b+3+4	4f9d4ac2e531
+Fahkumram	b+4	45d5b3cb43f1
+Fahkumram	b+4,3	38204422e35f
+Fahkumram	b+4,3,2	acac22dc8fec
+Fahkumram	uf+1	4d2ac2a7c41c
+Fahkumram	uf+1+2	9a2da9dba8bd
+Fahkumram	uf+2	939c7b635460
+Fahkumram	uf+3	58fd4a475f13
+Fahkumram	uf+3+4	0ea4a4ab210f
+Fahkumram	uf+4	8d346c3718dd
+Fahkumram	...GRF.3*	6db0207e80c2
+Fahkumram	...GRF.3_4*~d	792fa79ae5f1
+Fahkumram	...GRF.4*	60ce590f2f67
+Fahkumram	Back Throw	74d0e1ab2e9f
+Fahkumram	Left Throw	631721309041
+Fahkumram	RAM	8418d562f9d0
+Fahkumram	Right Throw	83970db0b322
+Fahkumram	b,f+4	275dc0a71e3c
+Fahkumram	f,F+1+2	171750c4ee32
+Fahkumram	f,F+3	95ce8e4f04a4
+Fahkumram	f,F+4	05cef845c8d9
+Fahkumram	f,F+4~1	0b78d7372b92
+Fahkumram	f,F+4~3	adf2709b77e9
+Fahkumram	f,F+4~3,2	bd73a4964ead
+Fahkumram	f,F+4~3,GRF.2	5b29e4395920
+Fahkumram	f,f,F+3	a34bcf36308b
+Fahkumram	uf,n,4	71736a1f3553
+Fahkumram	ws1	4e3183270422
+Fahkumram	ws1,2	756cdc845c18
+Fahkumram	ws2	ff6f66622d08
+Fahkumram	ws2,4	d6125a2a8794
+Fahkumram	ws2,4~1	29637efa934e
+Fahkumram	ws2,4~3	d6d6df0b8c13
+Fahkumram	ws2,4~3,2	cb543f12991a
+Fahkumram	ws3	0e738d995cad
+Fahkumram	ws4	f02c1de179a7
+Fahkumram	FC.df+2	9a20ac9f0be0
+Fahkumram	hFC.3	031f35e8bb21
+Fahkumram	hFC.4	d939d9c335eb
+Fahkumram	GRF.1+2	010b14769acd
+Fahkumram	RAM.1	a76d8d2d635b
+Fahkumram	RAM.1+3	0b0547f7e44d
+Fahkumram	RAM.2	070999f471d5
+Fahkumram	RAM.3	61a19e207d9c
+Fahkumram	RAM.3,4	4ec44abefb09
+Fahkumram	RAM.4	534e2be54036
+Fahkumram	SS.4	2ce9c321e675
+Feng	(character)	ea7a6f233651
+Feng	2+3	ba384200ce9c
+Feng	H.2+3	ccffbba2d74d
+Feng	H.3+4	9270631e77f4
+Feng	H.b+1	23671f411bc5
+Feng	H.b+4,3+4	0571d3dff0a3
+Feng	H.f,F+1+2*	6eb37de138ea
+Feng	R.df+1+2	4fe16dd79bc4
+Feng	1	bc07e36c11d4
+Feng	1,1	68de75da3668
+Feng	1,2	f9969a147307
+Feng	1,2,2	03e638e36ca9
+Feng	1,3	ede5135b31ee
+Feng	1+2	90e5d5e59a91
+Feng	1+2+3+4	664eadc6153a
+Feng	1+2+3+4*	e1af698cb4e5
+Feng	1+3	c4cfb8360021
+Feng	1+3+4	2594e2ce306c
+Feng	2	6e83df592618
+Feng	2,4	ac8c9b9eb4a8
+Feng	2,4,1	29fc873e9ab7
+Feng	2+4	91c770c35121
+Feng	3	cc1fd0402960
+Feng	3,1+2	16e843f83495
+Feng	3,1+2*	a8f4ec493255
+Feng	3,3	6c5c3057f687
+Feng	3,3,4	89213eeea424
+Feng	3~4	cd14731e1c22
+Feng	3~4,3	7ff961b182ee
+Feng	4	722505647bb4
+Feng	4~3	5d2532aba71c
+Feng	f+1+2	8b8ddc6ae0d5
+Feng	f+2	f00e2e543e26
+Feng	f+2,1	db1f94699183
+Feng	f+2,1,2	fae4a179e8e1
+Feng	f+3	0a32b15e757f
+Feng	f+3,2	570f14afb624
+Feng	f+3,4	ce675601f061
+Feng	f+3+4	286ed2a34d12
+Feng	f+4	cce6c959d1ce
+Feng	f+4,2	579fdf52bdcd
+Feng	f+4,3	99f6872646d6
+Feng	f+4,4	fdf88a6ee5f2
+Feng	df+1	dad2c968622b
+Feng	df+2	ddd39fd73936
+Feng	df+2,2	5aadd9832938
+Feng	df+3	e9279ad8e380
+Feng	df+3+4	e1c5598b5ee6
+Feng	df+4	9f1cbce95354
+Feng	df+4,2	3a1ca0b8b976
+Feng	df+4,2,1+2	2ff502daa4a3
+Feng	df+4,3	4cd1c837491a
+Feng	d+1	ec98157bcafb
+Feng	d+1+2	439c5e89d78a
+Feng	d+1+2,1	af10333f9a3e
+Feng	d+2	b0a766f9c145
+Feng	d+3	a397ce93db4d
+Feng	d+3+4	dd1bdcd7cd5e
+Feng	d+4	b8738bc634bf
+Feng	d+4,1+2	dacf0ebfedbf
+Feng	db+1	96ce061faedd
+Feng	db+1,2	3c3e5b59dff6
+Feng	db+1,2,4	f94e8ded3996
+Feng	db+1,2,4,3+4	6911e23df645
+Feng	db+1,4	2c11d3790921
+Feng	db+1+2	f61fbce2d184
+Feng	db+1+2,2	047adb2952d5
+Feng	db+2	5de3b7b9658a
+Feng	db+2,2	786de3fb9663
+Feng	db+2,2,2	01d32c58a47c
+Feng	db+3	2dd2b2039454
+Feng	db+4	c68ca6981a21
+Feng	b+1	e4b3bd751cd5
+Feng	b+1+2	0ce8dceb4c11
+Feng	b+1+3	1e249b40f1f6
+Feng	b+2	339b99f4a3a6
+Feng	b+2,3	d5067fd50835
+Feng	b+2,3,4	a9677926c969
+Feng	b+2,3,4,2	134bd2d6d965
+Feng	b+3	c3ebb78ae771
+Feng	b+3~4	fda801a01802
+Feng	b+3+4	4a405f258d84
+Feng	b+4	b66db1c312e0
+Feng	b+4,2	38f5db31d9b7
+Feng	ub+1	e5fb0c62172f
+Feng	ub+1+2	84fa51970c32
+Feng	ub+2	38e6ca249377
+Feng	ub+3	e7863269dc94
+Feng	ub+4	9441ff27e3bc
+Feng	u+2	457876d2ff59
+Feng	uf+1	ec53a4e8869e
+Feng	uf+1+2	43e2e06ecb13
+Feng	uf+2	9aeead83edff
+Feng	uf+3	58ac50629040
+Feng	uf+3+4	50cc8e3e9b62
+Feng	uf+3+4,3	f47e8650e31d
+Feng	uf+4	39379b747a8d
+Feng	Back Throw	18ce61404333
+Feng	Left Throw	03ea19aac94c
+Feng	Right Throw	424d1d116318
+Feng	f,F+1+2	9a332abb27b3
+Feng	f,F+1+2*	ad41ce83f114
+Feng	f,F+2	41fbf39053cb
+Feng	f,F+3	9cb70a61cbc5
+Feng	f,F+4	20dae1cd4098
+Feng	f,F+4,3	6f655ec6f869
+Feng	f,f,F+3	ace3eeae191b
+Feng	qcf	18c6eba26112
+Feng	uf,n,4	50bed1a38a96
+Feng	ws1	eb1033514489
+Feng	ws1,2	006543a17487
+Feng	ws1,2,1	1a22caa17e44
+Feng	ws1,3	ebb85f476b06
+Feng	ws1+2	0db5c3a0e302
+Feng	ws2	4e39ce5a7894
+Feng	ws3	2760af23f4ba
+Feng	ws4	cc50be3c9b9e
+Feng	FC.df+1	1b01a43f454a
+Feng	FC.df+2	5858953419f8
+Feng	FC.df+4	a05edc1a59f6
+Feng	FC.df+4,1	cc15daa92d36
+Feng	CD.1	f58392470eb0
+Feng	CD.1+2	ef5ca4e9d418
+Feng	CD.2	9ca954795976
+Feng	FUFT.b+3+4	90bea2847e50
+Feng	KNP.1	a9b328c601ab
+Feng	KNP.2	9c44efb98206
+Feng	KNP.3	97b7bad3ca87
+Feng	KNP.3+4	01439b616f05
+Feng	KNP.3+4,3+4	3bc7e8e77525
+Feng	KNP.4	f9e251c505ae
+Feng	KNP.4,1+2	e514558479b4
+Feng	OTG.d+3+4	210e740d4161
+Feng	SS.1+2	1e7c6fab1417
+Feng	SS.2	1043b532a059
+Feng	SS.4	70303c82eff8
+Feng	STC.1	40d2c2ae64dc
+Feng	STC.1+2	41a928b8511c
+Feng	STC.2	d2e2c85c6e48
+Feng	STC.3	7f54a72cd8e7
+Feng	STC.4	1552fe382ce3
+Feng	STC.P	953bb8ecc905
+Feng	BT.1	154fb47b7373
+Feng	BT.1+2	351c14135bc0
+Feng	BT.1+4	1ea38a8616b6
+Feng	BT.2	8bd1ba95bb26
+Feng	BT.3	c171f3af215a
+Feng	BT.d+1	0d9908d972e9
+Feng	BT.d+3	5a1d19f153c6
+Feng	(Back to wall).b,b,UB	60f33c8e2536
+Heihachi	(character)	a87fd2342835
+Heihachi	2+3	16d2306308f2
+Heihachi	H.2+3	a3223d18d75c
+Heihachi	H.2+3,F	30dfdaa49713
+Heihachi	H.FUJ.1+3	9d742daf7d69
+Heihachi	H.b,b,n,3+4	ee254501a229
+Heihachi	H.b+3,3,2	3faa5b9e65aa
+Heihachi	H.d+1+2,P	6017b243f9d9
+Heihachi	H.d+3,2	d0be4e52dbe1
+Heihachi	H.db+1+2	5f9e6890f432
+Heihachi	H.uf+4,1	3134f278d97b
+Heihachi	R.df+1+2	55a47695ec15
+Heihachi	1	bc07e36c11d4
+Heihachi	1,1	0f25664b415d
+Heihachi	1,1,2	91dffeb13752
+Heihachi	1,1,WAR.2	8bb4414af4e1
+Heihachi	1,2	87982f6cf070
+Heihachi	1,2,2	c0e70da110f6
+Heihachi	1,2,2~1	743fcee96727
+Heihachi	1,2,2~1,1+2	6bf301b2f019
+Heihachi	1,2,4	29e24b4e1a78
+Heihachi	1,2,4*	4c3c31ca1a51
+Heihachi	1,b+2	04547269e726
+Heihachi	1,b+2,1	9fc1d7ebcad7
+Heihachi	1,b+2,2	45cc8832ad45
+Heihachi	1,b+2,4	7c2138a1b7bf
+Heihachi	1,b+2,WAR.2	230d3179468f
+Heihachi	1+2	ae9cdcf414fa
+Heihachi	1+2+3+4	48e5775512c8
+Heihachi	1+3	d6c10335088b
+Heihachi	1+4	2bc736a9f9ef
+Heihachi	2	3969f2ec7465
+Heihachi	2,2	2cb3dd1945d3
+Heihachi	2+3+4	5163ce1a702e
+Heihachi	2+4	64161dbd1914
+Heihachi	3	2dd431bcd5fd
+Heihachi	3,2	bf58843881c8
+Heihachi	4	d1f562d8cedc
+Heihachi	4~3	8dfc0529781e
+Heihachi	4*	eb797c2381e7
+Heihachi	f+1+2	c237913dc088
+Heihachi	f+2	2fa181424183
+Heihachi	f+2,2	cf9cb1b71295
+Heihachi	f+2~1	7f1436a13638
+Heihachi	f+2~1,1+2	cd8ac3182472
+Heihachi	f+3	4fe4d55c3e42
+Heihachi	f+3+4	8a0152d70786
+Heihachi	f+4	4420a0a9758a
+Heihachi	df+1	40972c98d8c3
+Heihachi	df+1,1	4547d79dd608
+Heihachi	df+1,2	2c1d9c93bca7
+Heihachi	df+1,2*	d25b4fb12a8f
+Heihachi	df+1:2*	89afd7ec9d5d
+Heihachi	df+2	be0d9ed516e0
+Heihachi	df+2,1	cff4fd7b1692
+Heihachi	df+2,WAR.1	54fb4ed1e98e
+Heihachi	df+3	3812b40cfab7
+Heihachi	df+3,1+2	be69c1387511
+Heihachi	df+3,1+2,1	56f4f2eeac16
+Heihachi	df+4	15509b3a2d2b
+Heihachi	df+4,2	07134d0ec285
+Heihachi	d+1	29f4d131ad55
+Heihachi	d+1,2	d69ea57cdefa
+Heihachi	d+1+2	61197427659b
+Heihachi	d+1+4	31bc0f1fe12e
+Heihachi	d+3	81f786994406
+Heihachi	db+2	1aec58aa91ac
+Heihachi	db+3	788cae5e20b2
+Heihachi	b+1	b3b1fcabc700
+Heihachi	b+1,4	887114dca881
+Heihachi	b+1+2	ac2cadb34030
+Heihachi	b+2	655d65f24610
+Heihachi	b+2*	f5ca8be87d39
+Heihachi	b+3	497e5600be18
+Heihachi	b+3,2	da7200205de1
+Heihachi	b+3,3	5208bb26dbaf
+Heihachi	b+4	6476a918e643
+Heihachi	ub+1+2	811e8bb5529d
+Heihachi	ub+1+2*	33f9cd5e64ea
+Heihachi	ub+2	d79fb1132c3e
+Heihachi	uf+1	c7937c342ba8
+Heihachi	uf+1+2	7c86b36380d8
+Heihachi	uf+1+4	bb5fd7f17ff1
+Heihachi	uf+2	6630f5eb1b3c
+Heihachi	uf+2,1	9f968aa36add
+Heihachi	uf+3	67216f0700ea
+Heihachi	uf+3,4	3a26627b42ba
+Heihachi	uf+4	24663059fc2b
+Heihachi	Back throw	a42bd9c409ef
+Heihachi	Left throw	2ce4c2c8e7f0
+Heihachi	Right throw	2625b9d06af0
+Heihachi	b:2*	ee519e93ed38
+Heihachi	f,F+1+2	398ef4925af2
+Heihachi	f,F+2	9f46a5f52d1c
+Heihachi	f,F+3	18ec485af018
+Heihachi	f,f,F+1+2	b1116f10fe0c
+Heihachi	f,f,F+3	2e5fb935a71d
+Heihachi	f,n,d,DF+3	37ed56d07b01
+Heihachi	f,n,d,DF+4	b4281ddf5e9f
+Heihachi	f,n,d,DF+4,4	42bdcb254a19
+Heihachi	f,n,d,DF+4,4,4	63dd9c99a2f5
+Heihachi	f,n,d,DF+4,4,4,1	fcae5fb690a6
+Heihachi	f,n,d,DF+4,4,4,3	c287fa1e1920
+Heihachi	f,n,d,DF+4,4,4,n+4	0bf3f8b315c9
+Heihachi	f,n,d,DF+4,4,4,n+4,4	e38e65f7f25b
+Heihachi	f,n,d,df	addee914d647
+Heihachi	f,n,d,df,UF	7581469e81c1
+Heihachi	f,n,d,df#1	f746c0e92e14
+Heihachi	f,n,d,df#2	e1d3542a8ecc
+Heihachi	f,n,d,df+1	b2077b9b3ccf
+Heihachi	f,n,d,df+2	5056bb3cbabc
+Heihachi	f,n,d,df+3	ed107e069739
+Heihachi	f,n,df#1	2b7652264149
+Heihachi	qcf+2	cf9c8c3ba142
+Heihachi	ws1	4833a24f19e6
+Heihachi	ws2	0940809c881f
+Heihachi	ws3	60e68df3fd2b
+Heihachi	ws3,1+2	151b8a8e423e
+Heihachi	ws4	0da62eb7d23a
+Heihachi	ws4,4	c2f907b1eeaa
+Heihachi	FC.df+2	ae70d0f79885
+Heihachi	FC.df+4	2d8d453fc882
+Heihachi	FUJ.1	c4b51bdecd37
+Heihachi	FUJ.1,1	8a4c74ac5009
+Heihachi	FUJ.1,2	449bae8746a7
+Heihachi	FUJ.1+2	3369ab77c036
+Heihachi	FUJ.1+3	e234282483bb
+Heihachi	FUJ.2	586ee9d4375b
+Heihachi	FUJ.3	6538a9ab09bd
+Heihachi	FUJ.3,4	eb1cc3803f0f
+Heihachi	FUJ.4	2de4ccc8026f
+Heihachi	FUJ.DF	bda99ab1a611
+Heihachi	OTG.d+4	8bea735f437f
+Heihachi	RAI.1	3b18fbc11f69
+Heihachi	RAI.1+3	0a1269569829
+Heihachi	RAI.2	d6561d273f9a
+Heihachi	RAI.3	8673f6c1fb6d
+Heihachi	RAI.4	9340775791cd
+Heihachi	SS.2	ced9b89c5f6f
+Heihachi	WAR.1+2	c39cfdce3a49
+Heihachi	WAR.FUJ.2	950a4368f381
+Heihachi	WAR.RAI.1	d74e3ecd8660
+Heihachi	WAR.f,F+2	28bb4bbf54bf
+Heihachi	WAR.f,F+3	49e89a28c44b
+Heihachi	WAR.f,f,F+1+2	600fd822438e
+Heihachi	WAR.f,n,d,DF+4	0da78de34cf3
+Hwoarang	(character)	643d54371042
+Hwoarang	2+3	72d8670e4ac8
+Hwoarang	H.2+3	1bc90e2a9cf2
+Hwoarang	H.RFS.d+4,3	35d027a18eaf
+Hwoarang	H.RFS.d+4,3,4	e118ad0d6572
+Hwoarang	H.RFS.f+4	b6fc30aae9d6
+Hwoarang	H.RFS.f+4,4	397823b39ff9
+Hwoarang	R.df+1+2	349e1db73f28
+Hwoarang	1	bc07e36c11d4
+Hwoarang	1,1	a59e1aa7a8d9
+Hwoarang	1,1,3	18965f545a12
+Hwoarang	1,1,3,3	6dcf8ba52e61
+Hwoarang	1,2	92c7a55973a1
+Hwoarang	1,2,f+3	2dc7d4182cee
+Hwoarang	1,2,f+4	bbaeec9dad2d
+Hwoarang	1+2	837d001eb8c4
+Hwoarang	1+2+3+4	6cdbdf171e09
+Hwoarang	1+3	cf239096469d
+Hwoarang	2	3da87ca441f6
+Hwoarang	2,f+3	2aa3aba8d423
+Hwoarang	2,f+4	17cd885a5d00
+Hwoarang	2+4	7e0143f35aba
+Hwoarang	2+4,B	f11dc3f17302
+Hwoarang	3	aada3ce4efe7
+Hwoarang	3,3	5dde4a41f0eb
+Hwoarang	3,3,2	f6b752740007
+Hwoarang	3,3,3	52eb53ab9f62
+Hwoarang	3,3,4	d2e9a716a752
+Hwoarang	3,3,f+4	e7450d52ac0e
+Hwoarang	3~4	c08dcfe0ad49
+Hwoarang	3+4	5ee0f4c8f485
+Hwoarang	4	dbef735f5e95
+Hwoarang	4,3	161aa8d3febc
+Hwoarang	4,4	508ce788754a
+Hwoarang	4,4,3	bff21a2d1665
+Hwoarang	4,4,4	55a5babf2f17
+Hwoarang	4,4,4,4	b6e9bc314a09
+Hwoarang	f+1+2	19608dd17f9d
+Hwoarang	f+2	13afa95c27b4
+Hwoarang	f+2+3	38f93c333ab0
+Hwoarang	f+3	4c1c404dedef
+Hwoarang	f+3~3	27f9c44d7024
+Hwoarang	f+4	f5cf30faa8f7
+Hwoarang	df+1	566295c7f917
+Hwoarang	df+1,3	65786d105510
+Hwoarang	df+2	3a3693f589ab
+Hwoarang	df+3	45bd90611462
+Hwoarang	df+3,4	58af16556d95
+Hwoarang	df+3+4	bc6385eea204
+Hwoarang	df+4	f4dc21cbefff
+Hwoarang	d+1	80419c7a67c9
+Hwoarang	d+2	a363853a47fd
+Hwoarang	d+3	be7572c37212
+Hwoarang	d+3,4	66bafbe3b10d
+Hwoarang	d+3+4	b464e9d12bef
+Hwoarang	d+4	dfdd93a32065
+Hwoarang	d+4,4	19a9b9f1a8ca
+Hwoarang	db+3	802c89ee3888
+Hwoarang	db+4	1a11ec0deb56
+Hwoarang	db+4,4	70e205887325
+Hwoarang	b+1	6b5fe3790afb
+Hwoarang	b+1+3	57b3af43aa8f
+Hwoarang	b+1+3,P.4	6681d6407643
+Hwoarang	b+2	5e7b4eae1f1e
+Hwoarang	b+3	80754f02f019
+Hwoarang	b+4	5c06206b0333
+Hwoarang	ub+4	d35f72f65b01
+Hwoarang	u+2	542d4b6d4a96
+Hwoarang	u+3	cadc7ddd3dad
+Hwoarang	u+3+4	cbf51dc2b85f
+Hwoarang	u+4	d7f5631906f4
+Hwoarang	uf+1+2	eb28178f72ed
+Hwoarang	uf+2	c95cc495e417
+Hwoarang	uf+3	fa8c26eb3585
+Hwoarang	uf+3,4	d8d019e0cc00
+Hwoarang	uf+3,4,3	3fa54e6909aa
+Hwoarang	uf+3+4	2a368944b755
+Hwoarang	uf+3+4,4	f22fcda8ff84
+Hwoarang	uf+4	d29208f70abc
+Hwoarang	uf+4,4	df2ef3a6c986
+Hwoarang	uf+4,4,4	93f852668ee4
+Hwoarang	Back throw	65379bf84c2c
+Hwoarang	Left throw	f86dc35398dd
+Hwoarang	Right throw	370c6fec03e1
+Hwoarang	b,B+2+3	a00ca53e486e
+Hwoarang	f,F+3	dc0d804b8a13
+Hwoarang	f,F+4	68a76164b2b5
+Hwoarang	f,f,F+3	bb37fd5ddaad
+Hwoarang	f,f,F+4	1480ef4b7c27
+Hwoarang	f,n,4	18494d60a337
+Hwoarang	f,n,d,df	5e4e52a87a97
+Hwoarang	f,n,df#4	040dbf98c84e
+Hwoarang	qcb+3	32794ed07784
+Hwoarang	uf,n,4	63c31b3f3085
+Hwoarang	ws1	221ce2514db7
+Hwoarang	ws1,4	525e720424d1
+Hwoarang	ws2	a4afcc1e6292
+Hwoarang	ws2,3	e40b9cc7a923
+Hwoarang	ws3	2b53a40b2313
+Hwoarang	ws3+4	751eb9887c88
+Hwoarang	ws3+4,3	30504ac26858
+Hwoarang	ws4	e6ca6d53b61e
+Hwoarang	ws4,4	e0eebf59d6b7
+Hwoarang	hFC.3	f16b14fb30ab
+Hwoarang	hFC.4	66ba661be01d
+Hwoarang	AIR.ub+3+4	eeb04965e3fc
+Hwoarang	CD.3	05033d03522c
+Hwoarang	CD.4	70f4d77496d6
+Hwoarang	LFS.1	f0c3219c0f17
+Hwoarang	LFS.1+2	9b5bd04b4bd3
+Hwoarang	LFS.1+2,4	9e7b72a52593
+Hwoarang	LFS.1+4	d9ca6db2588e
+Hwoarang	LFS.2	8e8f9a4ea276
+Hwoarang	LFS.2,2	25c433282971
+Hwoarang	LFS.2,2,3	e0f79d627838
+Hwoarang	LFS.2,2,3,4	3ce69a1dd9f7
+Hwoarang	LFS.2,2,3,4,3	408835baa312
+Hwoarang	LFS.2,2,3,4,3,4	2085012ddd9e
+Hwoarang	LFS.2,2,3,4,3,4,4	a97935a16ac5
+Hwoarang	LFS.2,2,3,4,3,4,4,4	6413b2a59c2e
+Hwoarang	LFS.2,2,3,4,3,4,4,4,4	cb0dbaf0edd8
+Hwoarang	LFS.2,2,3,4,3,4,4,4,4,3	b083baeb0181
+Hwoarang	LFS.3	a1993cdbff07
+Hwoarang	LFS.3,2	edb679456c53
+Hwoarang	LFS.3,3	e638ac425743
+Hwoarang	LFS.3,4	320cd819d120
+Hwoarang	LFS.3,f+4	b2420ed3d15a
+Hwoarang	LFS.3+4	bf65fd0c26a7
+Hwoarang	LFS.4	9f4b86c0ebe8
+Hwoarang	LFS.4~3	b6c7f148fb1c
+Hwoarang	LFS.b+1	cedb2cfa2cb6
+Hwoarang	LFS.b+3	2e56e0101a2a
+Hwoarang	LFS.b+4	bb517cee3c61
+Hwoarang	LFS.b+4,3	5f0ff58aa9c2
+Hwoarang	LFS.d+3	1e3008e7a5d5
+Hwoarang	LFS.d+3,4	dfb9daf1bb19
+Hwoarang	LFS.d+4	1a355ea4e8bd
+Hwoarang	LFS.df+3	da012769ed1e
+Hwoarang	LFS.df+3,4	b700943b9b7e
+Hwoarang	LFS.f+3	7e554852820e
+Hwoarang	LFS.f+4	b6c253807862
+Hwoarang	LFS.uf+3	4ddc45580a45
+Hwoarang	LFS.uf+3,4	43f126ddfd2c
+Hwoarang	LFS.uf+3,4,3	247e25d934fe
+Hwoarang	LFS.uf+3+4	b8cd9bbf17f0
+Hwoarang	LFS.uf+3+4,4	be9063579135
+Hwoarang	LFS.uf+4	00b502141411
+Hwoarang	RFF.1	d384f322327c
+Hwoarang	RFF.1,1	18f0c7b10de1
+Hwoarang	RFF.1+3	a330020886c6
+Hwoarang	RFF.2	ab2657d6f431
+Hwoarang	RFF.2,1	ab76ddfc151d
+Hwoarang	RFF.2,1,1	2b81f979d891
+Hwoarang	RFF.2,3	bfefdd8ab621
+Hwoarang	RFF.2,4	a448ae78d618
+Hwoarang	RFF.2,4,3	e15233b4821d
+Hwoarang	RFF.2,4,4	265b25556e75
+Hwoarang	RFF.3	bc332a857563
+Hwoarang	RFF.3,4	581629882a26
+Hwoarang	RFF.3~4	fdbd21cdfb26
+Hwoarang	RFF.3+4	2332702f4318
+Hwoarang	RFF.4	5a0c31804cd1
+Hwoarang	RFF.4,3	b4ea5564a57d
+Hwoarang	RFF.4,4	5dd81c483c46
+Hwoarang	RFF.b+1	a0a79d549e8d
+Hwoarang	RFF.b+2	a1b2d43c8e48
+Hwoarang	RFF.b+3	ff25545b683a
+Hwoarang	RFF.b+4	e1be5b633522
+Hwoarang	RFF.d+3	7df0530dd6f6
+Hwoarang	RFF.d+3,4	ede773069e40
+Hwoarang	RFF.d+3+4	029d8ccd7e9f
+Hwoarang	RFF.df+2+3	9541f5f689cf
+Hwoarang	RFF.df+2+3,4	eb74c8b9470f
+Hwoarang	RFF.df+3	4e2ead7b074c
+Hwoarang	RFF.df+4	d168546e489f
+Hwoarang	RFF.f,F+3	6cd8dda8cdb1
+Hwoarang	RFF.f+1	e5ee64383178
+Hwoarang	RFF.f+1,2	573c98cf4e23
+Hwoarang	RFF.f+3	0474fa3f9952
+Hwoarang	RFF.f+4	fada79d334b4
+Hwoarang	RFF.f+4~4	d9c4443145c7
+Hwoarang	RFS.1	acdea421b095
+Hwoarang	RFS.2	e24ce424c331
+Hwoarang	RFS.3	d3b8aa35ecd3
+Hwoarang	RFS.3~4	10d33fe7fabd
+Hwoarang	RFS.3+4	73bf09426723
+Hwoarang	RFS.4	abe6c052b02e
+Hwoarang	RFS.4,3	3963dd46a248
+Hwoarang	RFS.b+3	dba3cf58b95f
+Hwoarang	RFS.b+4	787688c93892
+Hwoarang	RFS.d+3	a8c9d77e169f
+Hwoarang	RFS.d+3,3	6736a7c575c5
+Hwoarang	RFS.d+4	c8c2507169f5
+Hwoarang	RFS.d+4,3	7b9347b67d35
+Hwoarang	RFS.d+4,3,4	f770bb8f680e
+Hwoarang	RFS.df+4	de061490fbab
+Hwoarang	RFS.f+3	454b9780ead6
+Hwoarang	RFS.f+4	f7975af4c842
+Hwoarang	RFS.f+4,4	5e6b2180d74d
+Hwoarang	RFS.u+4	6719ba613e54
+Hwoarang	RFS.u+4,4	032f2830378a
+Hwoarang	RFS.uf+3	6eed255f80e7
+Hwoarang	RFS.uf+4	6a296532887f
+Hwoarang	SS.3	f9515899f279
+Hwoarang	SS.3,3	54f4086e93c2
+Hwoarang	SS.4	8a4c1c1ddb09
+Hwoarang	BT.3	867a8ae86124
+Hwoarang	BT.4	4a768b6fcb5d
+Hwoarang	BT.d+3	8e09f99e4a4a
+Hwoarang	(Back to wall).b,b,UB	dda0f04c1253
+Jack-8	(character)	643d54371042
+Jack-8	2+3	e9daad33e330
+Jack-8	H.2+3	14729bb223a5
+Jack-8	H.f+3+4	92d7bb3cc125
+Jack-8	H.uf+3	bce4ad68f060
+Jack-8	R.df+1+2	3bff40e8a76f
+Jack-8	1	993ad47ad6e0
+Jack-8	1,1	d27ff4c88930
+Jack-8	1,2	0d0960517cd4
+Jack-8	1+2	cab2216cb29f
+Jack-8	1+2+3+4	8bf3138516a5
+Jack-8	1+3	0dd2aa244e3d
+Jack-8	1+4	5d4334c992a8
+Jack-8	1+4,1	d080f2abe8f0
+Jack-8	1+4,df+1	7574b9a57bad
+Jack-8	1+4:df+1	fca8b4711de6
+Jack-8	1+4*,1	bf25d8e496a2
+Jack-8	2	62f745b62bd1
+Jack-8	2,1	4ced3df7b65a
+Jack-8	2,1,1+2	de263368fb9a
+Jack-8	2,1,2	3fc3f263d650
+Jack-8	2,1,uf	4ac9a5047351
+Jack-8	2,1,uf+1+2	75f299cd4261
+Jack-8	2,3	7175ffbc3a49
+Jack-8	2+4	57f805ef3e3b
+Jack-8	3	eb0e72810c2c
+Jack-8	3,1+2	5af2a6d00506
+Jack-8	3,2	bba740b7702f
+Jack-8	3+4	739bfaedd64a
+Jack-8	4	15d99df663d9
+Jack-8	f+1	6398ee3f107e
+Jack-8	f+1,1	3cd234b22d69
+Jack-8	f+1,2	ba32651baa36
+Jack-8	f+1,2,1	98de10cc6f75
+Jack-8	f+1,2,2	a05c0048be3b
+Jack-8	f+1,2,2*	e6a0bdc54891
+Jack-8	f+1+2	e30fb4953bea
+Jack-8	f+2	f75c60f5d4b4
+Jack-8	f+3+4	01925a93d0fd
+Jack-8	f+4	8f4a26a9591f
+Jack-8	f+4~1	4e1a65c89335
+Jack-8	f+4~1,2	0cdd804ad785
+Jack-8	df+1	740345dd6cbe
+Jack-8	df+1,1	5b509f73d0df
+Jack-8	df+1,2	36b83af24fbb
+Jack-8	df+1,2,1	fbd7ef50fc6e
+Jack-8	df+1,2,1,2	da63122c23f5
+Jack-8	df+1+3	07234132c96c
+Jack-8	df+1+4	0874017f602d
+Jack-8	df+2	4018751be7cf
+Jack-8	df+2,1	4a48c69f4bde
+Jack-8	df+2,1*	2b58986c11ed
+Jack-8	df+2+3	1ce593915906
+Jack-8	df+2+4	8a0554e9e705
+Jack-8	df+3	4db0c549312f
+Jack-8	df+3,2	809b585d512b
+Jack-8	df+3+4	5e4a5923141a
+Jack-8	df+4	d917cc581625
+Jack-8	d+1	6e823d3c0523
+Jack-8	d+1+2	82fb6b81536e
+Jack-8	d+1+3	8f93e430db0f
+Jack-8	d+2	f7540a54952b
+Jack-8	d+2,1	5e7273c7482c
+Jack-8	d+2+4	123e3e13b94f
+Jack-8	d+3	e2655ea9c2c4
+Jack-8	d+3+4	5cdf0e49408a
+Jack-8	d+4	f9a0bfd021e2
+Jack-8	db+1	e37f8a157c18
+Jack-8	db+1,1	85cbe2ca5141
+Jack-8	db+1,1,1	39f821cf74f6
+Jack-8	db+1,1,1,2	262e060bfaa7
+Jack-8	db+1+2	101be11ed565
+Jack-8	db+2	563e8d56d277
+Jack-8	db+2*	37e86ee90096
+Jack-8	db+2+3	364ea15fe1da
+Jack-8	db+3	92a83398b5f9
+Jack-8	db+3, ... 1+2	163f3947518f
+Jack-8	db+3, ... d+1+2	8897d9b021f8
+Jack-8	db+3,4	b5ff7fd1b5bc
+Jack-8	db+3,4,3	b6d5869d8ef1
+Jack-8	db+3,4,3,4	3aa9d5cf09b3
+Jack-8	db+3,4,3,4,3	b12134b10ccb
+Jack-8	db+3,4,3,4,3,4	23acae1bdb7c
+Jack-8	db+4	7fd5de789e20
+Jack-8	b+1	ae47fa8f045e
+Jack-8	b+1,2	9f65e1d55692
+Jack-8	b+1+2	98a97fc86f68
+Jack-8	b+2	4de904b9c81a
+Jack-8	b+2*	408a3aa55846
+Jack-8	b+3	aa51ca05a1c7
+Jack-8	b+3,2	f68f016cd284
+Jack-8	b+3,2,2	d35781c02871
+Jack-8	b+3,2,2*	725e3d67ace3
+Jack-8	b+3+4	38a5398c8caf
+Jack-8	b+4	6cab4b24f5b6
+Jack-8	b+4,4	06012008ff6e
+Jack-8	ub+1+2	09efcb4c004c
+Jack-8	u+1+2	d36c8cb415f5
+Jack-8	u+3+4	4ed4d7c6bfa9
+Jack-8	u+4	578249baa38d
+Jack-8	uf+1	67b23bc88596
+Jack-8	uf+1*	1ca3239366ba
+Jack-8	uf+1+2	7bb67a6653cc
+Jack-8	uf+1+2,d,df+2	c6cff47ba0c5
+Jack-8	uf+2	0901ca2c65f1
+Jack-8	uf+3	6bd7dc18eece
+Jack-8	uf+3+4	c3ea75ad9f11
+Jack-8	Back Throw 1+3	2aa35c9bc772
+Jack-8	Back Throw 2+4	d0db77760db9
+Jack-8	HCF	c9e7d89551c9
+Jack-8	HCF,1	7edd46e76da4
+Jack-8	HCF,df+1	370e72af606d
+Jack-8	HCF:df+1	3386652cf973
+Jack-8	Left Throw	73ad0468d59f
+Jack-8	Right Throw	7937ff0360e7
+Jack-8	b,db,d,df+1	3b9e0ac6f61c
+Jack-8	b,db,d,df+2	d97079b6ff97
+Jack-8	db,n,f+1+2	874b02b8c788
+Jack-8	df,DF+2+4	0e7840291d1a
+Jack-8	f,F+1	0efca04d58cb
+Jack-8	f,F+1+2	f64639dfe07e
+Jack-8	f,F+1+2,1+2	6c3211599b1a
+Jack-8	f,F+1+2,2	39dd2b311fad
+Jack-8	f,F+1+4	36ba1316c49a
+Jack-8	f,F+2	fddc867aafb9
+Jack-8	f,F+2*	d02fa6e8b102
+Jack-8	f,F+3	d95a35a4aa92
+Jack-8	f,F+4	8f7b99db5e8c
+Jack-8	f,f,F+1+2	5fc59943b946
+Jack-8	f,f,F+2	ea9c5e3cdd14
+Jack-8	qcb+2	7231e3d17ba5
+Jack-8	qcf+1	4a2d41d762c7
+Jack-8	uf,n,2	e4146443b872
+Jack-8	ws1	fd682c9522b0
+Jack-8	ws1+2	ac56daa0735c
+Jack-8	ws1+2,1+2	4118d7679e28
+Jack-8	ws1+2,1+2,1+2	3c7a7bfe1fda
+Jack-8	ws2	1d907c20c06a
+Jack-8	ws2,1	7236d1582d1b
+Jack-8	ws2,4	fffa5b60d1a1
+Jack-8	ws4	3d1055cfa75d
+Jack-8	ss1	295c8d8ae7e4
+Jack-8	ss2	47c3b04364a5
+Jack-8	FC.df+1	f1c3e337a0fc
+Jack-8	FC.df+1,2	10827d1a6c30
+Jack-8	FC.df+1,2,1	838ce0424a71
+Jack-8	FC.df+1,2,1,1	2bc2ca7729e4
+Jack-8	FC.df+2	3130b96296fd
+Jack-8	FC.df+2,1	b5330655d42c
+Jack-8	FC.df+2,1,2	087733a4b207
+Jack-8	FC.df+2,d+1	bad34bdff218
+Jack-8	FC.df+2,f+1	0f5d7974adca
+Jack-8	FC.df+3+4	75f4dc438c44
+Jack-8	FC.df+3+4,uf	9dc3a305a123
+Jack-8	FC.df+3+4,uf+1+2	5ce3b7c64f6e
+Jack-8	FC.df+3+4*	2f5d8597f31a
+Jack-8	FC.df+3+4*,uf	c3749992820e
+Jack-8	FC.df+3+4*,uf+1+2	b0ab9a11ad3e
+Jack-8	FC.df+4	523d4503cd8c
+Jack-8	FC.df+4,2	a6b40d5ae318
+Jack-8	hFC.1	eea2d0ec4ae3
+Jack-8	hFC.1,1	5921f5670390
+Jack-8	hFC.1,2	cd7fa0d91eb1
+Jack-8	hFC.1+2	e5bb0be7cb00
+Jack-8	hFC.1+2,1+2	d18fa5f3da11
+Jack-8	hFC.2	8349242f61c8
+Jack-8	hFC.2,1	819fcf693c31
+Jack-8	hFC.3	3e4e978cc984
+Jack-8	hFC.4	3a506abc9733
+Jack-8	hFC.db+1	52ceedcf5c43
+Jack-8	hFC.db+1,1	38e2806595fc
+Jack-8	hFC.db+1,1,1	e8d920fc5bfb
+Jack-8	hFC.db+1,1,1*	1c629384b429
+Jack-8	FUFT.d+1+2	cb6b2b122fd5
+Jack-8	GMC.1	c5a6e980af7e
+Jack-8	GMC.2	d4ee1b8aeb61
+Jack-8	GMC.3+4	1e6459634986
+Jack-8	GMH.1	6bcef363cb4a
+Jack-8	GMH.1+2	9f3611f40ece
+Jack-8	GMH.1+3	c64db4ed4159
+Jack-8	GMH.2	e8a56e7ba658
+Jack-8	GMH.2+4	c17d08705a7d
+Jack-8	GMH.3	adebab4e5edf
+Jack-8	GMH.3+4	dd0bb927d3df
+Jack-8	GMH.4	3ab57ff32f52
+Jack-8	GMH.f	6cdcd34d7710
+Jack-8	GMH.f+1	687760dbc6a7
+Jack-8	GMH.f+2	1de7be4393f0
+Jack-8	GMH.ub	0b073571a648
+Jack-8	GMH.uf	81bb58008125
+Jack-8	GMH.uf+1+2	576e7753d0f1
+Jack-8	SIT.1	d5e2bcbd2788
+Jack-8	SIT.1,2	ca6c8db74b2c
+Jack-8	SIT.1,2,1	270349b00522
+Jack-8	SIT.1,2,1,2	da0d5cd1a546
+Jack-8	SIT.1+2	dc3799fda1bd
+Jack-8	SIT.3+4	0f84819718cb
+Jack-8	SIT.b	e9d0a0e85301
+Jack-8	SIT.f	5ebab4c59b8d
+Jack-8	(During Enemy wall stun) 1+3	77c9ede22828
+Jin	(character)	2e8f0e258548
+Jin	2+3	16d2306308f2
+Jin	H.2+3	d324a735b233
+Jin	H.2+3,4	576ed93482f3
+Jin	H.db+1+2	1cceb069bf88
+Jin	H.df+2,1+2	8193dd6086f2
+Jin	H.f,F+1+2	0330093227b5
+Jin	R.df+1+2	12c03d6a4793
+Jin	1	bc07e36c11d4
+Jin	1,2	9aee0728a29f
+Jin	1,2,1	03e61f3ba142
+Jin	1,2,3	b237a23683fe
+Jin	1,2,4	1a6caa4289a7
+Jin	1,3	1f91e8c3c3e9
+Jin	1,3,4	8bf8a4b08d74
+Jin	1+2	d939a0147f91
+Jin	1+2+3+4	68c212f6f1d1
+Jin	1+3	04dc6d4308df
+Jin	1+3+4	7983e01ffa20
+Jin	2	9e69d784d994
+Jin	2,1	a71e2b1c7aa7
+Jin	2,1,4	1c38fc544eba
+Jin	2,1,4~4	67535826fed4
+Jin	2,4	c7a74b9334b5
+Jin	2+4	5566559c5ac8
+Jin	3	d2648d750947
+Jin	3,1	02d83e32e00a
+Jin	3,1,4	f19e29cc5276
+Jin	4	bd28ebed54b0
+Jin	4~3	afd74bd6bb61
+Jin	f+1+2	22f6eb29abbc
+Jin	f+3	8ce1eaf15052
+Jin	f+3,1	f8e081239a8c
+Jin	f+3,3	8e705776b58a
+Jin	f+3+4	c1f899fd29fb
+Jin	f+4	79ee5e62b0a8
+Jin	df+1	e7bff068320e
+Jin	df+1,4	e3da671c5e22
+Jin	df+1,4~4	ad2b8871b8ee
+Jin	df+2	e4c98b49b586
+Jin	df+2,4	9a422cdef032
+Jin	df+2+4	d8ef3c9caa95
+Jin	df+3	062e79d75891
+Jin	df+3~3	dd8050303281
+Jin	df+4	b5be40c97462
+Jin	d+1	f36fd4c632f2
+Jin	d+2	acb8c36afa41
+Jin	d+3	16e71403ac18
+Jin	d+3,4	87d138751434
+Jin	d+3,4,3	8ebc5e8505ad
+Jin	d+3,4~4	8d8cde74d479
+Jin	d+3+4	edd47c81c6df
+Jin	d+4	7cfa1ca366aa
+Jin	db+1	e42ee315d145
+Jin	db+1+2	ff8f82faffeb
+Jin	db+2	106e8e01d305
+Jin	db+2,2	66a52b0c2656
+Jin	db+2,2,3	755ad614fe1a
+Jin	db+2,3	0bd926368a5c
+Jin	db+3	5a63eff075f2
+Jin	db+4	f4f3aa5a7ab3
+Jin	b+1	05eef2e5a4a7
+Jin	b+1,2	15dd36c3c405
+Jin	b+1+2	b516d632cabe
+Jin	b+1+3	08a74ef02dd0
+Jin	b+2	0062804a57f3
+Jin	b+2,1	92ffc529384e
+Jin	b+3	ce2f66b77e73
+Jin	b+3,2	abb24202417a
+Jin	b+3+4	02fc2fe8055c
+Jin	b+4	e075c01c0505
+Jin	ub+1+2	21aa3af3d744
+Jin	ub+4	a7ba80f59978
+Jin	uf+1+2	73c5fb74c899
+Jin	uf+2	d626d8643b20
+Jin	uf+3	43edb775038f
+Jin	uf+4	bb45f07be194
+Jin	Back throw	b1064c8e8247
+Jin	Left throw	010105710e77
+Jin	Right throw	8de17971a0b2
+Jin	b,f+2	579b88bbeacc
+Jin	b,f+2,1	60e563e3c97b
+Jin	b,f+2,1,2	c4ff9051a9e2
+Jin	b,f+2,1,df+2	ab588470a9aa
+Jin	b,f+2,3	d4c43e2831b3
+Jin	f,F+2	f0c6e2ce15c4
+Jin	f,F+3	aa64e8910c46
+Jin	f,F+3,1	43d9d20356b3
+Jin	f,F+4	f33437c47eb3
+Jin	f,f,F+3	2a2c1360c277
+Jin	f,n,d,df	e0e893d4d9de
+Jin	f,n,d,df,UF	5bcc33ecfedd
+Jin	qcb+1+3	55fbe7f8a355
+Jin	uf,n,4	01c8a2e84bd9
+Jin	ws1	26824a488ecd
+Jin	ws1,2	950ad17013a6
+Jin	ws1,3	cf2d06765dfd
+Jin	ws1,3,2	3a88de4e2839
+Jin	ws1,3,2,1	4d38a7153cc2
+Jin	ws1,3,2,1,4	170c6bd75cd2
+Jin	ws1,3,2,1,4,2	050f954a1004
+Jin	ws1,3~3	c32ebcc95487
+Jin	ws2	b67d5563cd0c
+Jin	ws3	54c4c5a3e253
+Jin	ws4	0da62eb7d23a
+Jin	ws4,4	144ce8d65cd0
+Jin	FC.df+4	474a783445fa
+Jin	CD.DF+4	97c67fa1290f
+Jin	CD.DF+4,2	43da6d4f266a
+Jin	CD.df#1	f2de783ea039
+Jin	CD.df#2	d1eb8fa1e28a
+Jin	CD.df+1	4b1964f1696a
+Jin	CD.df+2	e4a62e8c8972
+Jin	DVS.1	0d40e85a7df9
+Jin	DVS.2	c436d6f27811
+Jin	DVS.3	9a646f5f8404
+Jin	DVS.4	c288cc6c1e66
+Jin	DVS.4,4	2fe9a6b17955
+Jin	DVS.DF+3	8d5b9f455a0f
+Jin	OTG.d+1+2	0c3f692f8a99
+Jin	ZEN.1	f498df595781
+Jin	ZEN.1,2	e3469b0987c5
+Jin	ZEN.1,3	d1c22aa816c3
+Jin	ZEN.1+2	a75ad2074748
+Jin	ZEN.2	f9f00a95275b
+Jin	ZEN.3	2b6b7a072b96
+Jin	ZEN.3+4	f073770e5791
+Jin	ZEN.4	c62426fb4a68
+Jin	ZEN.u+1	54a8ed53e092
+Jun	(character)	c04ef7348c53
+Jun	2+3	ec848cbf0274
+Jun	H.2+3	7dde4f093a26
+Jun	H.GEN.1,1+2	d93fab53da81
+Jun	H.f+1+2,P	757adcc600eb
+Jun	R.df+1+2	51a825ec7622
+Jun	1	bc07e36c11d4
+Jun	1,1	464dee4fca75
+Jun	1,2	706964b5369f
+Jun	1,2,2	0aa87e5c8b40
+Jun	1,2,4	cb4e283d5efd
+Jun	1,3	a95444714ab2
+Jun	1+2	d858d3403dc2
+Jun	1+2+3+4	5d6ac5c9303c
+Jun	1+3	f9715c69a8d9
+Jun	1+4	a9237fece397
+Jun	1+4,2	9b5bb7febb92
+Jun	1+4,2,4	f12881f9e323
+Jun	1+4,2,d+4	afe5a80eab0b
+Jun	1+4,3	fb01746041d7
+Jun	1+4,3,1	b1bea8e408b3
+Jun	1+4,3,4	6abb21bbd615
+Jun	2	b61c4f845bd5
+Jun	2,1	3d42d536e6b4
+Jun	2,1,1+2	edac8d46b3cf
+Jun	2,1,4	47c025085a41
+Jun	2,1,4,1	bef7b1ee4699
+Jun	2,1,4,3	760c3838dd26
+Jun	2+4	7b224926f120
+Jun	3	e6456fce6b16
+Jun	3,1	d2db3615958a
+Jun	3+4	48660a9dc13b
+Jun	4	782a6bf85e75
+Jun	f+1	7efa9014c581
+Jun	f+1+2	4ddf48537b0f
+Jun	f+2	3573a7d2948f
+Jun	f+2,1+2	a8df0dfca5c2
+Jun	f+2+3	bc0d4275fef1
+Jun	f+3	2b18c7b78960
+Jun	f+3,2	697bb8659f26
+Jun	f+3,4	b2f3fe85654d
+Jun	f+3+4	8b8971f1da96
+Jun	f+4	9c02d05aa7db
+Jun	df+1	bc1644582b27
+Jun	df+1,1	929b0cedcb89
+Jun	df+1,2	d05ffe2fab0e
+Jun	df+2	78b07d67e0c9
+Jun	df+2,1+2	7259744e23f8
+Jun	df+2+3	6b651354d3e7
+Jun	df+3	cf4fe5c5ab10
+Jun	df+3+4	9dbcfa71d7d5
+Jun	df+3+4,1	960a6f224bb3
+Jun	df+3+4,4	735aa92c29ed
+Jun	df+4	3c157e20b05a
+Jun	d+1+2	bb163a7715cd
+Jun	d+2	f962b14b4684
+Jun	d+3+4	49e46f142cc5
+Jun	d+4	d16427c1075a
+Jun	d+4,4	95480926ff88
+Jun	db+1	b6b7833d59d6
+Jun	db+1,1	3b60b8f8a0ad
+Jun	db+1,1,1+2	08fb56438f3a
+Jun	db+2	d323680b03ad
+Jun	db+3	7639b5499dc0
+Jun	db+4	ec517d052ca3
+Jun	db+4,1+4	459190347fc1
+Jun	db+4,4	9bc46e7209d4
+Jun	db+4,4,4	b365e32617a6
+Jun	b+1	e7c4b0d920d8
+Jun	b+1+2	6ef78b29e725
+Jun	b+1+3	4257f598c7e3
+Jun	b+1+3,P	4f9edc342e41
+Jun	b+2	ea5f7183cda9
+Jun	b+2,1	3691071d8e56
+Jun	b+2,1,1	dd58521695a1
+Jun	b+2,1,2	f919a63d3cb7
+Jun	b+2,1,4	9c7c106dd198
+Jun	b+2,2	6e954f1270cf
+Jun	b+3	9c9365d9f18c
+Jun	b+3,2	3fa20b37ea7e
+Jun	b+3,4	15c65a0a6345
+Jun	b+3+4	8aee5ba60447
+Jun	b+4	9efe9c1596c8
+Jun	b+4,2	d926dbca9eab
+Jun	ub+1+2	ec6c99410c3f
+Jun	u+2	3265e577dd67
+Jun	u+4	01c03d7c8812
+Jun	uf+1	d8b53bcefbbd
+Jun	uf+1+2	01c63ae998e0
+Jun	uf+2	f907e39da657
+Jun	uf+3	af9797d8925b
+Jun	uf+3+4	ddacb73d1b3a
+Jun	uf+4	3d27f81ccacc
+Jun	uf+4,3	c0e2d6d2100f
+Jun	Back throw	e75f76231a71
+Jun	Left throw	daaf4ccd8393
+Jun	Right throw	345a351bce1d
+Jun	f,F+1+2	9140c82c003e
+Jun	f,F+2	ffce43974d13
+Jun	f,F+2,2	f8f493636b54
+Jun	f,F+2,3	45de6d61f175
+Jun	f,F+3	16cf0e6cf579
+Jun	f,F+3,3+4	619c80e733f1
+Jun	f,f,F+3	c38c1d2a8768
+Jun	ub,b	af9beee510c1
+Jun	ws1	764ef3d1b72a
+Jun	ws1,1	399534101c12
+Jun	ws1,1,1	4a640a7894d0
+Jun	ws1,1,2	81585974f245
+Jun	ws1,1,4	c83f4e75fb7a
+Jun	ws1,4	0348908cb8a2
+Jun	ws1,4,1+2	cf412d781dc3
+Jun	ws1,4,2	a3d4b9509cfc
+Jun	ws1+2	f4bc992d3c90
+Jun	ws2	5395ef6fd4e8
+Jun	ws2,1	b7a3142c2e3e
+Jun	ws3	740a9962c00d
+Jun	ws3+4	66c99c845b74
+Jun	ws4	261f65777d81
+Jun	FC.db+1+2	e4874471741f
+Jun	FC.df+1	eea5e122f144
+Jun	FC.df+2	664884297f9a
+Jun	FC.df+3	9a6e7abffd40
+Jun	hFC.3+4	04ad0b329219
+Jun	hFC.3+4,3	82048aea08dd
+Jun	GEN.1	ebf47fe336a9
+Jun	GEN.2	558910161fe3
+Jun	GEN.3	2a7bad5a21b2
+Jun	GEN.3,2	4a48f0fc5c05
+Jun	GEN.4	0ac2d2872f3d
+Jun	GEN.P (Low)	3e8fadde7449
+Jun	GEN.P (Throw)	c40209b8a468
+Jun	IZU.1	762176139395
+Jun	IZU.1,1	344f4487912a
+Jun	IZU.1,2	4c5a12f157f0
+Jun	IZU.1+2	d4831c118c25
+Jun	IZU.1+3	e0136de1db82
+Jun	IZU.2	bd71efb94aca
+Jun	IZU.3	53fbe808b6fb
+Jun	IZU.4	e10cca9e9081
+Jun	IZU.4,1	ccc1fe7b095d
+Jun	IZU.f+1+2	f771bfd92034
+Jun	MIA.1	c4d3be0a49b8
+Jun	MIA.1+2	98d0c204e847
+Jun	MIA.2	7132c2ef9144
+Jun	MIA.F	0ed13c5babcf
+Jun	SS.1+2	cc7e0c0299de
+Jun	SS.2	c4a39fcf464f
+Jun	SS.4	2c2fa225427b
+Jun	(Back to wall).b,b,UB	02d3b55d6151
+Kazuya	(character)	849e1585624b
+Kazuya	2+3	f3ebb61d577d
+Kazuya	H.2+3	db79caefe607
+Kazuya	R.df+1+2	6b3aaf4900a6
+Kazuya	1	b0147409f9af
+Kazuya	1,1	ebdfdbe4378b
+Kazuya	1,1,2	cb7192849940
+Kazuya	1,1,2,DVK.D	345fc109a545
+Kazuya	1,1,2,DVK.F	33552560a2ae
+Kazuya	1,2	a717bad361aa
+Kazuya	1,2,2	a49c8a7e0ee0
+Kazuya	1,2,2~3	9895e7864634
+Kazuya	1,2,4	4c4e78657fe2
+Kazuya	1,2,4,3	05fa5e4e06e5
+Kazuya	1+2	234dbcd6085d
+Kazuya	1+2+3+4	3a242cbc83e3
+Kazuya	1+3	c890482eb71e
+Kazuya	2	c036e5c6d5d1
+Kazuya	2,2	de4b47004b22
+Kazuya	2+4	72c407f3f9ce
+Kazuya	3	af6b5efdc231
+Kazuya	3,1	d67da44e3acc
+Kazuya	3,1,4	f6f0ae9d9577
+Kazuya	4	0dcf6ac13f88
+Kazuya	4~3	787fcca2ed58
+Kazuya	f+1+2	99fddf873407
+Kazuya	f+2	335e0a402c07
+Kazuya	f+3	d21ac7eaf66f
+Kazuya	f+4	ecb85a6b5fb9
+Kazuya	df+1	e3ad204226d3
+Kazuya	df+1,2	f273fadc0dc2
+Kazuya	df+1,4	c7cc99bbe9eb
+Kazuya	df+1,df+2	4c28dd43a46e
+Kazuya	df+2	e80bb63d6020
+Kazuya	df+3	ff7cfb65f08c
+Kazuya	df+3,1	867af56dd76d
+Kazuya	df+3,2	0b4977a76414
+Kazuya	df+3,2,1	034b10907bf0
+Kazuya	df+3,2,1*	6d424e396bed
+Kazuya	df+3+4	a7f8cf7cf3a2
+Kazuya	df+3+4,1	56ce8294b335
+Kazuya	df+3+4,1,2	46b412f02a71
+Kazuya	df+4	cb53e6876ba2
+Kazuya	df+4,4	677596ffe03c
+Kazuya	d+1	42aa6072e204
+Kazuya	d+1+2	a3b841170273
+Kazuya	d+2	067cec8a0f9b
+Kazuya	d+3	c6328755f428
+Kazuya	d+4	4681541a7176
+Kazuya	db+1	f9e6c3e37c71
+Kazuya	db+1,2	3c8557c567bb
+Kazuya	db+2	19900f10740f
+Kazuya	db+3	b942f2e270d4
+Kazuya	db+4	57e66c6d8cca
+Kazuya	b+1	5724d34ea802
+Kazuya	b+1,2	204e73e7a6f1
+Kazuya	b+1+2	2b91edd02024
+Kazuya	b+1+4	aad4263e66df
+Kazuya	b+2	4f082db130c6
+Kazuya	b+2,2	5850e786f8a4
+Kazuya	b+2,2,1+2	258e123e3bc3
+Kazuya	b+2,4	ac40dbda4a4f
+Kazuya	b+2,4,1	e9e34f3a881a
+Kazuya	b+3	831a3196428e
+Kazuya	b+3,1	e2a1073e4cee
+Kazuya	b+3,1,4	5f408b41c727
+Kazuya	b+3,1,4,1	1da8d9fd72b8
+Kazuya	b+3,1,4,3	77ae82c5ad44
+Kazuya	b+4	b4ff3b54d376
+Kazuya	ub+1	87cfdc99dcde
+Kazuya	ub+1+2	d2a41dc24f8c
+Kazuya	uf+1	0a395825949d
+Kazuya	uf+1,DVK.3	0cd8423d5636
+Kazuya	uf+1+2	1fdda33ff554
+Kazuya	uf+2	ba9f00bd65d3
+Kazuya	uf+3	65d0f0121bd4
+Kazuya	uf+4	3c1048a9a2f6
+Kazuya	uf+4,4	517b234fcd69
+Kazuya	uf+4,4,4	ca22af3697cf
+Kazuya	uf+4,4,4,4	0cc966632ef1
+Kazuya	Back throw	8a8aa760ebc0
+Kazuya	Left throw	0f1e63002c01
+Kazuya	Right throw	d8fe0292c80e
+Kazuya	f,(even numbers frames).n	861bb5aaa644
+Kazuya	f,(odd numbers frames).n	9ab812beee78
+Kazuya	f,F+2	e3cd1c019452
+Kazuya	f,F+3	db0d4b797478
+Kazuya	f,F+4	589cb0742a86
+Kazuya	f,f,F+3	f2e75911ad02
+Kazuya	f,n,DF	d54f9c00a11c
+Kazuya	f,n,d,DF	6c4df292c48d
+Kazuya	f,n,d,DF+4	bf623d343f91
+Kazuya	f,n,d,DF+4,1	6c309534faed
+Kazuya	f,n,d,DF+4,1,DVK.1	e95cdffc950f
+Kazuya	f,n,d,DF+4,1,DVK.1,B	8cb920974020
+Kazuya	f,n,d,DF+4,4	886b69e6bf1e
+Kazuya	f,n,d,df#2	894331e4679c
+Kazuya	f,n,d,df+1	fa1d41989db5
+Kazuya	f,n,d,df+1+2	5fdfc23a2a33
+Kazuya	f,n,d,df+2	7fa8c201eae0
+Kazuya	f,n,d,df+3	e25e8a078282
+Kazuya	uf,n,4	2b2ce8265296
+Kazuya	ws1	307e0ac8f1f6
+Kazuya	ws1,2	a638e81fec4f
+Kazuya	ws1+2	8e2a34ffe936
+Kazuya	ws2	059707e03a31
+Kazuya	ws3	0b268e3ed36e
+Kazuya	ws4	0808537e0de6
+Kazuya	ws4,4	1a70a2051be1
+Kazuya	FC.db+1+2	3d6c3fec04eb
+Kazuya	FC.df+3+4	d504a800cccf
+Kazuya	hFC.1	c037b2610d77
+Kazuya	hFC.2	2c199fc6ccd2
+Kazuya	hFC.3	031f35e8bb21
+Kazuya	hFC.4	d939d9c335eb
+Kazuya	DVK.1+4	c9d6776df8a6
+Kazuya	DVK.3+4	333e1139e086
+Kazuya	DVK.OTG.db+1+2	e4055771017b
+Kazuya	DVK.SS.2	3b38fc472a9f
+Kazuya	DVK.db+3+4	e1b2a0c2dbd7
+Kazuya	DVK.f,F+2	a754dd009b59
+Kazuya	DVK.f,n,d,df+1	8142b2b8dd70
+Kazuya	DVK.f,n,d,df+3	4ee32b76e926
+Kazuya	DVK.u+1+2	3ac747f4841e
+Kazuya	DVK.ub+1+2	fb94ed7fc7c0
+Kazuya	OTG.d+3+4	8839c43ed9fd
+Kazuya	SS.1+2	73362faeb89a
+Kazuya	SS.3	c8b261e3e177
+Kazuya	SS.4	081f64cd86d2
+Kazuya	SS.4,1	00a8bdf8dc04
+Kazuya	BT.1	52bc366fdfc7
+Kazuya	BT.3	b6c30ea664de
+Kazuya	BT.d+1	d9d92eae10f4
+Kazuya	BT.d+3	355dccfc8aee
+Kazuya	BT.u+3	1d2220bcf45e
+Kazuya	(back to wall).b,b,ub	76df779ff64c
+King	(character)	3f884d3f5df2
+King	2+3	f8c515224a59
+King	H.2+3	84625e786aff
+King	R.df+1+2	77a401dec534
+King	1	bc07e36c11d4
+King	1,2	11e0469060c4
+King	1,2,1	e7af7f04d326
+King	1,2,1,2+4	fd22cce30825
+King	1,2,1,d+2+4	15680334c2d5
+King	1,2,2+4	6f34b3f3c7d1
+King	1,2,d+2+4	7cd110f52f3d
+King	1+2	7e9068210961
+King	1+2,1	0ede52eea996
+King	1+2,3	a944e3dfa0d7
+King	1+2+3+4	69951b9b2b40
+King	1+3	9d46f22f93b7
+King	2	252d00db6315
+King	2,1	88ce0a416957
+King	2+4	446af867c308
+King	3	dfbafbb13cb1
+King	3,2	769522f9fb27
+King	3,2,2	18f6fe493a52
+King	3,2,2*	753caf85ebdd
+King	3+4	ffc8eb4fcee1
+King	4	89c4082b8cd2
+King	f+1+2	470305c5a118
+King	f+1+4	5939c9c2f729
+King	f+2	78a39a3e449d
+King	f+2,1	45521d487d5d
+King	f+2,d+1	c3271c311819
+King	f+2,d+1,2	6cd547cb0ba9
+King	f+2+3	480133e1d612
+King	f+3	c75b412ffb76
+King	f+3,1+2	23abaf18f5c6
+King	f+3+4	e1247dbbedba
+King	f+4	4e1a546cc937
+King	df+1	85ea9de8fd1b
+King	df+1,2	ea535d85c874
+King	df+1+3	18bbcf0fff1c
+King	df+2	f013c2b34dbc
+King	df+2,1	bf75b8ef83e7
+King	df+2+3	d4785f01bedb
+King	df+2+4	fa185a601a64
+King	df+3	9f7e23af6a86
+King	df+3,4	ccf73e9d2a31
+King	df+3+4	c3d8a9050a82
+King	df+4	d0a9b767c5f6
+King	df+4,3	7c2f01e52289
+King	df+4,3,4	f9d58b35ccc4
+King	df+4,3,d+4	deeba2a66d8d
+King	d+1	52dbbc81f9e7
+King	d+1,2	ab2cbe6cdc67
+King	d+1+2	890aea5236c6
+King	d+1+3	42d6baf0cb07
+King	d+1+4	06cb4c1c1c56
+King	d+2	81198478894b
+King	d+2+3	b86254a3366e
+King	d+2+4	e90a3d49a455
+King	d+3	b840a09c91a4
+King	d+3+4	7b66bfcc25a8
+King	d+3+4,4	21a5717acaf2
+King	d+3+4,4,4	290e7ee56c45
+King	d+3+4,4,4,2	2616fb42945f
+King	d+3+4,4,4,4	aa1c09fdb343
+King	d+4	479762da3417
+King	db+1+2	c4b79bfd77cb
+King	db+1+2,2	20b6b23bf748
+King	db+1+2,3+4	1358804a6473
+King	db+2	9db5642aa851
+King	db+2+3	a98bcaf241e5
+King	db+3	9d4dc6170f57
+King	db+4	2f4311e918c4
+King	b+1	857e52ddc83e
+King	b+1,2	984b32142ded
+King	b+1,4	7b0bd9fc0c40
+King	b+1+2	ea9a3ac86a2d
+King	b+1+2,1+2	63b509bc13ac
+King	b+1+3	1c18c1445675
+King	b+2	dd57f43a7301
+King	b+2,1	793b64306f8e
+King	b+2,1+2	b5995c9f18d3
+King	b+2,4	f621e284ce4e
+King	b+2+4	8b2e33440771
+King	b+2+4:3+4	e250c703d4c3
+King	b+3	915bcdfac794
+King	b+3:1+2	3b3fc508b1d5
+King	b+3+4	a74fb2b27a25
+King	b+4	cc4ae42e12f0
+King	ub+4	b8adcfabe212
+King	u+1+2	44b470f68d94
+King	u+1+2*	3a6823f4773a
+King	uf+1	ce561cfe4e51
+King	uf+1+2	8e4009dde2a9
+King	uf+2	a19c21259938
+King	uf+3	e6236c3cf37c
+King	uf+3+4	52e86a34d79e
+King	uf+4	703c98b91256
+King	AB1.1,1+2	744e85c45d37
+King	AB1.2,1,1+3	d95a7aa3ef45
+King	AB1.2,4,2+4	dd97da06c492
+King	AB2b.3,4,3+4,1+2	a80ec0008ce1
+King	AB2c.1,3,4,2,1+2	60974bce11ae
+King	AB2c.2,1,3,1+2	79153f899caa
+King	MMD1.1,4,2,3	365f31e2a576
+King	MMD2.1,1+3/ MMD2.2,2+4	539b34b566c5
+King	MMD3.1+2,1,1+3/ MMD3.1+2,2,2+4	b60c8da7e36b
+King	MMD3.2,3,1,1+2	5b94616e6990
+King	MMD4.3+4,1+2	7c324c3f8880
+King	MMD5.1+2,3,1+3/ MMD5.1+2,4,2+4	861fadc26f93
+King	MMD5.1+2,4,2,1+2	e70bfa0c21a0
+King	MMD6.2,4,3,1,1+3/ MMD6.2,4,3,1,2+4	23a512d8ee3c
+King	RAS1.1_2	79b080000f98
+King	RAS2.1_2	df00bdf2c2fe
+King	RAS3.1_2	0523f261f203
+King	RAS4.1	15a5b2489258
+King	RAS4.2	76bfb919d900
+King	RSSB1.1_2	e3a7f8496115
+King	RSSB2.1_2	cc48e2872dc2
+King	RSSB3.1_2	482b933a4f5c
+King	RSSB4.1	fcd43f9744c5
+King	RSSB4.2	f065bbf26783
+King	SHH1.1,2,1+2	5e6ca3cd5b87
+King	SHH1.1+2,1,3	28ee0b35bd39
+King	SHH1.2,1,1+3	869f77dbedc6
+King	SHH2c.3,4,1+2,3+4	f6e7ee273e2a
+King	UT,1+2	4e0785d88865
+King	UT,1+2,1+2	775b6478dcb3
+King	UT,2,1,2,1	b21935bedefd
+King	UT,3+4	e835484d7e2b
+King	UT,3+4:1+2	6092434f8e7d
+King	db,n,f+2+4	361940bece95
+King	f,F+1	fb378c902c52
+King	f,F+2	7e2dca4a873c
+King	f,F+2+3	35f5697031db
+King	f,F+3+4	04f8e132352a
+King	f,F+4	64d0044508f4
+King	f,f,F+2+4	23580e8d95a4
+King	f,f,F+3	17c6c90ed3a7
+King	f,f,F+3+4	366bb8736f69
+King	f,f,n,1+2	8b81504549e1
+King	f,f,n,2	c3b82090ca31
+King	f,hcf+1	e88ae1c3d3fb
+King	f,hcf+2	f124d7ab0e09
+King	f,n,d,df	a1e9fe432fe1
+King	qcb+1+2	fc872d5994fb
+King	qcb+1+3	08625b8cf7af
+King	qcf+1	7bd04d3c99d5
+King	uf,n,4	ba35d90a3720
+King	ws1	4937280824cf
+King	ws1+2	5fb103ea823d
+King	ws2	3309f4185c92
+King	ws2,2	fe2a38f6e7c5
+King	ws3	6cc784ee901c
+King	ws4	fe83b99fd323
+King	ss2	0d68bc0344ea
+King	ss2+4	c40a5c1f6e70
+King	ss2+4,b/db	d60b7636c874
+King	ss3+4	456f571262fc
+King	FC.db,d,db+1+2	ccb05e116fa2
+King	FC.df+1	a7607e5a9d55
+King	FC.df+2	5e129517374a
+King	hFC.1+2	51655325a5d6
+King	hFC.3	19ffc169d9ba
+King	AIR.1+3 / AIR.f+1+3	06f4dd941129
+King	AIR.2+4 / AIR.f+2+4	5d376159a533
+King	AIR.d+1+3_2+4	281fe1a01dd9
+King	AIR.f,f,F+2+4	ed85b82a8009
+King	AIR.f,hcf+1	cb91fdae3c73
+King	Behind.b,f+1+2	19b968db4d7e
+King	CD.1+2	ff651aeb05fe
+King	CD.1+3	17873df09ba2
+King	CD.2+4	d3a9db0a8c16
+King	CD.DF+4	a24efd472389
+King	DHH.1+2,1+2	c65bcd94c041
+King	DHH.2,1,3,4	513ef32a0978
+King	FDFA.db+1+3_2+4	7282c16dd510
+King	FDFL.db+1+3_2+4	561f4312e25e
+King	FDFR.db+1+3_2+4	b9313e8b4c70
+King	FDFT.db+1+3_2+4	e60b470ba92a
+King	FUFA.db+1+3_2+4	aa3891b2ddf6
+King	FUFL.db+1+3_2+4/ FUFR.db+1+3_2+4	25a525d43a56
+King	FUFT.DB+1+3	23b0b04987da
+King	FUFT.DB+2+4	f54dab088785
+King	FUFT.b+3+4	2a15c49e872c
+King	FUFT.db+1+3_2+4	6b91b7da0617
+King	JGR.1	c34a1cd413a4
+King	JGR.1*	172e3dac956a
+King	JGR.1+2	61f7b322c3dd
+King	JGR.1+3_2+4	27af1d32e513
+King	JGR.2	c07f7ba9ee07
+King	JGR.2*	e69220fcc19c
+King	JGR.3	148904427377
+King	JGR.3*	141637cd3ed6
+King	JGR.4	61de30d2a995
+King	JGR.4*	4b9841ace2b8
+King	JGS.1	19decfbebfea
+King	JGS.1+3_2+4	e2e543e238ba
+King	JGS.2	a45a321ae88e
+King	JGS.3	390eb913e903
+King	JGS.3,2+3	581a48d90ca1
+King	JGS.4	8502d2513ea3
+King	JGS.df+4	7ae8e9efb0f6
+King	PD.1+2,1+2	db116028bce4
+King	PD.1+2,3,4,1+2	9986827fccaa
+King	WALL.f,hcf+1	b25cf4b1fdc5
+King	BT.1+2	39ca4c7853b4
+King	BT.1+4	c688d75d0b52
+King	BT.3	6516e52d886c
+King	BT.3:1+2	4ce5a40f0111
+King	BT.3+4	a7d77e68596b
+King	BT.d+4	1784eafbac06
+King	(Behind 1 throw)	b1a5cf306536
+King	(Behind 2 throw)	3210cb331cdf
+King	(Left side throw)	d2483f99a7c6
+King	(Right side throw)	9b982f00443c
+King	(back to wall).b,b,UB	67da520ac484
+Kuma	(character)	a3b7160f5483
+Kuma	2+3	f3ebb61d577d
+Kuma	H.2+3	bbfa6a37e835
+Kuma	H.db+4,1	2c156f33fa43
+Kuma	H.df+2+3	a79cd56a5602
+Kuma	H.df+2+3*	ef5ce5f37ee3
+Kuma	R.df+1+2	9031dd2729a3
+Kuma	1	bc07e36c11d4
+Kuma	1,1	2e24bf7a81d5
+Kuma	1,1,1	81f7476ae7fd
+Kuma	1,2	bfac6ac50e1f
+Kuma	1+2	078013e002a8
+Kuma	1+2+3+4	ceb82e83ef26
+Kuma	1+3	82e736ab450e
+Kuma	1+3+4	6889f8b15f96
+Kuma	2	7b36c9409298
+Kuma	2,1	09d0b7c1491d
+Kuma	2,1,2	e376d4fa6ed9
+Kuma	2,1,3	7e6de327dcd1
+Kuma	2+4	c507d69e526d
+Kuma	3	d281ca4403dc
+Kuma	3+4	fcbab401f426
+Kuma	4	0d52ab696223
+Kuma	f+1+2	f4c0abcb97e7
+Kuma	f+1+2,1+2	12d6506027df
+Kuma	f+2	707963db875a
+Kuma	f+2,1	586803a89bb7
+Kuma	f+3	560e76b4eafd
+Kuma	f+3+4	7da3f0b36021
+Kuma	f+3+4,1+2	e06a0f210e98
+Kuma	f+4	a0f0c097b913
+Kuma	df+1	05eac808ef46
+Kuma	df+1,2	9f79028a3266
+Kuma	df+1,2,1+2	d3a495416e8e
+Kuma	df+2	9fee9a4c79ad
+Kuma	df+2,1	43f3ed09dd2d
+Kuma	df+3	1a04cbff2441
+Kuma	df+3,2	4642e1c98983
+Kuma	df+4	94f7c2335071
+Kuma	d+1	75a2bc338d5e
+Kuma	d+1+2	b38cbdb2fac1
+Kuma	d+2	02dfc3a4ffa6
+Kuma	d+3	a0358c4b19fe
+Kuma	d+3+4	26bd83eaa361
+Kuma	d+4	3983d29ac6fe
+Kuma	db+1	71e8bb361581
+Kuma	db+1,2	f24a4fcb5168
+Kuma	db+1,2*	6c7ccb686ac9
+Kuma	db+1,2**	cc31cb9874d2
+Kuma	db+1+2	149a2b8770b1
+Kuma	db+1+2,1+2	b9c97eaee5e8
+Kuma	db+1+2,1+2,2	2c4ff769ec18
+Kuma	db+2	a529ee7ae315
+Kuma	db+2+3	f622c793f424
+Kuma	db+2+3*	54467950b050
+Kuma	db+2+3**	e16caef8d301
+Kuma	db+3	c18a72f8c66d
+Kuma	db+4	ef2048005a93
+Kuma	b+1	ba047fefb9e7
+Kuma	b+1+2	85d0a209972d
+Kuma	b+1+4	8a465ea51a85
+Kuma	b+1+4,f,f	f41bbbb08dde
+Kuma	b+2	ba955dafc81d
+Kuma	b+2,1	4615e25bc01d
+Kuma	b+2,1,1+2	b4e61dfa98b0
+Kuma	b+2,2	ef9858d65a9d
+Kuma	b+2,2,1	966c375bd2b1
+Kuma	b+3+4	6617495bd05a
+Kuma	ub+1+2	de7d391f83af
+Kuma	u+1+2	3f6f04578408
+Kuma	u+3+4	2edf7ff52093
+Kuma	uf+1	d690f7f8f00f
+Kuma	uf+1+2	553c7eb0202f
+Kuma	uf+2	1ac2b73b6c38
+Kuma	uf+3	787a9a27cbad
+Kuma	uf+3,4	13c498d2230f
+Kuma	uf+3,4,1+2	11d678606fb7
+Kuma	uf+4	33ea61d225df
+Kuma	uf+4,3	8cac9bad0661
+Kuma	Back throw	aa68494cb799
+Kuma	Left throw	4d9a73c1d851
+Kuma	Right throw	d21d9380fdbc
+Kuma	b,f+2	eae6e1a02cb4
+Kuma	f,F+1+2	94469b08bab2
+Kuma	f,F+2	20f4e8127b65
+Kuma	f,f,F+1+2	e6ab5131c1a8
+Kuma	f,f,F+3	095c6e9058d9
+Kuma	hcb,f+1+2	3ef4506842a9
+Kuma	qcf+2	15594de98d94
+Kuma	qcf+2,1	176dd29fecb5
+Kuma	qcf+2,2	bb05be5fa10f
+Kuma	ws1	1eddbb514705
+Kuma	ws1,2	0b31bfd71985
+Kuma	ws1,2*	cb02cf78897f
+Kuma	ws1,2**	16f78b0c5d88
+Kuma	ws2	877b3f144c9a
+Kuma	ws3	29abf81de8f5
+Kuma	ws4	851d9cdb15c9
+Kuma	FC.df+2	b5ab10921273
+Kuma	FC.df+2,1	9e78ba7c2a65
+Kuma	FC.df+2,1,1+2	9560ef51197f
+Kuma	FC.df+2,1,1+2,3	53339b95fa6e
+Kuma	FC.df+2,1,1+2,3,1+2	6180f6abdb77
+Kuma	FC.df+2,1,1+2,3,1+2,3+4	09a5f14833d3
+Kuma	FC.df+2,1,1+2,3,1+2,3+4,1+2	2d97b7d5a25e
+Kuma	FC.df+2,1,1+2,3,1+2,3+4,1+2,2	e3c657bd4400
+Kuma	FC.df+2,1,1+2,3,1+2,3+4,1+2,2,3	055aa2f7aaaf
+Kuma	FC.df+2,1,1+2,3,1+2,3+4,1+2,2,3,1	c43c4c522036
+Kuma	hFC.1	2083e2f1cfca
+Kuma	hFC.1+2	47a05748154b
+Kuma	FDFA.1+2	ad21039a41f0
+Kuma	FUFA.1+2	616a7cb4f89d
+Kuma	FUFT.d+1+2	9dcb758af260
+Kuma	HBS.1	b0984e9f92e9
+Kuma	HBS.1,2	6a47d6e85c0a
+Kuma	HBS.1,2*	326c848e0ad3
+Kuma	HBS.1,2**	90291ef501b9
+Kuma	HBS.1+2	39eb1db95193
+Kuma	HBS.2	e34462b83118
+Kuma	HBS.3	f432fbbce985
+Kuma	HBS.3+4	a8fac61e048b
+Kuma	HBS.b,b	23cb1bf2889d
+Kuma	HBS.b+1+2	1444dea443f9
+Kuma	HBS.b+1+2,1+2	553c191632d5
+Kuma	HBS.d+1+2	741185dcc6c6
+Kuma	HBS.d+3+4	e854e480df04
+Kuma	HBS.df+1	324d7c7a7c0f
+Kuma	HBS.df+2	50240e0cb59e
+Kuma	HBS.f,f	c06f0af74b31
+Kuma	HBS.f+1+2	7e2c6f58b2c5
+Kuma	HBS.f+3+4	2e9562253179
+Kuma	OTG.d+1+4	2a7cda558643
+Kuma	ROL.1	01b4d0d0ede5
+Kuma	ROL.1+2	65b4fef95cfe
+Kuma	ROL.2	17f6e966467f
+Kuma	ROL.3	aee30f216098
+Kuma	ROL.4	d81e5c16a27b
+Kuma	SIT.1	c41d023bcaa3
+Kuma	SIT.1,1	4a44b4c8b920
+Kuma	SIT.2	e0f12839c823
+Kuma	SIT.3+4	9c498b182de5
+Kuma	SIT.f	2c0657332a0d
+Kuma	SS.1+2	c6948814af92
+Kunimitsu	(character)	2608d8303af3
+Kunimitsu	2+3	16d2306308f2
+Kunimitsu	H.2+3	635533dd0497
+Kunimitsu	H.KAT.d+1+2	fe91b9715573
+Kunimitsu	H.db+1+2	eb3303ae876f
+Kunimitsu	H.u+1+2	1d8babafef55
+Kunimitsu	R.df+1+2	9c5e2e2e2275
+Kunimitsu	1	bc07e36c11d4
+Kunimitsu	1,1	a28112debe91
+Kunimitsu	1,1,1	aa932df9cbed
+Kunimitsu	1,1,2	816454866a5f
+Kunimitsu	1,1,4	8e2c2182b3c0
+Kunimitsu	1,2	d87066246458
+Kunimitsu	1,2,2	a903e1ab6128
+Kunimitsu	1,2,4	e61b7e09e12f
+Kunimitsu	1+2	eb9e374f7f62
+Kunimitsu	1+2+3+4	4326e70dd2f8
+Kunimitsu	1+3	76f90061f4bc
+Kunimitsu	1+3+4	225050892f41
+Kunimitsu	2	56146a6d7371
+Kunimitsu	2,2	003e192c1b44
+Kunimitsu	2,2,2	19aad16819f3
+Kunimitsu	2,2,2,2	5bd1d21cc3d6
+Kunimitsu	2,2,2,2,2	1e86e774a040
+Kunimitsu	2+3+4	f441b0630560
+Kunimitsu	2+4	8f4466634e09
+Kunimitsu	3	1e447f15e28c
+Kunimitsu	3,4	4ad161f45ad4
+Kunimitsu	3+4	aa4b7bc12aa5
+Kunimitsu	4	6797b1cc9faf
+Kunimitsu	4,2	29ec77ead57a
+Kunimitsu	f+1+2	ff5e8262e7fd
+Kunimitsu	f+1+4	9b5a93e9f43a
+Kunimitsu	f+2	0fcc45b350b7
+Kunimitsu	f+2,3	e8ea689a782e
+Kunimitsu	f+3	2f048740b4a8
+Kunimitsu	f+3+4	ba27eb304682
+Kunimitsu	f+4	eba20b45f50b
+Kunimitsu	df+1	cf73d5159706
+Kunimitsu	df+1,2	1c48afedcc4e
+Kunimitsu	df+1,2,2	b165df87a26c
+Kunimitsu	df+1,3	eefaa8778917
+Kunimitsu	df+2	50aaf080343d
+Kunimitsu	df+3	ad3814d3160a
+Kunimitsu	df+3,2	c76f3c00bd48
+Kunimitsu	df+3+4	093a21cec180
+Kunimitsu	df+4	5b4dce7e715b
+Kunimitsu	d+1	75c2259a240e
+Kunimitsu	d+1+2	bf2f108e9984
+Kunimitsu	d+2	0c02ccb2dc63
+Kunimitsu	d+2,1	b4d5e2f89b79
+Kunimitsu	d+2,1,2	f72296ce9cfd
+Kunimitsu	d+2,1,2,1+2	602787dfe206
+Kunimitsu	d+3	867c4605d5dd
+Kunimitsu	d+3,4	caa8f1140ef2
+Kunimitsu	d+3,4,1	ba91924bd40f
+Kunimitsu	d+3+4	313123135e51
+Kunimitsu	db+2	8818e904f2bb
+Kunimitsu	db+2,4	830211ca2411
+Kunimitsu	db+2,4,2	38af23915ab0
+Kunimitsu	db+3	632db87ac0cb
+Kunimitsu	db+3,3	f848dbc2408b
+Kunimitsu	db+3,3,3	6d7b8a70c7a2
+Kunimitsu	db+3,3,3,3	abf85349ef22
+Kunimitsu	db+3,3,3,3,3	b07c3e0fa093
+Kunimitsu	db+3,3,3,3,3,3	668565be160d
+Kunimitsu	db+3,3,3,3,3,4	9baa4524dcea
+Kunimitsu	db+4	05ee4ab6bc90
+Kunimitsu	b+1	9afaf921c22f
+Kunimitsu	b+1,1	e634bcbfa73b
+Kunimitsu	b+1,1,1	536c3bf477dd
+Kunimitsu	b+1,1,1,1	80c8389c3fb8
+Kunimitsu	b+1,1,1,1,1	2e87d3a5e5c2
+Kunimitsu	b+1,1,1,1,1,1	153e9c1fe99b
+Kunimitsu	b+1+2	f77461f7bd20
+Kunimitsu	b+1+3	981a2c0685b4
+Kunimitsu	b+2	cb00a6552edb
+Kunimitsu	b+3	9b05eb8f733d
+Kunimitsu	b+3,4	911106716d34
+Kunimitsu	b+3+4	0d75ed1b860d
+Kunimitsu	b+4	44a40e447157
+Kunimitsu	b+4,3	bf23e00e5400
+Kunimitsu	ub+2	bf318153989a
+Kunimitsu	ub+3	fdfade5a71ab
+Kunimitsu	ub+3+4	161d920d33c0
+Kunimitsu	u+2	cfe1d3462986
+Kunimitsu	u+3+4	801291af9354
+Kunimitsu	uf+1	79ec60a7a9b7
+Kunimitsu	uf+1+2	4b05ed6b116f
+Kunimitsu	uf+2	d9adbcdae959
+Kunimitsu	uf+3	346e0a5c95c3
+Kunimitsu	uf+3+4	03e75d631400
+Kunimitsu	uf+4	86083d45b184
+Kunimitsu	Back Throw	546bc6446656
+Kunimitsu	Left Throw	7d90fbad4576
+Kunimitsu	Right Throw	1d6d829893cb
+Kunimitsu	f,F+2	aa3e6c79a31c
+Kunimitsu	f,F+4	544fd8822d1c
+Kunimitsu	f,F+4,2	f5f8ce44c08c
+Kunimitsu	f,d,df+2	4ba01ad0b4e7
+Kunimitsu	f,f,F+2	52e7e53691d5
+Kunimitsu	f,f,F+3	dbb8db5949ca
+Kunimitsu	qcf+1	44d4032b1540
+Kunimitsu	qcf+1,F	e9ec8f36f4ca
+Kunimitsu	qcf+1+2	4b7fde05fb65
+Kunimitsu	qcf+2	4df6fc34f24b
+Kunimitsu	uf,n,3	49f5bd438a79
+Kunimitsu	uf,n,4	b15edfb7f988
+Kunimitsu	ws1	d8e20c3776fc
+Kunimitsu	ws1,1	917ab9b98835
+Kunimitsu	ws2	728857c5c8f5
+Kunimitsu	ws2,1	d7a51189cbfc
+Kunimitsu	ws3	b0fc21d93e72
+Kunimitsu	ws4	af1c5c01e4b4
+Kunimitsu	hFC.1	515bf30958d8
+Kunimitsu	hFC.1+2	27e78bf94755
+Kunimitsu	hFC.2	6b2273d71a5b
+Kunimitsu	hFC.3	8436e1334061
+Kunimitsu	hFC.4	c4405d7993b4
+Kunimitsu	CH.SET.2	61764965467c
+Kunimitsu	KAT.1	cc3fa7c71d20
+Kunimitsu	KAT.1,2	9af85f73c255
+Kunimitsu	KAT.1+2	aa1da6eedd29
+Kunimitsu	KAT.2	864ce51dca22
+Kunimitsu	KAT.3	1754610ff4e3
+Kunimitsu	KAT.3,2	b5a085f52ab6
+Kunimitsu	KAT.4	a8ce5ed1dcf7
+Kunimitsu	KAT.4,2	f07032f78b0a
+Kunimitsu	KAT.U	741a587bfd64
+Kunimitsu	MUS.2	07c2f55884bc
+Kunimitsu	MUS.3+4	1e4c3bbdea91
+Kunimitsu	MUS.4	87b2c9fe34df
+Kunimitsu	SET.1	8fcbd399be4b
+Kunimitsu	SET.1,2	21af066f9eef
+Kunimitsu	SET.1,2,1	561663dcc8ef
+Kunimitsu	SET.1,2,2	a318015e782d
+Kunimitsu	SET.1,2,3	0584ec24afcd
+Kunimitsu	SET.1,2,4	8853108984ee
+Kunimitsu	SET.1+2	8ca60e951597
+Kunimitsu	SET.1+4	eccc6c4197b1
+Kunimitsu	SET.2	689de8c0efa5
+Kunimitsu	SET.3	9cfad0946590
+Kunimitsu	SET.4	0d45c418223e
+Kunimitsu	SET.4,3	4f8402f9e783
+Kunimitsu	SET.B	ddc4b2886c66
+Kunimitsu	SET.uf+1+2	bdf48108f6c0
+Kunimitsu	SET.uf+4	3b6e84051598
+Kunimitsu	SS.2	6c5c2021f689
+Kunimitsu	SS.2,1+2	3b3498ed4905
+Kunimitsu	SS.4	7e50ba13ed0c
+Kunimitsu	BT.1	29b953a5aa41
+Kunimitsu	BT.1,2	e92b08e18716
+Kunimitsu	BT.1,2,1	cde31877c7df
+Kunimitsu	BT.1,2,2	e16b99e2af15
+Kunimitsu	BT.1,2,4	51c42b5338da
+Kunimitsu	BT.1,3	e1f9e5bcf093
+Kunimitsu	BT.1,4	4417b31bd35a
+Kunimitsu	BT.1+2	87ffddecbb0d
+Kunimitsu	BT.1+4	09da9260baba
+Kunimitsu	BT.2	af87657734d6
+Kunimitsu	BT.3	b03f65ac653e
+Kunimitsu	BT.3+4	d876b5e34542
+Kunimitsu	BT.4	820db75f5c62
+Kunimitsu	BT.d+2	91068e9b016d
+Kunimitsu	BT.d+4	401c0517d261
+Kunimitsu	BT.f+1+2	7d82bbd5f9f0
+Kunimitsu	(Airborne).ub+3+4	54eb14e8e53b
+Kunimitsu	(Back to wall).b,b,UB	344e77d6638b
+Lars	(character)	c15baf25dc60
+Lars	2+3	2d9ff61a3131
+Lars	H.2+3	ea1c39719d88
+Lars	H.DEN.3+4	d5a314af9838
+Lars	H.LEN.1	e465bfaec3a2
+Lars	H.LEN.2	eab526f409b4
+Lars	H.SS.2	5bb30725b752
+Lars	H.f+3+4	917f22334387
+Lars	R.df+1+2	66e587989178
+Lars	1	bc07e36c11d4
+Lars	1,1	b232b51e5c5d
+Lars	1,1,1	3b4aaeab3083
+Lars	1,2	71bb3e36df6f
+Lars	1,4	511656a896f7
+Lars	1+2	439aa0f9f227
+Lars	1+2+3+4	8738e8702b46
+Lars	1+3	4180e903f677
+Lars	2	b30b49235106
+Lars	2,1	de2cadfe264a
+Lars	2+4	4d2c206cd5d4
+Lars	3	39eeac3badb0
+Lars	3+4	9509b9d0e401
+Lars	4	57d7076c96ed
+Lars	f+1	1ba9a5e83094
+Lars	f+1,2	28531834a5a5
+Lars	f+1,2,3	64225b1d72f4
+Lars	f+1+2	f955551e9612
+Lars	f+1+4	6e907bb86cf2
+Lars	f+2	ebf83dd97f9f
+Lars	f+2,1	9515c725ac8c
+Lars	f+2,4	753f10f92605
+Lars	f+3	8930aa9ba1db
+Lars	f+4	6e33e00cae8d
+Lars	f+4,1	0290c11f129e
+Lars	f+4,1,2	44070fc99555
+Lars	f+4,1,2,1	64e246c1e833
+Lars	df+1	5deb2db3541b
+Lars	df+1,1	613de12c95e0
+Lars	df+1,1,3	e6e806ee5155
+Lars	df+1,3	ba643ed43f68
+Lars	df+2	7135845a137d
+Lars	df+3	c105b9f155d3
+Lars	df+3,3	a240e33f9c64
+Lars	df+4	896198b7c343
+Lars	d+1+2	824d204ec573
+Lars	d+2	ba3b8e8a6e28
+Lars	d+3	cbb998345ad5
+Lars	d+3,1	dc1ad1ea8fa7
+Lars	d+3,1(wall stun)	131bed610a79
+Lars	db+1	04db4eb692c5
+Lars	db+1,3	c0115d6f73f7
+Lars	db+1+2	1b9652f61b50
+Lars	db+2	177bd7add049
+Lars	db+2,1	ac252ede65d7
+Lars	db+2,3	6ee72004e2f4
+Lars	db+2,3*	11d65f5550b2
+Lars	db+4	909a56852ca7
+Lars	b+1	6026e7d2d6a3
+Lars	b+1+2	58a747f8c2fb
+Lars	b+2	2ae4cdf4dce2
+Lars	b+2,1	ce3f7aeaebc2
+Lars	b+2,3	bc2db53cfbe1
+Lars	b+3	a37acdc88a94
+Lars	b+3,4	7337c6008c6c
+Lars	b+4	c082fcb60c08
+Lars	b+4,1+2	45f469f23a48
+Lars	ub+1+2	27d91be40ea2
+Lars	uf+1	03ffa54615df
+Lars	uf+1+2	05c60de512b9
+Lars	uf+2	7acf3ce8d107
+Lars	uf+3	614572b70efd
+Lars	uf+3+4	a775109fc890
+Lars	uf+3+4,1+2	90850116bd08
+Lars	uf+3+4,4	052913854396
+Lars	uf+4	0addc5a58511
+Lars	Back throw	96e4d6cab9ec
+Lars	Left throw	4ca9a1fb5f05
+Lars	Right throw	66e29e2fdcc2
+Lars	f,F+1+2	b30e3e4ff398
+Lars	f,F+2	21dcd67dc649
+Lars	f,F+3+4	cffaf1d912f9
+Lars	f,F+4	b6b2570815a1
+Lars	f,F+4,2	c10a44436f83
+Lars	f,F+4,3	4d7aff777342
+Lars	f,f,F+1	263a3a03fc3b
+Lars	f,f,F+2+4	4df1d5c5f196
+Lars	f,f,F+3	1d6caf05570f
+Lars	f,n,b+2	efe8866197be
+Lars	f,n,b+2,1	eea4c3a7bf8b
+Lars	uf,n,4	017e41d8ac47
+Lars	ws1	23ee474d6611
+Lars	ws2	357f6ef2e817
+Lars	ws2,1	031a30c78c85
+Lars	ws2,3	9db5c004d356
+Lars	ws3	5ae2cbdd162d
+Lars	ws4	c89f3ae12252
+Lars	FC.df+2	1f8be6cf3def
+Lars	hFC.1+2	d412d98b9c08
+Lars	DEN.1	b9bf1b079593
+Lars	DEN.1,2	ade3ce9ca580
+Lars	DEN.1+2	ea1fd01ac8ab
+Lars	DEN.2	46cc831ee750
+Lars	DEN.2+4	491b6045e781
+Lars	DEN.3	2a56d239b25b
+Lars	DEN.3+4	ae7f56031d69
+Lars	DEN.4	bfd0658ac7f1
+Lars	DEN.B	d6cc93be7fb2
+Lars	DEN.n,F	37f96eb468f9
+Lars	LEN.1	2efd6f5311e6
+Lars	LEN.2	6da6469e15cc
+Lars	SEN.1	04a60da37cc2
+Lars	SEN.1+2	562d908fcc6e
+Lars	SEN.2	eee6b1969401
+Lars	SEN.3	3537ff4cf16a
+Lars	SEN.3+4	b087e7c06af2
+Lars	SEN.4	15b6185d70ad
+Lars	SEN.B	07ed2b605dac
+Lars	SEN.D	2b1238973475
+Lars	SS.2	09900da97180
+Lars	(Back to wall).b,b,UB	32768e73e5a9
+Lars	(airborne).DEN.2+4	070ff90c02a7
+Lars	(airborne).f,f,F+2+4	8633fc66cc29
+Law	(character)	9dae7eade774
+Law	2+3	18323b8b9bc5
+Law	H.1+2	cf0510658a1a
+Law	H.2+3	04e77175438e
+Law	H.DSS,P	76f6a83ddd04
+Law	H.df+1,2	c458f189cfc7
+Law	H.uf+2	104411c5c350
+Law	R.df+1+2	9300036d1ab1
+Law	1	bc07e36c11d4
+Law	1,1	ce38cf8004fd
+Law	1,1,1	bb13b302c31d
+Law	1,1,2	3065ea6e8ed6
+Law	1,2	21d546e0f789
+Law	1,2,2	fa91f286147f
+Law	1,2,2,1+2	e7579f570ad2
+Law	1,2,2,2	336bff24397f
+Law	1,2,3	96b0a755e80d
+Law	1,2,uf+3,4	c2bc175ff9e7
+Law	1+2	3d33982ea4f3
+Law	1+2+3+4	f50a83c02fed
+Law	1+2+3+4*	f1db0f234f2a
+Law	1+2+3+4,2	96f313bc11f8
+Law	1+2+3+4~1	935c7eb9e21e
+Law	1+2+3+4~1,3	2a117ff56360
+Law	1+3	41580c5a1f2f
+Law	2	25bba9f12e73
+Law	2,2	438f64b08228
+Law	2,2,1+2	0dffe017e417
+Law	2,2,2	cfb5d81a0d82
+Law	2,b+2	438cad747c4a
+Law	2,b+2,1	e053855ed114
+Law	2,b+2,1,2	7a3b1fdf74a9
+Law	2+3+4	a50f41c3188d
+Law	2+4	32c0a9462d4c
+Law	3	5cd998d0a301
+Law	3,3	792e58f2354e
+Law	3,4	701adf9e5db2
+Law	3+4	172495ce708d
+Law	3+4,4	45270f071778
+Law	4	8249819fe3f8
+Law	4,3	3edb66b98224
+Law	4,3,4	102f7f10a69e
+Law	4,u+3	906fb41bb80f
+Law	f+1+2	62239c00acf3
+Law	f+2	7ee5b7dfacd5
+Law	f+2~1	656f059ca8a8
+Law	f+2+3	43bf93c50f3e
+Law	f+3	6d665043c394
+Law	f+3,1	4cf6cccae66f
+Law	f+3+4	50c49d6a2203
+Law	df+1	846e9253b249
+Law	df+1,2	0a5cb148dd3e
+Law	df+1,3	860a2f75b103
+Law	df+1,3,2	d61cd4870d7a
+Law	df+1,3,2,2,3,3,3,4,4,4	e3bc9e947b2c
+Law	df+2	ad709686ce39
+Law	df+3	cdd6d67e4816
+Law	df+3+4	a48054aa7dcb
+Law	df+4	0fa041c1d08f
+Law	df+4,3	378d13ace814
+Law	d+1	e16abb2af01e
+Law	d+1,3	f9620a7e9aff
+Law	d+1+2	1cd3400d000e
+Law	d+2	c6efcdef41ff
+Law	d+2,3	1b5a30eb55e9
+Law	d+3	de8be765cbc0
+Law	d+3,3	5549ceefa96e
+Law	d+3+4	67bef6dbaeaa
+Law	d+3+4,3	0dafb848f8a6
+Law	d+4	25dca7d9d2c0
+Law	d+4,3	d68bcc2618fc
+Law	db+1	e96146f5ac1f
+Law	db+1+2	7d826b061ca4
+Law	db+1+2,1	4ad8f55ce05c
+Law	db+2	9d9748cc7f01
+Law	db+2,4	231010fcb039
+Law	db+3	483cc671fcc3
+Law	db+4	7dbbe62fbb97
+Law	db+4,4	af3505e88a04
+Law	b+1	ba4802e443c0
+Law	b+1,2	5596ec1c0ad8
+Law	b+1,2,2	f535a2bafc9f
+Law	b+1+2	859b71af8eba
+Law	b+1+3	e3f9a3f2f59c
+Law	b+2	ceceeee11216
+Law	b+2,1	b5959a7020a1
+Law	b+2,2	762a881145c1
+Law	b+2,3	42721a77e7ea
+Law	b+2,3,4	6ed0916ee812
+Law	b+2,3,d+4	e782f7921e96
+Law	b+2+4	71517c09dde8
+Law	b+3	9ce9b4dcb7d0
+Law	b+3+4	521b1231b961
+Law	b+4	70b5ecf1f076
+Law	b+4,3	88da2b68eb7c
+Law	ub+1,1+2,2	ca24e9aaac23
+Law	ub+1+2	acddefc47df5
+Law	ub+2	bb5b107b324a
+Law	ub+3	c7e36f64b19c
+Law	ub+3,4	db28edd8a9e3
+Law	u+4	a3b1af88de42
+Law	UF+4	c0605255f500
+Law	UF+4,3	cb72ade80fda
+Law	uf+1	9eb32d9b4651
+Law	uf+1,3	857271a92378
+Law	uf+1+2	5160d4898649
+Law	uf+1+2,1,2,1+2	e8d8033e3735
+Law	uf+2	fc90b7757215
+Law	uf+3	80cd93ed1f10
+Law	uf+3+4	db7e08339be4
+Law	uf+4	d2003d083b29
+Law	Back Throw	8930d9454d29
+Law	Left Throw	6b7ca01775bc
+Law	Right Throw	e3ef6d097013
+Law	b,B+2+3	0888a087c027
+Law	f,F+2	24abd3a78dae
+Law	f,F+2,1	8b6730052954
+Law	f,F+2,1,3	b443ea5380e2
+Law	f,F+2,3	3ae9884e6d63
+Law	f,F+2,f+1+2	5884a849ddd9
+Law	f,F+3	dda8cca877da
+Law	f,F+3+4	0d5991e533db
+Law	f,F+4	89ba45e2fb4c
+Law	f,f,F+3	6f7e2111c9fa
+Law	uf,n,4	bd459c8ad0e3
+Law	ws1	846fae3a674b
+Law	ws1,2	ee129b9522f7
+Law	ws2	2e5789dc3c60
+Law	ws3	1f5505f38aea
+Law	ws3+4	6452f1beb78c
+Law	ws4	ae57d715574d
+Law	ws4,3	4bbdb00aad5b
+Law	ss2	f8dcda15aada
+Law	ss3	ab767356e81a
+Law	ss3+4	4e3140a4376d
+Law	FC.UF+3+4	a60581a19c29
+Law	FC.df,d,df+3	8fd2ffbdfac3
+Law	hFC.1	7e4a4b9c213e
+Law	hFC.2	37f1fab143f0
+Law	hFC.3	1d9091662faf
+Law	hFC.3,4	befc8f3ba78f
+Law	hFC.4	d407eb4f4270
+Law	hFC.4,3	5f28db6571d4
+Law	DSS.1	f34f54404858
+Law	DSS.2	e8fe2ea9b23a
+Law	DSS.3	91a355433777
+Law	DSS.4	b7c128686c64
+Law	DSS.f+1	6eaed4baaeb9
+Law	DSS.f+3	f482327cfa1a
+Law	DSS.f+4	13c3abd7c432
+Law	DSS.uf+1+2	ee88e5738cbf
+Law	BT.1	52fb314b25d7
+Law	BT.1+2	eeb82b183df4
+Law	BT.2	f60bb43a3938
+Law	BT.2,2	128e365a5b85
+Law	BT.3	735762251263
+Law	BT.4	321905fc9570
+Law	BT.4,3	4848bdf34309
+Law	BT.d+3	a9d48350770d
+Law	BT.d+3+4	e3bc3f2cf93d
+Law	BT.d+4	bfa20dcbf0be
+Law	(Back to wall).b,b,UB	7c8d30e8d2eb
+Law	(While down, facing up) 1+2+3+4	ecd074f616d3
+Lee	(character)	8d49d0363114
+Lee	2+3	ef5e3aebec3f
+Lee	H.2+3	de067d6550cc
+Lee	H.d+1+2	ccada902f417
+Lee	H.df+3+4	4f236b878f27
+Lee	R.df+1+2	adc332a1dc20
+Lee	1	bc07e36c11d4
+Lee	1,2	f8a76b5c237f
+Lee	1,2,2	423cd9e17ec6
+Lee	1,2,2,3	60779a363029
+Lee	1,2,4	c3156c937c79
+Lee	1,2:4	f649c5e1b347
+Lee	1,3	741e9a91abdd
+Lee	1,3:3	b5d979d0c58a
+Lee	1,3:3:3	9e02ccd90270
+Lee	1+2	c1f051f43f12
+Lee	1+2+3+4	808f7dc22c87
+Lee	1+3	9d4080a02b4c
+Lee	2	f91594b9c690
+Lee	2,1	4eee3948cde3
+Lee	2,1,1	9b7eca026307
+Lee	2,1,3	0a9e360c84ac
+Lee	2,1,4	18c285ff6460
+Lee	2,2	26304863edb0
+Lee	2,2,3	eb05e71accbf
+Lee	2+3+4	bcc957f8593a
+Lee	2+4	f16f57726c2b
+Lee	3	02c7f96e6d88
+Lee	3,3	d73643deea7b
+Lee	3~3	c0a73eb9486e
+Lee	3~3:4	5810c3a240a8
+Lee	3+4	4bbeb2da28ce
+Lee	4	7492e635a38c
+Lee	4,3	6d8aacb6d5bf
+Lee	4,3,3	55ec3a7cfdc5
+Lee	4,3,4	5cc37e886c4a
+Lee	4,4	f43918388f0c
+Lee	4,4,4	43b602f3c219
+Lee	4,4:4	b4f13604659e
+Lee	4,u+3	c73aa1f78d85
+Lee	f+1+2	3a07091304f6
+Lee	f+2	c541f49ecfe1
+Lee	f+2,1	b372dca9e2e0
+Lee	f+3	39759aab055c
+Lee	f+3,3	f43016df6d3d
+Lee	f+3,3,3	81cde316f19b
+Lee	f+3,3,3,3	5d75514fbe12
+Lee	f+3,3,3,3,3	d52f80636065
+Lee	f+3,3,3,3,3,4	940f7046a18a
+Lee	f+3,3,3,3,3:4	192addbd78c3
+Lee	f+3+4	37056014946d
+Lee	f+4	f614d765de3b
+Lee	f+4,1	b017893611e3
+Lee	f+4,3	f2a90f8e7776
+Lee	f+4:1	2cefb32bf0ea
+Lee	df+1	d98f8eb35a0e
+Lee	df+1,2	044403e78424
+Lee	df+1,2,2	51069768a2c1
+Lee	df+1,2,2,1	458c1098c732
+Lee	df+1,2,2,1,3	d824c1706e5f
+Lee	df+1,2,2,1,3,3	0f252e5a4387
+Lee	df+2	69cd45d65436
+Lee	df+3	fc0c97f856dd
+Lee	df+3,2	d9d956ffa333
+Lee	df+3,2,3	f0226173547b
+Lee	df+4	b8ca15f76822
+Lee	df+4,4	50c48f1c9553
+Lee	d+2	7eddff633bb6
+Lee	d+3	7c50f63bc799
+Lee	d+4	697dc1ddcae8
+Lee	d+4,4	e0843daff134
+Lee	d+4,4,4	395f396f604a
+Lee	d+4,4,4,4	98b23543aaae
+Lee	d+4,n,4	4b4a180590cd
+Lee	db+1	dd05d1d246d0
+Lee	db+2	96708033da92
+Lee	db+3	05d316ac50b0
+Lee	db+3+4	f1d4ec253529
+Lee	db+4	6403538bd6b8
+Lee	b+1	40e7212de68b
+Lee	b+1,1	c271d4f28a67
+Lee	b+1,1,2	487e3126f93e
+Lee	b+1:1	406026537f25
+Lee	b+1:1,2	d25accb26938
+Lee	b+1:1+2	48e13ad017ab
+Lee	b+1+3	2013d8162938
+Lee	b+1+3,4	d137dfc0a39c
+Lee	b+2	3ef3158711ca
+Lee	b+2,4	a34256c2fb37
+Lee	b+2,4,3	b33bebd2645a
+Lee	b+3	422a2d00e2d2
+Lee	b+3,3	4969e0c47d45
+Lee	b+3+4	9c698debf5cc
+Lee	b+4	bb870d7a164e
+Lee	ub+3	a5035b4d8b5f
+Lee	ub+3+4	87ea96407c75
+Lee	u+3	71605ef0b21a
+Lee	uf+1+2	aa5888d934e1
+Lee	uf+3	ebe202a64e94
+Lee	uf+3,1	92462f9b3fab
+Lee	uf+3,4	e8870270657f
+Lee	uf+3+4	4bee7bbb563d
+Lee	uf+4	651fe1af73b7
+Lee	Back Throw	b957fd4ccef5
+Lee	Left Throw	6f89fdbc79f3
+Lee	Right Throw	ee419e36cba7
+Lee	b,B+4	7475f8e70db2
+Lee	f,F+2	0271f436f9c5
+Lee	f,F+3	f30cd916a2eb
+Lee	f,F+4	4a48b9e304fa
+Lee	f,f,F+3	1aa0d9c6dec1
+Lee	f,f,F+3,4	febe757e85d2
+Lee	f,n	05c32984954a
+Lee	f:F+2	3ec80dff2bfc
+Lee	qcf+4	a7aa3d274bbf
+Lee	ub,b	b451f436c008
+Lee	uf,n,4	f781b2776241
+Lee	ws1	824af12ff737
+Lee	ws1,2	f8535a2208aa
+Lee	ws1,4	eb8dae15e03c
+Lee	ws1:4	3d1c2eb2379a
+Lee	ws2	725b40bc4d45
+Lee	ws2,3	651b8d75aaa9
+Lee	ws2,4	ab9d33e03918
+Lee	ws3	c0a6a9b56063
+Lee	ws3,3	dc7088d89904
+Lee	ws3,3,D+3	4f919316f484
+Lee	ws3,3,D+3,3 ...	5c39d4074dac
+Lee	ws3,3,DF+3	e833ffaa9a13
+Lee	ws3,3,DF+3,3 ...	90af1965162c
+Lee	ws4	22b190716df6
+Lee	FC.1	7fee66a856cb
+Lee	FC.2	c4427d725920
+Lee	FC.3	041c144024c5
+Lee	FC.4	b55d99e8505d
+Lee	FC.UF+3+4	80784c59a782
+Lee	FC.UF+4	030894cb855c
+Lee	FC.df,d,DF	b29a5be3353f
+Lee	FC.df,d,DF#3	399da9e07010
+Lee	FC.df,d,DF+3	e4f763a784d9
+Lee	FC.df+4	e889329a2388
+Lee	HMS.1	7d6530df8c4f
+Lee	HMS.1,1	540ba8803061
+Lee	HMS.1,1,1	aced7fa2873e
+Lee	HMS.1,4	6a49f08538bd
+Lee	HMS.1+2	d235a0e11448
+Lee	HMS.2	7811c26ae63a
+Lee	HMS.3	29d17e2c2241
+Lee	HMS.4	dea84b4b3ff2
+Lee	HMS.u+3	a97810a3a527
+Lee	HMS.u+4	4f12cf22af39
+Lee	MS.3	cd62ab12fdef
+Lee	MS.3,4	f58910852929
+Lee	MS.3+4	f61788cac146
+Lee	MS.b,n	141d710bb991
+Lee	MS.b,n,4	1112fe3d2680
+Lee	(back to wall).b,b,UB	c76435d8cdf0
+Leo	(character)	3cb0cc143142
+Leo	2+3	f4b928a39e8b
+Leo	H.2+3	a55d8f5c9cdf
+Leo	R.df+1+2	8961b0a1f9ee
+Leo	1	bc07e36c11d4
+Leo	1,2	834cbbe4d80f
+Leo	1,2,1	6e5b75fe67f8
+Leo	1,2,1,1	627ce67919fb
+Leo	1,2,1,4	0b4611f06235
+Leo	1,2,4	e05261621a59
+Leo	1,4	bf22596d7b3c
+Leo	1+2	e2da6e18ecb6
+Leo	1+2+3+4	c076a971dff1
+Leo	1+3	3b90960f3eb9
+Leo	2	77ef0de0f8a9
+Leo	2,1	cf1324c0996e
+Leo	2,2	7fccd91b2f4d
+Leo	2+4	619cb850fb6e
+Leo	3	308a75c9cf58
+Leo	3,2	431d29b0c8ff
+Leo	3,2,3	5cb0bb82bc0f
+Leo	3,2,4	8c245b81a8c0
+Leo	4	b304698dbe44
+Leo	f+1+2	a6d915f30a37
+Leo	f+2	a1e58e65494c
+Leo	f+2,2	9671b2caddc0
+Leo	f+2,4	13c413768e42
+Leo	f+2,4,LTG.3	31a94a1bf332
+Leo	f+2+3	79c95e444927
+Leo	f+3	bb0cae8f388c
+Leo	f+3+4	5edecf8172c5
+Leo	f+4	27d331933a67
+Leo	df+1	4098ce5b86e9
+Leo	df+1,2	83d5167d39db
+Leo	df+2	0cde3603becf
+Leo	df+2+3	e79e9d90f751
+Leo	df+3	9f8edfbd27b4
+Leo	df+4	ece0369081dd
+Leo	d+1	aec21ef99c47
+Leo	d+1+2	40b454834477
+Leo	d+2	ac56d75d77aa
+Leo	d+3	b5cce10f0f3f
+Leo	d+3+4	594fa4847c82
+Leo	d+4	73b268c081e2
+Leo	d+4,2	3a8dfbdea7aa
+Leo	db+1	f9469c98cd65
+Leo	db+1+2	9c9e496b5ea2
+Leo	db+1+2,1	dfd4b847302e
+Leo	db+2	bcbfdccf255f
+Leo	db+2,4	c444b347c229
+Leo	db+3	63201502b2fe
+Leo	db+4	80319f67cbb8
+Leo	db+4,1	c4b2242e2f9e
+Leo	db+4,1,LTG.1+2	ae8659bb3327
+Leo	b+1	5ee4638fea64
+Leo	b+1,1+2	af1c0cc0a6eb
+Leo	b+1,4	6b233e5f7701
+Leo	b+1+2	35aa82534517
+Leo	b+1+2,1+2	515dd54bf4ba
+Leo	b+1+2,1+2,2	14fe27f2e420
+Leo	b+1+3	ffb7b74ce2fe
+Leo	b+1+3,P.2	8c766a47469a
+Leo	b+1+4	61db18a46361
+Leo	b+2	54bb6c33fa21
+Leo	b+2,1	3c459467eb04
+Leo	b+2,1+2	4656a9ceb84f
+Leo	b+2+3	2efcc7ed3dbf
+Leo	b+2+4	7bf4a687f2e2
+Leo	b+3	5f84859933a4
+Leo	b+3,1	162daaf8a103
+Leo	b+3,1,LTG.2	c6490516c202
+Leo	b+3+4	fbb145873b15
+Leo	b+4	9be8920e6d7b
+Leo	b+4,1	2d3872e3bd06
+Leo	b+4,1~4	72184e9be53b
+Leo	ub+1	d82cce1f913c
+Leo	ub+1,P.4	36b8b029e603
+Leo	ub+1+2	d22cbe62007f
+Leo	ub+3	eb6a4f3d36a8
+Leo	ub+4	a97231ee0f0c
+Leo	u+1	80b93d8183b0
+Leo	uf+1	27d086ad0a16
+Leo	uf+1,1	7dd5be09b35f
+Leo	uf+1,2	b68e8f8dfa0a
+Leo	uf+1+2	557cfd93ebd8
+Leo	uf+2	0c711ebbafc8
+Leo	uf+2,1	3ab510538998
+Leo	uf+3	ba6b1b85026c
+Leo	uf+4	fdbbc0477337
+Leo	Back throw	5d40bfc7a76f
+Leo	Left throw	889a5dad5b6d
+Leo	Right throw	636972be6ed8
+Leo	d,df,f	c1621d925269
+Leo	f,F+2	7823e8d1b2eb
+Leo	f,F+3	f35ddc675b08
+Leo	f,F+4	16d53ae43596
+Leo	f,F+4,3	e79a68806b52
+Leo	f,F+4,3,4	7fd3b4664a82
+Leo	f,f,F+3	0d4877f70cbb
+Leo	uf,n,4	43bf87d6957c
+Leo	ws1	05ceb680483c
+Leo	ws1,4	a1b31e00de7d
+Leo	ws1,4,1	56bc275becff
+Leo	ws1+2	34c547f8fb2c
+Leo	ws2	391b8297544d
+Leo	ws3	3d489079f73e
+Leo	ws3,1	209f18ea8d23
+Leo	ws3,1,2	d5fbdadbe5e8
+Leo	ws4	fa2a34fb4e1e
+Leo	ws4,1+2	364e7df7aefe
+Leo	FC.df+3	79788151c56c
+Leo	hFC.1	515bf30958d8
+Leo	hFC.2	bfe61959a960
+Leo	hFC.3	4f7c48e4637f
+Leo	hFC.4	069e27518986
+Leo	BOK.1	2f3a216e2f9c
+Leo	BOK.1,2	dc0bae0c360f
+Leo	BOK.1+2	9ae6f89b4f30
+Leo	BOK.2	840807a419c1
+Leo	BOK.3	f211e6969a2a
+Leo	BOK.3+4	037a93e9bcdc
+Leo	BOK.4	5eab4a58a149
+Leo	CD.1	eac19d2e9580
+Leo	CD.2	f88a17a60c59
+Leo	CD.2,1	652614c4cfb7
+Leo	CD.2,4	0b9024063246
+Leo	CD.3+4	72d330467a89
+Leo	KNK.1	7174cfb6f1f7
+Leo	KNK.1,2	a736c041baf2
+Leo	KNK.1,4	198fd676c99f
+Leo	KNK.1+2	49cee7c994c0
+Leo	KNK.2	dc037fc4ea80
+Leo	KNK.3	9ae085358b2a
+Leo	KNK.3,4	0671617f2c16
+Leo	KNK.3+4	e832f3682abf
+Leo	KNK.4	0555c4e6b655
+Leo	KNK.4,LTG.1+2	329e96519e39
+Leo	KNK.DF	eb0963f3a702
+Leo	OTG.d+3+4	09511b2cc749
+Leo	SS.1+2	8d1e29a9100e
+Leo	BT.1+2	64ad4d0307c3
+Leroy	(character)	0017e69f1fb9
+Leroy	2+3	9ad403aae63c
+Leroy	H.2+3	893f8d8e5047
+Leroy	H.b+1+2	7be3784b03e3
+Leroy	R.df+1+2	7a45484cb5ff
+Leroy	1	abcd1f53066d
+Leroy	1,1	022dd9eaa42f
+Leroy	1,1,1+2	880e61c37e16
+Leroy	1,1,1+2,1	b5a0b6bd4f67
+Leroy	1,2	24b0f19d2a66
+Leroy	1,2,1	3cf649494f0e
+Leroy	1,2,3	74ca46ac191d
+Leroy	1,2,4	7d158e051616
+Leroy	1+2	02df4d199749
+Leroy	1+2,1+2	fa8a4393cfde
+Leroy	1+2,1+2,1	0eb4c8684b06
+Leroy	1+2+3+4	df9a99e0351c
+Leroy	1+3	6da1296d2eec
+Leroy	1+3+4	ee08cdcdd0e6
+Leroy	1+4	503ce469a899
+Leroy	2	609053c93f83
+Leroy	2,1	cb32cadbfee3
+Leroy	2,1,2	193c091a57a5
+Leroy	2,1,2,1	6a61bf525539
+Leroy	2,2	af7399689180
+Leroy	2+4	9b35585be4e1
+Leroy	3	287a4ffad772
+Leroy	3,3	4347ebb655bd
+Leroy	3+4	b197bd2bad4f
+Leroy	4	f274d2f4b4ab
+Leroy	4,4	4bd6971049c1
+Leroy	f+1+2	27d3d7f6809e
+Leroy	f+2	7219e4c95b6b
+Leroy	f+2,3	13f62f267ba7
+Leroy	f+2,3,4	fc1eedcaeb6c
+Leroy	f+2+3	00e5fa0948a6
+Leroy	f+3	bbab0d5af69f
+Leroy	f+3,1+2	6afa859ea954
+Leroy	f+3,1+2,4	135d63c361c6
+Leroy	f+4	df794bdf9579
+Leroy	f+4,4	9a3dd1705d2f
+Leroy	df+1	328d3498774f
+Leroy	df+1,1+2	620eb4f72099
+Leroy	df+1,1+2,2	3a15d5ef2fdf
+Leroy	df+1,4	ef6c0b4f6da8
+Leroy	df+2	e43d97c48358
+Leroy	df+2,1+2	433f285102f5
+Leroy	df+3	a35e1f36ae69
+Leroy	df+3,1	a9ed7333fb6b
+Leroy	df+3,1,1+2	4b414058311a
+Leroy	df+3+4	6df0ac1a5052
+Leroy	df+4	c4dfbf862b6c
+Leroy	df+4,3	454a133fa657
+Leroy	d+1	01c4670242eb
+Leroy	d+1,2	783f5e205dcb
+Leroy	d+1,2,4	fc781efc77d6
+Leroy	d+1+2	ca84f7a8c503
+Leroy	d+2	45aad8d6cad2
+Leroy	d+2,4	25863a04aacc
+Leroy	d+3	a48a0f309f70
+Leroy	d+3,2	10b57979e88b
+Leroy	d+4	10679a27cf67
+Leroy	d+4,4	c486e2df1a14
+Leroy	db+1	b03443203c52
+Leroy	db+1,1+2	3969c8d80365
+Leroy	db+1,2	27aa94851f11
+Leroy	db+1,3	e57d2d7b7588
+Leroy	db+1+2	9f6beebbe59d
+Leroy	db+2+3	85946ca9e5d6
+Leroy	db+3	7b04931945b4
+Leroy	db+4	399ad3cde3ba
+Leroy	b+1	3174566c6003
+Leroy	b+1+2	6a82d3c40e66
+Leroy	b+2	8aaa98e8f744
+Leroy	b+3	4b97ae72fc8d
+Leroy	b+3+4	6c769948e1e3
+Leroy	b+4	0d82467f0fe4
+Leroy	ub+2	3e7e7a6eb452
+Leroy	uf+1	7e94b3fbf2d8
+Leroy	uf+1+2	0f781763f951
+Leroy	uf+2	beee88780d5c
+Leroy	uf+3	79f89d50d48a
+Leroy	uf+3+4	7a0d3df59cf3
+Leroy	uf+3+4,1+2	b5899c5354cd
+Leroy	uf+4	56ac2cfc695f
+Leroy	Back throw	b38e2ab467b6
+Leroy	CH b+1	851ec7c82b7f
+Leroy	Left throw	e71f9180513c
+Leroy	P:b+2	50afc528ab8b
+Leroy	P:b+2,1	03ef6b29347a
+Leroy	P.b+2,1	3d7529480ad0
+Leroy	Right throw	8af6c93954a9
+Leroy	d,df,f+3+4,F	2616c7152e76
+Leroy	f,F+2	623cdce4df16
+Leroy	f,F+2,2	24833288c0b5
+Leroy	f,F+3	6cb0d8231061
+Leroy	f,F+4	b47ddb6a6334
+Leroy	f,F+4,2	31afab676482
+Leroy	f,f,F+3	80bfe5a69969
+Leroy	qcf+2	03acbe429c95
+Leroy	uf,n,4	1feac684ba65
+Leroy	ws1	0e903a75ca58
+Leroy	ws1,4	1750aad72d47
+Leroy	ws2	b7b79d4bf6a3
+Leroy	ws4	ddfe5e9a7930
+Leroy	FC.df+4	95ca8b79c06b
+Leroy	FC.df+4,1	d8ffe35f55ab
+Leroy	HRM.1	010fdf451bf8
+Leroy	HRM.1,2	fc80ac34face
+Leroy	HRM.1+2	b4c65de4dd64
+Leroy	HRM.1+2,1	76b0aa10f122
+Leroy	HRM.2	29a1b14d2735
+Leroy	HRM.2,3	0cd5b997f9d7
+Leroy	HRM.3	efccbd378e3b
+Leroy	HRM.3,4	1cea07c34ab1
+Leroy	HRM.4	fe4bdc80c545
+Leroy	HRM.4,1+2	00c66f96abff
+Leroy	HRM.P	e625f4242d89
+Leroy	HRM.SS	ba5730afa2cf
+Leroy	HRM.b+1	4d735ba7a9a7
+Leroy	HRM.b+3	5d6978df8e52
+Leroy	HRM.b+3,2	5cf531df5723
+Leroy	HRM.b+4	eb56e055a603
+Leroy	HRM.f+1	e2522445f9af
+Leroy	HRM.f+4	a698b5296f14
+Leroy	OTG.db+2	0ac7ddc3f091
+Leroy	OTG.db+2,1+2	162986eda657
+Leroy	SS.1+2	8bd595a4a11e
+Leroy	SS.3+4	74040b55cc35
+Leroy	SS.4	c51427784434
+Leroy	(back to wall).b,b,UB	c76435d8cdf0
+Lidia	(character)	8c0e19c66d89
+Lidia	2+3	9880c9f41047
+Lidia	H.1+2	7b95246498e9
+Lidia	H.1+2*	0c705297612f
+Lidia	H.1+2**	a0c6f5fd25c4
+Lidia	H.2+3	db183ce53ed0
+Lidia	H.CAT.U	79fadc9d313f
+Lidia	H.HRS.U	d85467f2bd5e
+Lidia	H.WLF.1	25bab2e51e67
+Lidia	H.WLF.1*	ff9ba6390441
+Lidia	H.WLF.U	5b81e42f0110
+Lidia	H.f,F+2	12b4e56f4d03
+Lidia	H.f,f,F+1	aa73352223c7
+Lidia	R.df+1+2	fdd6d5a597aa
+Lidia	1	3970824cc36e
+Lidia	1,2	038a634c15b0
+Lidia	1,2,2	fd76a30500a7
+Lidia	1,2,3	f9a6b35af76c
+Lidia	1,2,4	bd9f2d2e93bf
+Lidia	1,4	b52ebd060a0b
+Lidia	1+2	d9ec5714b3d7
+Lidia	1+2*	ffc4f6aa25a7
+Lidia	1+2**	306f74228ddd
+Lidia	1+2+3+4	96bfbe4a157a
+Lidia	1+3	c2934416400a
+Lidia	1+3+4	528a3557e4c7
+Lidia	2	db987c871791
+Lidia	2,1	80bec35e5b62
+Lidia	2,1,4	2a5bfa4a050c
+Lidia	2,1,4,4	931b9734b8b1
+Lidia	2,1,4,4,1	9760166e36d0
+Lidia	2,1,4,4,1,2	19baecee7778
+Lidia	2,1,4,4,1,2,1	808d840ddf3f
+Lidia	2,1,4,4,1,2,1,3	c385bf4576c1
+Lidia	2,1,4,4,1,2,1,3,2	31a66b46f63e
+Lidia	2,1,4,4,1,2,1,3,2,1	f935707422ee
+Lidia	2,2	3ab439e34d8f
+Lidia	2,4	67bffbfdbf0c
+Lidia	2+4	fef33dd43779
+Lidia	3	959bdea92e5e
+Lidia	3,2	8222ed6ce52a
+Lidia	3+4	ad34bd84c3c6
+Lidia	4	7cf11c6870fa
+Lidia	4,3	24929cf78980
+Lidia	f+1+2	a69c3f0c4b98
+Lidia	f+1+2,3	ed38ea3c9d48
+Lidia	f+1+2,3,1+2	ed485bc32ca4
+Lidia	f+2	4fde9e8b2fbf
+Lidia	f+2,4	47a6ac2f1b43
+Lidia	f+3	24ec8acb54e3
+Lidia	f+3,2	7b7071bc1c42
+Lidia	f+3,4	c4859814152b
+Lidia	f+3+4	4fe4dfeaf4db
+Lidia	f+4	531e499e2988
+Lidia	f+4,3	094a9f80db00
+Lidia	f+4,3,1	582a7c5a6a40
+Lidia	f+4,3,4	54817407e77f
+Lidia	df+1	d3a8a49fc606
+Lidia	df+1,2	34af45ac3efe
+Lidia	df+1,3	be6a6974778d
+Lidia	df+2	aca0fb29b28f
+Lidia	df+3	88ebadef44e1
+Lidia	df+3,4	cff654cbcc6b
+Lidia	df+3+4	bbff8a9015d8
+Lidia	df+4	b9137e97e6bc
+Lidia	df+4,2	a6a3c8a09591
+Lidia	df+4~3	55f8788cbd53
+Lidia	df+4~4	827be12569b7
+Lidia	d+1	be35a8edef35
+Lidia	d+2	bcc93bfcb38f
+Lidia	d+3	a3642f9c3343
+Lidia	d+3,1	5dc5d53ab017
+Lidia	d+3,1,2	d3e9b6d002c4
+Lidia	d+4	6a85f763959f
+Lidia	db+1	bc10234413d5
+Lidia	db+2	47f4e3d47a91
+Lidia	db+3	526c272e7bd5
+Lidia	db+3+4	74210e21d373
+Lidia	db+3+4,P.1	9e08cf280127
+Lidia	db+4	8ba382056f17
+Lidia	b+1	a718fc8e7eec
+Lidia	b+1+2	41e0e0804f66
+Lidia	b+1+3	ad54c39f669a
+Lidia	b+1+4	59524c129280
+Lidia	b+2	16a4ad488e50
+Lidia	b+2,3	77e4dc14a76e
+Lidia	b+3	3116f54d2a82
+Lidia	b+3,1	b04f889460ad
+Lidia	b+3,4	6dedc38a52db
+Lidia	b+3,4,1+2	77515d26e06a
+Lidia	b+3+4	ac75ffe535c1
+Lidia	b+4	c83d7092e97a
+Lidia	uf+1	20c5bf478cb7
+Lidia	uf+1,P	7b7e30c73973
+Lidia	uf+1+2	22713e36e895
+Lidia	uf+3	186141eb18a4
+Lidia	uf+4	38b4b901457c
+Lidia	Back throw	7d98dd1aea22
+Lidia	Left throw	f12791efb622
+Lidia	P.HAE	2d36dd769388
+Lidia	P.b+1+3	42fd1ac33ab4
+Lidia	Right throw	783d851b92e1
+Lidia	f,F+1+2	df39ec10a46c
+Lidia	f,F+2	3d11aab2513a
+Lidia	f,F+3	2b83d0eaae95
+Lidia	f,F+4	6053cf2a6bf4
+Lidia	f,F+4,3	d4f6eadda84e
+Lidia	f,f,F+1	32c07bbc397d
+Lidia	f,f,F+3	d06d26aacd0e
+Lidia	qcf+1+2	36aa100bd81c
+Lidia	qcf+1+2,2	720120e1a74e
+Lidia	qcf+1+2,2*	78544daa8bb7
+Lidia	qcf+2	3ac8bdd5c47f
+Lidia	qcf+2,2	bc4d5266e51e
+Lidia	qcf+2,2,1+2	176f26d8fded
+Lidia	qcf+4	dff03a0cf452
+Lidia	uf,n,4	3215c2b57b92
+Lidia	ws1	e01c0b9aef32
+Lidia	ws1,2	da9c6d272f1a
+Lidia	ws1,4	89852819d536
+Lidia	ws2	4c4b07c36261
+Lidia	ws3	47c5e1d8148c
+Lidia	ws4	e4986c53d0f5
+Lidia	ws4,2	a2e1b80e4edb
+Lidia	FC.df+2	199b576f016f
+Lidia	FC.df+3	60b6cc8c490e
+Lidia	hFC.1	1d41163c4ec7
+Lidia	hFC.2	da1c517632dd
+Lidia	hFC.3	4254ed6dcd3e
+Lidia	hFC.4	1351311ed091
+Lidia	CAT.1	59b26b5a4326
+Lidia	CAT.1+2	0b6790e4af1e
+Lidia	CAT.2	f4a592409c7d
+Lidia	CAT.2,2	74e01e4f6ffe
+Lidia	CAT.2,3	67dd29fd06b7
+Lidia	CAT.2,3,1	70fddb52fcf4
+Lidia	CAT.3	7e37107ffaaa
+Lidia	CAT.4	2734a4b95ee9
+Lidia	CAT.4,3+4	7398b5391d61
+Lidia	CAT.F	e91f1d52f918
+Lidia	CAT.b	abd51b4086a6
+Lidia	CAT.b,B	9c0d59ded9b4
+Lidia	CH.db+3	b325e0eb06be
+Lidia	HAE.1	3d8affd8065b
+Lidia	HAE.1+2	e31cfeda19e0
+Lidia	HAE.2	b8d9ef624ac2
+Lidia	HAE.b	0ce1ceb9067f
+Lidia	HRS.1	028e96904cf3
+Lidia	HRS.1+2	82018837d432
+Lidia	HRS.2	87fd3b61b26c
+Lidia	HRS.3	bb74eeb29871
+Lidia	HRS.3+4	415fe14ffcc2
+Lidia	HRS.4	a567f01e9ef4
+Lidia	HRS.F	f24ef45b7e16
+Lidia	HRS.b	7fee34b5d285
+Lidia	HRS.b,B	58f6f57a0acd
+Lidia	OTG.d+1+2	a203def7b635
+Lidia	SS.2	268900c27340
+Lidia	SS.4	f28475e03669
+Lidia	WLF.1	5afdf835ef94
+Lidia	WLF.1*	6563b4dfb380
+Lidia	WLF.2	b75eb4687932
+Lidia	WLF.3	75fcf9807522
+Lidia	WLF.3,1	3d6b714b7a21
+Lidia	WLF.4	5d2060ea4f81
+Lidia	WLF.b	1d2da91057e4
+Lidia	WLF.b,B	67551f550a08
+Lidia	(airborne).f,F+4,3	5cc4b92daf2f
+Lili	(character)	e7e5985e8305
+Lili	2+3	997916614e3b
+Lili	H.,4	75ed2efdaaa9
+Lili	H.2+3	e69388864102
+Lili	H.3+4,3+4	b1adeeb2b969
+Lili	H.BT.2+3	9165ea050c1d
+Lili	H.DEW.1,4	3ec5d94b1803
+Lili	H.RAB.2	a765573a444d
+Lili	H.RAB.3	efa70bf82a6d
+Lili	H.RAB.4	5024ad9690c0
+Lili	H.b+3*	3afb73ece6be
+Lili	H.f,F+3+4	d38a520a7959
+Lili	R.df+1+2	96fb2be4223c
+Lili	1	bc07e36c11d4
+Lili	1,1	d9d5e1c9738b
+Lili	1,1,3	a0d87cd062f5
+Lili	1,2	4f2f71d15c4f
+Lili	1,2,3	63b2c2c6a430
+Lili	1,2,4	2c76b443f9ef
+Lili	1+2	981a9e16be15
+Lili	1+2+3+4	2b78fe513c48
+Lili	1+3	02d5ac5b61f3
+Lili	2	f702799a7954
+Lili	2,3	bfe96c57dfd6
+Lili	2,4	aba71fe4f5e1
+Lili	2+4	3cc525c0bc84
+Lili	3	d94846aff668
+Lili	3,1	63c63125a784
+Lili	3,2	e85adb63a3da
+Lili	3,2,3	5325c108ecfe
+Lili	3+4	a1ee22a4cd5c
+Lili	4	da5612ef3036
+Lili	f+1+2	a5481b96220f
+Lili	f+2	7b50ba764e39
+Lili	f+2,3	887cbc16c31c
+Lili	f+3	c7c7093f1d01
+Lili	f+3+4	714cdc4b2199
+Lili	f+3+4,3	57685ccbd784
+Lili	f+3+4,3,4	49fad9a32a9e
+Lili	f+4	cffa7c1fcf4f
+Lili	df+1	35397f8b8b29
+Lili	df+2	1ac0da10400d
+Lili	df+3	4f5a1097b60f
+Lili	df+3+4	2882c0bab7b5
+Lili	df+3+4,3+4	0234946cf564
+Lili	df+4	f84593a14103
+Lili	df+4,4	c22a4abf9cfe
+Lili	d+1	74ca92496e74
+Lili	d+1,2	eab047832de3
+Lili	d+1,2,4	3f485d52b5d5
+Lili	d+1+2	ab6510e27525
+Lili	d+2	897c82d9eff3
+Lili	d+2,2	615ad4411ba7
+Lili	d+2,2,3	2b37304d530a
+Lili	d+2,2,4	3ca63461cd25
+Lili	d+3	8f6fd6ab7f1a
+Lili	d+3+4	ce35341a4d4a
+Lili	d+4	c3e66eddd79e
+Lili	db+1	1401675c696f
+Lili	db+2	8a4154363cde
+Lili	db+3	91709d57346c
+Lili	db+3+4	572a8ce41109
+Lili	db+4	4f64c26c355f
+Lili	b+1	e5dcf8bcb8f6
+Lili	b+1,4	933b2aaf1fb6
+Lili	b+1+2	deae39dc59b1
+Lili	b+1+3	eb8232b9ca7a
+Lili	b+1+4	75aaea68a6a7
+Lili	b+2	0e51c8567447
+Lili	b+2,1	16dc6ff397fd
+Lili	b+2,1,1+2	2a2f13005677
+Lili	b+3	fc46d2c3ed9b
+Lili	b+3*	22d40d44e90c
+Lili	b+3+4	164439c47d2b
+Lili	u+1+2	0230b39d1e6c
+Lili	u+1+2*	ba608ea44b28
+Lili	u+1+2**	4ada205ecc23
+Lili	u+3	1c5e80b40ebb
+Lili	u+3,3	d7b0f0df5cab
+Lili	u+3,3,3+4	40bcc7f95b9e
+Lili	u+3+4	863ec1e7ec41
+Lili	u+4	b1562a3ad08e
+Lili	uf+1	767f933141a4
+Lili	uf+1+2	8b020c404a7d
+Lili	uf+2	0dabc42bc4c6
+Lili	uf+3	55b48419f61a
+Lili	uf+3+4	ca010d9e1642
+Lili	uf+3+4,3	2b1ea05d6673
+Lili	uf+3+4,3+4	5d3d8ae5b6fb
+Lili	uf+4	52634d55900d
+Lili	uf+4,3	cddf86da1cb5
+Lili	Back Throw	d482c14d389a
+Lili	Left Throw	5b859dfa651d
+Lili	Right Throw	87eb7466c8c1
+Lili	f,F+2	ece6a6371459
+Lili	f,F+3	6d0e770e6102
+Lili	f,F+3,3+4	ba527e75287c
+Lili	f,F+3+4	d353c9d325c2
+Lili	f,F+4	8f2233722e46
+Lili	f,f,F+1+2	54d81e007f7e
+Lili	f,f,F+3	f633525db80a
+Lili	qcf	670186cea610
+Lili	uf,n,4	016e0f447032
+Lili	ws1	f7cb9c46f4f8
+Lili	ws1,2	7da92fa97c85
+Lili	ws1,2,4	99bcc3132eb8
+Lili	ws2	d9d6ed3fe8ba
+Lili	ws3	6c2d393ed239
+Lili	ws3,4	7feed979a053
+Lili	ws4	d4a3ff7b43af
+Lili	FC.1	2cbf8d87a34f
+Lili	FC.2	258a251428ad
+Lili	FC.3	60a8bc659776
+Lili	FC.4	3cea51c056ae
+Lili	FC.df+1	feb0594b7489
+Lili	FC.df+3	78865d629437
+Lili	FC.df+4	4e9720b91c11
+Lili	DEW.1	d6e7eec1d435
+Lili	DEW.1,2	9c67b06f22a8
+Lili	DEW.1,4	da82c3727764
+Lili	DEW.1+2	202ff2bd590b
+Lili	DEW.2	fc91503ed60a
+Lili	DEW.2,1	62a5dbd87958
+Lili	DEW.3	5870f6241f09
+Lili	DEW.3+4	0cf360d282eb
+Lili	RAB.2	7d4f022b9a57
+Lili	RAB.3	aafd3aea2c3a
+Lili	RAB.4	3d5278ef25bc
+Lili	SS.1+2	74f6d6495fbd
+Lili	SS.3	38080383f9af
+Lili	SS.4	fbc6020be28b
+Lili	BT.1	4890ff644138
+Lili	BT.1,2	23b68093afa1
+Lili	BT.1,4	0a8567506a37
+Lili	BT.1+2	1be4de5e5c7b
+Lili	BT.2	8843ccb4bff2
+Lili	BT.3	a3ae3dc144c7
+Lili	BT.3,4	3607a9ec529b
+Lili	BT.3+4	1d8b4eb6a9eb
+Lili	BT.4	9c9b1973ea84
+Lili	BT.4,3+4	dd3999a7134d
+Lili	BT.b+3	c19c4b07ae38
+Lili	BT.d+2	b96897e4af9d
+Lili	BT.d+3	65abc171cc6b
+Lili	BT.d+3,4	db0d90e45041
+Lili	BT.d+3+4	1c0d7060dff0
+Lili	BT.d+4	b6ccb6577c41
+Lili	(Wall Splat).1+3	73f934c035e1
+Lili	(back to wall).b,b,UB	7cfc9e00c1a5
+Miary Zo	(character)	d51783f4878e
+Miary Zo	2+3	d832610c8539
+Miary Zo	H.2+3	d1b3cdf2dd23
+Miary Zo	H.MOR.4,3,1+2	bff3e32f1e00
+Miary Zo	H.b+3+4	354a9b75124d
+Miary Zo	H.f,F+2,2	c68e344755b0
+Miary Zo	H.f+4,2	f304f901c30e
+Miary Zo	H.u+3,2	671180358d8f
+Miary Zo	H.uf+3,2	7057bddb2846
+Miary Zo	R.df+1+2	0146a36cb19c
+Miary Zo	1	bc07e36c11d4
+Miary Zo	1,1	743476e408b4
+Miary Zo	1,1,2	e29c3b8d0aee
+Miary Zo	1,2	53f4f718acde
+Miary Zo	1,2,2	1f6d028bed7b
+Miary Zo	1,3	fde2ae0d92d4
+Miary Zo	1+2	6f3986bc31c4
+Miary Zo	1+2+3+4	654b24ac6d31
+Miary Zo	1+3	80fe91ec7c7a
+Miary Zo	1+3+4	21300fa06c6c
+Miary Zo	2	3b8aaf95ccd1
+Miary Zo	2,2	95d9cabe2166
+Miary Zo	2+4	9fd17cc8b29d
+Miary Zo	3	e10f38cc2721
+Miary Zo	3,1	10d89a05a220
+Miary Zo	3,1,2	3217ab808f75
+Miary Zo	3,2	63b07a421d12
+Miary Zo	3+4	77f99fbc33ac
+Miary Zo	4	a907e18c624f
+Miary Zo	4,4	d9b8bae5321c
+Miary Zo	f+1+2	8bc691394511
+Miary Zo	f+1+2,1+2	39752551fb85
+Miary Zo	f+1+2,1+2,3+4	53c2a092a2c8
+Miary Zo	f+2	24b913221e96
+Miary Zo	f+3	605fe97c8eae
+Miary Zo	f+3+4	8cb96ff9022d
+Miary Zo	f+3+4,2	9197da4c26b6
+Miary Zo	f+4	f51e6b4f5857
+Miary Zo	f+4,2	199236d06613
+Miary Zo	f+4,4	ac06573e337c
+Miary Zo	f+4,4,4	50753730967c
+Miary Zo	df+1	d6bf251f8e12
+Miary Zo	df+1,1	fd74c5566d69
+Miary Zo	df+1,1,1+2	9ea7b4a22aff
+Miary Zo	df+1,1,2	ab0bb3b187d1
+Miary Zo	df+1,4	4b021b90f602
+Miary Zo	df+2	942ef20ec968
+Miary Zo	df+3	2375549cf122
+Miary Zo	df+3,3	9f41efdd4287
+Miary Zo	df+3+4	54d4f1a7b962
+Miary Zo	df+4	ed1520398850
+Miary Zo	d+1+2	31e16d8a295c
+Miary Zo	d+2	2fbe17ffbe19
+Miary Zo	d+3	e2274f4fd011
+Miary Zo	db+1+2	b485dbab39c7
+Miary Zo	db+2	4bde1978aea8
+Miary Zo	db+2,3	4de05e80b8dd
+Miary Zo	db+2,4	5c2af2c0c13b
+Miary Zo	db+3	57ce849bb15c
+Miary Zo	db+4	4d210090c3ec
+Miary Zo	b+1	e9348b8d0fc1
+Miary Zo	b+1,4	654524965a2f
+Miary Zo	b+1+2	7df3669d249a
+Miary Zo	b+2	10ca657e7968
+Miary Zo	b+2,3	e763b0cdd630
+Miary Zo	b+2,3,2	f10acde504af
+Miary Zo	b+3	40f012cccef4
+Miary Zo	b+3,4	8cd6331c0c8c
+Miary Zo	b+3,4,2	4f380479c5c6
+Miary Zo	b+3+4	89a714df0e7f
+Miary Zo	b+4	3426db72a60b
+Miary Zo	ub+1	60b75aef2fa4
+Miary Zo	u+1+2	c949fe8e5518
+Miary Zo	u+3	a351d7ec79c6
+Miary Zo	u+4	371785f9352c
+Miary Zo	uf+1	f22dd4e75e80
+Miary Zo	uf+1+2	2ad01336687f
+Miary Zo	uf+2	19c735badc0a
+Miary Zo	uf+2,3	07dc8b34ef8e
+Miary Zo	uf+2,4	a5f50f4d5506
+Miary Zo	uf+3	c237acd8d006
+Miary Zo	uf+3+4	23ebcffef716
+Miary Zo	uf+4	746954c2be52
+Miary Zo	uf+4,4	7c65ffa58d03
+Miary Zo	Back Throw	6fae81a0cd72
+Miary Zo	Left Throw	6b4aceec7120
+Miary Zo	Right Throw	222dccb90b4e
+Miary Zo	Tromba	19579088101f
+Miary Zo	b,B+2+3	00209be34b46
+Miary Zo	f,F+2	7384a5852643
+Miary Zo	f,F+2,2	36d2a957d824
+Miary Zo	f,F+3	0c8f3d49e8e1
+Miary Zo	f,f,F+2	bccc48bab0a4
+Miary Zo	f,f,F+2,1	9ba7643a1eaa
+Miary Zo	f,f,F+3	3692cf2ee9ab
+Miary Zo	qcf+1	5a2bbcd8d2dd
+Miary Zo	ws1	1b2e6148d2e0
+Miary Zo	ws1,4	ba04738e875c
+Miary Zo	ws2	8eced426b488
+Miary Zo	ws3	d28fc466c369
+Miary Zo	ws4	a0906316c4c0
+Miary Zo	FC.df+4	c77d67bb45e8
+Miary Zo	BAO.1	816a753fd813
+Miary Zo	BAO.1,4	bd571f9f3ce3
+Miary Zo	BAO.2	6577c055a4d6
+Miary Zo	BAO.3	6f5f81d33c6b
+Miary Zo	BAO.4	c1a789915624
+Miary Zo	BAO.F	e535bc4d5179
+Miary Zo	BAO.uf	f46c4273514a
+Miary Zo	MOR.1	50a3f70c923f
+Miary Zo	MOR.1,2	c08afa52c3b8
+Miary Zo	MOR.1,4	4b496f0d1bd9
+Miary Zo	MOR.1+2	97e578989f6f
+Miary Zo	MOR.2	1887c5b120e7
+Miary Zo	MOR.3	40edde88ac98
+Miary Zo	MOR.3+4	22ef9b1eed3f
+Miary Zo	MOR.4	09665fb676e8
+Miary Zo	MOR.4,3	a1873e9f5cdb
+Miary Zo	MOR.u+1+2	fef1d9859544
+Miary Zo	SS.2	433b78097351
+Miary Zo	WAL.4	0fdd22b44f17
+Miary Zo	WAL.F	3bafa96c4673
+Miary Zo	WAL.uf	b7f0d51f9909
+Nina	(character)	766dbe3eac90
+Nina	H.1,2,1,1+2	bd0c952f9b12
+Nina	H.2+3	da1a14330d0e
+Nina	H.CD.4,3,1+2	4a5cce1fab57
+Nina	H.SS.1+2,1+2	e8148d9fcc5d
+Nina	H.b+1+2	a9f100dfc27a
+Nina	H.b+3+4,1+2	34264ea15f96
+Nina	H.df+1,2,1,1+2	6f709644ce22
+Nina	H.f+3+4,2	61f4d67d4566
+Nina	H.ws1,1+2	82aeb8cee47d
+Nina	H.ws4,3,1+2	5341d3ff1640
+Nina	R.df+1+2	bfdbc179d854
+Nina	1	bc07e36c11d4
+Nina	1,2	1e0c4cbc1a43
+Nina	1,2,1	b4259fcf898f
+Nina	1,2,1,1+2	b3cf40f26f50
+Nina	1,2,1+2	69234e73895d
+Nina	1,2,4	33350d239f0e
+Nina	1,4	b445923e4e40
+Nina	1,4,1	6a12af75cbdc
+Nina	1+2	49204ffbf81b
+Nina	1+2+3+4	315425eb7835
+Nina	1+3	d7855ec87b90
+Nina	1+4	f2966b1c2186
+Nina	2	252d00db6315
+Nina	2,3	982494364c5f
+Nina	2+4	9838ecbb41c2
+Nina	2+4,2	28aae159e3bb
+Nina	3	0f9ce8dd8ea0
+Nina	3,2	e9d530b38825
+Nina	3,3	aafb1e5eb1cf
+Nina	3,3,3	795ffe29c755
+Nina	3,3,3,4	ff77836b94ff
+Nina	3,4	5576fc3f9c45
+Nina	3+4	b307241f2772
+Nina	4	d8cf7f8fa7fc
+Nina	4,2	b18dcbcb1b78
+Nina	4,3	53fd7cce79f4
+Nina	4,4	63cb73625a9a
+Nina	4,4,3+4	d03192f2c783
+Nina	4,4,4	895a378179b9
+Nina	f+1+2	0a9c90d3a8bd
+Nina	f+1+3	24e5686f1f5e
+Nina	f+2	07ca6463e12a
+Nina	f+2,1	37b262becbb4
+Nina	f+2,1,3	6a98585fa20e
+Nina	f+2,1,4	8f8c7b98f017
+Nina	f+2+4	bdd889c7073e
+Nina	f+3	f7bcc364db28
+Nina	f+3+4	0136f45d52b2
+Nina	f+3+4,1	ce72b7d56bf4
+Nina	f+3+4,2	7975f566a048
+Nina	f+4	a4440fd2d228
+Nina	f+4,2	b836d8fdba9f
+Nina	df+1	6b437db55e67
+Nina	df+1,2	ab16ef1d4a2c
+Nina	df+1,2,1	29df2ac5e033
+Nina	df+1,2,1,1+2	6464b724bda9
+Nina	df+1,2,1+2	edff1547bf2d
+Nina	df+1,2,4	ae65c720869c
+Nina	df+1+3	93c366409daf
+Nina	df+2	72273190d9fc
+Nina	df+2+4	deeee18aca11
+Nina	df+3	f5356e61e9db
+Nina	df+3,1	09a86ffe0550
+Nina	df+3,1,2	b927c17d4f8d
+Nina	df+3,2	ce4010f07113
+Nina	df+3,2,1	f1f8d229b342
+Nina	df+3,2,1,2	fc057588e7c2
+Nina	df+3,2,1,2,1+2	cecf2877713b
+Nina	df+3,2,1,4	e1004f32b8e1
+Nina	df+3,2,3	4000a03121de
+Nina	df+3,2,4	6794f9ee5642
+Nina	df+3,3	1d53679bcd6b
+Nina	df+3+4	3b971ec0212d
+Nina	df+4	ff03e0970e2e
+Nina	d+1	9ce7a27e26a5
+Nina	d+1,4	1d5a762eee6c
+Nina	d+2	634de18a7708
+Nina	d+2,2	a428494675ff
+Nina	d+3	00bc472b687d
+Nina	d+3,2	4a37fabf8982
+Nina	d+3,4	2f6cc0d72de6
+Nina	d+3,4,3	ff452d096372
+Nina	d+4	f8745191c328
+Nina	d+4,1	2a008c906e5a
+Nina	db+1+2	efebf97cb984
+Nina	db+2	67a1b00aca5f
+Nina	db+3	166a1b30d60d
+Nina	db+3+4	635b36f3f333
+Nina	db+4	05b6574b2be0
+Nina	db+4,3	c544b9b8d854
+Nina	b+1	d8035acc39cb
+Nina	b+1,4	f32ad7da3061
+Nina	b+1+2	0db07685dc23
+Nina	b+1+3_b+2+4	c7335d9fb282
+Nina	b+1+4	63b02612e2eb
+Nina	b+2	9f2e3514fd98
+Nina	b+2,2	ef79be263a8b
+Nina	b+2,2,2	690f9e2c0d90
+Nina	b+3	8f887c395940
+Nina	b+3,4	12655097d4b6
+Nina	b+3+4	60ad5401a265
+Nina	b+3+4,1+2	8235c4184de8
+Nina	b+3+4,3	a240601f8ebb
+Nina	b+4	bdc589785515
+Nina	ub+1	e11f2b60a9d5
+Nina	ub+3	a0cbdab072c7
+Nina	u+3	c99938bf62e7
+Nina	u+4	3b80ae9c89ce
+Nina	uf+1	d149d44bf2eb
+Nina	uf+1+2	10487873d3af
+Nina	uf+2	411e0114c4b2
+Nina	uf+2,1	744b9ac86944
+Nina	uf+3	c5923e84854d
+Nina	uf+3+4	e620a6221567
+Nina	uf+4	e3e1a91e5303
+Nina	uf+4,3	b708c0fee838
+Nina	uf+4,3,4	1f205a14a894
+Nina	BT+1	162e1bd718fa
+Nina	Back throw	ba2e3ee1767c
+Nina	Left throw	5b5c8716d3a8
+Nina	Right throw	37a247d6171e
+Nina	b,B+2+3	235f688e6a8b
+Nina	d,DF+4	c508fd3457de
+Nina	db,qcf,n,DB+2+3	353d535656e1
+Nina	df,df+1	024a3c1d8d6c
+Nina	f,F+1+2	c837a3978a6f
+Nina	f,F+1+2*	a4beff35ae05
+Nina	f,F+2	c764fa7a74e4
+Nina	f,F+3	a961cded6d7b
+Nina	f,F+4	aaaa142390e1
+Nina	f,f,F+1+2	4eff3bbaba79
+Nina	f,f,F+3	465b3da9aee6
+Nina	f,f,F+3,3	b55cff3ab93f
+Nina	f,f,F+3,4	9e293fb8bca7
+Nina	qcb	7ebfcfd16f7a
+Nina	qcb,B+1+3	6b8c4e1bcfd4
+Nina	qcf	ff2c98a77877
+Nina	uf,n,D+3	47a142b4a03d
+Nina	uf,n,D+3,2	ff2bd7dbc6bb
+Nina	uf,n,D+3,4	8aacaa7175c9
+Nina	uf,n,D+3,4,3	4bc9400054b8
+Nina	ws1	327776cc6669
+Nina	ws1,1+2	09d206ac2483
+Nina	ws1,4	ceb76bd295c5
+Nina	ws2	8f6a4547ac11
+Nina	ws3	e0a160102796
+Nina	ws3+4	91f31793329f
+Nina	ws4	5163bb57f5ef
+Nina	ws4,2	d3cab44fcb04
+Nina	ws4,3	a33ea84e5449
+Nina	ws4,3,1+2	fdb78483a78a
+Nina	FC.df+2	0c1daa9c3862
+Nina	hFC.1	515bf30958d8
+Nina	hFC.1,4	a8c4d9c46f1c
+Nina	hFC.2	21d32e40786e
+Nina	hFC.3	f16b14fb30ab
+Nina	hFC.4	66ba661be01d
+Nina	ABK.1	cdab570829b7
+Nina	ABK.2	3e8f3ad371b1
+Nina	BHS.1	eb3da0c62643
+Nina	BHS.1+2	92f116cfb04f
+Nina	BHS.2	c2d477ac7c5a
+Nina	BTR.1	c179218425b0
+Nina	BTR.2	b1dc896fe420
+Nina	CD.1	cb9227c00cbb
+Nina	CD.2	b8a560d02910
+Nina	CD.2+3	c2131e1e8ab1
+Nina	CD.3	e7568d91afeb
+Nina	CD.4	2edf14d89bb1
+Nina	CD.4,3	c0517b5fce62
+Nina	CD.4,3,1+2	57b78fc9749e
+Nina	CHD.1	72bf9e45619e
+Nina	CHD.2	b7d3158d6071
+Nina	HHD.1	21424900df3e
+Nina	HHD.2	842d9ee4f177
+Nina	NTM.1	3fa364dd96e6
+Nina	NTM.2	704b457f061c
+Nina	OTG.d+3+4	1fa293bf17db
+Nina	SS.1	2177a628db3c
+Nina	SS.1,2	d12c5a17819c
+Nina	SS.1+2	1ffda998a617
+Nina	SS.1+2,1+2	a7dac9d8d74d
+Nina	SS.2	a5ab0b1dd975
+Nina	SS.4	ab34bfbd10b2
+Nina	SS.4,2	651ef433ed49
+Nina	STB.2	02f34008fcde
+Nina	SWA.b+4	342ab761334a
+Nina	TSS.1	46bce69ff439
+Nina	TSS.2	ecb94af4111d
+Nina	(back to wall).b,b,UB	7cfc9e00c1a5
+Panda	(character)	a3b7160f5483
+Panda	2+3	f3ebb61d577d
+Panda	H.2+3	8a130ee09d07
+Panda	H.db+1+3	3513b6e93b77
+Panda	H.db+4,1	13f09fdda1c4
+Panda	H.uf+3+4	0013f63834d8
+Panda	R.df+1+2	d15658f02e88
+Panda	1	bc07e36c11d4
+Panda	1,1	2e24bf7a81d5
+Panda	1,1,1	81f7476ae7fd
+Panda	1,2	bfac6ac50e1f
+Panda	1+2	078013e002a8
+Panda	1+2+3+4	6cdbdf171e09
+Panda	1+3	5c6763a1c315
+Panda	1+3+4	d26dec8b34eb
+Panda	2	7b36c9409298
+Panda	2,1	09d0b7c1491d
+Panda	2,1,2	e376d4fa6ed9
+Panda	2,1,3	7e6de327dcd1
+Panda	2+4	fcd002a4a5d0
+Panda	3	d281ca4403dc
+Panda	3+4	fcbab401f426
+Panda	4	0d52ab696223
+Panda	f+1+2	f4c0abcb97e7
+Panda	f+1+2,1+2	12d6506027df
+Panda	f+2	707963db875a
+Panda	f+2,1	586803a89bb7
+Panda	f+3	560e76b4eafd
+Panda	f+3+4	7da3f0b36021
+Panda	f+3+4,1+2	e06a0f210e98
+Panda	f+4	a0f0c097b913
+Panda	df+1	05eac808ef46
+Panda	df+1,2	9f79028a3266
+Panda	df+1,2,1+2	d3a495416e8e
+Panda	df+2	9fee9a4c79ad
+Panda	df+2,1	43f3ed09dd2d
+Panda	df+3	1a04cbff2441
+Panda	df+3,2	4642e1c98983
+Panda	df+4	94f7c2335071
+Panda	d+1	75a2bc338d5e
+Panda	d+1+2	b38cbdb2fac1
+Panda	d+2	02dfc3a4ffa6
+Panda	d+3	a0358c4b19fe
+Panda	d+3+4	0c130718c7be
+Panda	d+4	3983d29ac6fe
+Panda	db+1	71e8bb361581
+Panda	db+1,2	26a6cffa863a
+Panda	db+1,2*	20543aab38f6
+Panda	db+1,2**	cc31cb9874d2
+Panda	db+1+2	b5dc6394b11b
+Panda	db+1+2,1+2	9b327f074a26
+Panda	db+1+2,1+2,2	f753b905c855
+Panda	db+2	a529ee7ae315
+Panda	db+2+3	e434bbe79eda
+Panda	db+2+3*	91849965ec18
+Panda	db+2+3**	2b358231524d
+Panda	db+3	c18a72f8c66d
+Panda	db+4	0b3c890816e8
+Panda	b+1	ba047fefb9e7
+Panda	b+1+2	054fc782fe0b
+Panda	b+1+4	af8e03ec5cf7
+Panda	b+1+4,f,f	6d966868ea86
+Panda	b+2	f685c4288de9
+Panda	b+2,1	69550d21ea39
+Panda	b+2,1,1+2	58a7e1f3895b
+Panda	b+2,2	bd3f2c0bf853
+Panda	b+2,2,1	f5d1a1cf9e5a
+Panda	b+3+4	c8f2122142be
+Panda	ub+1+2	b759b75b65db
+Panda	u+1+2	95377d5c7939
+Panda	u+3+4	ed140ee09a78
+Panda	uf+1	58dd7af77398
+Panda	uf+1+2	ab6fce421c35
+Panda	uf+2	0669cd549fc6
+Panda	uf+3	8d8aa131cbbd
+Panda	uf+3,4	56e1f08f2423
+Panda	uf+3,4,1+2	9159baf0a722
+Panda	uf+4	e03fae8b3f88
+Panda	uf+4,3	4944c91f71eb
+Panda	Back throw	7e0111c15e05
+Panda	Left throw	da981edbb625
+Panda	Right throw	797189da56db
+Panda	b,f+2	8f1711b98208
+Panda	d,df,f+2	68c51a9283c5
+Panda	d,df,f+2,1	9c3a1cac9845
+Panda	d,df,f+2,2	2ac1cf11d275
+Panda	f,F+1+2	b4cbfa83480f
+Panda	f,F+2	ded4b4e451a2
+Panda	f,f,F+1+2	d5ef0e63c22f
+Panda	f,f,F+3	96b40c6c52f8
+Panda	hcb,f+1+2	df3aad912e5b
+Panda	ws1	1eddbb514705
+Panda	ws1,2	f11b2b3459f7
+Panda	ws1,2*	ee5d2ff41348
+Panda	ws1,2**	a5b6e196acc8
+Panda	ws2	8c9724a8c581
+Panda	ws3	cc474e88694e
+Panda	ws4	3ad5fa5d296e
+Panda	hFC.1	e85ce69dff1e
+Panda	hFC.1+2	47a05748154b
+Panda	FDFA.1+2	5d578073b761
+Panda	FUFA.1+2	1d448a203dfd
+Panda	FUFT.d+1+2	341e7d463f31
+Panda	HBS.1	f07090a45e0d
+Panda	HBS.1,2	9bb92c0ef90c
+Panda	HBS.1,2*	3d031d32fcfb
+Panda	HBS.1,2**	47c7a211938b
+Panda	HBS.1+2	bca47c4055b6
+Panda	HBS.2	e34462b83118
+Panda	HBS.3	344b5abec7ca
+Panda	HBS.3+4	bcdedab3696c
+Panda	HBS.b,b	0acba28d98dc
+Panda	HBS.b+1+2	a5e38e203073
+Panda	HBS.b+1+2,1+2	75c3171b90ff
+Panda	HBS.d+1+2	30f0329ba959
+Panda	HBS.d+3+4	77d7d76aef7d
+Panda	HBS.df+1	943646bd4b78
+Panda	HBS.df+2	6f8470371acb
+Panda	HBS.f,f	5387e715c27a
+Panda	HBS.f+1+2	5faa9ad999b3
+Panda	HBS.f+3+4	a6a67e3425d6
+Panda	OTG.d+1+4	2a95c413419f
+Panda	ROL.1	d542a6623b87
+Panda	ROL.1+2	592d42fccee8
+Panda	ROL.2	4d81285606e9
+Panda	ROL.3	7196f7c7f0f6
+Panda	ROL.4	7b608180f268
+Panda	SIT.1	26c0e57b8c92
+Panda	SIT.1,1	a636aec7aa82
+Panda	SIT.2	dd631df933ff
+Panda	SIT.3+4	ec0148e70316
+Panda	SIT.f	9d988cf9192b
+Panda	SS.1+2	c6948814af92
+Paul	(character)	a6ece157ed31
+Paul	2+3	cd811d09da5f
+Paul	H.1+2	c79d3ebfaf6a
+Paul	H.1+2*	3782f230b1e1
+Paul	H.1+2**	0d4474bc6950
+Paul	H.2+3	31d6d5c3aae4
+Paul	H.CS.2	f192305eb1eb
+Paul	H.b+2,1*	2a91b6d82ebf
+Paul	H.d+1,2	de7d30360ed0
+Paul	H.d+1,2*	ec2ba5097e9a
+Paul	H.df+1+3,qcf+2	0bccf950f856
+Paul	H.df+1+3:qcf+2	1986f7487f0c
+Paul	H.f,F+2,1+2	6ed598276c8f
+Paul	H.f+1+2*	9024efc5a19f
+Paul	R.df+1+2	fc59868d00ce
+Paul	1	17dfb01fed11
+Paul	1,2	fc4fa4f26afc
+Paul	1,2,3	ea10a4795ac2
+Paul	1,4	2d0e3f0508eb
+Paul	1+2	407c39590d35
+Paul	1+2*	8b38ca7bffce
+Paul	1+2**	ad972325247f
+Paul	1+2+3+4	ac89a98c864a
+Paul	1+3	2ad2c23383ee
+Paul	2	6c9b55594ed6
+Paul	2,3	889ec7fd43ce
+Paul	2+4	0acde03dc063
+Paul	2+4~b	1078e9d0a32a
+Paul	3	e8067a614b44
+Paul	3,2	a4d1fa51ef1e
+Paul	3,2~b	2697d89108e3
+Paul	4	282c670dc2a2
+Paul	f+1+2	8ac9fa86d4b0
+Paul	f+1+2*	1d9aae47e2a6
+Paul	f+1+4	b1dbb2ca8152
+Paul	f+2	791c7d8fcf3f
+Paul	f+3	c804e6a3569f
+Paul	f+3,1	6094ef806635
+Paul	f+3,2	7b1ff6848931
+Paul	f+3+4	ee6756986f0d
+Paul	f+4	14959dad245c
+Paul	df+1	df73f5977445
+Paul	df+1,1	f8447bc52e24
+Paul	df+1,1,2	194df574fc42
+Paul	df+1~b	f323030c1567
+Paul	df+1+3	c0b224f96a60
+Paul	df+1+3,qcf+2	1dd1bebbf405
+Paul	df+1+3:qcf+2	55c9e4219905
+Paul	df+2	9baff5fbc802
+Paul	df+3	3d697e0119d1
+Paul	df+3,4	7fb2b745422c
+Paul	df+3+4	af72f6bb1359
+Paul	df+4	aefee1ad2189
+Paul	d+1	98d34b449969
+Paul	d+1,2	2f735c9aeaa2
+Paul	d+1,2*	2b2cd40aaabb
+Paul	d+1,4	a05c2a0c0634
+Paul	d+1,4,2	7a9987339f23
+Paul	d+1+2	d45f6a6ec432
+Paul	d+2	72ff52b954d5
+Paul	d+4	401c7a5fcac3
+Paul	d+4,2	ceeb1471034a
+Paul	d+4,2,1+2	179e3d0885a8
+Paul	d+4,2:1+2	d4f24ec1388e
+Paul	db+1	c33daf4c0486
+Paul	db+1+2	f3b8a2868da3
+Paul	db+2	a8d4997ac6b9
+Paul	db+3	c25f713502a4
+Paul	db+4	ce7f6d9810f8
+Paul	b+1	b9429a16a9e5
+Paul	b+1,2	e949f15203fa
+Paul	b+1+2	74801ed1fc65
+Paul	b+1+3	c958ee656788
+Paul	b+1+4	f09627767375
+Paul	b+2	7b6b3fe3a0f7
+Paul	b+2,1	d6d8c7ed1273
+Paul	b+2,1*	b63a63f32be8
+Paul	b+3	75561e665d5d
+Paul	b+3+4	37c8e0165d69
+Paul	b+4	569901c87ab2
+Paul	ub+2	b769b1e458ea
+Paul	ub+2*	3e87584e0329
+Paul	uf+1	bfeef902c26f
+Paul	uf+1+2	829c48430539
+Paul	uf+2	8c66ba788c36
+Paul	uf+3	403327971ff6
+Paul	uf+3,4	f3b6bd0a9b85
+Paul	uf+4	b48972742a76
+Paul	Back Throw.1+3	3eeac43450e5
+Paul	Back Throw.2+4	b0952960744c
+Paul	Left Throw	8c344fa9406b
+Paul	Right Throw	5b11194ac469
+Paul	d,db,b	05c94242380d
+Paul	d,df	8001faac1057
+Paul	d,df,f	43d64c0c3dc8
+Paul	f,F+1+2	888956a14fd7
+Paul	f,F+2	a9b50e893545
+Paul	f,F+2,1	81d5064bd305
+Paul	f,F+2,2	9576d8acb3ac
+Paul	f,F+2:1	72d112eb0838
+Paul	f,F+3	06ae8089d7da
+Paul	f,F+3,4	ec3f493c9160
+Paul	f,F+3,4,4	38057b31f184
+Paul	f,F+3,4,d+4	ef68ce4116ad
+Paul	f,F+3,4,f+4	1b25e69d793b
+Paul	f,F+4	b1ad11e6f62f
+Paul	f,f,F+2	e9a51e338c05
+Paul	uf,n,4	8f4f1785e69f
+Paul	ws1	bc55a785647c
+Paul	ws1,2	cb685622fdea
+Paul	ws1,2~b	a0319ce6cbb0
+Paul	ws2	94b871ffdb44
+Paul	ws3	83bf23c20aaf
+Paul	ws3,2	a7726d72d1e7
+Paul	ws4	e4d611e72592
+Paul	FC.D	abbde1dae413
+Paul	FC.D,U+4	f9d0ffed1873
+Paul	hFC.1+2	d4d1b8932a8d
+Paul	hFC.1+2,1+2,1+2	dc9d345e2e89
+Paul	hFC.1+2,2,1,2,1	58e295115d10
+Paul	hFC.1+2,2,d+1,1,1+2	651521e140f7
+Paul	CD.df	2d44d530a55a
+Paul	CS.1	cdf5f9182860
+Paul	CS.1+2	e2a9307cb290
+Paul	CS.2	10321664fc28
+Paul	CS.3	966c88577b34
+Paul	CS.3+4	43dd860e3da4
+Paul	DPD.df+1	7c62f0a1ae02
+Paul	DPD.df+2	226e3ecb9486
+Paul	DPD.df+2,1	4692acbfd5f2
+Paul	DPD.df+2,3	b55d881618b8
+Paul	DPD.df+3+4	89edc1f5deb7
+Paul	DPD.df+4	eed241054aa8
+Paul	OTG.d+2	11be6ec8a225
+Paul	SS.1	dc22b86a758e
+Paul	SS.3	3732d3ddd42e
+Paul	SWA.1	b3606cefa722
+Paul	SWA.1+2	f87b86a9c18a
+Paul	SWA.2	ae8f2a844fd4
+Paul	SWA.3	fe525d843e4f
+Paul	SWA.3,2	539b585c055e
+Paul	SWA.3,2,1	2887f7fbee57
+Paul	SWA.3,2,3	8b1ac3fa5ed9
+Paul	SWA.4	3c4cc931fc34
+Raven	(character)	c915c0cef5d5
+Raven	2+3	dafcade22129
+Raven	H.2+3	3d95499b6f1b
+Raven	H.BT.2,2,1	950647d4b787
+Raven	H.BT.f+2,4,2	2b0f83d5e266
+Raven	H.SZN.1,4	1bca7e488120
+Raven	H.SZN.3,2	393e7e41f729
+Raven	H.b+2,4,2	1ff5fb68659b
+Raven	H.db+2,1,1	99b249f50c2a
+Raven	H.df+1,4	395eb8625dd4
+Raven	H.f,f,F+3,4	bc0d20ab3328
+Raven	H.qcf+1,2	795ebd2c5eaa
+Raven	H.ws3,2	28700f0107ad
+Raven	R.df+1+2	8119665b9d20
+Raven	1	684c61557206
+Raven	1,2	623a172b994b
+Raven	1,2,4	53fef2bcdfa6
+Raven	1+2	30290a82323d
+Raven	1+2+3+4	2eb8a2b87cef
+Raven	1+2+3+4,b,f,1+2	50927c85a9b0
+Raven	1+3	9cdc36aabb57
+Raven	2	a3b9fedd5fee
+Raven	2,3	3cba299f7190
+Raven	2,4	2f2f9388f8b8
+Raven	2+4	573d4842bfdc
+Raven	3	57103e390ba9
+Raven	3,3	86c6f8276fdf
+Raven	3,3,4	51b8d876ac49
+Raven	3~4	56800fd8c73c
+Raven	3~4,F	2753cb4e7fd1
+Raven	3+4	04938af9a107
+Raven	4	8370401a0546
+Raven	4,1	e1855612e784
+Raven	4~3	ca239ee6acb5
+Raven	4~3,1	0722a0e6b691
+Raven	4~3,3	ca6f97a1f45e
+Raven	4~3,4	effe2c78757e
+Raven	f+1+2	ed722b449024
+Raven	f+2	a5e1634613bb
+Raven	f+2,3	202272a2ce99
+Raven	f+3	0bf5f8d5a66f
+Raven	f+3,2	5c109d50d1fe
+Raven	f+4	01a4e91885ec
+Raven	df+1	dd8321f8ed7e
+Raven	df+1,4	d85730b5f6c4
+Raven	df+1+4	f8dad2e2ff1b
+Raven	df+2	c31bc6b504b9
+Raven	df+2,3	44db632fa357
+Raven	df+2,4	b0d43ec6ff94
+Raven	df+3	49a16f013c78
+Raven	df+3+4	ed86b44c2b5e
+Raven	df+4	9c19c33a5067
+Raven	df+4,4	40a01c35943f
+Raven	df+4,4,3	cd0bb489402f
+Raven	d+1	a755d236f2a9
+Raven	d+2	ada1252b459b
+Raven	d+3	9a15eba64843
+Raven	d+4	15ae73fa0ffd
+Raven	db+2	20208e5b5ab5
+Raven	db+2,1	9b66d0235d88
+Raven	db+2,1,1	b49f1b0a9007
+Raven	db+3	0bb8ef071576
+Raven	db+4	1edcaf693d45
+Raven	b+1	4f25a11f2c26
+Raven	b+1+2	04f55fa7a115
+Raven	b+1+3	ee4c1993c0c1
+Raven	b+1+3,P	b0d968e7c540
+Raven	b+2	4c4ab03c506d
+Raven	b+2,2	35188629f7e8
+Raven	b+2,2,1+2	20d9da95ddee
+Raven	b+2,2,3	65aab4e62437
+Raven	b+2,4	5dd989f0f341
+Raven	b+2,4,2	143f1f98b079
+Raven	b+3	80ad8042f8ea
+Raven	b+3+4	d10231d20fe7
+Raven	b+4	77139e84d6c0
+Raven	b+4,4	71874a873bac
+Raven	b+4,B+4	6f8ec4e064b6
+Raven	b+4,B+4~3	365f163c7f24
+Raven	b+4,B+4~3,3+4	645bba329d83
+Raven	ub+1	5616415808e8
+Raven	ub+1,2	16be165b99e8
+Raven	u+3	c12abc25b96e
+Raven	u+3,3	894318cdeca5
+Raven	u+3,3,3	e91305e68e73
+Raven	uf+1+2	c3a918e28fb2
+Raven	uf+3	119171bdbe2e
+Raven	uf+3+4	53c208b478ac
+Raven	uf+3+4,3+4	1217553d0fd5
+Raven	uf+3+4,4	40a57bd839d1
+Raven	uf+3+4,4,2	f69dd34780ea
+Raven	uf+4	5d051c9f3541
+Raven	uf+4,4	e165102d96b7
+Raven	Back throw	f9e400571a46
+Raven	Left throw	53dcfd596cba
+Raven	Right throw	ea08640e328a
+Raven	UB,b	ebd4764e56b3
+Raven	UB,b,3+4	1fc631300548
+Raven	b,B+2	f18c3af06edc
+Raven	b,B+2,P	520e81a4439e
+Raven	f,F+2	4e7b9cdcd81f
+Raven	f,F+3	e66269e1c46e
+Raven	f,F+4	8717a4290fe5
+Raven	f,f,F+3	3cd538b835be
+Raven	qcf	c79e9999b7d8
+Raven	qcf+1	0fd59ba8df63
+Raven	qcf+1,2	88f0dff86b6f
+Raven	qcf+1+2	d21089995203
+Raven	qcf+2	243357828c3e
+Raven	qcf+2~1	95b8d249b7e4
+Raven	qcf+3	b80207c71ba3
+Raven	qcf+4	6cc82b1612a8
+Raven	uf,n,4	298030cde80f
+Raven	ws1	7ae89365882a
+Raven	ws2	d86062f2d243
+Raven	ws3	c49f29910b1b
+Raven	ws3,2	b881e1376626
+Raven	ws3+4	7c7e3d498acb
+Raven	ws4	7bff5ab81941
+Raven	FC.1	fe5c25bac81a
+Raven	FC.2	1e29266c2b62
+Raven	FC.3	58f9921a41b0
+Raven	FC.4	16432f5bb675
+Raven	FC.df,d,DF	335d414a56c6
+Raven	FC.df,d,DF,f	af1bd11d032a
+Raven	FC.df+3	cb682f8dcb04
+Raven	FC.df+3+4	e8f7ae79dd1e
+Raven	SZN.1	0007cf58ede2
+Raven	SZN.1,4	a6241fd62ac1
+Raven	SZN.1+2	b1f640ceaf5a
+Raven	SZN.2	f5a5995ce831
+Raven	SZN.3	99350ff0c08e
+Raven	SZN.3,2	9a701f3a7d19
+Raven	SZN.3+4	b4bc7df96296
+Raven	SZN.4	efecfb6a65fe
+Raven	SZN.B	1a8a9ccc3943
+Raven	SZN.D	0b5b04eaf993
+Raven	SZN.F	f2386d0089b6
+Raven	SZN.U	38ff0779b408
+Raven	BT.1	c2bd6356d386
+Raven	BT.1,4	33529f98809b
+Raven	BT.1+2	9eb24f10b250
+Raven	BT.2	31a66f42aa10
+Raven	BT.2,1	e915e41ecf37
+Raven	BT.2,2	e0b1424c613c
+Raven	BT.2,2,1	96a7e5168f30
+Raven	BT.3	eb57a6db70e6
+Raven	BT.3,4	570d03bfa34f
+Raven	BT.3,4,3	0e0ac493e0b6
+Raven	BT.3,4,4	fc3669cea4d2
+Raven	BT.3,4,4,F	ee61d81ef650
+Raven	BT.3+4	4d1486d46a88
+Raven	BT.4	f3035b0bb3ac
+Raven	BT.b+2	77184af89415
+Raven	BT.b+2,3	bb592fe13437
+Raven	BT.b+2,4	e9533423ba20
+Raven	BT.b+3	cb9b6996c0e2
+Raven	BT.b+3+4	9d094f434c42
+Raven	BT.d+1	60b3b74fd426
+Raven	BT.d+2	16d6074761b0
+Raven	BT.d+3	6b52cb4de937
+Raven	BT.d+4	b5b71ab497a0
+Raven	BT.f,F+3	904b2af67a49
+Raven	BT.f,F+3+4	3a87c617c0b4
+Raven	BT.f,f,f	131c2ac1443d
+Raven	BT.f+1	d52a7408fac0
+Raven	BT.f+1+2	9ddc1433a99a
+Raven	BT.f+1+2,P	48e3c8a87408
+Raven	BT.f+2	1f9787068187
+Raven	BT.f+2,3	94978df37893
+Raven	BT.f+2,4	7eb45a87823a
+Raven	BT.f+2,4,2	69e1cb95ec64
+Raven	BT.f+3	99c2eac2316e
+Raven	BT.f+3+4	39c51b2cae63
+Raven	BT.f+3+4,F	f28ae2571ad2
+Raven	BT.f+4	e2d9c25cafee
+Raven	BT.f+4,1	f5fed18aed45
+Raven	(Back to wall).b,b,UB	685589c5d9a1
+Reina	(character)	3b3504a56422
+Reina	2+3	9cf5d51454d1
+Reina	H.2+3	3da952d4ed71
+Reina	H.3,4,4	5d95b406641f
+Reina	H.3+4,4,4	c385a964ab8d
+Reina	H.WRA.d+3+4	b8f62e027acf
+Reina	H.d+1+2	b39db3991225
+Reina	H.d+2,1+2	177e2a417017
+Reina	H.f+3+4,4	df52080f920d
+Reina	H.f+3+4*,4	463579eced2c
+Reina	R.df+1+2	8c852e0f6261
+Reina	1	0c57835997aa
+Reina	1,1	7b585e70d797
+Reina	1,1,2	001808ff1dd1
+Reina	1,2	8f6bf8e25726
+Reina	1,2,2	fc956e3e405c
+Reina	1,2,3	ddc8566c62b0
+Reina	1,2,3,4	f384d291694a
+Reina	1+2	1dc9ca87e76b
+Reina	1+2+3+4	964f6e9e7d76
+Reina	1+3	f6298e8989e9
+Reina	1+4	e224ad323072
+Reina	2	b1e20cb276f7
+Reina	2,2	e404017792e2
+Reina	2,2,1	9c0ec8101aa8
+Reina	2,2,2	a6981ac0024f
+Reina	2,2,2,1	3b8bc7f2c697
+Reina	2,2,2,2	3cc31e0dabf0
+Reina	2~1	6193be18870e
+Reina	2+3+4	c98c10c85e92
+Reina	2+4	a49b06096c72
+Reina	3	35152f12ea7b
+Reina	3,2	cfad69ef36f4
+Reina	3,4	29526aa2a12b
+Reina	3+4	38e51e1613d8
+Reina	3+4,4	be867eae0c9e
+Reina	4	319b2ceabb55
+Reina	f+1+2	c42225d0c7dd
+Reina	f+2	985e8fc9e644
+Reina	f+2,3	f77214fdaab2
+Reina	f+3	23ed25288abc
+Reina	f+3+4	6a9c27077c15
+Reina	f+3+4*	c0f9ef8cecbf
+Reina	f+4	c55d0de655d3
+Reina	df+1	40c91d4defcb
+Reina	df+1,1	2dbf0501fdc7
+Reina	df+1,2	a8b97a991d44
+Reina	df+2	a40ab5762b34
+Reina	df+3	40ddeda252e3
+Reina	df+3+4	bb65a2c4e67a
+Reina	df+3+4,4	4b67f5b02e8b
+Reina	df+4	7e5209bf5deb
+Reina	df+4,2	43d833e1d24e
+Reina	df+4,2,3	5803c1fa840d
+Reina	d+1	6782f155b163
+Reina	d+1+2	6eb2cf2386c7
+Reina	d+2	e4be49a6cfbf
+Reina	d+3	696817a49285
+Reina	d+4	19c0a2e1592b
+Reina	db+2	af5aaf1126ae
+Reina	db+4	7c69da0fd013
+Reina	db+4,1+2	c6f6c78eab7a
+Reina	b+1	9ace5ae2f8dc
+Reina	b+1,1	b9c2bedf86ec
+Reina	b+1,1,3	e38ac5b1014d
+Reina	b+1,1,3,3	81ecbdcf70cf
+Reina	b+1+2	fc8126363b76
+Reina	b+1+3	9cfc765804ae
+Reina	b+1+4	46be1ae2db21
+Reina	b+2	16b077a06319
+Reina	b+3	eb0bc48cf93b
+Reina	b+4	03e1284f30b3
+Reina	ub+1+2	32741079b88d
+Reina	ub+4	9511b7a29a09
+Reina	u+1+2	11708328809e
+Reina	u+3	2f3031439134
+Reina	uf+1	f70bd229d277
+Reina	uf+1+2	6f722f2b857b
+Reina	uf+2	922b0166727e
+Reina	uf+3	0bae65e6fda2
+Reina	uf+3,1	64a0870def76
+Reina	uf+3+4	320d48c4879c
+Reina	uf+3+4,1+2	d83de7048ea1
+Reina	uf+4	aabf7507479e
+Reina	Back throw	bbe30a294dfc
+Reina	Left throw	c022fe1064fa
+Reina	Right throw	15f39005bf1f
+Reina	b,b,UB	29bfd58323be
+Reina	d,db,b,f+2	95212729491d
+Reina	f,F+2	be36ff53c504
+Reina	f,F+3	fd797492f642
+Reina	f,F+3+4	69ee0633b717
+Reina	f,f,F+3	a97765180e09
+Reina	f,f,F+4	0dce1c5775cb
+Reina	f,n	857192d01ecb
+Reina	f,n,d,df#2	4194461c1918
+Reina	f,n,d,df#3	2c47e856e257
+Reina	ws1	1f4bf738b70d
+Reina	ws2	6283127b4120
+Reina	ws3	687013c33a60
+Reina	ws3,4	d399a0125395
+Reina	ws3+4	a18ae964d678
+Reina	ws4	f25256553c30
+Reina	ws4,4	eeb683dba56f
+Reina	FC.d+3	8439832631d8
+Reina	FC.df+3	5aa729a725a6
+Reina	FC.df+4	9e3d749846e5
+Reina	CH.df+3+4	3503a5b3a960
+Reina	OTG.d+4	9181af621b52
+Reina	OTG.d+4,1	99571f24d7a2
+Reina	SEN.1	84ac9c5f6467
+Reina	SEN.1,2	36ab9bd9a90c
+Reina	SEN.1+2	fb549ac0cb92
+Reina	SEN.1+3	1619473d13ec
+Reina	SEN.2	6fd3b8a69255
+Reina	SEN.3	3bf35f8c4993
+Reina	SEN.3+4	f239495e1c1d
+Reina	SEN.4	c23abae7cbd8
+Reina	SS.4	200d571662ec
+Reina	SSH.3	84d9790b9faf
+Reina	SSH.CH.3	6fdda070d4e1
+Reina	SSH.uf	2a940e260e20
+Reina	SSH.uf+3	fa0793687c3f
+Reina	SSH.uf+4	a71fb3fd1443
+Reina	UNS.2	22db935822f5
+Reina	UNS.4	b46aa18ce69f
+Reina	UNS.d+4	1d9a7e61cfc8
+Reina	WDS.3	43933ff6fce4
+Reina	WGS.1	f4710b7f9cef
+Reina	WGS.1,3	ea831cc6ea98
+Reina	WGS.1,4	1aba8223deeb
+Reina	WGS.2	5327fab31f72
+Reina	WGS.DF+4	b679c3004eeb
+Reina	WGS.DF+4,2	d82a0108df3d
+Reina	WGS.DF+4,4	45361ac7ea5a
+Reina	WGS.df+3	69d7ee4e00ff
+Reina	WRA.1	845b5dcf42c6
+Reina	WRA.1,4	fb2de76721d9
+Reina	WRA.1+2	00becaf9ab71
+Reina	WRA.1+3	2a5b92a492e2
+Reina	WRA.2	61dd7cc17a5f
+Reina	WRA.3	b88214af3144
+Reina	WRA.3,4	55533d9afa86
+Reina	WRA.3+4	2d3f5759cb98
+Reina	WRA.4	db79f7bea70c
+Reina	WRA.4,2	75185963911a
+Reina	WRA.4,2,2	8ee8c23219fe
+Reina	WRA.4,2,2,1+2	de9bc565d4fe
+Reina	WRA.d+4	3aafab6de5ec
+Reina	WRA.d+4,3	043b24c7f8ce
+Reina	BT.4	3707c9562016
+Roger Jr.	(character)	643d54371042
+Roger Jr.	2+3	a2576aefd966
+Roger Jr.	H.2+3	e8e2e3a59a71
+Roger Jr.	H.d+3+4	892ed15f1ac2
+Roger Jr.	H.f+2,1	17913c9e2145
+Roger Jr.	H.f+2,1,2	b37b51c19d86
+Roger Jr.	H.f+2,1,df+2	daae5ace8336
+Roger Jr.	H.f+3+4	ba836961a535
+Roger Jr.	R.df+1+2	e2a175a8a41e
+Roger Jr.	1	bc07e36c11d4
+Roger Jr.	1,2	8a0dfb52372a
+Roger Jr.	1,2,1	d0208a0469aa
+Roger Jr.	1,2,2	0d1a17c5c78a
+Roger Jr.	1,2,3	ca808da993b0
+Roger Jr.	1+2	5e9fe64c7738
+Roger Jr.	1+2,3	ac2f07bd7bed
+Roger Jr.	1+2+3+4	4326e70dd2f8
+Roger Jr.	1+3	6515919f146e
+Roger Jr.	2	f51e64111a09
+Roger Jr.	2,1	909dbe8feb0a
+Roger Jr.	2+4	bfb128459eae
+Roger Jr.	3	18f8e596e9ac
+Roger Jr.	3,4	16c9e896e95e
+Roger Jr.	3+4	b8939bf42acd
+Roger Jr.	4	6d404c76edbc
+Roger Jr.	f+1+2	64d37c33236f
+Roger Jr.	f+1+2,2	51453644d6a8
+Roger Jr.	f+1+3	5f8d9ef6bdca
+Roger Jr.	f+1+4	f92456cee90e
+Roger Jr.	f+2	f78e8732ab5b
+Roger Jr.	f+2+3	c57f3b4c5c2c
+Roger Jr.	f+3	074c94580b69
+Roger Jr.	f+4	327696422d2a
+Roger Jr.	f+4,3	806843036fd0
+Roger Jr.	f+4,3,3	b7443d86efde
+Roger Jr.	df+1	e1d3233c6e6b
+Roger Jr.	df+1,2	99c168d0fee0
+Roger Jr.	df+1+4	8e02adf6a6aa
+Roger Jr.	df+2	bd8d4a68520e
+Roger Jr.	df+3	517d396240f0
+Roger Jr.	df+3,3	6481f7a6286f
+Roger Jr.	df+3+4	b06594854d22
+Roger Jr.	df+4	6826aa4619c1
+Roger Jr.	df+4,3	22e0aa5c451e
+Roger Jr.	d+1	25d3bcd3657f
+Roger Jr.	d+1,2	0ec07f05fd15
+Roger Jr.	d+1+2	1135283b8d1c
+Roger Jr.	d+1+2,1+2	18e77dc793f5
+Roger Jr.	d+1+2,1+2,2	5914d5893bc4
+Roger Jr.	d+2	b77acfc8f2c1
+Roger Jr.	d+3	15a3fdabdded
+Roger Jr.	d+4	74275f17df40
+Roger Jr.	db+1+2	3e77ccbe840e
+Roger Jr.	db+3	bb37f7653a62
+Roger Jr.	db+3,3	9e4dc7306f65
+Roger Jr.	db+3+4	dec0438ff326
+Roger Jr.	db+4	87861a3da192
+Roger Jr.	db+4,3	232b7cf9cd72
+Roger Jr.	db+4,3,4	d3b7a88ba6bf
+Roger Jr.	db+4,3,4,3	345490d60a49
+Roger Jr.	db+4,3,4,3,4	802427ccdd3f
+Roger Jr.	b+1+2	19f507b9dfa0
+Roger Jr.	b+1+4	15467adad7ea
+Roger Jr.	b+2	625dc38e8fe1
+Roger Jr.	b+2,1	34f3414e7fa5
+Roger Jr.	b+2,1,1+2	2905ba65d73e
+Roger Jr.	b+2,4	851667fc33d8
+Roger Jr.	b+3	0d5ce12864f7
+Roger Jr.	b+3+4	0139b13dcbfc
+Roger Jr.	b+4	21a56f773127
+Roger Jr.	ub+3	e3cfefa16411
+Roger Jr.	ub+4	ddac9729144b
+Roger Jr.	u+1+2	e36064aebca0
+Roger Jr.	u+3+4	6b30a02012ee
+Roger Jr.	uf+1	f1684f27d675
+Roger Jr.	uf+1,2	99710db0c570
+Roger Jr.	uf+1,3	d3078a5335ae
+Roger Jr.	uf+1+2	a4377a74b06b
+Roger Jr.	uf+2	ed0684ae48a3
+Roger Jr.	uf+3	96082b222d19
+Roger Jr.	uf+3+4	32974e5c0e68
+Roger Jr.	uf+4	b296bf84e39e
+Roger Jr.	Back throw	32111108f12d
+Roger Jr.	Left throw	26602a3a30b6
+Roger Jr.	Right throw	1cf6f514f7d0
+Roger Jr.	f,F+2	c537cbe6c7c2
+Roger Jr.	f,F+3+4	29d3efb69dec
+Roger Jr.	f,f,F+3	5fc7c62aa14a
+Roger Jr.	f,n,d,df	12693c2cbc95
+Roger Jr.	f,n,d,df+1	6c022cc7107f
+Roger Jr.	uf,n,3	f06cc7273f66
+Roger Jr.	uf,n,4	b10e024de5f6
+Roger Jr.	ws1	9d969c0108a0
+Roger Jr.	ws2	35f66ce9e33c
+Roger Jr.	ws2,1	3ef032ef0dc3
+Roger Jr.	ws2,2	97a4ff52d15f
+Roger Jr.	ws3	a54142a11f95
+Roger Jr.	ws3,3	fc9c4565a784
+Roger Jr.	ws3,3*	e66dd421af29
+Roger Jr.	ws4	95c725f0c511
+Roger Jr.	hFC.1	c037b2610d77
+Roger Jr.	hFC.1+2	496b15571073
+Roger Jr.	hFC.2	2c199fc6ccd2
+Roger Jr.	hFC.3	c6aef65af3f8
+Roger Jr.	hFC.4	18172c475e5d
+Roger Jr.	AST.1	9c8044f9010e
+Roger Jr.	AST.3	1eda0efb1a3b
+Roger Jr.	AST.3+4	ecb1b4bbf8c6
+Roger Jr.	AST.4	ecbe06a4ae40
+Roger Jr.	AST.d	d0898acecb3b
+Roger Jr.	BOB.1	b244567e0014
+Roger Jr.	BOB.2	a21d45ffed62
+Roger Jr.	BOB.db	34665e5ca6b2
+Roger Jr.	FUFT.b+3+4	c3751abaf6b1
+Roger Jr.	ROC.1	d2b09891d309
+Roger Jr.	ROC.1+2	c00ae413c6c4
+Roger Jr.	ROC.1+2,1+2	87be944694a0
+Roger Jr.	ROC.2	ba48e306c786
+Roger Jr.	ROC.3	aa744d6c7202
+Roger Jr.	ROC.3+4	01f19ebae69b
+Roger Jr.	ROC.4	76ea5e9e4d08
+Roger Jr.	ROC.4,3	995502100036
+Roger Jr.	ROC.df	d88686d7d1f3
+Roger Jr.	SS.4	8a8782d70638
+Roger Jr.	BT.1	fad91317d4a2
+Roger Jr.	BT.1+2	80782b8ff459
+Roger Jr.	BT.1+2,3	7ca598df2cf1
+Roger Jr.	BT.2	29ec08bb205a
+Roger Jr.	BT.3	0ded0343eb5c
+Roger Jr.	BT.3+4	2835be4c98f0
+Roger Jr.	BT.4	b6f1be5369c9
+Roger Jr.	(back to wall).b,b,UB	3601e9ad595c
+Shaheen	(character)	85ad76ee7454
+Shaheen	2+3	a4c92e19e8b7
+Shaheen	H.2+3	f3939aff6efd
+Shaheen	H.D*,u+2	4ad955997908
+Shaheen	H.f+1+2	484ed2f72168
+Shaheen	R.df+1+2	9cb6eb6845a3
+Shaheen	1	8bffd3d681a3
+Shaheen	1,2	40bf18055f0a
+Shaheen	1,2,2	368b79d768b8
+Shaheen	1,2,3	67945c93a3c7
+Shaheen	1,2,4	835fd9ba2acf
+Shaheen	1+2+3+4	65120b63391e
+Shaheen	1+3	74b9fad15a03
+Shaheen	2	61eb284d4d59
+Shaheen	2,1	f7e843d53bee
+Shaheen	2,3	b56efb06bf26
+Shaheen	2+4	4a5bdf37b86c
+Shaheen	3	b59bc563882f
+Shaheen	3+4	b3bddb321fe8
+Shaheen	4	dbd4ef04af45
+Shaheen	4,1	b371163df181
+Shaheen	4,3	7b4287023d82
+Shaheen	4,4	bf295b09673e
+Shaheen	f+2	0cf676069b3f
+Shaheen	f+2,3	b9bfab07e4a3
+Shaheen	f+2,4	a9fcae9db059
+Shaheen	f+2,4,4	fb64821c75d1
+Shaheen	f+3	3f6dd5e63544
+Shaheen	f+3+4	f1a6f5acfd19
+Shaheen	f+4	328b059152aa
+Shaheen	df+1	c66bc9fe03d9
+Shaheen	df+2	d9216be6e0d2
+Shaheen	df+3	221ac879c65b
+Shaheen	df+3+4	15bc21c8cf44
+Shaheen	df+4	f3ce17b2532e
+Shaheen	df+4,1	614b5b76c8d8
+Shaheen	df+4,1,3	5a0726ed6b7a
+Shaheen	df+4,3	00513b5bf785
+Shaheen	d+1	4de5199f0ab3
+Shaheen	d+2	33b1e2f21e77
+Shaheen	d+3	0ea03ccf5b80
+Shaheen	d+3+4	517fc3be5f34
+Shaheen	d+4	1ffcdc761be6
+Shaheen	db+1	dd05d1d246d0
+Shaheen	db+1+2	307b7298fbc6
+Shaheen	db+2	f0493e2d4d4c
+Shaheen	db+2,1	a4abd7f4be8b
+Shaheen	db+3	2dd9ac22f493
+Shaheen	db+3,4	5db247041b26
+Shaheen	db+4	49c1ced92068
+Shaheen	b+1	570bbce961b1
+Shaheen	b+1+3	d09b0b27eee1
+Shaheen	b+2	3d8fb0e565d7
+Shaheen	b+3	68c7ef3414bc
+Shaheen	b+3+4	cbcbce9b81a7
+Shaheen	b+4	6852fd8890f0
+Shaheen	uf+1	7119f5970b48
+Shaheen	uf+1+2	a8b31e013b87
+Shaheen	uf+3	66600aa6da7f
+Shaheen	uf+4	6e2a2d103301
+Shaheen	Back throw	a78203ad8828
+Shaheen	D*,u+2	c5d29624c30f
+Shaheen	Left throw	f9d15637ddf3
+Shaheen	Right throw	3f6b81ee0f27
+Shaheen	f,F+3	1f79960df9d7
+Shaheen	f,b+2	5736970f94f0
+Shaheen	f,f,F+2	5ae7b4bab7eb
+Shaheen	f:b+2	9a6f863e32c7
+Shaheen	uf,n,4	61316c4bc9ad
+Shaheen	ws1	ae275db19a78
+Shaheen	ws2	cdd13d780c87
+Shaheen	ws3	5d555deae6b3
+Shaheen	ws3,3	d7aa145f0e82
+Shaheen	ws4	8f6aa9a44c41
+Shaheen	FC.df,d,DF	84d9ec707862
+Shaheen	FC.df,d,DF+3	fe2a81856f17
+Shaheen	FC.df+2	e1d07e577652
+Shaheen	FC.df+4	5df64167bbfb
+Shaheen	FC.df+4,1	a1971853ea3b
+Shaheen	SNK.1	23feb7760e6f
+Shaheen	SNK.1+2	0f0dab953b10
+Shaheen	SNK.2	3d8af45c5f3a
+Shaheen	SNK.3	3e5f73a20586
+Shaheen	SNK.4	85fffecf0b35
+Shaheen	SNK.df+1	4f0da76a2a1e
+Shaheen	SNK.df+1,2	2272b51293a2
+Shaheen	SNK.df+1,3	c892950f3b39
+Shaheen	SS.1+2	eac6b7d04230
+Shaheen	SS.2	4eb4c6821f92
+Shaheen	BT.2	2a8eca9ba600
+Shaheen	(back to wall).b,b,UB	3601e9ad595c
+Steve	(character)	fb6a89603307
+Steve	2+3	6c944541b9ae
+Steve	H.2+3	b04cf4d32f28
+Steve	H.EXD.1+3	5aea947ab890
+Steve	H.LNH.P	169f6728fdd1
+Steve	H.b+1+2,1+2	76e076c6c00f
+Steve	H.df+3+4	095ae1ce010b
+Steve	R.df+1+2	d0ed6917d872
+Steve	1	bc07e36c11d4
+Steve	1,1	63da20605a56
+Steve	1,1,2	48d32dc5e76d
+Steve	1,1,d+1	90396af99028
+Steve	1,2	dadad664e2da
+Steve	1,2,1	07f9231f4c31
+Steve	1,2,1,2	b309f4cbd8bb
+Steve	1,2,1,d+2	ba902edcbeda
+Steve	1,d+1	a898566dc7ac
+Steve	1+2	8a31abbdec8d
+Steve	1+2+3+4	9739e0d80053
+Steve	1+2+4	57934671fa30
+Steve	1+3	445e90aa4a61
+Steve	2	ea2c4ce677ea
+Steve	2,1	51aeddf47971
+Steve	2,1,2	afced89a4d3c
+Steve	2,2	f5d5005f15ee
+Steve	2+4	61bb99a541c1
+Steve	3	d6c333cd9f25
+Steve	3+4	68bf7db39ef6
+Steve	4	af9a1e5ae3a0
+Steve	f+1+2	bfbf2041dd7e
+Steve	f+1+2,2	50fed622837c
+Steve	f+2	fecd0aa4ddd3
+Steve	f+2,1	c1b6608c3ff7
+Steve	f+2,1~2	756db570e5f7
+Steve	f+2,2	4d798de61416
+Steve	f+2,2,1+2	4a49a8ddecaa
+Steve	f+3+4	de9c6b944f18
+Steve	f+3_4	fce18efd720c
+Steve	df+1	9320799cd6db
+Steve	df+1,2	c3d9667504e4
+Steve	df+1,2~1	f439c503749c
+Steve	df+1,2~2	36362031a3dc
+Steve	df+1,2~f+1+2	2e36f71952d4
+Steve	df+1,2~f+1+2,1	49076e366f92
+Steve	df+1,2~f+1+2,1,1	804b320a05e5
+Steve	df+1,2~f+1+2,1,1,2	f9d9c4877bb9
+Steve	df+1,2~f+1+2,1,1,2,1	e582b8bd1999
+Steve	df+2	891b933faf82
+Steve	d+1	52c32257294f
+Steve	d+2	c39024cf563b
+Steve	d+2,1	4e282ac431ae
+Steve	d+2,1,2	da44cced6d52
+Steve	db+1	fb5efac03be8
+Steve	db+1+2	ffc1f99014a6
+Steve	db+2	35ed06380264
+Steve	db+3	0920d53f3a5d
+Steve	db+3,2	420ba5324eb9
+Steve	b+1	75cfa4687e4b
+Steve	b+1,2	fb1b9c8859eb
+Steve	b+1,2~1	612153d364d2
+Steve	b+1,d+2	7eb9bcb140b8
+Steve	b+1,d+2,1	6aa48265bb43
+Steve	b+1+2	2ceff8211767
+Steve	b+1+3	b763ae654d2d
+Steve	b+2	82a2b0d1f364
+Steve	b+3+4	9cbcad850eb0
+Steve	b+3_4	2d71e2cb92ec
+Steve	ub+1+2	a877b7cabcfe
+Steve	ub+2	aa0edff56030
+Steve	ub+2~1	96860829d7b2
+Steve	ub+3	a65fbd6f3d5c
+Steve	u+2	95e3f42b00ff
+Steve	uf+1	31345b4e6211
+Steve	uf+1+2	30f1d6827194
+Steve	uf+2	d730931f4a92
+Steve	uf+3	873fa41bbe2e
+Steve	uf+3,2	3ff00a8490d7
+Steve	uf+4	83bf6e45150f
+Steve	Back throw	7fd9e4fece9b
+Steve	Left throw	c289ff226edd
+Steve	Right throw	36e9f42f7c8c
+Steve	after_2steps+1	12882574ef40
+Steve	f,F+2	a5fabe18ec7d
+Steve	f,f,F+2	a3e9b0585887
+Steve	qcb+2+4	fe2ee645f523
+Steve	qcf+1	3429cf3f835b
+Steve	qcf+2	918d18176365
+Steve	FC.df+2	f51ab711f41d
+Steve	ALB.2	99c8a77d4e4b
+Steve	ALB.d	a2507bb88ec6
+Steve	ALB.d,1	ce297d62fbcc
+Steve	ALB.d,d+1	1b4d6b9ac315
+Steve	ALB.d+2	9aec95955529
+Steve	DCK.1	d9c185658caa
+Steve	DCK.1+2	2e7d85f22fdb
+Steve	DCK.1+2,1+2	c0fa3eb3ceda
+Steve	DCK.1+2,1+2,1+2	c48d613e3ac0
+Steve	DCK.1+2,1+2,1+2,1+2	63395a3f8cfd
+Steve	DCK.2	81be45cca034
+Steve	DCK.f+2	30204257ba56
+Steve	DCK.f+2~1	d1897fd6fe57
+Steve	DCK.f+3_4	d0fd02c13198
+Steve	EXD.1	20d0a64df5d8
+Steve	EXD.2	d4200bc8ebfe
+Steve	EXD.f+2	a6fabb5aa41a
+Steve	EXD.f+2~1	72de888845a0
+Steve	FLK.1	105280ccbf66
+Steve	FLK.1,1	de9fb0e8d509
+Steve	FLK.1,1,1	eba58c50ef2c
+Steve	FLK.1,1,1,2	c237cb9fdac7
+Steve	FLK.1,1,2	0f429debf947
+Steve	FLK.1,1,d+1	06c1683a6e6c
+Steve	FLK.1,1,f+1	7553e182c612
+Steve	FLK.1,2	750e1418d4cb
+Steve	FLK.1,d+1	98dce4ca6dbd
+Steve	FLK.1,f+1	afdbc86f0f26
+Steve	FLK.1+2	7d7a30da2c2f
+Steve	FLK.2	5fa956d73f2a
+Steve	FLK.b+2	8e7f56df1a12
+Steve	FLK.u+2	22c388aecf4b
+Steve	LNH.1	4d8cdef25888
+Steve	LNH.1+2	1683b0ffc838
+Steve	LNH.2	b688eae101b8
+Steve	LWV.1	139839ad5bae
+Steve	LWV.1,1	333462ed15b7
+Steve	LWV.1,2	61b774129d28
+Steve	LWV.1,2~1	ba0329701a2a
+Steve	LWV.1,f+1	b2b5126129d1
+Steve	LWV.1,f+1,1	8cda3a46063d
+Steve	LWV.1+2	4abfa6447188
+Steve	LWV.2	96ff6eae1dff
+Steve	LWV.2,1	de39b305f62f
+Steve	OTG.d+1+2	af33eece0121
+Steve	PAB.1	352cc4521d84
+Steve	PAB.1,2	111ee21711b3
+Steve	PAB.1,2,1	8e1f33265fef
+Steve	PAB.1+2	eb2e09f509b4
+Steve	PAB.2	08fc513ebde7
+Steve	PAB.2~1	f09bade42708
+Steve	PAB.b+1	09e00ebabfcb
+Steve	PAB.b+1,1	19e5e4d7f44b
+Steve	PAB.b+1,1,2	9fbdb17febd2
+Steve	PAB.b+1,1,2,1	44d4039e0da7
+Steve	PAB.b+2	e1707075b505
+Steve	PAB.d+1	defc5874f4c8
+Steve	PAB.d+2	9daf4892e6b5
+Steve	PAB.df+1	eb2a0ca6bab1
+Steve	PAB.df+1,1	0228d9aa844b
+Steve	PAB.df+1,1,2	e8f4a5f8919c
+Steve	PAB.df+1,1,2,1	bf69e2468fd9
+Steve	PAB.df+1,2	283ccf649b36
+Steve	PAB.df+1,2~1	1d5a5cd2407f
+Steve	PAB.df+2	99cca81e071c
+Steve	PAB.f+1+2	5ac0e4202cf2
+Steve	PAB.f+2	8b095542a186
+Steve	PAB.f+2,1	b9c1b4b55431
+Steve	PAB.uf+2	b82fdbe8ae7b
+Steve	RWV.1	f1603ad5f32d
+Steve	RWV.1,2	372ed3039f4d
+Steve	RWV.1,2~1	2b229c46e45a
+Steve	RWV.2	98ccf9422163
+Steve	SWY.1	8461516de7e2
+Steve	SWY.1+2	faecedb12fb2
+Steve	SWY.1+2~b_u_d	f8ab6ef56b7b
+Steve	SWY.2	a2d8bb18a26d
+Steve	TFA.1	99472f23c3ad
+Steve	TFA.2	d576b6de931c
+Steve	WS.1	37894ca3f69b
+Steve	WS.1,1	c8496cca949f
+Steve	WS.1,2	e03157ce6a85
+Steve	WS.2	24512b32318d
+Steve	WS.2,2	b1c36f66878d
+Victor	(character)	2995dc771349
+Victor	2+3	cee0e94d7434
+Victor	H.2+3	6d195ea3a311
+Victor	H.IAI.d+2	cd4c701c1993
+Victor	H.db+1+2	b2d474983afb
+Victor	H.u+1+2	4a56f135d695
+Victor	R.df+1+2	078bc14c9263
+Victor	1	bc07e36c11d4
+Victor	1,1	da300102883f
+Victor	1,1,2	13d2bbcc599b
+Victor	1,2	841ff94a201b
+Victor	1,2,1	27a0a71bca6e
+Victor	1,3	5dc8418f7275
+Victor	1+2	deeabfcec558
+Victor	1+2+3+4	aad2475073a4
+Victor	1+3	32478ab4d728
+Victor	2	f5a288bd4d55
+Victor	2,1	d19df1d0fd1e
+Victor	2,2	c8e3dff68fe1
+Victor	2,2,2	bb72d96a74f0
+Victor	2+3+4	8d9928cc98b2
+Victor	2+4	05c5365d54ea
+Victor	3	4d9ebfaa7201
+Victor	3,1+2	0230c9e9f070
+Victor	3+4	99c054fa4573
+Victor	4	dd330ce2f103
+Victor	4,3	85fff314aba8
+Victor	4,3,2	6e4520e4e8e6
+Victor	f+1+2	74e0364843d8
+Victor	f+2	acb6b623cbd6
+Victor	f+2,2	24155177326e
+Victor	f+2,2,1	b344c4d4a8cd
+Victor	f+2,2,1,1	dd9f4db50400
+Victor	f+2,2,2	de574d8da53d
+Victor	f+3	f7d62e0133f2
+Victor	f+4	41d60c102f36
+Victor	f+4,1	3d664d68a7db
+Victor	f+4,2	2caa9ef19633
+Victor	df+1	85e307c438d2
+Victor	df+1,1	f7c0a11123d5
+Victor	df+2	9fabd412b96f
+Victor	df+3	bacbd123b1c4
+Victor	df+3,4	7a5a2dbbdb89
+Victor	df+3,4,2	8c0534ae9599
+Victor	df+3+4	3452ec37a63e
+Victor	df+4	99140848e096
+Victor	df+4,2	2b664b96056b
+Victor	d+1	7ff3e4f627ad
+Victor	d+1,1	3bfdbbea2401
+Victor	d+1+2	84a610d893a7
+Victor	d+2	987d4ab3504b
+Victor	d+3	bfc195dab38e
+Victor	d+4	8eee1d77280f
+Victor	db+1	2f38afbc8870
+Victor	db+1,1	44bb63892516
+Victor	db+2	9d11910ef451
+Victor	db+3	580e4c89925d
+Victor	db+4	b106b13edcf3
+Victor	b+1	f5dbbdf2dbd5
+Victor	b+1,2	c0c024a04654
+Victor	b+1+2	45ec4fec346f
+Victor	b+1+4	d87cee9f8911
+Victor	b+2	720c86f0984a
+Victor	b+3	b1d307c5c03b
+Victor	b+3,1	2c00e9929228
+Victor	b+4	1592da6def52
+Victor	ub+2	14232ff6824e
+Victor	ub+2*	14618fb0d11b
+Victor	u+1+2	c2ff79427e16
+Victor	uf+1	5ce9f9993ca9
+Victor	uf+1,1	b6824066c1e5
+Victor	uf+1+2	45b8875cdbb6
+Victor	uf+2	0fc304c43e1e
+Victor	uf+3	a9ec3cf94048
+Victor	uf+4	9d78f261e680
+Victor	Back throw	e5dbf9065ae7
+Victor	Left throw	4e2427a7a508
+Victor	Right throw	94436d35d262
+Victor	b,B+2+3	050a326d1d5d
+Victor	f,F+2	a351ea904ca7
+Victor	f,f,F+1+2	c4e044f4f1d2
+Victor	f,f,F+2	617bfb01fd6a
+Victor	qcf+2	fd8064511456
+Victor	ub,b	dfc9bab5bd36
+Victor	ws1	9a861c6c4b34
+Victor	ws1+2	6e2aee715ee0
+Victor	ws2	4e525538854f
+Victor	ws3	a1d903da2ca9
+Victor	ws3,2	2c526fce8ef0
+Victor	ws4	156b36557e38
+Victor	hFC.1+2	00cd3975b510
+Victor	CH.d+4	c16aa37ba0f8
+Victor	CH.db+4	d36b642c66d3
+Victor	IAI.1	3e18350f036e
+Victor	IAI.1,1	77805bf11bcf
+Victor	IAI.1,1+2	2325dfa077b1
+Victor	IAI.1,2	a8f05da13e9b
+Victor	IAI.1,2,2	f1453288f7d0
+Victor	IAI.1+2	fb56306a7f28
+Victor	IAI.2	48bcfb99b1dd
+Victor	IAI.3	496fe357dc5d
+Victor	IAI.4	56cb95be22c5
+Victor	IAI.4,2	8b7fae1156d0
+Victor	IAI.P.f	023d95fa4229
+Victor	IAI.b	33a4b2c74121
+Victor	IAI.d	7654b17f4cdd
+Victor	IAI.d+1	9f43af631940
+Victor	IAI.d+1+2	0835e33386c3
+Victor	IAI.d+2	8fd506aa2bb6
+Victor	IAI.f	8cd52d6d9a4c
+Victor	IAI.u	04424057836d
+Victor	PRF.1	f4bcfeda0cae
+Victor	PRF.1+2	3e3da8f89e11
+Victor	PRF.2	c0cae8539e5b
+Victor	PRF.2,2	2354398fb233
+Victor	PRF.2,2,1	b3efa81bc673
+Victor	PRF.2,2,1+2	bb6a48c1e30f
+Victor	PRF.3	6b03af423757
+Victor	PRF.3+4	251c8a41dd89
+Victor	PRF.4	fcb1dee2fe19
+Victor	PRF.b+2	92f07cd7e0c7
+Victor	PRF.df	e16b91fffb3f
+Victor	SS.1+2	07bf9b5befaa
+Xiaoyu	(character)	5ba14e40f57c
+Xiaoyu	2+3	698ca82d7148
+Xiaoyu	H.2+3	285a7358bd9d
+Xiaoyu	H.BT.2+3	15022afbf0bb
+Xiaoyu	H.f,F+1,2	58e434357bf1
+Xiaoyu	H.f+2,1,2	e886bbf50a79
+Xiaoyu	R.df+1+2	5e0c6d0ce7dc
+Xiaoyu	1	999ed9c20d2e
+Xiaoyu	1,2	93dff7f2254f
+Xiaoyu	1,2,1	cebb8a09bdd5
+Xiaoyu	1,d+2	8313c677e6b8
+Xiaoyu	1,d+2,1+2	9e5c1311e11b
+Xiaoyu	1+2	de7ba124196f
+Xiaoyu	1+2+3+4	db7f0844d0d6
+Xiaoyu	1+3	5a9fded473e3
+Xiaoyu	1+3+4	432ed1843b5c
+Xiaoyu	2	a93530f2b838
+Xiaoyu	2,1	f75b6243c01c
+Xiaoyu	2+3+4	fd6c2577bdd7
+Xiaoyu	2+4	d17201d6dede
+Xiaoyu	3	aa7fb7b5f145
+Xiaoyu	3+4	71cb89aa741f
+Xiaoyu	4	106393825789
+Xiaoyu	f+1+2	1cddb32beaec
+Xiaoyu	f+2	d5ad8c7c9060
+Xiaoyu	f+2,1	bee50d59db44
+Xiaoyu	f+2,1,4	53100c9eeea0
+Xiaoyu	f+2+3	a40ad7e85f11
+Xiaoyu	f+3	139d0d452e02
+Xiaoyu	f+3,1	6c3708e15723
+Xiaoyu	f+3,1,1+2	d8e60e3d379b
+Xiaoyu	f+3,1,4	4c50b0c33f50
+Xiaoyu	f+3+4	cb788269f004
+Xiaoyu	f+3+4,3+4	7ef570daa89d
+Xiaoyu	f+4	ea18d707ca12
+Xiaoyu	df+1	976627dc65c7
+Xiaoyu	df+2	c82642db9890
+Xiaoyu	df+2,1+2	ddff7c4022ec
+Xiaoyu	df+2,3	3a3a33b3d6af
+Xiaoyu	df+2+4	d1965b1f9019
+Xiaoyu	df+3	fa8d95b80af6
+Xiaoyu	df+4	641c2038c3f9
+Xiaoyu	d+1	553f73d84eb9
+Xiaoyu	d+1+2	bbfbacc07b6f
+Xiaoyu	d+2	9c5a2d4a2b4e
+Xiaoyu	d+3	cb0f124439f5
+Xiaoyu	d+3,4	9f4dc97954eb
+Xiaoyu	d+3+4	174d1dc85631
+Xiaoyu	d+4	c16d6697bc3a
+Xiaoyu	db+1	89245c758f24
+Xiaoyu	db+1+2	f2a588873682
+Xiaoyu	db+2	8f9e7d8f3508
+Xiaoyu	db+3	a5403febaa26
+Xiaoyu	db+4	0054df63429b
+Xiaoyu	b+1	2c1cf36891a4
+Xiaoyu	b+1+2	9970c2802b26
+Xiaoyu	b+1+3	b555656d5418
+Xiaoyu	b+2	c1fb8d08a549
+Xiaoyu	b+2,2	2664a3453262
+Xiaoyu	b+3	e54d0eb82e10
+Xiaoyu	b+3+4	2a7e336b8628
+Xiaoyu	b+4	f7c47a736c34
+Xiaoyu	b+4,1	fcd1bc0b55d3
+Xiaoyu	ub+3	8b79734e40fd
+Xiaoyu	ub+4	02700274d8af
+Xiaoyu	u+1+2	afc79dd77805
+Xiaoyu	u+1+2,2	dac840aec700
+Xiaoyu	u+1+2,2,1	cec032e6df22
+Xiaoyu	u+4	1873d75239ff
+Xiaoyu	u+4,1	0940dcfcd466
+Xiaoyu	u+4,1,2	08e84607e1c0
+Xiaoyu	uf+1	104ca6a9f242
+Xiaoyu	uf+1+2	243dc19b5522
+Xiaoyu	uf+2	3505c6fec0cb
+Xiaoyu	uf+3	295d4f167aad
+Xiaoyu	uf+3+4	5d205c25fe5e
+Xiaoyu	uf+4	cea47ca92260
+Xiaoyu	Back Throw	5635deb0a95e
+Xiaoyu	CH AOP.d+1	5bbf9a99d8a2
+Xiaoyu	Left Throw	e8c9a79a195f
+Xiaoyu	Right Throw	59e41a128b18
+Xiaoyu	While in the air 3	10acdfaaf53f
+Xiaoyu	While landing 3	8cdf341a2e69
+Xiaoyu	While landing 4	f4e8dcdcef78
+Xiaoyu	f,F+1	a5fb593619f1
+Xiaoyu	f,F+1,3	9aeece540ded
+Xiaoyu	f,F+1,4	ee3d611af4e9
+Xiaoyu	f,F+1+2	5139fa4cdc8f
+Xiaoyu	f,F+1+2,1+2	5f36d2542cca
+Xiaoyu	f,F+2	ca76d2a65d97
+Xiaoyu	f,F+2,1	160f03524e6e
+Xiaoyu	f,F+3	70bbe5025b98
+Xiaoyu	f,F+3+4	82698b6f32ce
+Xiaoyu	f,F+4	1046119fccfe
+Xiaoyu	f,f,F+3	e456238dbaee
+Xiaoyu	hdb+3+4	e4369a28c34c
+Xiaoyu	uf,n,4	7bb403272c20
+Xiaoyu	ws1	3e20ec73df7a
+Xiaoyu	ws1,4	78060a54cb0b
+Xiaoyu	ws1+2	ee9581db0b35
+Xiaoyu	ws1+2,1+2	7e1e920f575d
+Xiaoyu	ws2	ea22710878df
+Xiaoyu	ws2*	5705f79b52e5
+Xiaoyu	ws3	877f26cc44b8
+Xiaoyu	ws4	6dc9b3fd5494
+Xiaoyu	FC.df+2	81963b62c942
+Xiaoyu	FC.df+2,1	196916b39c4d
+Xiaoyu	FC.df+4	c3409066008e
+Xiaoyu	FC.df+4,4	e0cc055cdce4
+Xiaoyu	hFC.1	039950e7eaec
+Xiaoyu	hFC.2	e25571ccb89f
+Xiaoyu	hFC.3	2b84085d0c15
+Xiaoyu	hFC.3,2	b8a3533e7238
+Xiaoyu	hFC.3,2,1	be9e1b56143d
+Xiaoyu	hFC.3,2,1,4	69fcb32b2102
+Xiaoyu	hFC.4	20d54c6d7c92
+Xiaoyu	AOP.1	c7a5ed2eeb32
+Xiaoyu	AOP.1,2	53f6018ed2e1
+Xiaoyu	AOP.1,4	23d6b6828ab5
+Xiaoyu	AOP.1+2	6d1fdec24342
+Xiaoyu	AOP.1+3	62b149fe07db
+Xiaoyu	AOP.2	9f98a410f8de
+Xiaoyu	AOP.2,1	2290fec2973c
+Xiaoyu	AOP.3	a2bf0d742a70
+Xiaoyu	AOP.3+4	76ae50a8d721
+Xiaoyu	AOP.4	8823df3bab9c
+Xiaoyu	AOP.d	1db3e0d13751
+Xiaoyu	AOP.d+1	82736edd0169
+Xiaoyu	AOP.d+1+2	8db0eb06c710
+Xiaoyu	AOP.f+2	d4d80f418004
+Xiaoyu	AOP.f+2,1	56299bb0bea0
+Xiaoyu	AOP.f+3+4	67415f137502
+Xiaoyu	AOP.f+4	4b0c70d791fa
+Xiaoyu	AOP.f+4,4	1c2f940dac47
+Xiaoyu	AOP.uf	462fc5f12955
+Xiaoyu	AOP.uf+3	2c9eaeadd08b
+Xiaoyu	AOP.uf+3,1	28eda4c4a0fe
+Xiaoyu	AOP.uf+3,4	10fc22ca5cf1
+Xiaoyu	AOP.uf+4	dc35f725ec64
+Xiaoyu	AOP.uf+4,4	5730e58f8fe1
+Xiaoyu	HYP.1+2	2421855a5679
+Xiaoyu	HYP.2	6f95895beaab
+Xiaoyu	HYP.2+3	9ee7203c4ffb
+Xiaoyu	HYP.3	632fe98e69ce
+Xiaoyu	HYP.3+4	59b339fe1658
+Xiaoyu	HYP.4	44551c967c7f
+Xiaoyu	SS.4	55238c98d416
+Xiaoyu	BT.1	3a9041786d52
+Xiaoyu	BT.1,2	ac468abc50bb
+Xiaoyu	BT.1+2	d6135890603a
+Xiaoyu	BT.1+2,1+2	8f9614d65a12
+Xiaoyu	BT.1+2,4	af384c48f8bd
+Xiaoyu	BT.2	ff8bf3181866
+Xiaoyu	BT.2,1	2ce360be3264
+Xiaoyu	BT.2,1,4	d40f52ed5266
+Xiaoyu	BT.2,2	55611caa98c3
+Xiaoyu	BT.2,2,1	06d790a502d3
+Xiaoyu	BT.3	e1df443920c5
+Xiaoyu	BT.3+4	c5b71fbf7698
+Xiaoyu	BT.4	f800a63bb827
+Xiaoyu	BT.b+1+2	2f5cf9855c15
+Xiaoyu	BT.b+1+3	a38ac1406c03
+Xiaoyu	BT.d+1+3	e83ac2f5ab3e
+Xiaoyu	BT.d+3	db945ff0f328
+Xiaoyu	BT.d+3,4	d1647fbb1a4d
+Xiaoyu	BT.d+3+4	a5f8d0e4f523
+Xiaoyu	BT.d+4	04e3610b19a0
+Xiaoyu	BT.db+4	c5c14521a4df
+Xiaoyu	BT.f,F+3+4	8a6b7d1bc5f9
+Xiaoyu	BT.f+1+2	3d4a739e4510
+Xiaoyu	BT.f+1+3	59a28a19f07d
+Xiaoyu	BT.f+2+3	73684f4f9b25
+Xiaoyu	BT.f+3+4	15abb63e9d42
+Xiaoyu	BT.f+3+4,3+4	4a850a0fabcd
+Xiaoyu	BT.uf+1	ffc44870e158
+Xiaoyu	(back to wall).b,b,UB	52615d787ed7
+Yoshimitsu	(character)	643d54371042
+Yoshimitsu	2+3	56aa5138155c
+Yoshimitsu	H.2+3	ccbfda5fa90e
+Yoshimitsu	H.DGF.1	c5ef33d15415
+Yoshimitsu	H.DGF.f+1+2	1e73d84f6b2e
+Yoshimitsu	R.df+1+2	90316ed969c4
+Yoshimitsu	1	bc07e36c11d4
+Yoshimitsu	1,1	91a25809ccb5
+Yoshimitsu	1,NSS.1	ac00c77565bc
+Yoshimitsu	1+2	c50bc79fd403
+Yoshimitsu	1+2,P	8d3cb5da89b6
+Yoshimitsu	1+2+3	337885116dd5
+Yoshimitsu	1+2+3+4	c704cb9df540
+Yoshimitsu	1+3	ac734f2a05c1
+Yoshimitsu	1+4	97cc825a3b10
+Yoshimitsu	2	511c07b21a68
+Yoshimitsu	2,1	fa6edb4f9a61
+Yoshimitsu	2,2	a62962f30cd0
+Yoshimitsu	2,3	744fd0ad56ad
+Yoshimitsu	2,NSS.1	970d732cda78
+Yoshimitsu	2,d+3	d199214dad1d
+Yoshimitsu	2+4	3c0d28ca77f9
+Yoshimitsu	3	6efcd5445285
+Yoshimitsu	3,1	b500a9f71db6
+Yoshimitsu	3,2	ea3214004f8e
+Yoshimitsu	3,2,1+2	b9807bbc3134
+Yoshimitsu	3,2,NSS.1+2	8de26be5f8d2
+Yoshimitsu	3,NSS.1	0d9b200d52ec
+Yoshimitsu	3~4	dc1bd29f7ad5
+Yoshimitsu	3+4	1a7012b7f596
+Yoshimitsu	4	7b1e638b8a8b
+Yoshimitsu	4,4	8e8b4472e2e2
+Yoshimitsu	4,4,2	a3bb3fbfb9d3
+Yoshimitsu	4,4,2,2	ed475d8a5e2b
+Yoshimitsu	4,4,2,2,1	6476e64bdd4e
+Yoshimitsu	4,4,2,2,1~1	7336e3d9db31
+Yoshimitsu	4,4,2,2,NSS.1	3b5939ebffdf
+Yoshimitsu	4,4,2,2,NSS.1~1	ca842374467c
+Yoshimitsu	4,4,4	a5e27af840fd
+Yoshimitsu	4~3	27b6cf1cd7bd
+Yoshimitsu	f+1+2	9c5cd6fd25b2
+Yoshimitsu	f+2	a3c7fd995102
+Yoshimitsu	f+2,1	7a18286ef341
+Yoshimitsu	f+2,NSS.1	b911ddd8519c
+Yoshimitsu	f+2,db+2	729d13d36a5a
+Yoshimitsu	f+3	848722a16953
+Yoshimitsu	f+3,4	f77fdefab21c
+Yoshimitsu	f+3+4	9d9d67009107
+Yoshimitsu	f+4	42f45daa1158
+Yoshimitsu	df+1	70f4c1589d67
+Yoshimitsu	df+1,2	e099e1338f27
+Yoshimitsu	df+1,2,1	a484731f9961
+Yoshimitsu	df+1,2,NSS.1	05cdebe84cca
+Yoshimitsu	df+1,2,db+2	0ffdcfe73406
+Yoshimitsu	df+1,4	561d33d2d7c2
+Yoshimitsu	df+1+4	f132eeb8d80b
+Yoshimitsu	df+2	d1373337cbb6
+Yoshimitsu	df+2+3	b13f82bc5b23
+Yoshimitsu	df+3	3f7fd8fe46dd
+Yoshimitsu	df+3,1	d339089b1119
+Yoshimitsu	df+3,NSS.1	91db25564715
+Yoshimitsu	df+4	99c1c40608af
+Yoshimitsu	d+1	07a6fa18a2e9
+Yoshimitsu	d+1*(1),n	cb47a35b3460
+Yoshimitsu	d+1*(2),n	cbf0e73846f6
+Yoshimitsu	d+1*(3),n	d0fc7767d04e
+Yoshimitsu	d+1*(4),n	4d29a75976ad
+Yoshimitsu	d+1*(5),n	ca5968b67930
+Yoshimitsu	d+1*(6),n	d74cb656b1db
+Yoshimitsu	d+1+2	a1f1cc9294a8
+Yoshimitsu	d+1+4	cbbdb3348c9d
+Yoshimitsu	d+1+4,B+1	654bbd3a98b4
+Yoshimitsu	d+1+4,B+1,1	81928f8c49a9
+Yoshimitsu	d+1+4,B+1,1,1	3de8ebf5f52b
+Yoshimitsu	d+1+4,B+1,1,1,1	2233140f9a71
+Yoshimitsu	d+1+4,B+1,1,1,1,1	9e789b872e13
+Yoshimitsu	d+2	f5c3f8cae9da
+Yoshimitsu	d+2,1	3fa0a3ff0fff
+Yoshimitsu	d+2,2	53c07fa1025c
+Yoshimitsu	d+2,2,1	eb7f68cab6e0
+Yoshimitsu	d+2,2,2	e0bde8592807
+Yoshimitsu	d+2,2,NSS.1	754906ee78be
+Yoshimitsu	d+2,2,NSS.d+1	54830155b096
+Yoshimitsu	d+2,2,d+1	e3469b316272
+Yoshimitsu	d+2,NSS.1	e43616562a54
+Yoshimitsu	d+3	9f40cf9bda66
+Yoshimitsu	d+3+4	a1184339d9ca
+Yoshimitsu	d+4	39f864200f02
+Yoshimitsu	DB+1+2	88d9bf346e2b
+Yoshimitsu	db+1	5cdf11391284
+Yoshimitsu	db+1,2	98dbb0dfebf4
+Yoshimitsu	db+2	ec7865445349
+Yoshimitsu	db+2,2	e4aa64fb7450
+Yoshimitsu	db+2,2,2	713ad6cc3452
+Yoshimitsu	db+2,2,2,2	8ac42568d6c8
+Yoshimitsu	db+2,2,2,2,2	2f8bf74903d0
+Yoshimitsu	db+2,2,2,2,2,2	95af6dac28ba
+Yoshimitsu	db+3	1aee659ba87a
+Yoshimitsu	db+3,3	27a87c010553
+Yoshimitsu	db+3,3,3	3fee286ecda3
+Yoshimitsu	db+3,3,3,3	354e3b4d1cd5
+Yoshimitsu	db+3,3,3,3,3	acb2829ca43c
+Yoshimitsu	db+3,3,3,3,3,3	28b27c2ef023
+Yoshimitsu	db+3,3,3,3,3,4	822ec99cae90
+Yoshimitsu	db+4	a7f72d8ccdee
+Yoshimitsu	b+1	aeb040e23ae2
+Yoshimitsu	b+1,1	1de0a2162579
+Yoshimitsu	b+1,1,1	e0b6c22a2b34
+Yoshimitsu	b+1,1,1,1	20fa1f3c8bde
+Yoshimitsu	b+1,1,1,1,1	09094e27d049
+Yoshimitsu	b+1,1,1,1,1,1	eb86977dff41
+Yoshimitsu	b+1,1,db+3	8daaacc79b6f
+Yoshimitsu	b+1,1,db+3,3	5d0ab4be0f97
+Yoshimitsu	b+1+2	61f14253f097
+Yoshimitsu	b+2	340cdc31fa6d
+Yoshimitsu	b+2,1	eba697d847ac
+Yoshimitsu	b+2,2	b4f8019027a9
+Yoshimitsu	b+2,NSS.1	8e6a42c8ea25
+Yoshimitsu	b+2,NSS.2	e83d01e72239
+Yoshimitsu	b+3	8ee449c38b0e
+Yoshimitsu	b+3,3	f9f4151d18f4
+Yoshimitsu	b+3,3,3	19e4b999c594
+Yoshimitsu	b+3,3,3,3	974307836c26
+Yoshimitsu	b+3,3,3,3,3	f09e32324fa5
+Yoshimitsu	b+3,3,3,3,3,3	c42f7f1bf56d
+Yoshimitsu	ub+1	a20aa5ef3612
+Yoshimitsu	ub+1+2	9ec31902f2d7
+Yoshimitsu	ub+1+3	076137f99f70
+Yoshimitsu	ub+1+3,1+2	85d25a7c89ae
+Yoshimitsu	ub+1+3,n,1	ff604a57e983
+Yoshimitsu	ub+4	786e32b1e220
+Yoshimitsu	u+1	8a55f26d13a7
+Yoshimitsu	u+1+2	a1bf17d86b88
+Yoshimitsu	u+3+4	4bd7db8204dc
+Yoshimitsu	uf+1	2e71a5ca85b6
+Yoshimitsu	uf+1,1	fc1f7d566cb5
+Yoshimitsu	uf+1,NSS.1	8d923d529d14
+Yoshimitsu	uf+1+2	4d2055537508
+Yoshimitsu	uf+1+3	7c4d6d18f72a
+Yoshimitsu	uf+1+3,b	bc5ac6ee2cbf
+Yoshimitsu	uf+1+3,d	28e932d8a724
+Yoshimitsu	uf+1+3<d	74d5e0178343
+Yoshimitsu	uf+2	e9a4f41ea7dd
+Yoshimitsu	uf+3	503d3b99b621
+Yoshimitsu	uf+3+4	ac4b07790775
+Yoshimitsu	uf+3+4,1	9c8d2ce68be8
+Yoshimitsu	uf+3+4,1,3+4	695cfa7ea36f
+Yoshimitsu	uf+3+4,1,4	71a5c80cc085
+Yoshimitsu	uf+3+4,1,4,1	20dfcdd5bda7
+Yoshimitsu	uf+3+4,1,4,NSS.1	e201c6cfe9df
+Yoshimitsu	uf+3+4,3	5468a579bf80
+Yoshimitsu	uf+3+4,3+4	d39964545679
+Yoshimitsu	uf+4	d44bf5267929
+Yoshimitsu	Back throw	00484a76ad1e
+Yoshimitsu	Left throw	450240e083d6
+Yoshimitsu	Right throw	69f6bd787beb
+Yoshimitsu	b,B+1+4	1b45d32646a4
+Yoshimitsu	b,B+1+4,B	17578a4d51da
+Yoshimitsu	f,F+1+2	bcd0512d91b8
+Yoshimitsu	f,F+1+4	5cca7bfd7a56
+Yoshimitsu	f,F+1+4,F	73c978eb9aa3
+Yoshimitsu	f,F+1+4,n	3bee74a98797
+Yoshimitsu	f,F+2	6ae7ab9c05d2
+Yoshimitsu	f,F+2:2	68118bf1fa72
+Yoshimitsu	f,F+3	3f7cb3fd69a2
+Yoshimitsu	f,F+3+4	7b42e0f0e889
+Yoshimitsu	f,F+3+4,1+2	e5df6159eddf
+Yoshimitsu	f,F+3+4,1+2,3+4	d2b52554951b
+Yoshimitsu	f,F+4	ac630556905c
+Yoshimitsu	f,f,F+3	6f574cfec8af
+Yoshimitsu	f,n,d,df+1	476d923977f1
+Yoshimitsu	f,n,d,df+2	76a509731884
+Yoshimitsu	qcb,f+2	6a025eb76c5e
+Yoshimitsu	qcf+1	3974d7f43f11
+Yoshimitsu	qcf+2	837482c3cfa2
+Yoshimitsu	ws1	dea89fe1a19b
+Yoshimitsu	ws1,1	7af5e3e90f61
+Yoshimitsu	ws1,1,1	52b82ba999a3
+Yoshimitsu	ws1,1,1,1	3d2ca7289022
+Yoshimitsu	ws1,2	55e43dd69b56
+Yoshimitsu	ws1,2,1	125629161a2d
+Yoshimitsu	ws1,2,db+2	33a19df8994c
+Yoshimitsu	ws2	b227abbd8fd0
+Yoshimitsu	ws2,1	8da3991f8e93
+Yoshimitsu	ws2,NSS.1	3b8e3aacdcc8
+Yoshimitsu	ws2,NSS.1,2	4699e02efec7
+Yoshimitsu	ws2,NSS.1,3	3570f9d9fd54
+Yoshimitsu	ws3	907f7a6874f8
+Yoshimitsu	ws3,2	75144de2ad22
+Yoshimitsu	ws4	550680520a44
+Yoshimitsu	FC.DF+1	bde781d850a6
+Yoshimitsu	hFC.1	015d88a11d0a
+Yoshimitsu	hFC.2	9bafb7211285
+Yoshimitsu	hFC.d+3	807c11739602
+Yoshimitsu	hFC.d+4	8fc478c5c9ca
+Yoshimitsu	hFC.db+3	23a56b589d17
+Yoshimitsu	hFC.df+4	656d4fdbc27e
+Yoshimitsu	BDS.1	a85b46f77ae4
+Yoshimitsu	BDS.3	0d963c0c3320
+Yoshimitsu	DGF.1	84e6c9585934
+Yoshimitsu	DGF.1+2	7fe8f3d654f9
+Yoshimitsu	DGF.2	6055d538046e
+Yoshimitsu	DGF.2,4	63dac2814c36
+Yoshimitsu	DGF.3	3e792bfd9c37
+Yoshimitsu	DGF.3+4	17ca9b5bb49c
+Yoshimitsu	DGF.4	84436cee00ad
+Yoshimitsu	DGF.d+3+4	b495ba83d909
+Yoshimitsu	DGF.f	2aeb583ef3b3
+Yoshimitsu	DGF.f+1+2	0a80de80d4de
+Yoshimitsu	DGF.f+2	0a27317f1541
+Yoshimitsu	FLE.1	e7d96762c004
+Yoshimitsu	FLE.1+2	a7134201c7e3
+Yoshimitsu	FLE.2	24901731f50e
+Yoshimitsu	FLE.3	6f14be496c0e
+Yoshimitsu	FLE.3+4	075d5bc9f10d
+Yoshimitsu	FLE.d	e60cfe9b4260
+Yoshimitsu	FLE.d+3+4	5a84730427cd
+Yoshimitsu	FLE.db	e4e05acf40af
+Yoshimitsu	FLE.f	2adb714b2abf
+Yoshimitsu	FLE.f,f	66efb725972e
+Yoshimitsu	FLE.f+2	eb5f555a113d
+Yoshimitsu	FLE.n	b0316c8d91fd
+Yoshimitsu	FLE.n,FLE.d	51ab2f4069ef
+Yoshimitsu	FLE.u+1+2	587f505cdc62
+Yoshimitsu	FLE.u+3+4	3947db34e300
+Yoshimitsu	FLE.uf	da57f659b194
+Yoshimitsu	FUFT.d+3+4	9c929d030812
+Yoshimitsu	IND.1	50af67e97bfb
+Yoshimitsu	IND.1+2	b276bfcbbf66
+Yoshimitsu	IND.2	7f1b5101382c
+Yoshimitsu	IND.3	af0a402fb8c8
+Yoshimitsu	IND.3,3+4	1230d57ed761
+Yoshimitsu	IND.3+4	69c24f31435e
+Yoshimitsu	IND.4	f40dfc71d02b
+Yoshimitsu	IND.D+3+4*	1138c5878eb9
+Yoshimitsu	IND.f	146b9349b09e
+Yoshimitsu	IND.n	2eebac7b398a
+Yoshimitsu	IND.u	ec1bf65e86f2
+Yoshimitsu	IND.u+1+2	8b9e46ab515e
+Yoshimitsu	KIN.1	ebb6797c6a93
+Yoshimitsu	KIN.1,1	8bfd1689622e
+Yoshimitsu	KIN.1,NSS.1	77245ddb48d5
+Yoshimitsu	KIN.1+2	7ea8f3cf85b0
+Yoshimitsu	KIN.1+4	1076a29f42bd
+Yoshimitsu	KIN.2	f20ea67b094b
+Yoshimitsu	KIN.2,1+2	23f139368847
+Yoshimitsu	KIN.2,1+2*	d55c08687a39
+Yoshimitsu	KIN.2,NSS.1+2	6b7e4e17f65f
+Yoshimitsu	KIN.2,NSS.1+2*	adc1e902ded9
+Yoshimitsu	KIN.3	be4bed0bd6f7
+Yoshimitsu	KIN.4	3fccd9305e0f
+Yoshimitsu	KIN.b+1+2	0d5726052332
+Yoshimitsu	KIN.b+2	5408fe1c989c
+Yoshimitsu	KIN.b+2,1	88af07db7432
+Yoshimitsu	KIN.d+1	1c60eeed64ea
+Yoshimitsu	KIN.f	50b5b05f5d56
+Yoshimitsu	KIN.f+1	bad0cbcb3152
+Yoshimitsu	KIN.f+1*	a605e3e9937d
+Yoshimitsu	KIN.f+1+2	0f584037a9c2
+Yoshimitsu	KIN.f+2	9bd051b8cf18
+Yoshimitsu	KIN.u+1+2	b3cc05f7b314
+Yoshimitsu	MED.1	856a81ce66fb
+Yoshimitsu	MED.1+2	62f8ac84e056
+Yoshimitsu	MED.1+4	50de5abfcf2e
+Yoshimitsu	MED.3	0e7629703b7d
+Yoshimitsu	MED.3+4	4f6721c9f8c3
+Yoshimitsu	MED.d	7eb22771cc02
+Yoshimitsu	MED.f	e60844dea0d4
+Yoshimitsu	MED.n	fcbd00b8aa44
+Yoshimitsu	NSS.1+2+3	9708cc94f104
+Yoshimitsu	NSS.1+4	9bb18dfef257
+Yoshimitsu	NSS.BT.d+1	184abf531cef
+Yoshimitsu	NSS.FC.DF+1	cb02b548d43f
+Yoshimitsu	NSS.FC.DF+1,2	9a05c7950088
+Yoshimitsu	NSS.FC.df+3	8a8e4512e1e2
+Yoshimitsu	NSS.IND.1	f4c978bd61dd
+Yoshimitsu	NSS.KIN.1+4	5512adf769c5
+Yoshimitsu	NSS.KIN.d+1	de41b278c72c
+Yoshimitsu	NSS.KIN.f+1	cd74b1f5e2e1
+Yoshimitsu	NSS.KIN.f+1*	c2135b954332
+Yoshimitsu	NSS.KIN.f+1+2	4cf963b07ac9
+Yoshimitsu	NSS.b,B+1+4	ba9b751160a0
+Yoshimitsu	NSS.b,B+1+4,B	6cfac863c907
+Yoshimitsu	NSS.b+1+2	60fd4297fddd
+Yoshimitsu	NSS.d+1	c5290483a7b4
+Yoshimitsu	NSS.d+1+2	762a4d06c3e1
+Yoshimitsu	NSS.d+1+4	b18a430805b7
+Yoshimitsu	NSS.db+1	b9d0af8ea693
+Yoshimitsu	NSS.df+1+4	8b9084628cda
+Yoshimitsu	NSS.f,n,d,df+1	9a988cbd236b
+Yoshimitsu	NSS.f+1+2	6e75262adf40
+Yoshimitsu	NSS.f+3+4	63a750104e1f
+Yoshimitsu	NSS.qcf+1	45eab71a21e0
+Yoshimitsu	NSS.u+1	a69305acb0d0
+Yoshimitsu	NSS.u+1+2	108197414ec8
+Yoshimitsu	NSS.ub+1	e212b9cd1678
+Yoshimitsu	NSS.ub+1+2	e6e54c4d566a
+Yoshimitsu	NSS.ub+1+3	e0fcb03e0bef
+Yoshimitsu	NSS.ub+1+3,1+2	4720e0a87c7c
+Yoshimitsu	NSS.ub+1+3,n,1	08960d1a4079
+Yoshimitsu	NSS.uf+1+3	d225ba01441c
+Yoshimitsu	SS.1	b2aacb6e817d
+Yoshimitsu	SS.2	f0edafaf6025
+Yoshimitsu	WFL.3	ffe200fec20d
+Yoshimitsu	WFL.4	ead8633557ac
+Yoshimitsu	BT.1	2eb9b7f39ac7
+Yoshimitsu	BT.1,2	127beecf77e3
+Yoshimitsu	BT.1,3	96280a0325c4
+Yoshimitsu	BT.2	fae7104ae01c
+Yoshimitsu	BT.3	386c18a25275
+Yoshimitsu	BT.d+1	8761982c822b
+Yoshimitsu	(Tackle reverse)	f0961a80e9a0
+Yoshimitsu	(back to wall).b,b,UB	7cfc9e00c1a5
+Zafina	(character)	c62743d7bd9b
+Zafina	H.2+3	0be594696ea4
+Zafina	R.df+1+2	eea6b41c6911
+Zafina	1	652ebb38638f
+Zafina	1,2	0a8f828e3a77
+Zafina	1,2,3	a056c9814569
+Zafina	1,3	dcc1572f7df2
+Zafina	1,4	212d6312681a
+Zafina	1+2	3667b7529af2
+Zafina	1+2,4	0271222d71fb
+Zafina	1+2,4,4	638cbd290f1c
+Zafina	1+2+3+4	408e9a037d95
+Zafina	1+3	ccea01c0446a
+Zafina	2	9bfa8bb3a26a
+Zafina	2,1	56d39bd5db25
+Zafina	2,1,3	588702f0fa71
+Zafina	2,2	adfc7716e5f7
+Zafina	2,2,1+2	7e1b4081f538
+Zafina	2+4	1cea91760637
+Zafina	3	114239be512e
+Zafina	3+4	09eaf44d226e
+Zafina	4	2e3031d8aee5
+Zafina	f+1+2	4fe20af25a17
+Zafina	f+2	1aa382203274
+Zafina	f+2,3	c365f93b605a
+Zafina	f+2,3,4	29f4fb6f4199
+Zafina	f+3	b9a3a6a9c8b0
+Zafina	f+4	3dd8e6bd9134
+Zafina	df+1	e0afc5853ac3
+Zafina	df+1,2	3c32019c9f0a
+Zafina	df+1,2,1	2e871574965a
+Zafina	df+1,2,1+2	068e2f5a27d5
+Zafina	df+1,4	b36863b15d8c
+Zafina	df+2	235ff52d26e8
+Zafina	df+3	117cc8d682c6
+Zafina	df+3,4	1fef8c0907ec
+Zafina	df+3,d+4	125aee6bef6b
+Zafina	df+4	ff2118a360fa
+Zafina	df+4,1	58e2816789ea
+Zafina	df+4,2	0608d8a9054d
+Zafina	d+1	6a5c63632384
+Zafina	d+1,1	15509e7a5f7a
+Zafina	d+1+2	d4007aa4809f
+Zafina	d+2	f920329ad8c9
+Zafina	d+2,4	b008015691ce
+Zafina	d+2,4,3	4a553125d402
+Zafina	d+3	66003b571f5c
+Zafina	d+3+4	67e0251e964b
+Zafina	d+4	dc81cfcbbc9e
+Zafina	d+4,3	ff944cb49dc0
+Zafina	db+1+2	45986d1426bb
+Zafina	db+1+2,1+2	00022602ef42
+Zafina	db+2	a7ee2855bc95
+Zafina	db+2,1	d4445dce1635
+Zafina	db+2,1+2	a8d0f45b9de1
+Zafina	db+3	d5c677e88d32
+Zafina	db+4	41537abe9565
+Zafina	db+4,2	c5f9de85adc1
+Zafina	b+1	3f3e1f809326
+Zafina	b+1:1	955b0613eb41
+Zafina	b+1:ORB.1+2	e3f9bb6de141
+Zafina	b+1+2	83cb6eb00d93
+Zafina	b+1+2,ORB.1+2	85a3512f40d3
+Zafina	b+1+3	a4a9bed44bde
+Zafina	b+2	8caf3b114d4e
+Zafina	b+3	d679fdd7fe64
+Zafina	b+3,ORB.1+2	dea68d622b62
+Zafina	b+4	a016e64bd9f1
+Zafina	b+4,4	9fc494fe32fb
+Zafina	ub+1+2	642bc7ce39ba
+Zafina	ub+3	8a533305c6b0
+Zafina	ub+4	68f516b7ec52
+Zafina	uf+1	d85c17275ca6
+Zafina	uf+1+2	3021bcc9eec4
+Zafina	uf+2	d7bc22e673f0
+Zafina	uf+3	b53d305cdee7
+Zafina	uf+4	5d6ff3fc3e23
+Zafina	Back Throw	b63f8239901e
+Zafina	Left Throw	d901b9108a04
+Zafina	Right Throw	2e07a1ccffad
+Zafina	f,F+2	73440392e4c5
+Zafina	f,F+3	f03bf49d97a9
+Zafina	f,F+3,1	73968e13eb62
+Zafina	f,F+3+4	222d38d5f457
+Zafina	f,F+4	95cd78a80dbd
+Zafina	f,f,F+1+2	398ee7833cc0
+Zafina	f,f,F+3	88bf04ea6e46
+Zafina	ub,b	7e2538e89108
+Zafina	ws1	b108d4936764
+Zafina	ws1,2	55274e9981c0
+Zafina	ws2	67da5da17658
+Zafina	ws3	1e5a6419c244
+Zafina	ws4	cfba60023652
+Zafina	FC.d+1	44a708dc2a5d
+Zafina	FC.d+2	ba354ca5b5a0
+Zafina	FC.d+3	da5640af8eb6
+Zafina	FC.d+4	9cffaab75ed0
+Zafina	FC.df+3	92543539dc94
+Zafina	MNT.1	d76785908f47
+Zafina	MNT.1,3	85904e9c3058
+Zafina	MNT.1+2	3de51f8e24fe
+Zafina	MNT.2	f2a5633997ca
+Zafina	MNT.2,1	954aad65d399
+Zafina	MNT.2,1,4	e455d90ca78d
+Zafina	MNT.2+3	ba0f9efaf947
+Zafina	MNT.3	0cfa65eae6ca
+Zafina	MNT.3,1	7e66b31e7054
+Zafina	MNT.4	9a6073d5c7c0
+Zafina	MNT.4,3	e8fdca7c0937
+Zafina	MNT.d+1	0ccbbd6f9d03
+Zafina	MNT.d+1,4	323dd4a071a8
+Zafina	MNT.d+4	d8b3faea6b84
+Zafina	MNT.df+1	e462ec60f46f
+Zafina	MNT.df+2	13c3fe11725a
+Zafina	MNT.df+3	a4525bce67f5
+Zafina	MNT.df+4	e443ea67f55f
+Zafina	MNT.uf+3	52eb536af3a1
+Zafina	ORB.SCR.df+3+4	49d784c93930
+Zafina	SCR.1	15eeb9cce2e4
+Zafina	SCR.1,4	cdd153004e50
+Zafina	SCR.1+2	e8bb6f30ccda
+Zafina	SCR.2	e34d3e8a313c
+Zafina	SCR.2,1	a3d6e4c7b7e4
+Zafina	SCR.2,2	e6b034a1ea53
+Zafina	SCR.3	cc53c34686da
+Zafina	SCR.3,3	6cd6ed995f5c
+Zafina	SCR.3+4	ff6dccd33efa
+Zafina	SCR.4	6ae95d6c962a
+Zafina	SCR.b+1+2	3a2d7d949679
+Zafina	SCR.d+3	d32f12e65c9b
+Zafina	SCR.d+3,3	b0d304049929
+Zafina	SCR.d+3+4	fe0076e28727
+Zafina	SCR.d+4	ae793c033ea0
+Zafina	SCR.df+1	0df91bd926a4
+Zafina	SCR.df+3	dde01e0279c5
+Zafina	SCR.df+3,3	721f492216b5
+Zafina	SCR.df+4	492d5e732398
+Zafina	SS.1+2	b766822e5dee
+Zafina	TRT.1	717012aaacbb
+Zafina	TRT.1+2	0c27f28082c6
+Zafina	TRT.2	bef3cbfab34a
+Zafina	TRT.3	b25c1c00c8e1
+Zafina	TRT.4	a7f1eb1a9070
+Zafina	TRT.4,3	8a83a3b43461
+Zafina	TRT.d+1+2	fd8c22ce9f69
+Zafina	TRT.df+1	5beeadd6c320
+Zafina	WR.f+4	a3077f1109ea
+	(source)	bd60a0fb38cf

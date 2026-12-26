@@ -1,0 +1,2 @@
+# The app writes these with Unix line ends.
+app/js/packs/** text eol=lf

@@ -1,0 +1,2478 @@
+A.K.I.	(character)	643d54371042
+A.K.I.	5LP	b6b74f261a3f
+A.K.I.	5MP	7e881e13b582
+A.K.I.	5HP	5fd5c8f4c750
+A.K.I.	5LK	7c153fa7a153
+A.K.I.	5MK	48302965714a
+A.K.I.	5HK	d754ce24d69a
+A.K.I.	2LP	24b4de8ebb77
+A.K.I.	2MP	8d92b31b7a0f
+A.K.I.	2HP	6a77479cacbd
+A.K.I.	2LK	e8b0fda339de
+A.K.I.	2MK	c6a0de307bcf
+A.K.I.	2HK	67be2cbad8d2
+A.K.I.	3MP	171fd96c774b
+A.K.I.	6HP	0f7440010c68
+A.K.I.	6HK	c59e784425ce
+A.K.I.	5LP~LP	47b0cb3a9b27
+A.K.I.	5HP~HP	310d743aab85
+A.K.I.	j.LP	74294b5550f1
+A.K.I.	j.MP	8ac8fbb85975
+A.K.I.	j.HP	edd56f138079
+A.K.I.	j.LK	684f5115f19b
+A.K.I.	j.MK	c9414b8d5757
+A.K.I.	j.HK	fcd66602138a
+A.K.I.	j.2HP	dfaddf17c62b
+A.K.I.	LPLK	f21b09a710e9
+A.K.I.	4LPLK	5e9ebf8364b3
+A.K.I.	HPHK	b934373a20e2
+A.K.I.	6HPHK	b6e05a1e2321
+A.K.I.	6HPHK (2)	642ae878ea5f
+A.K.I.	MPMK	ce36a0bf158c
+A.K.I.	MPMK~66	824d138a02f0
+A.K.I.	MPMK or 66	b8c5ea6dc178
+A.K.I.	214LP	7206217e22a1
+A.K.I.	214PP	e5eeb2214588
+A.K.I.	214LP~6P	d748475291e6
+A.K.I.	214LP~6P (2)	9338d1f21907
+A.K.I.	214PP~6P	625c585e01cc
+A.K.I.	214PP~6P (2)	7b48c69a08b2
+A.K.I.	214MP	a5598940e324
+A.K.I.	214HP	a6e6c9a205bc
+A.K.I.	236LP	613b53a4d71e
+A.K.I.	236MP	061eaa870d38
+A.K.I.	236HP	b99077a750aa
+A.K.I.	236PP	761b1589148f
+A.K.I.	214LK	f66872525c5b
+A.K.I.	214MK	98dd43e35eb3
+A.K.I.	214HK	420d8d025b75
+A.K.I.	214KK	fee6af1015b1
+A.K.I.	236LK	1d105b1ff682
+A.K.I.	236MK	a6152623fe87
+A.K.I.	236HK	2211df552c85
+A.K.I.	236KK	7cd1912336a6
+A.K.I.	2PP	492c6f3c52bd
+A.K.I.	2PP~8	e13c4181453f
+A.K.I.	2PP~P	7540a837db4b
+A.K.I.	2PP~K	f7c23ddccf91
+A.K.I.	2PP~LPLK	dae235cdb327
+A.K.I.	236236K	b888e2661721
+A.K.I.	214214P	66f0156054bc
+A.K.I.	236236P	39b4b0d2f0ac
+A.K.I.	236236P (2)	1bfd6e2ece6f
+A.K.I.	5PPPKKK	b447b22d4aea
+A.K.I.	6PPPKKK	59121b103035
+A.K.I.	4PPPKKK	05a956bcfdba
+Akuma	(character)	643d54371042
+Akuma	5LP	a4cfd7994896
+Akuma	5MP	7432473b7f0e
+Akuma	5HP	4cf5d03b739d
+Akuma	5LK	729e72d3724c
+Akuma	5MK	62e3bb2a1be9
+Akuma	5HK	848cb85f8318
+Akuma	2LP	d24264d02190
+Akuma	2MP	2949acaa17c2
+Akuma	2HP	46b3a38005c1
+Akuma	2LK	dbf4b6fd0f50
+Akuma	2MK	2d4715e46ae1
+Akuma	2HK	2a52ec4265d8
+Akuma	6MP	fd4791abfb42
+Akuma	6MK	ef16fafb1665
+Akuma	6HP	5d0de753d592
+Akuma	4HK	15cf11319afd
+Akuma	5MP~MP	d63d39e9a40f
+Akuma	5MK~HK	7d1ccf190d98
+Akuma	6HP~6HP	c3b0e090bc79
+Akuma	6HP~6HP~HK	8095bbf50c61
+Akuma	j.LP	01f0945d850d
+Akuma	j.MP	88cd82817459
+Akuma	j.HP	7410b475f0ee
+Akuma	j.LK	333dbc557a7a
+Akuma	j.MK	34212fdd5ccb
+Akuma	j.HK	54ae895fd026
+Akuma	j.2MK	40f18ba5bb21
+Akuma	LPLK	49be803e3ce9
+Akuma	4LPLK	303220904f04
+Akuma	HPHK	0d277efe5e72
+Akuma	6HPHK	d796146b29c5
+Akuma	6HPHK (2)	6ad2cfe2803b
+Akuma	MPMK	ce36a0bf158c
+Akuma	MPMK~66	cd5ac0a9bedc
+Akuma	MPMK or 66	5d9ffd11ab2c
+Akuma	236LP	41945ee0214d
+Akuma	236MP	8b7b5fa44f79
+Akuma	236HP	1d637b3fce3f
+Akuma	236PP	39dad02c8c19
+Akuma	236{P}	2de8af9aad7b
+Akuma	236[P]	8eb9433c49da
+Akuma	236[PP]	5d964d63558c
+Akuma	j.236P	795a5246b29b
+Akuma	j.236PP	0f028878a9f1
+Akuma	623LP	6b17dfdde84f
+Akuma	623MP	3970426d4cf8
+Akuma	623HP	9561da779b45
+Akuma	623PP	238565945332
+Akuma	214LK	40fc4ee9d508
+Akuma	214MK	a3c4fcecf555
+Akuma	214HK	17b002f3458a
+Akuma	214KK	72d51d8de615
+Akuma	j.214K	74712bf7e0b4
+Akuma	j.214KK	fc1a01ed1739
+Akuma	214LP	3b01adb98104
+Akuma	214MP	2e21f2e1e90b
+Akuma	214HP	857ca56383e2
+Akuma	214PP	a1a82cdabd68
+Akuma	214LP~6P	b8186b71141f
+Akuma	214MP~6P	ce9d5673d8b5
+Akuma	214HP~6P	5c02f0a534fe
+Akuma	214PP~6P	2a5aa54865a4
+Akuma	236K	41c08e1a3489
+Akuma	236KK	94dcaa5c7c80
+Akuma	236K~No Input	aec71c135de3
+Akuma	236KK~No Input	43894817a692
+Akuma	236K~P	83ef4717ac9c
+Akuma	236KK~P	caed488142ea
+Akuma	236K~K	ed9b159aeead
+Akuma	236KK~K	cb735405023b
+Akuma	236K~[2]	3b74e8cdb223
+Akuma	236KK~[2]	6565bde20f77
+Akuma	236KK~j.236P	b79143e8258e
+Akuma	236KK~j.214K	f184aa59b66a
+Akuma	4KKK	85d375e4e32b
+Akuma	6KKK	684b5b7bf416
+Akuma	6KKK~LPLK	3a6ca21f6201
+Akuma	j.214PP	59394770d142
+Akuma	236236P	9091e12fc5db
+Akuma	j.236236K	5ddbe40c6d31
+Akuma	214214P	62a15b2f5944
+Akuma	236236K	6a743d7300c7
+Akuma	236236K (2)	86fb83c530cd
+Akuma	LP~LP~6LK~HP	ab58400801ff
+Akuma	214214K	ed0c169cf3df
+Akuma	22PPP	36f0c27d32d5
+Akuma	5PPPKKK	73b1daa0bd3d
+Akuma	6PPPKKK	d8e3e234d237
+Akuma	4PPPKKK	3e205b9b345f
+Akuma	4PPPKKK~2PPPKKK	730395f40b33
+Akuma	2PPPKKK	002ec8ad0150
+Alex	(character)	643d54371042
+Alex	5LP	c7d4f23417d7
+Alex	5MP	1c26f2177227
+Alex	5HP	40e8b655687b
+Alex	5[HP]	3d1697c96b60
+Alex	5LK	7809c5527474
+Alex	5MK	92d5c35968f6
+Alex	5HK	ebb9c479b151
+Alex	5[HK]	7770764dcdce
+Alex	2LP	cefc605123e6
+Alex	2MP	3ed4cc39edf0
+Alex	2HP	d2e6d9da2615
+Alex	2LK	76e4db0e051a
+Alex	2MK	de507a1cd781
+Alex	2HK	2c698da1b857
+Alex	6MP	92d1e0852458
+Alex	4MK	8f788b37f91c
+Alex	4MK (Backturn)	650a446a5d36
+Alex	5MP~HP	dae8c0dbe0af
+Alex	2LK~2HK	34596df8e89b
+Alex	j.LP	7b88bcfec0e5
+Alex	j.MP	0c028a1eaa75
+Alex	j.HP	9fe702b35fab
+Alex	j.LK	0eb5c0f985ed
+Alex	j.MK	a55174da48ab
+Alex	j.HK	140ab3efefe5
+Alex	j.2HP	a90758f9b943
+Alex	LPLK	770ea2666157
+Alex	4LPLK	cc5efbb65d30
+Alex	2LPLK	89e5177e3d3d
+Alex	HPHK	6bbab45d4e82
+Alex	6HPHK	c8b7e3317364
+Alex	6HPHK (2)	176639329c70
+Alex	MPMK	ce36a0bf158c
+Alex	MPMK~66	61660a3951cb
+Alex	MPMK or 66	5d9ffd11ab2c
+Alex	2PP	9fc4ab987e1f
+Alex	2PP~8	3e489c13f734
+Alex	2PP~6	fd3fe9bb8b58
+Alex	2PP~4	599c2957f317
+Alex	2PP~6P	622778daa870
+Alex	2PP~LP	3f382123bc9a
+Alex	2PP~MP	d28df95e730f
+Alex	2PP~HP	2224e12cab30
+Alex	2PP~[HP]	20b85ae4bf97
+Alex	2PP~LK	0a034a55a31b
+Alex	2PP~MK	9b820a6c8b60
+Alex	2PP~HK	3d667b8f9369
+Alex	2PP~HK~HK	712e275b6ce9
+Alex	2PP~LPLK	84f8fdda4cc6
+Alex	2PP~2LPLK	1834887bfe21
+Alex	236LP	3f9620136d66
+Alex	236MP	5c0b14949d81
+Alex	236HP	1ef00bd4fefa
+Alex	236PP	d290a76b9ef2
+Alex	623LK	5bdf5cd275da
+Alex	623MK	345be9398c84
+Alex	623HK	c49c3ea9ef91
+Alex	623KK	a6b0a2865066
+Alex	63214LP	430b82d4d39f
+Alex	63214MP	d9daa5fc81a4
+Alex	63214HP	726172917baf
+Alex	63214PP	0e030e111385
+Alex	63214P Backturn	61e7e38ffc89
+Alex	63214PP Backturn	1a8f292def8b
+Alex	63214PP~6 Backturn	1e6ffc5f3300
+Alex	236236K	b04de23aecf6
+Alex	214214P	250190cf2091
+Alex	63214PP~PP	8bf879bbbf07
+Alex	236236P	6ed572638594
+Alex	236236P (2)	8687b9a5185e
+Alex	5PPPKKK	a5267dae24ac
+Alex	5PPPKKK (2)	166f3d0da27e
+Alex	6PPPKKK	91cd7d1950ef
+Alex	6PPPKKK (2)	2bb8d9d42426
+Alex	4PPPKKK	d22a010c64ed
+Alex	4PPPKKK (2)	7ba0b32114a4
+Arjun	(character)	643d54371042
+Arjun	5LP	7a100197b7fa
+Arjun	5MP	3d5f1728e09b
+Arjun	5HP	90fe085842a0
+Arjun	5LK	af3bab549165
+Arjun	5MK	9a3025caecd7
+Arjun	5HK	a8fc9c8d78e3
+Arjun	2LP	e81b340fdcb7
+Arjun	2MP	a003d9bfbdc0
+Arjun	2HP	1f808e83369a
+Arjun	2LK	8f64747dc81b
+Arjun	2MK	8b3a78f3f5c0
+Arjun	2HK	35c07f15f2c0
+Arjun	6HP	ac89d62e49c5
+Arjun	6HK	dfde98735296
+Arjun	5MK~HK	ddb517309518
+Arjun	5HP~HP	4989f648fa04
+Arjun	5HP~HP~HP	7eba2338f333
+Arjun	5HP~HP~HK	26351ce96ef4
+Arjun	5HK~HP	e5e6f3c5574c
+Arjun	5HK~[HP]	87a73fade55d
+Arjun	j.LP	376c61256c02
+Arjun	j.MP	f93141d90de8
+Arjun	j.HP	46bbd3742161
+Arjun	j.LK	91c812bc0ebc
+Arjun	j.MK	45095d7f8491
+Arjun	j.HK	f794e059035b
+Arjun	LPLK	e02d419997fb
+Arjun	4LPLK	b3d746122f3c
+Arjun	HPHK	fe46698d5247
+Arjun	6HPHK	88a332fa7e07
+Arjun	6HPHK (2)	8fe5700da004
+Arjun	MPMK	ce36a0bf158c
+Arjun	MPMK~66	dcaa23758afc
+Arjun	MPMK or 66	5d9ffd11ab2c
+Arjun	236LP	85010df56d31
+Arjun	236MP	0ffa78843686
+Arjun	236HP	74f8c932a648
+Arjun	236PP	1ba36ba3ae85
+Arjun	236P~6P	62ab14b92f6d
+Arjun	236PP~6P	e9dba0f5e161
+Arjun	623LP	d518cf4aa18c
+Arjun	623MP	182a42171544
+Arjun	623HP	104e7306f967
+Arjun	623PP	9049ff9a106f
+Arjun	236K	c01d301ece05
+Arjun	236KK	19f4cbae0540
+Arjun	236K~6P	546e407167df
+Arjun	236KK~6P	e5eccfe98e76
+Arjun	214K	a785e1e25cea
+Arjun	214KK	afdd5f2d5eda
+Arjun	214K~623P	e4df183d1089
+Arjun	63214P	d9108e4e57a5
+Arjun	63214PP	f58e1120c748
+Arjun	22HK	0a21cdff558a
+Arjun	22HK~P	a421fd2ba4a4
+Arjun	236236K	3eafc3ba11d7
+Arjun	214214P	4ea8b936a39d
+Arjun	236236P	c6a0b16f1eb6
+Arjun	236236P (2)	28c1d435f47f
+Arjun	5PPPKKK	36416ba04e21
+Arjun	6PPPKKK	7c2f81fa9ab0
+Arjun	4PPPKKK	a598b7585cd9
+Blanka	(character)	643d54371042
+Blanka	5LP	70ab3331a248
+Blanka	5MP	797c52b41f2a
+Blanka	5HP	0d49e5703afe
+Blanka	5LK	e52babd3376c
+Blanka	5MK	dedf1a4b4cc0
+Blanka	5HK	38796b572066
+Blanka	2LP	e35f20d10257
+Blanka	2MP	a50b98d93246
+Blanka	2HP	320efcda6661
+Blanka	2LK	3b6708f3310d
+Blanka	2MK	b0ee1f9bfef6
+Blanka	2HK	3001937c79f8
+Blanka	6MP	56d6726627f3
+Blanka	6MK	cadd70336dcd
+Blanka	4MK	d614c07dac23
+Blanka	6HP	df1712354213
+Blanka	3HP	804e82eaa880
+Blanka	j.LP	ccd6ddfd7604
+Blanka	j.MP	320b423bc6ff
+Blanka	j.HP	bc52527529b5
+Blanka	8HP	153585a1819b
+Blanka	j.LK	32a3fc75a611
+Blanka	j.MK	5b6c33a237a6
+Blanka	j.HK	66627ca08009
+Blanka	LPLK	7fff57e82a8a
+Blanka	4LPLK	af73d9b8c10f
+Blanka	j.LPLK	080ec2570527
+Blanka	HPHK	86e0a81f6ede
+Blanka	6HPHK	e9087c124692
+Blanka	6HPHK (2)	4eb3f2fa0a3c
+Blanka	MPMK	ce36a0bf158c
+Blanka	MPMK~66	b7a09c01a743
+Blanka	MPMK or 66	5d9ffd11ab2c
+Blanka	2PP	444d0bc3f223
+Blanka	2PP~P	a7196d43e5cd
+Blanka	2PP~K	a277df2378ac
+Blanka	6KKK	adceb278bf76
+Blanka	4KKK	10d34561cdd3
+Blanka	214P	43aa87deca09
+Blanka	214[P]	1ca7c4ffecfe
+Blanka	214PP	eefae7d1276c
+Blanka	[4]6LP	ad170b545409
+Blanka	[4]6LP (2)	9cfca0d03388
+Blanka	[4]6MP	37cad8c2262d
+Blanka	[4]6MP (2)	04a8b580a7b8
+Blanka	[4]6HP	4825c9a9ffee
+Blanka	[4]6HP (2)	98e70de38865
+Blanka	[4]6PP	48cfed205baf
+Blanka	[4]6PP (2)	5421a0e8fe6f
+Blanka	j.[4]6P	aa3fee956910
+Blanka	j.[4]6P (2)	35f691c0b93d
+Blanka	j.[4]6PP	153e4b0da896
+Blanka	j.[4]6PP (2)	82ea1e93fd7e
+Blanka	[2]8LK	0ee285974d19
+Blanka	[2]8LK (2)	78c80f718f45
+Blanka	[2]8MK	5b194feb222b
+Blanka	[2]8MK (2)	87f45e2fb062
+Blanka	[2]8HK	f87214011fe0
+Blanka	[2]8HK (2)	8d0099199d7f
+Blanka	[2]8KK	1c61d7daca07
+Blanka	[2]8KK (2)	816c598828f1
+Blanka	63214LK	c03d40ef9415
+Blanka	63214LK (2)	e2936e0659f1
+Blanka	63214MK	96141d70274f
+Blanka	63214MK (2)	0f669baccac5
+Blanka	63214HK	76d594a6dce2
+Blanka	63214HK (2)	06f28f48ca26
+Blanka	63214KK	700362cb2ed2
+Blanka	63214KK (2)	9903bc0fe0bc
+Blanka	236LK	d705fae6f2a8
+Blanka	236MK	6e8cf229b352
+Blanka	236HK	95a09176dd95
+Blanka	236KK	886c6e95ece1
+Blanka	22P	f12a486bd450
+Blanka	22P~214P	fe8291daf961
+Blanka	22P~214PP	7fa605827830
+Blanka	22P~236236P	4bdf30d37005
+Blanka	236236P	745db2b200c4
+Blanka	214214P	61fe3d00b303
+Blanka	Direction + P (during SA2)	8c345a971b53
+Blanka	236236K	b5a0ae9e10ab
+Blanka	236236K (2)	00f7526e7e63
+Blanka	5PPPKKK	76254d0fde6e
+Blanka	6PPPKKK	ad41389db797
+Blanka	4PPPKKK	056a53a65339
+C.Viper	(character)	643d54371042
+C.Viper	5LP	aad9c52843b8
+C.Viper	5MP	b9ff03e4a2df
+C.Viper	5HP	26c303a4203d
+C.Viper	5LK	1de4a5a8f096
+C.Viper	5MK	6b079b3e2e93
+C.Viper	5HK	639dc5f029d2
+C.Viper	2LP	f4625159e10d
+C.Viper	2MP	cb97ae0ca2c0
+C.Viper	2HP	b7e7ed8bf29c
+C.Viper	2LK	b770da88dcd9
+C.Viper	2MK	89cd10f686bd
+C.Viper	2HK	69a9c7819029
+C.Viper	6MP	26cdcceddbd7
+C.Viper	6HK	96dee63e46ef
+C.Viper	j.LP	fc045b62d201
+C.Viper	j.MP	08bc600a3ef8
+C.Viper	j.HP	eba24e0f03c3
+C.Viper	j.LK	bb37c1d965a1
+C.Viper	j.MK	ac5e87a0de51
+C.Viper	j.HK	5191e6997f12
+C.Viper	8HK	8ccf6c4756d1
+C.Viper	LPLK	aed8efc1abdd
+C.Viper	4LPLK	57bca83eb8de
+C.Viper	HPHK	a8cec38ab57a
+C.Viper	6HPHK	6f71ecbb0534
+C.Viper	6HPHK (2)	ff60b05c0657
+C.Viper	MPMK	ce36a0bf158c
+C.Viper	MPMK~66	1611cfb5c35a
+C.Viper	MPMK or 66	5d9ffd11ab2c
+C.Viper	2~8	bae3ac7c4f5d
+C.Viper	214LP	0fb328b5d3a4
+C.Viper	214MP	9f68a8a61e6d
+C.Viper	214HP	57da697bfd69
+C.Viper	214PP	7b4335309216
+C.Viper	214P~K	d48cc4b8a7d8
+C.Viper	214LP~6PP	92cab7b54118
+C.Viper	214MP~6PP	91013ef8db34
+C.Viper	214HP~6PP	09404ed35e96
+C.Viper	236LK	87640d0d5cde
+C.Viper	236MK	181a5272d45a
+C.Viper	236HK	edef3a56cdbc
+C.Viper	236KK	424226c21e4f
+C.Viper	236K~PP	dea50150a6bf
+C.Viper	236K~KK	237663b4a62f
+C.Viper	j.236LK	0127a7c35aa0
+C.Viper	j.236MK	9ebc0f835348
+C.Viper	j.236HK	9b419323aa2d
+C.Viper	j.236KK	228573289e66
+C.Viper	623P	2596c93f1620
+C.Viper	623PP	d8c3a18b9e13
+C.Viper	623P~K	af884a7adf28
+C.Viper	214K	e1767bb17cbc
+C.Viper	214KK	d1698437bc4f
+C.Viper	214{K}	b9df5d24e9c0
+C.Viper	214{KK}	c507dc5d096e
+C.Viper	214[K]	2e795492804b
+C.Viper	214[KK]	bff82d5152f9
+C.Viper	236236K	d430291be0f8
+C.Viper	214214P	03863bda0365
+C.Viper	214214K	4f0f09ac4015
+C.Viper	214214K (2)	40b34d5eaa6b
+C.Viper	5PPPKKK	f85226623ecd
+C.Viper	6PPPKKK	26e638d08d89
+C.Viper	4PPPKKK	f2b335807625
+Cammy	(character)	643d54371042
+Cammy	5LP	87cbe6c7c3aa
+Cammy	5MP	fc0f1fadc2a7
+Cammy	5HP	3057da05941e
+Cammy	5LK	468c3f0601c3
+Cammy	5MK	20097ef0346b
+Cammy	5HK	807c7c06322b
+Cammy	2LP	2b6481e64c41
+Cammy	2MP	39bb867c44e6
+Cammy	2HP	4923b0c72ab8
+Cammy	2LK	d41ff686491a
+Cammy	2MK	c7a4ade6fcf7
+Cammy	2HK	c49978f39d70
+Cammy	4MP	fee4c9fd9132
+Cammy	4HK	e2b35b91dced
+Cammy	6HK	cae5b3bbfad3
+Cammy	4MP~HK	0604a9864a00
+Cammy	5HP~HK	5f00befdc767
+Cammy	j.LP	38cae1825d20
+Cammy	j.MP	c50ed202017a
+Cammy	j.HP	fdd6a51b7823
+Cammy	j.LK	344db1ecc936
+Cammy	j.MK	bea430f2760d
+Cammy	j.HK	022be2fa489a
+Cammy	LPLK	3bb64002615d
+Cammy	4LPLK	1fb1ac2f7a0b
+Cammy	j.LPLK	36dd1dae0041
+Cammy	HPHK	8cc3da042776
+Cammy	6HPHK	d7882d89a00a
+Cammy	6HPHK (2)	7112e27c4f12
+Cammy	MPMK	ce36a0bf158c
+Cammy	MPMK~66	b3ea313fb34c
+Cammy	MPMK or 66	5d9ffd11ab2c
+Cammy	236LK	167c84a9ed7e
+Cammy	236MK	a6b13c311984
+Cammy	236HK	5388709813eb
+Cammy	236[HK]	e443db8cf8c6
+Cammy	236KK	71b88815d653
+Cammy	623LK	9cfbf2486e2e
+Cammy	623MK	d6e59c56e608
+Cammy	623HK	c3cd7dcb18af
+Cammy	623[HK]	31a5429d7b05
+Cammy	623KK	6a9b7462842f
+Cammy	214LP	bebae485d8ec
+Cammy	214MP	ab45a660ba9f
+Cammy	214HP	7330d5bce290
+Cammy	214PP	8c766ed69325
+Cammy	j.214K	50eb73e7bc7f
+Cammy	j.214KK	413ea7979c0f
+Cammy	236P	4b10d983d4c7
+Cammy	236[HP]	b78e4be144d9
+Cammy	236PP	3459ca9d8292
+Cammy	236P~No Input	0a3be1bee771
+Cammy	236[HP]~No Input	670f2a80695c
+Cammy	236PP~No Input	f1ccc404cb7a
+Cammy	236P~K	89e11fcfadd8
+Cammy	236[HP]~K	2f906267aa92
+Cammy	236PP~K	17b266b76218
+Cammy	236P~2K	0ae7f16bd7a7
+Cammy	236[HP]~2K	5af4ac7e2fef
+Cammy	236PP~2K	650bd7bc8754
+Cammy	236P~LPLK	3bbed6d29265
+Cammy	236[HP]~LPLK	769da03558b0
+Cammy	236PP~LPLK	d55bf02d9e60
+Cammy	236P~P	6be0b3299526
+Cammy	236[HP]~P	e2e32dfd16a2
+Cammy	236PP~P	ebbb62994054
+Cammy	236236K	cb2c5381b63c
+Cammy	214214P	173d9cf4b7f4
+Cammy	j.214214P	628c875b25f6
+Cammy	236236P	0f792c99328d
+Cammy	236236P (2)	3cc385735a3b
+Cammy	5PPPKKK	3d7476aab49e
+Cammy	6PPPKKK	c341b29c3af9
+Cammy	4PPPKKK	b634d5925c05
+Chun-Li	(character)	643d54371042
+Chun-Li	5LP	ab16a41bd3b5
+Chun-Li	5MP	648d680dc8bd
+Chun-Li	5HP	8a50e2c2a070
+Chun-Li	5LK	a18471c79236
+Chun-Li	5MK	40c104ef31bb
+Chun-Li	5HK	d9273f1ac320
+Chun-Li	2LP	66bdce084c3b
+Chun-Li	2MP	28b688906a54
+Chun-Li	2HP	8ce8b2cf89b1
+Chun-Li	2LK	a599329ddbd6
+Chun-Li	2MK	0e837d9df5ae
+Chun-Li	2HK	aa13be3ab6ac
+Chun-Li	4/6MP	5df64efa95e3
+Chun-Li	4HP	a4854a7a8373
+Chun-Li	3HP	c946e1a98ef4
+Chun-Li	6HK	acdeff2eae1c
+Chun-Li	3HK	399b964bfe66
+Chun-Li	j.LP	4b82074ae914
+Chun-Li	j.MP	97b8f3439ff6
+Chun-Li	j.HP	e6a30f8292dd
+Chun-Li	j.LK	9261c96990ef
+Chun-Li	j.MK	ab9d95ae3107
+Chun-Li	7HK or 9HK	040875919b41
+Chun-Li	8HK	39999446b75c
+Chun-Li	j.2MK	3c853d55b79e
+Chun-Li	j.HP~j.HP	0d5796bcbe1a
+Chun-Li	j.2MK~j.2MK	8e4ab5c00682
+Chun-Li	j.2MK~j.2MK~j.2MK	fd80dd820d83
+Chun-Li	LPLK	32c48e2554d8
+Chun-Li	4LPLK	08481fb7653e
+Chun-Li	j.LPLK	f72ae397e279
+Chun-Li	HPHK	00146c01a103
+Chun-Li	6HPHK	2c1e4614d0ad
+Chun-Li	6HPHK (2)	cb279bc088d3
+Chun-Li	MPMK	ce36a0bf158c
+Chun-Li	MPMK~66	405156427e8a
+Chun-Li	MPMK or 66	5d9ffd11ab2c
+Chun-Li	9 (against wall)	562d740dcbcf
+Chun-Li	214P	b0e02ade92f9
+Chun-Li	214P~8	01f0fdb3f6be
+Chun-Li	214P~LP	aac2bf5036bd
+Chun-Li	214P~MP	4fa34c77cd76
+Chun-Li	214P~HP	9a66907e4bed
+Chun-Li	214P~LK	a2b316cfb88d
+Chun-Li	214P~MK	0d2a11672cc9
+Chun-Li	214P~HK	76086f449ce4
+Chun-Li	[4]6LP	5d66503b6f90
+Chun-Li	[4]6MP	61fb0ac0b4af
+Chun-Li	[4]6HP	b60fa3888708
+Chun-Li	[4]6PP	59515efa7a8a
+Chun-Li	236LK	c0cde5f6b010
+Chun-Li	236MK	9171d23ba040
+Chun-Li	236HK	8b2fa05ee988
+Chun-Li	236KK	c295ed8cd39f
+Chun-Li	236KK~KK	2763b4294222
+Chun-Li	j.236LK	c812443d0dcf
+Chun-Li	j.236MK	d7cfdb19a811
+Chun-Li	j.236HK	5aaac44d9e23
+Chun-Li	j.236KK	8b3b6890c62a
+Chun-Li	[2]8LK	8a13513591f1
+Chun-Li	[2]8MK	d3d711ebc9de
+Chun-Li	[2]8HK	351066ecdb4c
+Chun-Li	[2]8KK	558e48a1005b
+Chun-Li	214LK	a9c10e2419f7
+Chun-Li	214MK	3fdd8ee76b3a
+Chun-Li	214HK	ea6d8eed8d77
+Chun-Li	214KK	e0636e3f826a
+Chun-Li	22LK	73e397e5c83a
+Chun-Li	22MK	8c136ccf096a
+Chun-Li	22HK	a9c72f0ad2d4
+Chun-Li	22KK	ecb35ab62019
+Chun-Li	236236P	a420e74dd2cd
+Chun-Li	j.236236P	723db6ccf040
+Chun-Li	236236K	e18daa8963e3
+Chun-Li	214214K	d42ccde6d8b2
+Chun-Li	214214K (2)	2a51f14bd817
+Chun-Li	5PPPKKK	5a75fefd08ed
+Chun-Li	6PPPKKK	b931e562347a
+Chun-Li	4PPPKKK	def10fb6b467
+Dee Jay	(character)	643d54371042
+Dee Jay	5LP	2cff5ea1ae33
+Dee Jay	5MP	ff4493d1fea4
+Dee Jay	5HP	cb42b3fab402
+Dee Jay	5LK	3d1406c5367f
+Dee Jay	5MK	a2258157258b
+Dee Jay	5HK	378b0ff6e90d
+Dee Jay	2LP	2b42d28ee11a
+Dee Jay	2MP	102b39cfb425
+Dee Jay	2HP	eb674c264516
+Dee Jay	2LK	00e7f67ce6b2
+Dee Jay	2MK	463fd9464d6b
+Dee Jay	2HK	acb77a578aad
+Dee Jay	6MK	26c520f108b7
+Dee Jay	4HK	0682685a04fd
+Dee Jay	5LP~MK	c8f83078dbbc
+Dee Jay	5LP~MK~MK	796f19160d67
+Dee Jay	5MP~HP	43d57a956176
+Dee Jay	5MP~HP~HK	1a3000fab7fc
+Dee Jay	5MP~MP	65ebc36df64e
+Dee Jay	5MP~MP~HP	71ba8a3b8a1b
+Dee Jay	5MP~MP~4HP	f22bd44a7f45
+Dee Jay	j.LP	c3a775b80697
+Dee Jay	j.MP	f0af630f7b96
+Dee Jay	j.HP	58bbe4721ea8
+Dee Jay	j.LK	491e3da46b85
+Dee Jay	j.MK	d27e6f8401bc
+Dee Jay	j.HK	cc83a3220e94
+Dee Jay	j.2LK	563e2bc597b0
+Dee Jay	j.MP~j.HP	cb84f5d9e5b2
+Dee Jay	LPLK	83138ac29b03
+Dee Jay	4LPLK	fad13fbdc3ad
+Dee Jay	HPHK	67390b75d368
+Dee Jay	6HPHK	f61352951cd2
+Dee Jay	6HPHK (2)	31f09c5305cc
+Dee Jay	MPMK	ce36a0bf158c
+Dee Jay	MPMK~66	c804afad4fa9
+Dee Jay	MPMK or 66	5d9ffd11ab2c
+Dee Jay	[4]6LP	439b446a66bf
+Dee Jay	[4]6MP	db28ac99ea03
+Dee Jay	[4]6HP	027f2251e623
+Dee Jay	[4]6PP	81dc19fb76ad
+Dee Jay	[2]8LK	3bb496e1dd30
+Dee Jay	[2]8MK	fc213b694ed4
+Dee Jay	[2]8HK	fed447b5d50d
+Dee Jay	[2]8KK	ee105bb1fd77
+Dee Jay	236LK	7a61b6089cd6
+Dee Jay	236MK	1fa10d6aa63c
+Dee Jay	236HK	784a4740dc48
+Dee Jay	236KK	bf0373f2c3dd
+Dee Jay	214LP	855014630a5b
+Dee Jay	214MP	9feb8fbf6a95
+Dee Jay	214HP	662dfed0e6ee
+Dee Jay	214PP	28b181329300
+Dee Jay	214K	66500adee25d
+Dee Jay	214KK	780512634c1f
+Dee Jay	214K~LK	9faea161bb08
+Dee Jay	214KK~LK	d1c20a9bdc45
+Dee Jay	214K~MK	0fc77aba8c35
+Dee Jay	214KK~MK	cb47b40ebb25
+Dee Jay	214K~HK	ec8073773b54
+Dee Jay	214KK~HK	f6019b17058a
+Dee Jay	214K~6P	cf9899e9fe9a
+Dee Jay	214KK~6P	25d2ca8d793a
+Dee Jay	214K~6P~4P	00ad972ba85f
+Dee Jay	214KK~6P~4P	31c4c76b46e4
+Dee Jay	22PP	e8cfaed91138
+Dee Jay	22PP (2)	8d327c227eb3
+Dee Jay	236236K	205108580dbd
+Dee Jay	236236LP	0293716857d1
+Dee Jay	~LP (1)	4990f9c5fe4d
+Dee Jay	~MP (2)	ae3ed91eee38
+Dee Jay	~HP (3)	8bc20f3e313c
+Dee Jay	~LK (4)	c1874fa93802
+Dee Jay	~MK (5)	b6b9dd68529b
+Dee Jay	~HK (End)	6455f1ee2b1a
+Dee Jay	236236MP	e5e26106a8ce
+Dee Jay	~LP (1) (2)	8e31f2b4a571
+Dee Jay	~MP (2) (2)	1db698eb6539
+Dee Jay	~HP (3) (2)	2f877af6a960
+Dee Jay	~LK (4) (2)	7bc70f01c906
+Dee Jay	~MK (5) (2)	78e224a4e847
+Dee Jay	~HK (6)	c38456654add
+Dee Jay	~HP (End)	891047a85ab7
+Dee Jay	~HK (End) (2)	f375ed15e279
+Dee Jay	236236HP	b13f83a21a23
+Dee Jay	~LP (1) (3)	2d150b38c355
+Dee Jay	~MP (2) (3)	15b272c657ff
+Dee Jay	~HP (3) (3)	f6b5e7b22a4b
+Dee Jay	~LK (4) (3)	8886eb8fbd75
+Dee Jay	~MK (5) (3)	0a24e7300178
+Dee Jay	~HK (6) (2)	83c6ecccf357
+Dee Jay	~HP (End) (2)	32cc9bac3fd7
+Dee Jay	~HK (End) (3)	f23c51ea6f38
+Dee Jay	214214P	3eb954bbe99a
+Dee Jay	214214P (2)	80fa7a322e13
+Dee Jay	5PPPKKK	4491f38a445d
+Dee Jay	6PPPKKK	9c1e723a20c0
+Dee Jay	4PPPKKK	c63700885fb9
+Dhalsim	(character)	643d54371042
+Dhalsim	5LP	f310f061a2ab
+Dhalsim	5MP	1a6f5fc88a9f
+Dhalsim	5HP	fb937be468c3
+Dhalsim	5LK	c283a8a74e3b
+Dhalsim	5MK	712bdf97a0d4
+Dhalsim	5HK	772cf92a3f9f
+Dhalsim	2LP	9c0c93aa6a20
+Dhalsim	2MP	9f6347ac373e
+Dhalsim	2HP	01f5e28b2a9a
+Dhalsim	2LK	27e131fa4bb2
+Dhalsim	2MK	af599fb6a3d6
+Dhalsim	2HK	b7cb89097587
+Dhalsim	4MP	ba79ca949253
+Dhalsim	4HP	f6bbba233757
+Dhalsim	4MK	982719fd7037
+Dhalsim	4HK	6a80a1cee98a
+Dhalsim	1HP	c66beeeec40d
+Dhalsim	1LK	3dfbc7a52017
+Dhalsim	1MK	d216e8831da0
+Dhalsim	1HK	b00f72fe8f8b
+Dhalsim	j.LP	c9c26f607ce6
+Dhalsim	j.MP	94a06882dafc
+Dhalsim	j.HP	e5dd17fd5e54
+Dhalsim	j.LK	a38b17300a7a
+Dhalsim	j.MK	ddb8f4a5b98e
+Dhalsim	j.HK	6c8f13810c9d
+Dhalsim	j.2LP	6ed97f386a19
+Dhalsim	j.2LK	f001c9872aaa
+Dhalsim	j.2MK	1ac7ef2cb4e3
+Dhalsim	j.2HK	30a8e338952a
+Dhalsim	LPLK	fc47180ea7fe
+Dhalsim	4LPLK	78fefab21b1a
+Dhalsim	2LPLK	d8faecb2e430
+Dhalsim	HPHK	357e04a10169
+Dhalsim	6HPHK	e9f9463e44b5
+Dhalsim	6HPHK (2)	0cd0d6e19aed
+Dhalsim	MPMK	ce36a0bf158c
+Dhalsim	MPMK~66	1ae308671ad7
+Dhalsim	MPMK or 66	5d9ffd11ab2c
+Dhalsim	236P	b53da9efa691
+Dhalsim	236[P]	b1d2cd62d093
+Dhalsim	236PP	f9e29460937c
+Dhalsim	236LK	a52245f7f5ea
+Dhalsim	236KK	be0fb9940e25
+Dhalsim	63214LP	d91f7bae2fd6
+Dhalsim	63214MP	78e29271bc34
+Dhalsim	63214HP	c272ff23a091
+Dhalsim	63214PP	ae1662419aad
+Dhalsim	63214LK	b7acd1edd440
+Dhalsim	63214MK	8c90e6ebb05f
+Dhalsim	63214HK	7d1d60d3ce45
+Dhalsim	63214KK	91d2231bc849
+Dhalsim	j.63214LP	e40ebb965a3f
+Dhalsim	j.63214PP	2739363d2495
+Dhalsim	2KK or 3KK	d6da207b45f9
+Dhalsim	j.2KK	0eb0199e3da1
+Dhalsim	4 or 6 + PPP/KKK	6697337ad720
+Dhalsim	4 or 6 + j.PPP/j.KKK	6103ae75bd8b
+Dhalsim	236236LP	710f690dd457
+Dhalsim	236236MP	dee74343e1f7
+Dhalsim	236236HP	0d724dc46e69
+Dhalsim	214214K	c9f61bee6658
+Dhalsim	214214{K}	61a4705b7124
+Dhalsim	214214[K]	b2f987dc74dd
+Dhalsim	236236K	a329f0359973
+Dhalsim	236236K (2)	e07f450718a2
+Dhalsim	5PPPKKK	7646f2eb8fea
+Dhalsim	6PPPKKK	2dc655f6fff9
+Dhalsim	4PPPKKK	2f8d590213d1
+E.Honda	(character)	643d54371042
+E.Honda	5LP	ed443869aa0c
+E.Honda	5MP	9fdcd988b6c2
+E.Honda	5HP	5191602f7ec7
+E.Honda	5LK	2faacc2f9e37
+E.Honda	5MK	2156070323fc
+E.Honda	5HK	20127d15598a
+E.Honda	2LP	6736a2e1b70c
+E.Honda	2MP	b628b2a4a4da
+E.Honda	2HP	5bb153638217
+E.Honda	2LK	42ea1d36eb84
+E.Honda	2MK	bc3341738de2
+E.Honda	2HK	bfb26b0530ed
+E.Honda	6HK	de9c08b2a194
+E.Honda	3HK	c4d817a37638
+E.Honda	5LP~MP	be6d0876ed37
+E.Honda	5MP~3HK	38d4ad109a0a
+E.Honda	j.LP	eeb5349e4fb5
+E.Honda	j.MP	1a10ccbbcc85
+E.Honda	j.HP	80d31daf0174
+E.Honda	8HP	92f12fcf5574
+E.Honda	j.LK	9ee66d67bf3c
+E.Honda	j.MK	3fed7310073c
+E.Honda	j.HK	2f9b46a806b7
+E.Honda	j.2MK	a5f6792f4f1f
+E.Honda	LPLK	38508daddbe1
+E.Honda	4LPLK	7a4cf344446c
+E.Honda	HPHK	2d8e458defd9
+E.Honda	6HPHK	c2fbd9796374
+E.Honda	6HPHK (2)	5624f9f438fb
+E.Honda	MPMK	ce36a0bf158c
+E.Honda	MPMK~66	09c6188af653
+E.Honda	MPMK or 66	5d9ffd11ab2c
+E.Honda	22K	c98253c33af3
+E.Honda	214LP	a27dfb17d58d
+E.Honda	214MP	a2bfc01fb316
+E.Honda	214HP	49fcf93b8d26
+E.Honda	214PP	d185cfe03438
+E.Honda	214LP (2)	5f747ef6122b
+E.Honda	214MP (2)	e4d356ae17d0
+E.Honda	214HP (2)	45002e5ae3c8
+E.Honda	214PP (2)	c7dc3e6ba0f3
+E.Honda	[4]6LP	5ab2abc39b1f
+E.Honda	[4]6MP	393bdc72293d
+E.Honda	[4]6HP	f4f171443fcf
+E.Honda	[4]6PP	acf252f73b3a
+E.Honda	[2]8LK	7f87f83ea21f
+E.Honda	[2]8MK	e14370a2febd
+E.Honda	[2]8HK	bd5dbc184251
+E.Honda	[2]8KK	4b62bbb7dbfe
+E.Honda	63214LK	d77bd377188e
+E.Honda	63214MK	dc564cd53881
+E.Honda	63214HK	2f0f6957a9dd
+E.Honda	63214KK	4de62f27b6ff
+E.Honda	236K	4a5b7fecca40
+E.Honda	236KK	cc33ad40daeb
+E.Honda	236K~P	c7f864d3772a
+E.Honda	236KK~P	023e826218b6
+E.Honda	236K~P~P	4536b6fbadf3
+E.Honda	236KK~P~P	51de4d74c11d
+E.Honda	236K~2P	11bf8a337390
+E.Honda	236KK~2P	772c71197da7
+E.Honda	22P	52e6ebecae68
+E.Honda	236236P	5dc2c01e66af
+E.Honda	[4]646K	786b48535598
+E.Honda	214214P	26e8025d0026
+E.Honda	214214P (2)	d0fac9c1840d
+E.Honda	5PPPKKK	da352fbed57b
+E.Honda	6PPPKKK	dfd7e06f306b
+E.Honda	4PPPKKK	1a10c13c7e7d
+Ed	(character)	643d54371042
+Ed	5LP	d6a2ce70c65c
+Ed	5MP	ce8a6758ad35
+Ed	5HP	650edac8760c
+Ed	5LK	d9a997aa2d0c
+Ed	5MK	40d2b5a7f5e3
+Ed	5HK	e58881302e96
+Ed	2LP	5222bf7abf7e
+Ed	2MP	f00555937ded
+Ed	2HP	d5855f7647a1
+Ed	2LK	072556bb152a
+Ed	2MK	c2cf4a993b8e
+Ed	2HK	a5e6da7932f6
+Ed	5[HP]	7c94ca5da5a2
+Ed	5[HP] (2)	e55298c8af93
+Ed	6HP	53b83b5a7cb7
+Ed	5LK~LK	c31f580b7d50
+Ed	5LK~LK~LK	199fa9d92347
+Ed	5MP~HP	bac91d117085
+Ed	5MK~MK	989259642471
+Ed	5MK~MK~HP	ae87d946cccc
+Ed	2HK~HP	460b523352b3
+Ed	j.LP	6a6ec507d0bc
+Ed	j.MP	c9fefffc7834
+Ed	j.HP	27ecf8e13b33
+Ed	j.LK	5624e4567733
+Ed	j.MK	9f729d023208
+Ed	j.HK	29bc578c4896
+Ed	LPLK	18c71ecd1f3f
+Ed	4LPLK	43ba6f43ddf6
+Ed	HPHK	a0099b7e89d3
+Ed	6HPHK	d18ecceda899
+Ed	6HPHK (2)	64e6aeeacd88
+Ed	MPMK	ce36a0bf158c
+Ed	MPMK~66	4fc0d156fe57
+Ed	MPMK or 66	5d9ffd11ab2c
+Ed	236P	69a79d7dedd7
+Ed	236PP	08c56ba9396b
+Ed	236P~6P	b28379864c5d
+Ed	236PP~6P	2b016be1ac2a
+Ed	623LP	39abfdad30f2
+Ed	623MP	d5be939c8c99
+Ed	623HP	d9232b763cae
+Ed	623PP	a8cc65c1c520
+Ed	214LP	97291bc2ea71
+Ed	214MP	c8c1af182ade
+Ed	214HP	d4e9b2b85ef1
+Ed	214PP	f17e0bb72692
+Ed	236LK	d57ffcebd747
+Ed	236[LK]	8a6d9b4e65f6
+Ed	236MK	61e182703419
+Ed	236[MK]	3d905fcec737
+Ed	236HK	32a16eee8fa1
+Ed	236[HK]	24494085374f
+Ed	236KK	bd9e06bbc878
+Ed	4KK	c412b6661236
+Ed	5/6KK	eeef0b51d251
+Ed	5/6KK~6P	f30a106cd360
+Ed	5/6KK~dl.6P	0278337326bd
+Ed	236236K	a9ed20a0b881
+Ed	214214P	f6742ca99f60
+Ed	236236P	79cdd7fe5025
+Ed	236236P (2)	bf690dc77b30
+Ed	5PPPKKK	8584e231bb1d
+Ed	6PPPKKK	ffb0ac31c72e
+Ed	4PPPKKK	270ac448e7f9
+Elena	(character)	643d54371042
+Elena	5LP	c551a0e667ac
+Elena	5MP	783485fb6020
+Elena	5HP	b8fd6541c75e
+Elena	5LK	31a865a8abe1
+Elena	5MK	c1357a802eb6
+Elena	5HK	c1dc617a056b
+Elena	2LP	748b754425fd
+Elena	2MP	6c3adf308b1b
+Elena	2HP	3704f810b4c9
+Elena	2LK	9e0ae9cd4200
+Elena	2MK	1e01a6bae4e9
+Elena	2HK	9627284ca7bf
+Elena	6HP	8fb8047941fe
+Elena	6MK	74566f68b6b0
+Elena	4HK	bf06f9299771
+Elena	3HK	2a2ee3663ac2
+Elena	5MP~MP	2f2297ad5a97
+Elena	5HP~HP	c2a3fd2658ad
+Elena	5MK~HK	d0138acd6cee
+Elena	2MK~HK	2990d0af744e
+Elena	6HP~HP	55de161358b6
+Elena	6HP~HP~HP	3c2af3b351da
+Elena	6MK~MK	481e680c0112
+Elena	j.LP	6f508aacf29e
+Elena	j.MP	9a84b155fc22
+Elena	j.HP	759b4fa249ad
+Elena	j.LK	3f37ea0562aa
+Elena	j.MK	2f6b40889261
+Elena	j.HK	f3dc886feb33
+Elena	j.LP~j.MK	bc95df54cf16
+Elena	j.MP~j.HP	018934fcfd41
+Elena	LPLK	a3b04dd77dd6
+Elena	4LPLK	13cd237266b7
+Elena	HPHK	11b0482265c3
+Elena	6HPHK	00bbe16fa9ea
+Elena	6HPHK (2)	1815e0583c36
+Elena	MPMK	ce36a0bf158c
+Elena	MPMK~66	181326aee566
+Elena	MPMK or 66	5d9ffd11ab2c
+Elena	236LK	817703d1b73b
+Elena	236MK	ff560aa3331e
+Elena	236HK	440dce0bdb62
+Elena	236KK	4780e4572ad8
+Elena	623LK	9c55eefeb601
+Elena	623MK	2e9325ae8eeb
+Elena	623HK	75ec6efe5ef9
+Elena	623KK	0a52cb78cc29
+Elena	214LK	86ec3e213ab8
+Elena	214MK	6540463f0872
+Elena	214HK	f6adbe41fd09
+Elena	214KK	2a75aa30855a
+Elena	236LP	978095695878
+Elena	236MP	84efc5c0889e
+Elena	236HP	b4fe01e79df8
+Elena	236PP	d496eec8cdc2
+Elena	236P~6LP	0ed288e09294
+Elena	236P~6MP	eaf25f240b33
+Elena	236P~6HP	bacc45955e94
+Elena	236PP~6P	8a843d79b6d0
+Elena	236P~6LK	f7159414d501
+Elena	236PP~6LK or 236P~6P~6LK	03578b6ebccc
+Elena	236P~6MK	57e81b9c5c92
+Elena	236PP~6MK or 236P~6P~6MK	cd4887c5be82
+Elena	236P~6HK	9f2a1306b0d4
+Elena	236PP~6HK or 236P~6P~6HK	c788a2366f0a
+Elena	214LP	3953b4e17b99
+Elena	214MP	46a23f20852a
+Elena	214HP	8fe97c25027f
+Elena	214PP	162aa279fe77
+Elena	214P~6P	161810a96653
+Elena	214PP~6P	0c29981705d5
+Elena	236236K	dfcd454216d0
+Elena	236236P	41107af4f49a
+Elena	236236P~[2]	6c4f889f09c0
+Elena	214214K	1e17fe1052b6
+Elena	214214K (2)	05b9e5eea474
+Elena	5PPPKKK	89359d281efc
+Elena	6PPPKKK	ad4028790106
+Elena	4PPPKKK	d1c6537632a3
+Elena	4PPPKKK~6	15dabb5cf302
+Elena	4PPPKKK~4	f095dab15974
+Elena	2PPPKKK	f03126843bb8
+Guile	(character)	643d54371042
+Guile	5LP	c8a4eea760e5
+Guile	5MP	0a3f69c33c76
+Guile	5HP	a8a3b91d9936
+Guile	5LK	8e197387d276
+Guile	5MK	a109d37678a6
+Guile	5HK	1be73ce0606b
+Guile	2LP	fed6d3e38efe
+Guile	2MP	45f499bf5ed7
+Guile	2HP	2892d12e629b
+Guile	2LK	9605411683b3
+Guile	2MK	4b4890fa8f00
+Guile	2HK	3d16f27f10d2
+Guile	6MP	d38703bb9ee1
+Guile	6HP	238113d89308
+Guile	4HP	a5e519f653b4
+Guile	4LK	aa4976de8eed
+Guile	4MK or 6MK	ecdd0994dc52
+Guile	6HK	3c755be80d9d
+Guile	3HK	b6c455e514a3
+Guile	5MP~4HP	2f743e46ba42
+Guile	2MP~2MP	416cdd069536
+Guile	2MK~6MP	b0b2f0a04fb6
+Guile	2HK~3HK	ce7b3dc32de2
+Guile	j.LP	3d22b1cbadfc
+Guile	j.MP	739c419ca6a3
+Guile	j.HP	40d8f11e8ff1
+Guile	j.LK	333dbc557a7a
+Guile	j.MK	30ea78ec3848
+Guile	j.HK	eb40efd8949c
+Guile	LPLK	4982c3834b54
+Guile	4LPLK	77cbe9b6bad3
+Guile	j.LPLK	6be0afb4ae0b
+Guile	j.4LPLK	ad1f2164be14
+Guile	HPHK	f724e7cd3d1a
+Guile	6HPHK	3c444517caea
+Guile	6HPHK (2)	1584484f3aed
+Guile	MPMK	ce36a0bf158c
+Guile	MPMK~66	0145a8a9a372
+Guile	MPMK or 66	5d9ffd11ab2c
+Guile	[4]6LP	9eb04100c54c
+Guile	[4]6MP	5bd01602b495
+Guile	[4]6HP	06ddb1adc454
+Guile	[4]6PP	a5f69de617b0
+Guile	[2]8LK	f838b5b6010f
+Guile	[2]8MK	de93ef1fcbc9
+Guile	[2]8HK	f29cb80fe38a
+Guile	[2]8KK	a0eaba100507
+Guile	214LP	27d4654dc293
+Guile	214MP	dfcc563b7957
+Guile	214HP	46de2803f1fb
+Guile	214P~6P	57c4fcf22ed2
+Guile	214P~6PP	3c0bfb5deda9
+Guile	214PP	58384aa8bc7d
+Guile	214PP ~ 6P	047521da3f47
+Guile	214PP ~ 6PP	07f2b8334c2d
+Guile	PP	03777818faa6
+Guile	[4]6P~P	5bf0fb366afe
+Guile	[4]6PP~P	87b809146868
+Guile	[4]646P	9c701108972d
+Guile	[4]646HP	4b316518b1b8
+Guile	214214P	93ebf8b5ad23
+Guile	[4]646K	ff6552978853
+Guile	[4]646K (2)	f6660124a40c
+Guile	5PPPKKK	ead60102b705
+Guile	6PPPKKK	2c577b60fbb1
+Guile	4PPPKKK	48646589e689
+Guile	2PPPKKK	2e75f59c2d6d
+Ingrid	(character)	643d54371042
+Ingrid	5LP	84ff9b31bf0c
+Ingrid	5MP	65656729faeb
+Ingrid	5HP	98f7a184e2ed
+Ingrid	5LK	1756f56114e3
+Ingrid	5MK	a816cd701fdb
+Ingrid	5HK	59dff6214947
+Ingrid	2LP	3aa0715519f0
+Ingrid	2MP	fadbd45415ed
+Ingrid	2HP	a9876f91af6c
+Ingrid	2LK	69bcafa422ec
+Ingrid	2MK	88432851b65d
+Ingrid	2HK	dcd7daea660e
+Ingrid	6MP	17dd80ab52fa
+Ingrid	6HP	ad95cc05a9ad
+Ingrid	4MK	375ecdc24143
+Ingrid	4HP	225b4ce88358
+Ingrid	5MP~MK	122fe05a6c38
+Ingrid	4MK~HP	10ddd1a64879
+Ingrid	4HP~HP	f5251c4a81f9
+Ingrid	j.LP	fa81f252dea1
+Ingrid	j.MP	e18120bf69d6
+Ingrid	j.HP	8c1138d0bb58
+Ingrid	j.LK	8f292691d67e
+Ingrid	j.MK	f9a150868193
+Ingrid	j.HK	27d96c224ca1
+Ingrid	j.HK~j.HK	906d38cb6e48
+Ingrid	LPLK	0687d5700db4
+Ingrid	4LPLK	796c36cd27a7
+Ingrid	HPHK	66c94f920983
+Ingrid	6HPHK	5f4f85259f93
+Ingrid	6HPHK (2)	d1b4a1bfdece
+Ingrid	MPMK	ce36a0bf158c
+Ingrid	MPMK~66	26941190e257
+Ingrid	MPMK or 66	5d9ffd11ab2c
+Ingrid	236LP	a003c5bf75d6
+Ingrid	236MP	fd89e4536c2f
+Ingrid	236HP	42500d5cc0b9
+Ingrid	236LPMP or 236LPHP	6124725c78ef
+Ingrid	236MPHP	eb98d7317586
+Ingrid	214LP (HOLD OK)	8baca83fec61
+Ingrid	214MP	f6c9544d625f
+Ingrid	214HP (1 Stock)	d75b83597229
+Ingrid	214HP (2 Stock)	bba1c486a226
+Ingrid	214PP	3d9665a9f768
+Ingrid	214PP (1 Stock)	f477eaaf9ceb
+Ingrid	214PP (2 Stock)	5a84de84dc4d
+Ingrid	j.214LP	adb21fe6792c
+Ingrid	j.214MP	db983ec2c04b
+Ingrid	j.214HP (1 Stock)	73df7f140820
+Ingrid	j.214HP (2 Stock)	21cab6b0a770
+Ingrid	j.214PP	59b08f83597d
+Ingrid	j.214PP (1 Stock)	8add20cf56b4
+Ingrid	j.214PP (2 Stock)	d7622b6c4371
+Ingrid	236LK	b9dd8b5c9b4f
+Ingrid	236MK	a8180ecdad99
+Ingrid	236HK	ea9a20dfcad4
+Ingrid	236KK	a90fef4e90b3
+Ingrid	22K	02ade4e1e618
+Ingrid	22KK	f72d7a11304d
+Ingrid	6KKK	75b90708207d
+Ingrid	2KKK	178747bbc9af
+Ingrid	4KKK	3568a9cbdaca
+Ingrid	22PPP	06a1121df804
+Ingrid	214214K	dde421cac758
+Ingrid	LP or LK	a2efdbbe2924
+Ingrid	MP or MK	b2d28b91c17d
+Ingrid	HP or HK	f9c4d1d33415
+Ingrid	HP+HK	5ac4ca29b320
+Ingrid	j.X	99e13adac7b5
+Ingrid	214236HP/HK	341aa4808eb9
+Ingrid	236236K	60a453fa1455
+Ingrid	236236{K}	ad2641efba79
+Ingrid	236236[K]	eff119b01416
+Ingrid	214214P	ab915a617697
+Ingrid	214214{P}	60372e9c5ad9
+Ingrid	214214[P]	7745c4c7c3e2
+Ingrid	236236P	c225dc6187bf
+Ingrid	236236P (2)	18e2e0515ccc
+Ingrid	360+KK	f81ec3a5e3e2
+Ingrid	5PPPKKK	a9f0ba6537e9
+Ingrid	6PPPKKK	7813ff37c425
+Ingrid	4PPPKKK	ffb8507823a4
+Ingrid	2PPPKKK	a9e07fe0ed9f
+Jamie	(character)	643d54371042
+Jamie	5LP	f4341a451a2f
+Jamie	5LP (2)	8de4b25079b8
+Jamie	5MP	42a19814b18b
+Jamie	5HP	8d0a6459a357
+Jamie	5LK	b76129f62800
+Jamie	5MK	b5bd524fc16f
+Jamie	5HK	50b9d739b904
+Jamie	2LP	a87d26837ed6
+Jamie	2MP	5e43e30417f7
+Jamie	2HP	74e527374315
+Jamie	2LK	78c1580903bd
+Jamie	2MK	2dd1e517c871
+Jamie	2HK	d1e31bf1b2d1
+Jamie	2KK	c4cdc1193a8b
+Jamie	6MK	1a3f026c6e2a
+Jamie	6MK (2)	c02fb32df56f
+Jamie	4HP	e5b2833b7d36
+Jamie	4HP (2)	fafc733ac4e8
+Jamie	6HK	7639369f06fb
+Jamie	6HK (2)	7514f6ab46fd
+Jamie	2HK~HK	ecfb4bd626f2
+Jamie	2HK~HK~P	64e4b7a71dec
+Jamie	5LP~LK	a6234de9d93d
+Jamie	5LP~LK~MP	bb438497b3aa
+Jamie	6MK~MK	cda51705ee46
+Jamie	6MK~MK~P	e715ce783c06
+Jamie	4HP~HP	339c0196565d
+Jamie	4HP~HP~HK	22b7d3efe1aa
+Jamie	6HK~4HK	bd3255e5c6f3
+Jamie	6HK~4HK~P (close)	341ae560c733
+Jamie	6HK~4HK~P (mid)	682b7cff1ab2
+Jamie	6HK~4HK~P (far)	4c5f17b07fd8
+Jamie	j.LP	b222d76f8d43
+Jamie	j.MP	691ba2453f46
+Jamie	j.HP	c17e8512e4fb
+Jamie	j.LK	66dc67e1a2e3
+Jamie	j.MK	947cd94406ac
+Jamie	j.HK	afa00d9ff26a
+Jamie	LPLK	f037521c7d4a
+Jamie	LPLK (hold)	01323c2955d9
+Jamie	4LPLK	02e58d063fb0
+Jamie	HPHK	3c81f4c680e6
+Jamie	6HPHK	ee926de7f736
+Jamie	6HPHK (2)	c33c88469f9f
+Jamie	MPMK	ce36a0bf158c
+Jamie	MPMK~66	9a1e5127c01e
+Jamie	MPMK or 66	5d9ffd11ab2c
+Jamie	22P	f2c5d3548d4d
+Jamie	22P (hold)	dfc1e57ff6ed
+Jamie	22P (hold) (2)	8c9fd45794ba
+Jamie	22P (hold) (3)	5f81a1218859
+Jamie	22P (activation)	5ed416e866d9
+Jamie	236LP	c20ec2bea794
+Jamie	236LP (2)	3e557191d81f
+Jamie	236MP	26d8dea7cae3
+Jamie	236MP (2)	249390c058d4
+Jamie	236HP	754dd74945d8
+Jamie	236HP (2)	aaabeee7429d
+Jamie	236PP	a49aaf6dfab9
+Jamie	236PP (2)	6f4e3054c865
+Jamie	236LP~6P	7ef8f49a20d0
+Jamie	236LP~6P (2)	7dd9bd30f066
+Jamie	236MP~6P	42116d39aa6d
+Jamie	236MP~6P (2)	86b143bc4968
+Jamie	236HP~6P	21b1dbf4042c
+Jamie	236HP~6P (2)	3567a07626bc
+Jamie	236PP~6P	5546eedf459e
+Jamie	236PP~6P (2)	f0a5d23cb600
+Jamie	236LP~6P~6P	f4cc75207e0f
+Jamie	236LP~6P~6P (2)	d8084b7ec492
+Jamie	236MP~6P~6P	273117a9f12f
+Jamie	236MP~6P~6P (2)	2467353b4326
+Jamie	236HP~6P~6P	551ce7fa5c77
+Jamie	236HP~6P~6P (2)	967747ae5acc
+Jamie	236PP~6P~6P	62a733cecc7c
+Jamie	236PP~6P~6P (2)	94402fbed4a7
+Jamie	236LP~6K	3d7e69f55565
+Jamie	236MP~6K	bb02aea354df
+Jamie	236HP~6K	12bf4fa03be9
+Jamie	236PP~6K	394d2c1e5e53
+Jamie	236LP~6K~6K	10fba3f55b43
+Jamie	236MP~6K~6K	097f333dff29
+Jamie	236HP~6K~6K	34a58393221d
+Jamie	236PP~6K~6K	78342b07df2a
+Jamie	214LP	50a280515e4f
+Jamie	214MP	6fd7b0520ce8
+Jamie	214HP	5663045cfe9d
+Jamie	214PP	105b27ff18be
+Jamie	214P~6P	76764005c391
+Jamie	214PP~6P	1f3e465992f6
+Jamie	623LK	094622b46e27
+Jamie	623MK	fbddb4083f9f
+Jamie	623HK	6df995d8364a
+Jamie	623KK	758f2c679687
+Jamie	j.214K	ccb3b17c466a
+Jamie	j.214KK	7e215b6004d7
+Jamie	236LK	d95dbefcb524
+Jamie	236MK	0968fc63e2a0
+Jamie	236HK	7496397c2c81
+Jamie	236KK	b51aae3a2cd8
+Jamie	63214K	bc388ce082f4
+Jamie	63214KK	bc0bcfe8a806
+Jamie	236236K	c86699a2b57c
+Jamie	236236K~[2]	4addf734e9c7
+Jamie	214214P	1ce74b0c2623
+Jamie	236236P	ba2687f8dea9
+Jamie	236236P (2)	27e557b0abe0
+Jamie	5PPPKKK	0e7326cfba6c
+Jamie	5PPPKKK (2)	facb4551d742
+Jamie	6PPPKKK	aaeaf586882d
+Jamie	6PPPKKK (2)	2698bc785831
+Jamie	6PPPKKK (3)	2f68130db8b6
+Jamie	6PPPKKK (4)	6ca09a5719f3
+Jamie	6PPPKKK (5)	3b4092ba8c43
+Jamie	4PPPKKK	72aa7f902b6b
+JP	(character)	643d54371042
+JP	5LP	22570868e386
+JP	5MP	a6f5731bfe6a
+JP	5HP	d8867c2c9e5e
+JP	5LK	f05c3c6a516f
+JP	5MK	8cde78f70536
+JP	5HK	8f7b7c6ce4e4
+JP	2LP	d218ca76fb70
+JP	2MP	d3e54bdb558c
+JP	2HP	943188a621bd
+JP	2LK	18e90cd464a2
+JP	2MK	1a5070f557b2
+JP	2HK	5425657808b9
+JP	4MP	ae6c0a99fca8
+JP	6MK	2c2e35aaa05a
+JP	3HP	3067a967ca87
+JP	6HK	99040315d467
+JP	4MP~MP	e1812ace56f2
+JP	5HK~HP	2880e513e0c7
+JP	5HK~HP~HP	0ee84249e14c
+JP	5HK~HP~HK	5491c5e043c6
+JP	j.LP	b06e6f6de3ff
+JP	j.MP	875674305d4e
+JP	j.HP	63337349bc46
+JP	j.LK	db030b3b4899
+JP	j.MK	aa4e043675e5
+JP	j.HK	e18bd5fd2afc
+JP	LPLK	48b3e48b2f49
+JP	4LPLK	4b56c5baa1e6
+JP	j.LPLK	0cf25382b1c4
+JP	HPHK	f784d48404dc
+JP	6HPHK	7ff15a176d9f
+JP	6HPHK (2)	0d797cf8a68b
+JP	MPMK	ce36a0bf158c
+JP	MPMK~66	231ed3f60739
+JP	MPMK or 66	5d9ffd11ab2c
+JP	22P	7be71e05efce
+JP	22PP	380914a2ca3d
+JP	236LP	9a8331dbcff1
+JP	236MP	464825127675
+JP	236HP	c9275576705f
+JP	236PP	4ae191ab83ab
+JP	214P	bc5f56faaadf
+JP	214PP	e21db4bcf86e
+JP	214P~214LP/MP	478d6df6201d
+JP	214P~214HP	126ed238b6bf
+JP	214PP~214HP	902879d57395
+JP	236LK	90ac38967085
+JP	236MK	bb720d03d7bc
+JP	236HK	d803b2cfe67c
+JP	236KK	58f3728c994e
+JP	236[K]	04994d4b6016
+JP	214K	0790a4de825b
+JP	214KK	3b5b7293aaf4
+JP	22K	6242b3560348
+JP	22K (Bomb)	a5a3aa71c5cc
+JP	22KK	9ad93d32a903
+JP	22KK (Bomb)	b59cafb4a446
+JP	236236P	91c756fa0c23
+JP	214214P	27f1623ac297
+JP	236236K	0ec073a6ef70
+JP	236236K (2)	7aede220f512
+JP	5PPPKKK	e72ec6ac1ee4
+JP	6PPPKKK	b3f1e2e91923
+JP	4PPPKKK	32614772858d
+Juri	(character)	643d54371042
+Juri	5LP	fdd63a0baa30
+Juri	5LP (FSE Chain)	a22c9d9ba988
+Juri	5MP	55ca22866851
+Juri	5MP (FSE Chain)	5c0e02bee359
+Juri	5HP	2480061c4f26
+Juri	5HP (FSE Chain)	d5713e09bd69
+Juri	5LK	16e351d66be4
+Juri	5LK (FSE Chain)	e7e8ee32f3b4
+Juri	5MK	09f8c02ba8f8
+Juri	5MK (FSE Chain)	d3eacae3e3f7
+Juri	5HK	592d6dc9a83e
+Juri	5HK (FSE Chain)	f5de7da7ee03
+Juri	2LP	c867db0e9275
+Juri	2LP (FSE Chain)	7e2defae5c2e
+Juri	2MP	d42a87113c7e
+Juri	2MP (FSE Chain)	08dd10c8b2a8
+Juri	2HP	7f97abde8087
+Juri	2HP (FSE Chain)	48a9bade9c2f
+Juri	2LK	19475344c2da
+Juri	2LK (FSE Chain)	a958b948fe85
+Juri	2MK	af1ab3d64a0a
+Juri	2MK (FSE Chain)	4cedc0a7904c
+Juri	2HK	d6929a1da564
+Juri	2HK (FSE Chain)	26690ba5dcd2
+Juri	6MP	cfb72fdefb26
+Juri	6MK	60f2ea89127e
+Juri	6MK (FSE Chain)	6bf8c6f36157
+Juri	6HP	71bb674ac997
+Juri	4HK	92b8eb056254
+Juri	5MP~4HP	414d54d7adf7
+Juri	5MP~4HP~HP	6b7536f5c3bb
+Juri	j.LP	88fdc5e5f439
+Juri	j.LP (FSE Chain)	019c0d3a7f3c
+Juri	j.MP	17d0a4571c36
+Juri	j.MP (FSE Chain)	2171d52c7075
+Juri	j.HP	53667ece82cf
+Juri	j.HP (FSE Chain)	c1d7745b8e1c
+Juri	j.LK	ad24b7a72850
+Juri	j.LK (FSE Chain)	1816b7f4186b
+Juri	j.MK	444707a33a8b
+Juri	j.MK (FSE Chain)	e3e1abfb7280
+Juri	j.HK	3a38b70ecc49
+Juri	j.HK (FSE Chain)	183e79cbf8ff
+Juri	8HK	8179305a3407
+Juri	8HK (FSE Chain)	e87aa9efdac3
+Juri	6MP (FSE Chain)	6bf31d90fc4c
+Juri	6HP (FSE Chain)	36b735ee63bb
+Juri	4HK (FSE Chain)	3de1b7e7ff75
+Juri	LPLK	1c733b370a8a
+Juri	4LPLK	bfef18fca079
+Juri	j.LPLK	0a91f6ac265d
+Juri	HPHK	ebd762a2f5ba
+Juri	6HPHK	abfe07c5aaac
+Juri	6HPHK (2)	52fe5bfdb134
+Juri	MPMK	ce36a0bf158c
+Juri	MPMK~66	79f97e9d2b4b
+Juri	MPMK or 66	5d9ffd11ab2c
+Juri	214LK	5aa544f8f1c8
+Juri	214MK	2e239be60608
+Juri	214HK	568985053c35
+Juri	214KK	c6cad519327b
+Juri	236LK	70a33390aa2e
+Juri	236LK (2)	2f20c5ba653b
+Juri	236LKMK	63df385427dc
+Juri	236MK	57b295c3115f
+Juri	236MK (2)	24d84d6197b0
+Juri	236LKHK	2351aba0897b
+Juri	236HK	b0a9c2076810
+Juri	236HK (2)	079812f5305b
+Juri	236MKHK	03553dd36c8a
+Juri	623LP	8a6274f69b49
+Juri	623MP	e5fbbcbdcfdc
+Juri	623HP	76c652ce5509
+Juri	623PP	3f2c7d696de4
+Juri	j.214K	46097429d799
+Juri	j.214KK	b1b08930e112
+Juri	j.214K~K	36f926dab87e
+Juri	j.214KK~K	85c1f8f452a1
+Juri	236236K	0d774ed4b978
+Juri	236236[K]	e26dc0ba41b5
+Juri	214214P	a86f8c09e2b2
+Juri	214214[P]	30a26563774b
+Juri	214214K	eecfd47347f7
+Juri	214214K (2)	57b6eb62cf32
+Juri	5PPPKKK	a382fe4caf88
+Juri	6PPPKKK	e29d3ab889a5
+Juri	4PPPKKK	610d5cf402a1
+Ken	(character)	643d54371042
+Ken	5LP	1959d957a262
+Ken	5MP	243f825e6f7c
+Ken	5HP	5bcf6dcf9fe5
+Ken	5LK	e7032c753e4a
+Ken	5MK	565925b0f2bb
+Ken	5HK	4402a399d270
+Ken	2LP	7b6bf90ffa44
+Ken	2MP	89dff521447d
+Ken	2HP	3951823c63c1
+Ken	2LK	c7bbd3ce17ec
+Ken	2MK	0ace854a9665
+Ken	2HK	7f6ff0cce0f6
+Ken	5MP~HP	dec2cc5d0101
+Ken	5MK~MK	37e89d9c6f6f
+Ken	5MK~MK~HK	0e243d9622ed
+Ken	j.LP	c7e4b7a26197
+Ken	j.MP	f9b09aaac251
+Ken	j.HP	174fad9f7396
+Ken	j.LK	cc9ecfa93db2
+Ken	j.MK	88a0fa41545b
+Ken	j.HK	bd1e6788791e
+Ken	8HK	f375e053922c
+Ken	LPLK	5e6a92438d7a
+Ken	4LPLK	5dbb459ea179
+Ken	HPHK	b695b578ff4b
+Ken	6HPHK	4ad4d3c6a055
+Ken	6HPHK (2)	d66442c32bf7
+Ken	MPMK	ce36a0bf158c
+Ken	MPMK~66	3ad3d5c72889
+Ken	MPMK or 66	5d9ffd11ab2c
+Ken	236LP	d562dd94aec8
+Ken	236MP	6883269b162e
+Ken	236HP	d8d4258e1c1d
+Ken	236PP	c3b1ae7f6f91
+Ken	623LP	ee4d25f5e971
+Ken	623MP	8968480fccf3
+Ken	623HP	41ea83b4c922
+Ken	623PP	128d9137d37e
+Ken	214LK	97aafc445612
+Ken	214MK	6f7bb753e16e
+Ken	214HK	25befa04e450
+Ken	214KK	45a7da4c5985
+Ken	j.214K	01fc0d14c4ea
+Ken	j.214KK	1e002f955f7e
+Ken	623LK	a3cbf773f58e
+Ken	623MK	a9808c63392c
+Ken	623HK	2399629ee964
+Ken	623KK	5a58657752c4
+Ken	236LK	8d9256cccc13
+Ken	236MK	f4984fef1d5e
+Ken	236HK	0dd5927f6b2e
+Ken	236KK	357f898aaccf
+Ken	236K~6LK	c36914a89979
+Ken	236KK~6LK	5d202590d232
+Ken	236K~6MK	350e68804b13
+Ken	236KK~6MK	78ab8104e3a4
+Ken	236K~6HK	eac498978d68
+Ken	236KK~6HK	341d16d6a386
+Ken	236KK~6LK~6K	ce4475e3b386
+Ken	236KK~6MK~6K	b613fed88bcf
+Ken	236KK~6HK~6K	1bcaa51f8f8d
+Ken	KK	04e59b0c2688
+Ken	KK~LK	4f9ba006cc74
+Ken	KK~MK	eb42b63e0022
+Ken	KK~HK	671619e1d1b1
+Ken	KK~623P	02a2bc96c4bc
+Ken	KK~214K	6c5bafeca7b9
+Ken	KK~623K	2c81fe032af6
+Ken	214214K	04bfbc8a5974
+Ken	236236K	de5817524ecf
+Ken	236236P	2a219850aae0
+Ken	236236P (2)	31494c07d353
+Ken	5PPPKKK	5a4253da2b60
+Ken	6PPPKKK	60cfeb54ec5b
+Ken	4PPPKKK	a2ae94ae513f
+Kimberly	(character)	643d54371042
+Kimberly	5LP	47f2a082b1fe
+Kimberly	5MP	3a591e0b5937
+Kimberly	5HP	11e6dbee8447
+Kimberly	5LK	cdb6ef7e5eb9
+Kimberly	5MK	24bc6bca0658
+Kimberly	5HK	2f3449a731d9
+Kimberly	2LP	506dd61c71c7
+Kimberly	2MP	eae6277b73d4
+Kimberly	2HP	42a42240a0e2
+Kimberly	2LK	cf0202b98f6f
+Kimberly	2MK	c44b98715516
+Kimberly	2HK	92508291742e
+Kimberly	3MK	33ce08f791b0
+Kimberly	4HK	8e9bf9306757
+Kimberly	6HK	ee6462e1ff60
+Kimberly	6HK~8	09c1f0b22ce0
+Kimberly	6HK~9	616be8211131
+Kimberly	6HK~7	0fcd3dd22383
+Kimberly	5LP~MP	547ca9c7e004
+Kimberly	5LP~MP~HP	94bf7d546f46
+Kimberly	5LP~MP~HP~HK	67e0a9f98380
+Kimberly	5LP~MP~2HP	e09a8572b580
+Kimberly	5LP~MP~2HP~HK	fb5d9f848223
+Kimberly	5LP~MP~2HP~2HK	be4944f56afc
+Kimberly	5MP~HP	9e63d47d853b
+Kimberly	j.LP	18c2109be2cf
+Kimberly	j.MP	1739ca87c520
+Kimberly	j.HP	bc365590d0f5
+Kimberly	j.LK	7e029ca69884
+Kimberly	j.MK	0d5c5a15aa61
+Kimberly	j.HK	21a6c3c8f7fb
+Kimberly	j.2MP	32a1c4a39e89
+Kimberly	LPLK	916f8ea9977d
+Kimberly	4LPLK	5f5a98831cf7
+Kimberly	HPHK	129e5f14dfdc
+Kimberly	6HPHK	321689ba7c5b
+Kimberly	6HPHK (2)	e0c7a0672f7c
+Kimberly	MPMK	ce36a0bf158c
+Kimberly	MPMK~66	f3d554cde13e
+Kimberly	MPMK or 66	5d9ffd11ab2c
+Kimberly	214LK	5f753be9f3f4
+Kimberly	214MK	0bb2586648bc
+Kimberly	214HK	dbb9f0891de7
+Kimberly	214KK	6411d067b3b6
+Kimberly	j.214K	5bc01b2c72bc
+Kimberly	j.214KK	2fe255d5c870
+Kimberly	236LP	d2420aa3ac13
+Kimberly	236MP	83bfc6f0db7e
+Kimberly	236HP	64662f522b19
+Kimberly	236PP	9aeab5210f15
+Kimberly	236K	153b8decc874
+Kimberly	236K~LK	5286760746b6
+Kimberly	236K~MK	a57c503cdd10
+Kimberly	236K~HK	88e98fcc5306
+Kimberly	236K~P	90a1729d290c
+Kimberly	236K (close)	b3539cfa4a72
+Kimberly	236K (close)~K	c285b58ee19b
+Kimberly	236K (close)~P	95a4b8162208
+Kimberly	236KK	4feb75ad761c
+Kimberly	236KK~LK	61ac55c4dcbf
+Kimberly	236KK~MK	d1f5a5541a73
+Kimberly	236KK~HK	88ecd3dc7905
+Kimberly	236KK~P	d81525c5c2ec
+Kimberly	236KK (close)	ee8c1e399f5c
+Kimberly	236KK (close)~K	a7e97cd474ae
+Kimberly	236KK (close)~P	7743da3aa8ad
+Kimberly	214P (HOLD OK)	e257c617ef5d
+Kimberly	214PP	d6df881e4cba
+Kimberly	22K	5cfcb76634d0
+Kimberly	22KK	c4450836e47f
+Kimberly	22P	cd82f58067ce
+Kimberly	22PP	7e9c8d3e4697
+Kimberly	j.236P	0993f8cdb010
+Kimberly	j.236PP	b24045784d36
+Kimberly	236236K	da82bc9c321e
+Kimberly	236236[K]	abd70ff3ede0
+Kimberly	214214P	c47652a9c530
+Kimberly	j.214214P	ebdb0622dc44
+Kimberly	236236P	2133cf53de86
+Kimberly	236236P (2)	bd27354156b3
+Kimberly	5PPPKKK	1799516928a5
+Kimberly	5PPPKKK (2)	1d8db822fbd7
+Kimberly	6PPPKKK	46d4e6f1f535
+Kimberly	4PPPKKK	4f0a61ffa8dc
+Lily	(character)	643d54371042
+Lily	5LP	8ad4d0dbaa56
+Lily	5MP	e6934f884ec2
+Lily	5HP	69479663cd80
+Lily	5LK	9562ed4da519
+Lily	5MK	00092d81ef1a
+Lily	5HK	04704387c327
+Lily	2LP	ebffe854d05f
+Lily	2MP	e4719ef38d02
+Lily	2HP	accc00224092
+Lily	2LK	fcbe6d6d9d9d
+Lily	2MK	9d4cefc06767
+Lily	2HK	3c0b5528cb56
+Lily	6HP	6a0c18b1d912
+Lily	3HP	b5e6ded7e5d2
+Lily	4HP	6b560914d8ed
+Lily	6HP~HP	157589c93022
+Lily	6HP~HP~HP	d3bf13b32d26
+Lily	j.LP	c66bc30a3f45
+Lily	j.MP	a53b988cfe3c
+Lily	j.HP	153a2450f343
+Lily	j.LK	e588f7e417ef
+Lily	j.MK	7995cbf65b5b
+Lily	j.HK	6bf922136668
+Lily	j.2HP	98a8e3b2f1ba
+Lily	j.MP~j.MP	f4011b947d14
+Lily	LPLK	12a8b2b30d74
+Lily	4LPLK	411227f1c5f5
+Lily	HPHK	0d3ae8f22775
+Lily	6HPHK	a40e413b63e0
+Lily	6HPHK (2)	19884d18a8b4
+Lily	MPMK	ce36a0bf158c
+Lily	MPMK~66	1bdb69bccdc5
+Lily	MPMK or 66	5d9ffd11ab2c
+Lily	214LP (HOLD OK)	5b12dcd52963
+Lily	214[LP]	a2ea8aea387e
+Lily	214MP (HOLD OK)	301c92ee34b5
+Lily	214HP (HOLD OK)	4bbc2b039ba3
+Lily	214PP (HOLD OK)	f68212d1d56f
+Lily	214[PP]	9b23da7c6ee1
+Lily	236LK	fe36861f62e7
+Lily	236MK	5520d7dd661b
+Lily	236HK	5208a2167cf5
+Lily	236KK	6008efad798a
+Lily	W.236LK	bda895f37623
+Lily	W.236MK	06c1044ec9c7
+Lily	W.236HK	2aa1e98c8e2b
+Lily	W.236MKHK	c9459f335240
+Lily	W.236LKMK or W.236LKHK	8576c57fcd66
+Lily	623LP	73cfbaa6ba05
+Lily	623MP	013682a68011
+Lily	623HP	eb53c7e4b265
+Lily	623PP	f13ac26aa09d
+Lily	W.623LP	cf43d6f8bd70
+Lily	W.623MP	fbea5faed537
+Lily	W.623HP	cb437a5e1725
+Lily	W.623PP	fedc07230f7f
+Lily	j.PP	c609ae766574
+Lily	j.PPP	8c76e5ceef5a
+Lily	W.j.PP	ee0d67ba01aa
+Lily	W.j.PPP	719c459e4021
+Lily	W.j.PP~PP	a975bf7f6e3d
+Lily	W.j.PP~PPP	c99ec44059dd
+Lily	360+LP	c3c39ce0945c
+Lily	360+MP	8049cc99813c
+Lily	360+HP	8e7736080dc9
+Lily	360+PP	5190a9978175
+Lily	236236P	bb2f60e861dc
+Lily	236236K	6b63feac060b
+Lily	236236K (2)	f98d5ee0ae05
+Lily	j.236236K	78f35eaa6e5b
+Lily	j.236236K (2)	55a525efff29
+Lily	214214P	bc983adec5f4
+Lily	214214P (2)	68628a84527a
+Lily	5PPPKKK (HOLD OK)	a176628769f9
+Lily	6PPPKKK	3bf9b5740e10
+Lily	4PPPKKK	b874fca5f0d2
+Luke	(character)	643d54371042
+Luke	5LP	236c7b19b4db
+Luke	5MP	97f8ab5748b8
+Luke	5HP	6886b87407d9
+Luke	5LK	545d33fd2a50
+Luke	5MK	10a640ca310a
+Luke	5HK	6f70b47b7e77
+Luke	2LP	52f813cb8886
+Luke	2MP	9f03ae459fd9
+Luke	2HP	80a213fd2011
+Luke	2LK	d445a3e64e44
+Luke	2MK	87eb6422f68c
+Luke	2HK	b669d6f601e9
+Luke	6MP	82c020827a75
+Luke	4HP	2a1bc4485abc
+Luke	4HK	e8a51c035dde
+Luke	6HP	ed8ec5b4e227
+Luke	5LP~MP	7226086a6d66
+Luke	5LP~MP~HP	b0ac4c12e59a
+Luke	5MP~MP	10cea3b2dbe3
+Luke	5MP~MP~MP	44a88c48d57c
+Luke	5MP~MP~MP~MP	820e4bc7d18b
+Luke	6HP~HP	38f1154a3877
+Luke	2MK~2HP	a05fb7726fbc
+Luke	j.LP	636b7bd82796
+Luke	j.MP	ea98b01d21c4
+Luke	j.HP	c6eac19d4e36
+Luke	j.LK	cc9ecfa93db2
+Luke	j.MK	3aa6726cfae0
+Luke	j.HK	ccfcfb21a46f
+Luke	LPLK	cf328a4b13f2
+Luke	4LPLK	4c6348af58fd
+Luke	HPHK	38314303f424
+Luke	6HPHK	aa547130657d
+Luke	6HPHK (2)	9a23919f75c3
+Luke	MPMK	ce36a0bf158c
+Luke	MPMK~66	4ba4abcf3ee8
+Luke	MPMK or 66	5d9ffd11ab2c
+Luke	236LP	60ed9e0245fe
+Luke	236MP	3502e8880ba4
+Luke	236HP	17210982f7ef
+Luke	236PP	b16f88cfcf00
+Luke	236PP~PP	99ecb2bb6852
+Luke	623LP	28147dc724a6
+Luke	623MP	ae7523cb2406
+Luke	623HP	112adfe60ce1
+Luke	623PP	fbddfa8d9259
+Luke	623PP~PP	41f029734681
+Luke	214LP	5b50650a8184
+Luke	214[LP]	4f114994b775
+Luke	pf.214[LP]	9ac501291258
+Luke	214MP	b97176c835f0
+Luke	214[MP]	30b5b2746df3
+Luke	pf.214[MP]	d47de931415d
+Luke	214HP	00cf54adcc0f
+Luke	214[HP]	2107f26f5e0d
+Luke	pf.214[HP]	347057eb03e3
+Luke	214PP	ae201b60f534
+Luke	214PP~PP	d8c0bf628141
+Luke	j.214P	58eb1b83d756
+Luke	j.214[P]	28557b9a7cf3
+Luke	j.214PP	4a6e2eeafd82
+Luke	236K	814fb4002b84
+Luke	236KK	a8b08d466a8f
+Luke	236K~P	5c1d0879b638
+Luke	236KK~P	d5294f42c661
+Luke	236K~K	06bacce59381
+Luke	236KK~K	05cad6d1328a
+Luke	236236P	24a57d9fc5d6
+Luke	214214P	9c0d26d8c40e
+Luke	236236K	64c0668b5c03
+Luke	236236K (2)	8e4bbd08fab6
+Luke	5PPPKKK	a4f2e6f9c441
+Luke	6PPPKKK	06d88c8cbca0
+Luke	4PPPKKK	7ef943a8b0d6
+M.Bison	(character)	643d54371042
+M.Bison	5LP	cd8c60f6bdb8
+M.Bison	5MP	d03e941af957
+M.Bison	5HP	34ad9824351b
+M.Bison	5LK	c79329f54e42
+M.Bison	5MK	8e6fcce967bc
+M.Bison	5HK	1ad0d7252211
+M.Bison	2LP	3af05f4b0869
+M.Bison	2MP	34879bdf6cb3
+M.Bison	2HP	626536f02fa2
+M.Bison	2LK	3bc00cfbef43
+M.Bison	2MK	f3e378b9bd5e
+M.Bison	2HK	0147a32de06e
+M.Bison	6HP	1fcaff7163f6
+M.Bison	4HK	fa85e1949847
+M.Bison	3HK	0207af37ed7a
+M.Bison	5MP~6HP	3ad3acb942d5
+M.Bison	5MP~2HK	2678a14adda7
+M.Bison	j.LP	ab812651d841
+M.Bison	j.MP	a396366ea1e4
+M.Bison	j.HP	f0d2ef98e4d3
+M.Bison	j.LK	995febad5f06
+M.Bison	j.MK	e09c05966d8b
+M.Bison	j.HK	401aaad3c7bd
+M.Bison	j.MP~j.MP	7a8505bcbe0d
+M.Bison	LPLK	cb2c4790f88f
+M.Bison	4LPLK	54238d346845
+M.Bison	HPHK	f14970f39ba2
+M.Bison	6HPHK	cb1eebe3aa4d
+M.Bison	6HPHK (2)	5f4211326587
+M.Bison	MPMK	ce36a0bf158c
+M.Bison	MPMK~66	7a6cd6f43763
+M.Bison	MPMK or 66	5d9ffd11ab2c
+M.Bison	214P Detonation	eabd6e232c23
+M.Bison	[4]6LP	03de21e4f5ef
+M.Bison	[4]6MP	4e6157654d21
+M.Bison	[4]6HP	c8b18d4d7262
+M.Bison	[4]6PP	4051ca383d7f
+M.Bison	[4]6LP (2)	14959766cbed
+M.Bison	[4]6MP (2)	7ca0b58386ad
+M.Bison	[4]6HP (2)	d1982d42419d
+M.Bison	[4]6PP (2)	259d4e639178
+M.Bison	236LK	a50ffbb933a2
+M.Bison	236MK	b1be918bbe16
+M.Bison	236HK	ba97faacbd17
+M.Bison	236KK	ad6df41af7ef
+M.Bison	214LP	390278115b14
+M.Bison	214MP	a77dcffd8a47
+M.Bison	214HP	5b4df069f391
+M.Bison	214PP	75c05355609d
+M.Bison	214LP (2)	f0382b61654e
+M.Bison	214MP (2)	f1a7b8b140d5
+M.Bison	214HP (2)	11205307b88d
+M.Bison	214PP (2)	405d810cd93f
+M.Bison	[2]8K	2210de094597
+M.Bison	[2]8KK	b6dff3ae839b
+M.Bison	[2]8K~P	710257502bf6
+M.Bison	[2]8KK~P or [2]8K~PP	24a2e664bde0
+M.Bison	[2]8K~P (2)	a00245a6eea2
+M.Bison	[2]8KK~P or [2]8K~PP (2)	427ce611bd0a
+M.Bison	[2]8K~K	401575e79c82
+M.Bison	[2]8KK~K or [2]8K~KK	62b28da78539
+M.Bison	[2]8K~K~P	990af6c3a8e8
+M.Bison	6 or 4 + PPP/KKK	ca8ac6f0f031
+M.Bison	623PP	6271f714457c
+M.Bison	236236K	53fc00984c12
+M.Bison	214214K	0264ce30080e
+M.Bison	236236P	8ed9df88cc93
+M.Bison	236236P (2)	38e6c2fbc9ef
+M.Bison	214214P	4501f2955aa5
+M.Bison	5PPPKKK	3f1abe5891b9
+M.Bison	5PPPKKK~8	37f2a28eda18
+M.Bison	5PPPKKK~2	93ad6a7636c9
+M.Bison	6PPPKKK	b3a7b2f47ec1
+M.Bison	6PPPKKK (2)	b27c89640a76
+M.Bison	4PPPKKK	27fddf0defea
+Mai	(character)	643d54371042
+Mai	5LP	8e4b895d4507
+Mai	5MP	e3896d29f17e
+Mai	5HP	89f9540407cd
+Mai	5LK	55f876076704
+Mai	5MK	68ee6a988a11
+Mai	5HK	c253e2f0a2eb
+Mai	2LP	141a136e4042
+Mai	2MP	d2667c9e0984
+Mai	2HP	3c0b76e6b640
+Mai	2LK	ca57ff791fee
+Mai	2MK	5e5f0ac779bd
+Mai	2HK	4433841c20ef
+Mai	6MP	c9b8b015b1af
+Mai	4HK	f3e6071f0380
+Mai	5LK~LK	b2512dfbce7b
+Mai	5LK~LK~LK	d210c40761a6
+Mai	4HK~HK	19d4511de238
+Mai	j.LP	89940ec6d186
+Mai	j.MP	941454596e40
+Mai	j.HP	33376829d4cd
+Mai	j.LK	852b9ea8a1f0
+Mai	j.MK	dc77934c8746
+Mai	j.HK	9f2c940fab61
+Mai	LPLK	d4d992086a9f
+Mai	4LPLK	e6e4d4ed123d
+Mai	j.LPLK	296dfb93b418
+Mai	HPHK	4674c2ba9b72
+Mai	6HPHK	8e068b50f051
+Mai	6HPHK (2)	70d258ed04a1
+Mai	MPMK	ce36a0bf158c
+Mai	MPMK~66	5c08f2063749
+Mai	MPMK or 66	5d9ffd11ab2c
+Mai	236LP	182cfa092d16
+Mai	236LP (2)	b12538c1f965
+Mai	236MP	d29cad2f4af0
+Mai	236MP (2)	98de53f531ba
+Mai	236HP	ccdd2c507676
+Mai	236HP (2)	88a3c277d36f
+Mai	236PP	00863ef1b27c
+Mai	236PP (2)	9672c9670e50
+Mai	236[P]	675d7676a40d
+Mai	236[P] (2)	c5542144239f
+Mai	236[PP]	f3f157fe8cca
+Mai	236[PP] (2)	755c81f7b3bc
+Mai	236[PP]~6P	d9c83be200d1
+Mai	236[PP]~6P (2)	e22652662e51
+Mai	214LP	6dcc0bfd1198
+Mai	214LP (2)	d00eb0887d80
+Mai	214MP	5a09763b4aae
+Mai	214MP (2)	aea5e930fc6c
+Mai	214HP	7e32c8128a00
+Mai	214HP (2)	96269aefb68f
+Mai	214PP	b06410f53892
+Mai	214PP (2)	15091bf1b3d6
+Mai	236LK	2de66a5c1e25
+Mai	236LK (2)	9fb3fe591bb4
+Mai	236MK	33e1a93524fa
+Mai	236MK (2)	58a90d0284e8
+Mai	236HK	a7405027cc0f
+Mai	236HK (2)	19f8f80fe668
+Mai	236KK	b6d736221909
+Mai	236KK (2)	40778d30da52
+Mai	623LK	855d610ba573
+Mai	623LK (2)	e968e4e3c017
+Mai	623MK	0b0db7b72272
+Mai	623MK (2)	51cdabb00a62
+Mai	623HK	0e096e71656a
+Mai	623HK (2)	3a127def21f0
+Mai	623KK	e5d327954aa4
+Mai	623KK (2)	c20853d52d50
+Mai	j.214P	17f250d59738
+Mai	j.214P (2)	0fbfe81d5a2f
+Mai	j.214PP	d7b5136a6fb4
+Mai	j.214PP (2)	73e75538e224
+Mai	236236P	3b845d13c629
+Mai	236236P (2)	524804cf3e4b
+Mai	236236K	47635b0238ac
+Mai	236236K (2)	121d3db5d845
+Mai	j.236236K	8c0304e6780c
+Mai	j.236236K (2)	b6b256f3e1ac
+Mai	214214P	89185e45ebaf
+Mai	214214P (2)	c3ab1f4b9ee3
+Mai	5PPPKKK	595d2399fc7f
+Mai	5PPPKKK~2PPPKKK	c157063410bf
+Mai	6PPPKKK	567701be2bd1
+Mai	4PPPKKK	c557314bfac8
+Mai	4[PPPKKK]	53a95ca6c32e
+Manon	(character)	643d54371042
+Manon	5LP	cb600fdbd837
+Manon	5MP	dacc512ee192
+Manon	5HP	3b739375ae03
+Manon	5LK	858aa597274f
+Manon	5MK	9b1c35fd6f4b
+Manon	5HK	bcd0b7fc83c5
+Manon	2LP	ddfa565a0532
+Manon	2MP	9bcace2e6129
+Manon	2HP	cfa8d71a70b9
+Manon	2LK	3d71ae6e9ef5
+Manon	2MK	7bbb4c71ad09
+Manon	2HK	715c8bccc122
+Manon	4MK	c3b0ef3633f5
+Manon	4HP	d0fa58fc3469
+Manon	3HK	d9d45c803b6f
+Manon	5MP~MK	db6ff1aeead3
+Manon	4MK~MK	98d21befc922
+Manon	5HP~HP	761a53ee7c58
+Manon	2HP~HP	fcd4dc608fef
+Manon	j.LP	0bd41636e6c3
+Manon	j.MP	a4a2686b60d6
+Manon	j.HP	ec25bfe81cd8
+Manon	j.LK	6f7000dfe3e1
+Manon	j.MK	1a976ec3d52b
+Manon	j.HK	b2b20c59494e
+Manon	LPLK	f8e28dc5c25a
+Manon	4LPLK	d17dd4f3913f
+Manon	HPHK	a79a2c8a42b7
+Manon	6HPHK	ab916ad5c53b
+Manon	6HPHK (2)	eb099a77611f
+Manon	MPMK	ce36a0bf158c
+Manon	MPMK~66	03d61207d392
+Manon	MPMK or 66	5d9ffd11ab2c
+Manon	63214LP	2a9727203abd
+Manon	63214MP	4173ae889c2c
+Manon	63214HP	0f690451a6d3
+Manon	63214PP	501dd8ed4dfa
+Manon	236LK	cbc613b6cda4
+Manon	236MK	becd0c4e90bd
+Manon	236HK	bb681ad768f1
+Manon	236KK	ee326cf9825e
+Manon	214LK	9dd80ba34cfb
+Manon	214MK	a15977052807
+Manon	214HK	38e66211d7e0
+Manon	214KK	3fed397f7ff9
+Manon	236LP	9491871906b4
+Manon	236MP	c22015eac074
+Manon	236HP	edf269a6b4a5
+Manon	236PP	8c3824e30c5f
+Manon	236[P]	d20530d8e2c1
+Manon	236[PP]	c21e67604345
+Manon	236P~K	a31059cf8b78
+Manon	236PP~K	9a3b4bcc657e
+Manon	236236K	d88261a691d4
+Manon	214214K	b1a690c4a0e3
+Manon	236236P	e27ec06a9e60
+Manon	236236P (2)	ce3a140b12de
+Manon	5PPPKKK	243851bd5fd3
+Manon	6PPPKKK	495b45920d29
+Manon	4PPPKKK	3719311c4081
+Marisa	(character)	643d54371042
+Marisa	5LP	4b433e6e12a7
+Marisa	5MP	fb8f0e1d829f
+Marisa	5HP	f90607dce759
+Marisa	5[HP]	3c2b30acdb6c
+Marisa	5LK	d7560ae035db
+Marisa	5MK	8a19ccba7558
+Marisa	5HK	ddd9f3c1f61e
+Marisa	5[HK]	4744a509ecce
+Marisa	2LP	7d9855d6b637
+Marisa	2MP	3cf1758d35cb
+Marisa	2HP	67d458e6ffb2
+Marisa	2[HP]	ce7dee3259bf
+Marisa	2LK	91201366bc98
+Marisa	2MK	432f1919721f
+Marisa	2HK	17601ef0613d
+Marisa	2[HK]	d8eee8294e64
+Marisa	6MP	66f6f760b327
+Marisa	4HP	6c5da68b1af2
+Marisa	4[HP]	24bbed18a156
+Marisa	3HP	d1c814ab2ae2
+Marisa	3[HP]	307bef0969f3
+Marisa	6HK	166d108f783d
+Marisa	6[HK]	a73a19e5ba44
+Marisa	5LP~LP	52eac42350fd
+Marisa	5MP~MP	dccf631e8698
+Marisa	5HP~HP	eb402825fc03
+Marisa	6MP~HP	000db40b26f1
+Marisa	6MP~HK	7d00b3c83a9c
+Marisa	3HP~3HP	715aa63a43c9
+Marisa	6HK~6HK	049505f01def
+Marisa	j.LP	19f23017242c
+Marisa	j.MP	6d3452841875
+Marisa	j.HP	7d1d7854a59c
+Marisa	j.[HP]	3e18e8724cf3
+Marisa	j.LK	f37080003c93
+Marisa	j.MK	dbaef60a7907
+Marisa	j.HK	4ef4ee556f4b
+Marisa	j.[HK]	70c4fdab7ed3
+Marisa	nj.2HP	e75c8c9f3e20
+Marisa	nj.2[HP]	224f27e2223f
+Marisa	j.MP~j.MP	1db73fbcfd6d
+Marisa	LPLK	e4cc56e5fd5d
+Marisa	4LPLK	b467f76301c9
+Marisa	HPHK	339e00946217
+Marisa	6HPHK	271650e4c703
+Marisa	6HPHK (2)	e22d6e27120e
+Marisa	MPMK	ce36a0bf158c
+Marisa	MPMK~66	168c3e647134
+Marisa	MPMK or 66	5d9ffd11ab2c
+Marisa	236LP	daebdb580a9a
+Marisa	236[LP]	583d9b3aeb49
+Marisa	236MP	b477f0ae1d8d
+Marisa	236[MP]	757d8454ce5f
+Marisa	236HP	7c736431d31a
+Marisa	236[HP]	43484366fec8
+Marisa	236PP	f47d8b9cb9c7
+Marisa	236[PP]	abc0a402f3f1
+Marisa	214LP	12f0371297b1
+Marisa	214MP	6f28e8b24365
+Marisa	214HP	bd005c5e79e6
+Marisa	214PP	b4d835f5e331
+Marisa	214LP~6P	8a191b52d743
+Marisa	214MP~6P	d86b4360db70
+Marisa	214HP~6P	c9ee23036b34
+Marisa	214PP~6P	8af69d57fe50
+Marisa	623LP	113dfe66425a
+Marisa	623MP	76ad7d2ccf32
+Marisa	623HP	846942b1af47
+Marisa	623PP	5a7ce0445f7a
+Marisa	236LK	ee9a0ac1627e
+Marisa	236MK	681441c49796
+Marisa	236HK	94d8beb514ff
+Marisa	236KK	4bf72b1dd153
+Marisa	214K	4115454d37ff
+Marisa	214KK	e5b94a24c877
+Marisa	214K (2)	1571299fd4ad
+Marisa	214KK (2)	3e9492acd216
+Marisa	214K~P	7b5ab10bf70f
+Marisa	214K~P~P	d2fb7dd06aeb
+Marisa	214K~K	effe1d9b02e1
+Marisa	214K~LPLK	2125a829ed4d
+Marisa	236236P	0c3acb65677d
+Marisa	236236[P]	ab1ddf58de76
+Marisa	236236[P] (2)	dba0e1229ed8
+Marisa	214214P~4/5/6	63aca4ed1333
+Marisa	236236K	d23789e1f073
+Marisa	236236K (2)	f44bdaa12baa
+Marisa	5PPPKKK	732301f3b79e
+Marisa	6PPPKKK	5ec272d478f9
+Marisa	4PPPKKK	c3e1c23bc19c
+Rashid	(character)	643d54371042
+Rashid	5LP	9ed11b1bc505
+Rashid	5MP	fcfd0a626f98
+Rashid	5HP	e02058a457e2
+Rashid	5LK	3b8ff95d53b0
+Rashid	5MK	a58dc6d500ad
+Rashid	5HK	fea49fd4cf38
+Rashid	2LP	a83e2872ad6f
+Rashid	2MP	e8f7e8b51d83
+Rashid	2HP	e16190db6931
+Rashid	2LK	b42853a1b106
+Rashid	2MK	63a669a3fbb2
+Rashid	2HK	8ddc9ce7dd8b
+Rashid	6MP	7ac4e2a99d24
+Rashid	6HP	e101f33cf093
+Rashid	6HK	757de642cc4e
+Rashid	6[6]~6P	4eb449d55107
+Rashid	6[6]~6K	c762b1c2c7ed
+Rashid	6[6]~6K (2)	12db417eda73
+Rashid	5MP~HK	ba3b3bab578d
+Rashid	j.LP	fc39d62d9d19
+Rashid	j.MP	fc037a1961f0
+Rashid	j.HP	9fcfa80937f4
+Rashid	j.LK	71c4249a13ab
+Rashid	j.MK	9b75d0c8769f
+Rashid	j.HK	f06f9a3a2ade
+Rashid	j.2HP	7a1d6df38ef5
+Rashid	j.8HK	dc2d00fd6c66
+Rashid	LPLK	b59df08ee5c9
+Rashid	4LPLK	f241b60f7e1c
+Rashid	j.LPLK	538f30af7056
+Rashid	HPHK	3d43f3d873d1
+Rashid	6HPHK	af395d7c4b32
+Rashid	6HPHK (2)	d9e57ebedfa7
+Rashid	MPMK	ce36a0bf158c
+Rashid	MPMK~66	a332c0098803
+Rashid	MPMK or 66	5d9ffd11ab2c
+Rashid	9 (against wall)	2b0ea5b2a406
+Rashid	6[6]	322f3d527f2e
+Rashid	6KK	0f6aa671ceca
+Rashid	6KK~KK	1c4a4898e11f
+Rashid	236LP	ad514fbf5a68
+Rashid	236LP (2)	847c8ab66291
+Rashid	236MP	c8f1cffdb523
+Rashid	236MP (2)	10c0063a9ea1
+Rashid	236HP	46822c788b55
+Rashid	236HP (2)	5315230056f4
+Rashid	236PP	72a70e00681b
+Rashid	236PP (2)	1eb30f58403a
+Rashid	214LK	88c833a1f005
+Rashid	214LK (2)	0f7cab2329c9
+Rashid	214MK	679fd39e0b69
+Rashid	214MK (2)	d4e5b59e41f0
+Rashid	214HK	822bcf5b710d
+Rashid	214HK (2)	5e9f55d73ab5
+Rashid	214KK	e389110729a5
+Rashid	214KK (2)	4a14beb12b29
+Rashid	236K	b2ccb24135ad
+Rashid	236{K}	a4090e5b0651
+Rashid	236[K]	3c34eb244160
+Rashid	236KK	6a127bfabf61
+Rashid	236[KK]	28a784d729b1
+Rashid	214LP	c7ccb3bdfd0e
+Rashid	214MP	7f648374eca7
+Rashid	214HP	65f28a3e5a7a
+Rashid	214PP	d25380de7ef1
+Rashid	214P~4K	b7ddb88b3fb7
+Rashid	214P~6K	46369ee26a19
+Rashid	214P~6K~K	5e2ff179a6ca
+Rashid	j.214LK	a56f441194a5
+Rashid	j.214MK	051cd5a88bc6
+Rashid	j.214HK	41848051134d
+Rashid	j.214KK	92f2f0b2b7ad
+Rashid	236236K	71612f7ef6ff
+Rashid	214214K	8f8991ae98ae
+Rashid	236236P	3486f55ed5c5
+Rashid	236236P (2)	663dd47558b6
+Rashid	5PPPKKK	7489e8cdd4ea
+Rashid	6PPPKKK	dd54b50c3c63
+Rashid	4PPPKKK	a9682ee0e106
+Ryu	(character)	643d54371042
+Ryu	5LP	00ca0c4771e8
+Ryu	5MP	3432006dae54
+Ryu	5HP	37f09266f47f
+Ryu	5LK	c606d8604d17
+Ryu	5MK	08033ed8a11a
+Ryu	5HK	e249411a4546
+Ryu	2LP	5b1f0786f874
+Ryu	2MP	b0b4221831f9
+Ryu	2HP	9657eb887ebe
+Ryu	2LK	e18be4df1aae
+Ryu	2MK	893ec9545b80
+Ryu	2HK	091ce4b8dd3e
+Ryu	6MP	e07fbc71f2ef
+Ryu	6HP	be3d2d104235
+Ryu	4HP	823bd3102db9
+Ryu	4HK	a754974a5f10
+Ryu	6HK	979d74385489
+Ryu	5HP~HK	25e4d5387213
+Ryu	5MP~LK	0ddcf2fbdc89
+Ryu	5MP~LK~HK	3b667949e1d7
+Ryu	j.LP	8f0d3ec619fe
+Ryu	j.MP	a06e2b6d8274
+Ryu	j.HP	f9c370e849ac
+Ryu	j.LK	333dbc557a7a
+Ryu	j.MK	34212fdd5ccb
+Ryu	j.HK	ec94ec613eae
+Ryu	LPLK	1fd7d711489c
+Ryu	4LPLK	ff35a4379c59
+Ryu	HPHK	d8f561e23e6b
+Ryu	6HPHK	f7ccc28e5f18
+Ryu	6HPHK (2)	3b68424fc4b0
+Ryu	MPMK	ce36a0bf158c
+Ryu	MPMK~66	e05f4f56487d
+Ryu	MPMK or 66	5d9ffd11ab2c
+Ryu	236LP	5ad96cc11dc0
+Ryu	236MP	8272d22c8124
+Ryu	236HP	9d1f6c4d7bae
+Ryu	236PP	b6089e786d81
+Ryu	D.236HP	cdcd4433624f
+Ryu	D.236PP	eb11dc62440a
+Ryu	623LP	1f67bdc9c069
+Ryu	623MP	1083c3ff2304
+Ryu	623HP	efb561e84826
+Ryu	623PP	8f222fbaef1d
+Ryu	214LK	d6926184e1c8
+Ryu	214MK	576f7391d890
+Ryu	214HK	9628fab244d9
+Ryu	214KK	cd69c2673608
+Ryu	j.214K	f1a0d65c2d1c
+Ryu	6HK~214K	529b0efdd60e
+Ryu	j.214KK	63062e285721
+Ryu	6HK~214KK	42c670da573c
+Ryu	236LK	fc9a992b0383
+Ryu	236MK	8593ab0f82ca
+Ryu	236HK	e0d135e11efa
+Ryu	236KK	9790e20d272d
+Ryu	214LP	fb8a1e513a99
+Ryu	214MP	dd2eecf29e3f
+Ryu	214HP	c50a91e20100
+Ryu	214PP	2547f34bd823
+Ryu	D.214HP	5e7ca64e2f90
+Ryu	D.214PP	811b54cc14ee
+Ryu	22P	e88b819bac0d
+Ryu	236236P	34781b6f69a1
+Ryu	236236P (2)	0c875ce623d0
+Ryu	214214P	cc1cdaac07c7
+Ryu	214214P (2)	a90336b65243
+Ryu	214214{P}	1050a44b8e8b
+Ryu	214214{P} (2)	e9b9b0ed6053
+Ryu	214214[P]	338c30c39b09
+Ryu	214214[P] (2)	a0d476fc9431
+Ryu	236236K	323395d47163
+Ryu	236236K (2)	93dcf32fe947
+Ryu	5PPPKKK	2dcfc9c60910
+Ryu	6PPPKKK	86a6aaef7e70
+Ryu	4PPPKKK	ea3b02a44710
+Ryu	2PPPKKK	51078210948a
+Sagat	(character)	643d54371042
+Sagat	5LP	66d10279b892
+Sagat	5MP	16844ecbb8c5
+Sagat	5HP	6d28c717759b
+Sagat	5LK	c4b85dff94da
+Sagat	5MK	70b6050646b1
+Sagat	5HK	b2315bdc975c
+Sagat	2LP	e8c10786beca
+Sagat	2MP	f30bd383de78
+Sagat	2HP	118a11dbb787
+Sagat	2LK	490546c03fc6
+Sagat	2MK	f51fbf84b1db
+Sagat	2HK	6764f7c50962
+Sagat	6MP	5835159ec621
+Sagat	4HP	838c9cfd7fad
+Sagat	6LK	b15b845a5b5e
+Sagat	6HK	a377901afecc
+Sagat	5MK~HK	2ef36b7d4821
+Sagat	5HP~HK	bf4ea7ba046f
+Sagat	2MP~HP	5e728c481d90
+Sagat	2MP~HK	80c0b469c4d9
+Sagat	j.LP	bb2e271e482c
+Sagat	j.MP	75213f61d277
+Sagat	j.HP	0663ce8ad196
+Sagat	j.LK	7f75105c61d5
+Sagat	j.MK	a5184c50b3ee
+Sagat	j.HK	6de47605c0fc
+Sagat	LPLK	2729998ba679
+Sagat	4LPLK	150c0c1a97d2
+Sagat	HPHK	96c1f4c5f119
+Sagat	6HPHK	944ead7a5330
+Sagat	6HPHK (2)	4b46d656a6c3
+Sagat	MPMK	ce36a0bf158c
+Sagat	MPMK~66	57225c6ec420
+Sagat	MPMK or 66	5d9ffd11ab2c
+Sagat	236LP	328a4b1aa10c
+Sagat	236LPMP or 236LPHP	d5c2bbfafbdb
+Sagat	236MP	934334f32bf1
+Sagat	236HP	4cf8a64b5fa7
+Sagat	236MPHP	ad9138500fa0
+Sagat	623LP	ea4ad63bf29d
+Sagat	623MP	2a97cbcfc1ef
+Sagat	623HP	38e977de27b9
+Sagat	623[HP]	dd8437ace10b
+Sagat	623PP	81849e58b7db
+Sagat	236LK	1210910315c2
+Sagat	236MK	10a7112f9951
+Sagat	236HK	6a02c0bfeb70
+Sagat	236KK	3b5100ad9b98
+Sagat	214LK	38db21261bd0
+Sagat	214MK	e0433c4b1efa
+Sagat	214HK	db6297560b7d
+Sagat	214KK	8399461062e3
+Sagat	214K~6LK	d0588b717dcb
+Sagat	214KK~6LK	d93165cc6e75
+Sagat	214K~6MK	e7ff5d6ea414
+Sagat	214KK~6MK	8d124c0e296c
+Sagat	214K~6HK	ca5d7f72c8e4
+Sagat	214KK~6HK	f4d0b954dcaf
+Sagat	236236P	d40d20d9a337
+Sagat	214214K	71365284da20
+Sagat	214214K~5	4504179c073e
+Sagat	214214K~6	8acb9d943169
+Sagat	214214K~4	d4d7f76da0bc
+Sagat	214214K~2	498bc6d2c94b
+Sagat	236236K	064079a1b63e
+Sagat	236236K (2)	8226f9d00a00
+Sagat	5PPPKKK	29f9f1cdc0f2
+Sagat	6PPPKKK	4a79dc303460
+Sagat	4PPPKKK	b13133982d60
+Terry	(character)	643d54371042
+Terry	5LP	aeaad0ac4b78
+Terry	5MP	1601ccd561e9
+Terry	5HP	83c831ddc889
+Terry	5LK	d3027abc656b
+Terry	5MK	bf06a66d680d
+Terry	5HK	9a2b57df4dee
+Terry	2LP	8427e82fc598
+Terry	2MP	f7640b731fd0
+Terry	2HP	d743713950d6
+Terry	2LK	3fda47f9ad6b
+Terry	2MK	3e6739e18b83
+Terry	2HK	719ea9254b06
+Terry	6HP	ae94ed95debe
+Terry	5MP~HP	7881315fa032
+Terry	5MP~HK	fe26c3720d28
+Terry	5MP~HK~HK	fed48e263a18
+Terry	5MP~HK~HK (2)	a39326761afc
+Terry	5MP~MK	620a17c9154d
+Terry	5MP~MK~MP	ef11670c51e7
+Terry	5MP~MK~MK	de45e5047183
+Terry	2MK~2HK	5e88033f76bb
+Terry	j.LP	b5be454699df
+Terry	j.MP	bec1f5ee1119
+Terry	j.HP	7f904cc61524
+Terry	j.LK	f55d514d8d23
+Terry	j.MK	cde942369f63
+Terry	j.HK	f2c00cb6bb58
+Terry	LPLK	cdc1f4e311ce
+Terry	4LPLK	9040a5824040
+Terry	HPHK	7a574a0b1c53
+Terry	6HPHK	57d1aec0fa58
+Terry	6HPHK (2)	77824948db1a
+Terry	MPMK	ce36a0bf158c
+Terry	MPMK~66	336b6edfe802
+Terry	MPMK or 66	5d9ffd11ab2c
+Terry	236LP	db671dc41f63
+Terry	236MP	fae555d619c5
+Terry	236PP	be1c9772ecc9
+Terry	236HP	ccdbf05148c6
+Terry	214LP	4b6129d376b5
+Terry	214LPMP or 214LPHP	c0d0c3962885
+Terry	214MP	9ada78d605ac
+Terry	214HP	162a11f07fd1
+Terry	214MPHP	77c84a89f5af
+Terry	623LP	f6c05d9f4f36
+Terry	623MP	7ba72bc468d8
+Terry	623HP	3309c7da979c
+Terry	623PP	7d54d3eed72e
+Terry	236LK	7a0883997e9a
+Terry	236MK	f5662b1093fa
+Terry	236HK	eee794fc96de
+Terry	236KK	c1f2c02cc75f
+Terry	214LK	52f308b51dae
+Terry	214MK	8b6d19da1fb6
+Terry	214HK	cdf0290bf810
+Terry	214KK	d543e5b74f45
+Terry	236236K	a49073607159
+Terry	214214P	a7e8a933129b
+Terry	214214P~PP	fccdace7a500
+Terry	214214P~PP~PP	61dcdb7e2291
+Terry	236236P	7b966650ac8e
+Terry	236236P (2)	a90982331da4
+Terry	5PPPKKK	7f0eabc9f4a0
+Terry	5PPPKKK (2)	ccb5f036b2dc
+Terry	6PPPKKK	5694a6e871bf
+Terry	4PPPKKK	e329a5964ea0
+Yasmine	(character)	643d54371042
+Yasmine	5LP	b2091228f417
+Yasmine	5MP	fc3b08bd4de1
+Yasmine	5HP	0c4e547addd3
+Yasmine	5LK	b99ed75405ba
+Yasmine	5MK	c2e76d35c40a
+Yasmine	5HK	0bca3acc0072
+Yasmine	2LP	89eebff0b2a3
+Yasmine	2MP	9ed744fc5e7a
+Yasmine	2HP	e4d48feb3082
+Yasmine	2LK	097f8a66e61d
+Yasmine	2MK	db8ca5a800ce
+Yasmine	2HK	f259e2c7d093
+Yasmine	6MP	c1af91459f56
+Yasmine	4HK	17a3c6306fde
+Yasmine	5LP~LP	10a23e2606af
+Yasmine	5MP~MP	c4c07c0f26d9
+Yasmine	5MK~MK	4c3a087e84d4
+Yasmine	5MK~MK~HK	6eafadb6dc33
+Yasmine	2MK~HK	f5b649ebf251
+Yasmine	j.LP	fda59f9d7031
+Yasmine	j.MP	95aefcdad2ed
+Yasmine	j.HP	e6e6872ed33a
+Yasmine	j.LK	cc9bdc83deb8
+Yasmine	j.MK	43fd04186275
+Yasmine	j.HK	1a528a2cd866
+Yasmine	LPLK	bc6afc55cc31
+Yasmine	4LPLK	697433fc7068
+Yasmine	HPHK	6ca0daa93959
+Yasmine	6HPHK	b499e5e4f142
+Yasmine	6HPHK (2)	e7aa43507c41
+Yasmine	MPMK	ce36a0bf158c
+Yasmine	MPMK~66	65eafc91108f
+Yasmine	MPMK or 66	5d9ffd11ab2c
+Yasmine	236LP	ffa6f08def26
+Yasmine	236MP	e049e00caf45
+Yasmine	236HP	9675e98a0899
+Yasmine	236PP	2c00c6ae766c
+Yasmine	236LP~6P	50bd3d81a27f
+Yasmine	236MP~6P	fe90506945f4
+Yasmine	236HP~6P	e47fd1b79db2
+Yasmine	236PP~6P	b98d51b937d6
+Yasmine	236LP~6P (2)	aba9bc6cb6d2
+Yasmine	236MP~6P (2)	84cccdff791e
+Yasmine	236HP~6P (2)	fc12d02faf61
+Yasmine	236PP~6P (2)	87e746637b02
+Yasmine	214LP	db759280e3d1
+Yasmine	214MP	6924ee1f8fcc
+Yasmine	214HP	df791e02ba60
+Yasmine	214PP	de6baae4918e
+Yasmine	236K	1d8e75ac3c1f
+Yasmine	236KK	9e3e1167ff9a
+Yasmine	236K~K	4c97500f5b14
+Yasmine	236KK~K or 236K~KK	8470fed6987c
+Yasmine	236K~P	b8aa94c39eb7
+Yasmine	236KK~P or 236K~PP	2b0757f8687b
+Yasmine	623LK	24c9980f8cdd
+Yasmine	623MK	f20ef28921fb
+Yasmine	623HK	ddd98a67e6e4
+Yasmine	623KK	da9aac616571
+Yasmine	22P	62ad74fd6ca4
+Yasmine	22PP	2916b0e53cc9
+Yasmine	214214P~4KK	47c2375417a5
+Yasmine	236236K	4213480186ab
+Yasmine	214214P	ff100959a3a6
+Yasmine	236236P	d64e3bfb540e
+Yasmine	236236P (2)	50fb67d40dca
+Yasmine	5PPPKKK	5b782978868b
+Yasmine	5PPPKKK (2)	6235f74c692d
+Yasmine	6PPPKKK	a1f1dd4b83c2
+Yasmine	6[PPPKKK]	25d187c9e47c
+Yasmine	4PPPKKK	119483ab736b
+Zangief	(character)	643d54371042
+Zangief	5LP	c070eac466b6
+Zangief	5MP	e45f6240af67
+Zangief	5HP	ff427ac10830
+Zangief	5[HP]	874c3f14d0f0
+Zangief	5LK	6c4911cea35a
+Zangief	5MK	a32fad540c21
+Zangief	5HK	1d1b19273384
+Zangief	2LP	97db916696f3
+Zangief	2MP	88f58afe948f
+Zangief	2HP	12dd75e885b0
+Zangief	2LK	c82aae62ebce
+Zangief	2MK	9f45e30c8aab
+Zangief	2HK	597e503502ed
+Zangief	3MP	b791d6e72dde
+Zangief	6MK	797dbc1e43ef
+Zangief	6HP	4aa7fc4e1f0c
+Zangief	6HK	9c613375b51e
+Zangief	3HK	39ecdcd1f04d
+Zangief	22MK	470b19ed82c1
+Zangief	5MP~MP	a78e0daeb2b1
+Zangief	5MP~MP~MP	a522ae890734
+Zangief	22MK~MK	6726e29d995f
+Zangief	22MK~MK~MK	82db28b84d89
+Zangief	j.LP	49fa41f75f80
+Zangief	j.MP	b2f6d2a8dc3c
+Zangief	j.HP	a661989401f3
+Zangief	j.LK	952a284049b8
+Zangief	j.MK	e6ca7c12c537
+Zangief	j.HK	87baa2a5e610
+Zangief	j.[HK]	f138112805ee
+Zangief	j.2HP	7e5f412b05e3
+Zangief	j.8HP	54ba9e1162bd
+Zangief	5LPLK	f7cc9c5f4dab
+Zangief	6LPLK	bc28b910fbbe
+Zangief	4LPLK	e87e1eff208d
+Zangief	2LPLK	f0a7a29a4468
+Zangief	3LPLK	6a7234a4b7db
+Zangief	1LPLK	33c567221dac
+Zangief	HPHK	bd9e537fab14
+Zangief	6HPHK	7cf114eb0b86
+Zangief	6HPHK (2)	8fc9412d67cf
+Zangief	MPMK	ce36a0bf158c
+Zangief	MPMK~66	9bef8a15a82f
+Zangief	MPMK or 66	5d9ffd11ab2c
+Zangief	PP	d19f9f5e1abe
+Zangief	PPP	59f13b3f5ff1
+Zangief	360+LP	2bdaa073d3d2
+Zangief	360+MP	b2406426a5d5
+Zangief	360+HP	bdfd998e1e0e
+Zangief	360+PP	e23472943645
+Zangief	j.360+K	9ca1a26ae67e
+Zangief	j.360+KK	aaab5746bc5f
+Zangief	63214HK or 63214K (Close)	2f29b760dafd
+Zangief	63214KK (Close)	50f4c458c3f7
+Zangief	63214K (Mid)	0c0ed6720ca1
+Zangief	63214KK (Mid)	9b71025b1050
+Zangief	63214K (Far)	5fd025d1fe85
+Zangief	63214KK (Far)	bbd802935076
+Zangief	22HK	996c17bd3644
+Zangief	236236K	25155cc52040
+Zangief	236236P	6f701bb5829a
+Zangief	236236[P]	a5ddd4ffc2b4
+Zangief	720+P	3c960949c249
+Zangief	720+P (2)	d9cd784936cd
+Zangief	5PPPKKK	36e818e8c62d
+Zangief	6PPPKKK	c036bdf0301f
+Zangief	4PPPKKK	6858d12e7066
+Zangief	2PPPKKK	e9d80657cd84
+	(source)	0d964769687b

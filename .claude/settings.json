@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "keeshan-plugins": {
+      "source": { "source": "github", "repo": "Keeshan/claude-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "arki@keeshan-plugins": true
+  }
+}

@@ -1,0 +1,5 @@
+**/node_modules
+.git
+src-tauri/target
+fgc-lab.exe
+app/.app-data

@@ -1,0 +1,17 @@
+node_modules/
+package-lock.json
+infra/.terraform/
+infra/*.tfstate*
+# Chrome's part-written files.
+*.crswap
+# The Windows app, kept beside app/, and what it and the builds leave behind.
+/fgc-lab.exe
+/app/.app-data/
+/src-tauri/target/
+/src-tauri/gen/
+/dist/
+__pycache__/
+*.writing
+# A downloaded update waiting to be put in.
+/app/.update/
+/app/manifest.json
