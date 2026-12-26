@@ -1,5 +1,7 @@
 # FGC Lab
 
+Personal proof of concept. Not accepting contributions.
+
 Matchup practice for fighting games. It comes with Tekken 8 and Street Fighter 6: frame data, movelists and matchups.
 
 Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
