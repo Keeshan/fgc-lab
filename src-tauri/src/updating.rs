@@ -59,16 +59,19 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
     if !work.is_dir() {
         return Start::Run;
     }
-    let Some(_held) = lock(app) else { return Start::Leave };
+    let Some(held) = lock(app) else { return Start::Leave };
     // An update that was cut off: kept if the new app had opened, else undone.
     if update::pending(app) {
         if work.join("ready").is_file() {
             let _ = update::finish(app);
         } else {
             let undone = update::rollback(app, exe);
-            report(app, json!({ "failed": "The last update didn't finish. The version you had is back." }));
+            let so = if undone.is_ok() { "The version you had is back." } else { "The old one couldn’t be put back yet: close the app and open it again." };
+            report(app, json!({ "failed": format!("The last update didn’t finish. {so}") }));
             // The exe on disk may not be the one running.
             if undone.is_ok() {
+                // Let go first: the app opened now would find the lock held and close.
+                drop(held);
                 open_again(exe);
                 return Start::Leave;
             }
@@ -87,18 +90,19 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
     if fs::remove_file(work.join("go")).is_err() {
         return Start::Run;
     }
-    match update::apply(app, exe, &old, &new, github::sha256) {
+    let kept = match update::apply(app, exe, &old, &new, github::sha256) {
         Ok(kept) => {
-            remember(app, &kept);
             report(app, json!({ "version": new.version, "kept": kept }));
+            kept
         }
         Err(e) => {
             let _ = update::rollback(app, exe);
-            report(app, json!({ "failed": format!("The update couldn't be installed, so nothing changed: {e}") }));
+            report(app, json!({ "failed": format!("The update couldn’t be installed, so nothing changed: {e}") }));
+            drop(held);
             open_again(exe);
             return Start::Leave;
         }
-    }
+    };
     // The new app is opened and watched. Unless it says it is up, everything goes back.
     let _ = fs::remove_file(work.join("ready"));
     let started = Command::new(exe).env(VERIFY, "1").spawn();
@@ -106,6 +110,7 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
         let until = Instant::now() + PATIENCE;
         while Instant::now() < until {
             if work.join("ready").is_file() {
+                remember(app, &kept);
                 let _ = update::finish(app);
                 return Start::Leave;
             }
@@ -117,14 +122,18 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
         let _ = child.kill();
         let _ = child.wait();
     }
-    // Windows holds on to a program's file for a moment after it has gone.
+    // Windows holds on to a program’s file for a moment after it has gone.
+    let mut back = false;
     for _ in 0..20 {
-        if update::rollback(app, exe).is_ok() {
+        back = update::rollback(app, exe).is_ok();
+        if back {
             break;
         }
         std::thread::sleep(Duration::from_millis(500));
     }
-    report(app, json!({ "failed": format!("{} didn't open properly, so the version you had is back.", new.version) }));
+    let so = if back { "so the version you had is back" } else { "and the old one couldn’t be put back yet: close the app and open it again" };
+    report(app, json!({ "failed": format!("{} didn’t open properly, {so}.", new.version) }));
+    drop(held);
     open_again(exe);
     Start::Leave
 }
@@ -139,7 +148,7 @@ fn installed(app: &Path) -> Option<String> {
 
 #[tauri::command]
 pub async fn update_check(app: State<'_, App>) -> Result<Value, String> {
-    let current = installed(&app.0).ok_or("This copy wasn't installed from a release, so it can't update itself.")?;
+    let current = installed(&app.0).ok_or("This copy wasn’t installed from a release, so it can’t update itself.")?;
     away(move || {
         let latest = github::latest()?.tag;
         let newer = update::version(&latest) > update::version(&current);
@@ -191,10 +200,10 @@ pub fn update_ready(app: State<App>) -> Option<Value> {
 #[tauri::command]
 pub async fn send_collect(app: State<'_, App>) -> Result<Value, String> {
     let folder = app.0.clone();
-    let current = installed(&folder).ok_or("This copy wasn't installed from a release, so what you changed can't be told.")?;
+    let current = installed(&folder).ok_or("This copy wasn’t installed from a release, so what you changed can’t be told.")?;
     away(move || {
-        let manifest = github::manifest(&folder.join("manifest.json")).ok_or("The list of this release's files can't be read.")?;
-        let files = update::gather(&folder, &manifest, github::sha256).map_err(|e| format!("The files couldn't be gathered: {e}"))?;
+        let manifest = github::manifest(&folder.join("manifest.json")).ok_or("The list of this release’s files can’t be read.")?;
+        let files = update::gather(&folder, &manifest, github::sha256).map_err(|e| format!("The files couldn’t be gathered: {e}"))?;
         if files.is_empty() {
             return Ok(json!({ "files": files }));
         }

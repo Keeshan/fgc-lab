@@ -120,7 +120,9 @@ async function open(folder) {
       next.files[name] = sha(staged(name));
     }
     fs.writeFileSync(staged('manifest.json'), JSON.stringify(next));
+    // Told apart by its bytes, and still runs.
     fs.copyFileSync(exe, at('.update/new/fgc-lab.exe'));
+    fs.appendFileSync(at('.update/new/fgc-lab.exe'), version);
     fs.writeFileSync(at('.update/go'), version);
   };
   const run = async (said) => {
@@ -155,10 +157,16 @@ async function open(folder) {
   assert.ok(!fs.existsSync(at('.update/journal')) && !fs.existsSync(at('.update/backup')));
   ok('R172 an update goes in at start, and what you changed is kept');
 
+  // Everything of the app as it is now, to be found again after the way back.
+  const installed = () => Object.fromEntries([...Object.keys(manifest().files), 'manifest.json'].map((f) => [f, sha(at(f))]));
+  const before = installed(), program = fs.readFileSync(exe);
+  assert.ok(program.toString('latin1').endsWith('v9.0.1'), 'the program was not swapped');
   stage('v9.0.2', { 'js/app.js': 'this is not javascript (' });
   await run('v9.0.2 didn’t open properly');
   assert.equal(manifest().version, 'v9.0.1');
-  assert.equal(fs.readFileSync(at('js/app.js'), 'utf8'), shipped['js/app.js']);
+  assert.deepEqual(installed(), before);
+  assert.ok(fs.readFileSync(exe).equals(program), 'the old program is not back');
+  for (const left of ['journal', 'backup', 'new', 'go']) assert.ok(!fs.existsSync(at('.update/' + left)), left);
   ok('R173 a version that does not open is rolled back');
   assert.ok(fs.existsSync(path.join(install, 'app/.app-data')));
   assert.deepEqual(elsewhere(), []);
