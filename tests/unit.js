@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const M = require('../app/js/model.js');
 const I = require('../app/js/import.js');
 const Store = require('../app/js/store.js');
-const sample = require('./sample.js');
+const sample = require('./fixture.js');
 const fs = require('fs');
 
 const mem = (init) => { const m = new Map(Object.entries(init || {})); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -29,9 +29,9 @@ test('R11 practice takes any number of moves, never an unconfirmed one', () => {
   assert.equal(M.toggleFocus(d, d.moves.find((m) => m.id === 's14')), '');
   assert.match(M.toggleFocus(d, d.moves.find((m) => m.id === 's48')), /Confirm/);
 });
-test('R13 STD-010 every part of the sample notes is stored or unplaced', () => {
+test('R13 STD-010 every part of pasted notes is stored or unplaced', () => {
   // The pasted notes, kept beside the app as a test fixture.
-  const text = fs.readFileSync(__dirname + '/sample-notes.txt', 'utf8');
+  const text = fs.readFileSync(__dirname + '/pasted.txt', 'utf8');
   const r = I.parseNotes(text, 'Jin', 'Law');
   const got = r.moves.map((m) => m.notes).concat(r.unplaced.map((u) => u.text)).map(squash);
   for (const line of text.split('\n').filter((l) => l.trim())) {
@@ -43,7 +43,7 @@ test('R13 STD-010 every part of the sample notes is stored or unplaced', () => {
   assert.equal(r.moves.find((m) => m.number === '8').input, 'b+1,2,2');
 });
 test('R14 doubtful moves are flagged', () => {
-  const r = I.parseNotes('12f options 16 left right combo 1,2 = ??block uf2?', 'Jin', 'Law');
+  const r = I.parseNotes('12f options 16 left right combo 1,2 = ??jab here?', 'Jin', 'Law');
   assert.ok(r.moves[0].unconfirmed);
   assert.deepEqual(sample.moves.filter((m) => m.unconfirmed).map((m) => m.number), ['48']);
 });
@@ -94,10 +94,10 @@ test('R19 only the data module touches storage', () => {
 });
 
 test('review F1 to F3: the pasted sample keeps inputs whole and flags doubtful moves', () => {
-  const r = I.parseNotes(fs.readFileSync(__dirname + '/sample-notes.txt', 'utf8'), 'Jin', 'Law');
+  const r = I.parseNotes(fs.readFileSync(__dirname + '/pasted.txt', 'utf8'), 'Jin', 'Law');
   const of = (n) => r.moves.find((m) => m.number === n);
   assert.equal(of('48').input, 'df+1+2 > 1');
-  assert.match(of('48').responses[0] ? of('48').notes : of('48').notes, /mash f\+1\+2/);
+  assert.match(of('48').responses[0] ? of('48').notes : of('48').notes, /then jab twice/);
   assert.equal(of('1'), undefined);
   assert.equal(of('38').input, 'df34');
   assert.ok(of('16').unconfirmed && of('83').unconfirmed);
@@ -116,7 +116,7 @@ test('review F9: a table without outer pipes keeps its columns', () => {
 });
 test('STD-010 importing over existing data changes nothing already there', () => {
   const d = M.clone(sample), before = d.moves.map(JSON.stringify);
-  const r = I.parseNotes(fs.readFileSync(__dirname + '/sample-notes.txt', 'utf8'), 'Jin', 'Law');
+  const r = I.parseNotes(fs.readFileSync(__dirname + '/pasted.txt', 'utf8'), 'Jin', 'Law');
   d.moves.push(...r.moves);
   assert.deepEqual(d.moves.slice(0, before.length).map(JSON.stringify), before);
 });
@@ -132,7 +132,7 @@ test('STD-001 STD-002 no remote addresses and no secrets in the app', () => {
 test('opening a file replaces the data; a bad file changes nothing', () => {
   const mem = () => { const m = {}; return { getItem: (k) => m[k] || null, setItem: (k, v) => { m[k] = v; } }; };
   const Store = require('../app/js/store.js');
-  const sample = require('./sample.js');
+  const sample = require('./fixture.js');
   const storage = mem();
   const s = Store.create(storage, sample);
   s.change((d) => d.moves.pop());
@@ -1235,13 +1235,28 @@ print(json.dumps([was, ids(), packfile.read(game / 'characters/law.js')['retired
   assert.equal(Split.ids({ characters: [{ name: 'Law', moves: [{ input: '1' }] }] }).characters[0].moves[0].id, was['1']);
   fs2.rmSync(dir, { recursive: true });
 });
-test('R177 nothing under app/ holds the starter notes, a practice tip or a matchup of anyone', () => {
+test('R177 no notes, matchup or practice tip come with the app', () => {
   const app = __dirname + '/../app';
-  const said = [...sample.notes.map((n) => n.text), ...sample.moves.flatMap((m) => m.responses.map((r) => r.text)), 'See it twice'].filter((t) => t.length >= 12);
-  for (const f of fs.readdirSync(app, { recursive: true })) {
-    assert.doesNotMatch(f, /matchups|unplaced|sample/, f);
-    if (!fs.statSync(`${app}/${f}`).isFile()) continue;
-    const text = fs.readFileSync(`${app}/${f}`, 'utf8');
-    for (const t of said) assert.ok(!text.includes(t), `${f}: ${t}`);
-  }
+  for (const f of fs.readdirSync(app, { recursive: true })) assert.doesNotMatch(f, /matchups|unplaced|sample/, f);
+  assert.doesNotMatch(fs.readFileSync(app + '/index.html', 'utf8'), /sample/);
+  for (const g of ['tekken8', 'sf6']) assert.doesNotMatch(fs.readFileSync(`${app}/js/packs/${g}/game.js`, 'utf8'), /"(tip|settings)":/);
+});
+test('R178 a starter note left in a browser goes only while unchanged and never ticked or practised', () => {
+  // The app knows its old starter notes by a mark of each. These marks are of made-up ones.
+  const fnv = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h.toString(36); };
+  const said = (m) => JSON.stringify([m.group, m.responses.map((r) => [r.text, r.alt || '']), m.notes || '', m.frames, m.unconfirmed]);
+  const marks = new Map([...sample.moves.map((m) => [m.id, fnv(said(m))]), ...sample.notes.map((n) => [n.id, fnv(n.text)])]);
+  const left = (change = () => {}) => {
+    const d = M.clone(sample);
+    change(d);
+    const out = Split.withoutStarter(d, marks);
+    return [out.moves.map((m) => m.id), out.notes.map((n) => n.id)];
+  };
+  assert.deepEqual(left(), [[], []]);
+  assert.deepEqual(left((d) => { d.moves[0].responses = [{ text: 'changed', alt: '' }]; d.notes[0].text = 'changed'; }), [['s17'], ['s-glossary0']]);
+  assert.deepEqual(left((d) => { d.focus = ['s26']; d.progress = { s29: 'ok' }; d.sets = [{ name: 'x', me: 'Jin', them: 'Law', ids: ['s14'] }]; }), [['s26', 's29', 's14'], []]);
+  // By the app's own marks, a move or note that says something else stays.
+  const other = M.clone(sample);
+  for (const m of other.moves) m.notes = 'changed';
+  assert.deepEqual(Split.withoutStarter(other), other);
 });

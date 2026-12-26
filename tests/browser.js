@@ -12,7 +12,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   const fresh = browser.newContext.bind(browser);
   browser.newContext = async (options) => {
     const made = await fresh(options);
-    await made.addInitScript((data) => { window.Sample = data; }, require('./sample.js'));
+    await made.addInitScript((data) => { window.Sample = data; }, require('./fixture.js'));
     return made;
   };
   const context = await browser.newContext({ offline: true, colorScheme: 'light', acceptDownloads: true });
@@ -94,7 +94,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   await hasNot(/Start here|Sample\n|Get away from him/);
   await has(/Furious Rush[\s\S]*How to practice[\s\S]*Beating Law[\s\S]*Notes[\s\S]*More/);
   await move('Furious Rush').locator('.what').click();
-  await has(/Block, throw uf\+2[\s\S]*To try: Block it, then punish with[\s\S]*Why, and more ideas/);
+  await has(/Guard it, grab with 1\+3[\s\S]*To try: Block it, then punish with[\s\S]*Why, and more ideas/);
   await hasNot(/On block|Ducking|Players punish/);
   await move('Furious Rush').locator('summary', { hasText: 'Why' }).click();
   await has(/Ducking is a gamble[\s\S]*Wavu Wiki punishes with/);
@@ -154,7 +154,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   await done();
   assert.match(await rush.locator('.reply').innerText(), /wait, b\+1,2/);
   await page.click('#note >> text=Undo');
-  assert.match(await rush.locator('.reply').innerText(), /Block, throw uf\+2/);
+  assert.match(await rush.locator('.reply').innerText(), /Guard it, grab with 1\+3/);
   await editing();
   card = await match('Furious Rush');
   await card.locator('button:text-is("Use app’s answer")').click();
@@ -242,7 +242,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   warned = 0;
   ok('R70 save, pick and delete a theme');
   assert.ok(await rows() > 140);
-  await has(/Block, throw uf\+2/);
+  await has(/Guard it, grab with 1\+3/);
   await pick('Show', '*');
   assert.equal(await rows(), 17);
   await pick('Show', '');
@@ -319,7 +319,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
   for (const name of ['1,1,1', '4,3>4']) await move(name).locator('input[type=checkbox]').check();
   await page.click('text=Practice 2 moves');
   assert.equal(await page.locator('.drill').count(), 2);
-  await has(/1,1,1[\s\S]*Block, throw uf\+2/);
+  await has(/1,1,1[\s\S]*Guard it, grab with 1\+3/);
   await hasNot(/Got it|Caught me|low parry/);
   await page.reload();
   await page.locator('body[data-ready]').waitFor();
@@ -427,7 +427,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
 
   // A backup made by the old app.
   await load('old.json', fs.readFileSync(__dirname + '/old-backup.json', 'utf8'));
-  await has(/duck, then ws2[\s\S]*/);
+  await has(/hop, then jab[\s\S]*/);
   await has(/My own note/);
   assert.equal(await page.locator('#main .list input[type=checkbox]:checked').count(), 3);
   const moved = opened((await save()).text);
@@ -563,7 +563,7 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
 
   await editing();
   await open('Add from notes');
-  await page.fill('[aria-label="Paste notes"]', fs.readFileSync(__dirname + '/sample-notes.txt', 'utf8'));
+  await page.fill('[aria-label="Paste notes"]', fs.readFileSync(__dirname + '/pasted.txt', 'utf8'));
   await page.click('text=Read notes');
   await has(/No move list heading|Heading text|No input found/);
   await onTab('Moves');
@@ -1222,22 +1222,23 @@ const opened = (text) => require('../app/js/split.js').read(JSON.parse(text), re
         await p.click('#tab-' + tab);
         const shown = await p.locator('#main').innerText();
         assert.ok(shown.length > 200, `${game} ${tab}`);
-        assert.doesNotMatch(shown, /Sample|samples|Duck after|See it twice|undefined|NaN/);
+        assert.doesNotMatch(shown, /Sample|samples|undefined|NaN/);
       }
       assert.ok(await p.locator('.list .theirs').count() > 10, game);
     }
-    // What an earlier version left in this browser: unchanged starter notes go, one you changed stays.
-    const starter = require('./sample.js'), Store = require('../app/js/store.js');
-    const mine = JSON.parse(JSON.stringify(starter));
-    mine.moves.find((m) => m.id === 's14').responses = [{ text: 'my own words', alt: '' }];
+    // What an earlier version left in this browser. An entry that says only the app's own punish, f+1+2, is one of
+    // its starter notes word for word and goes. The same entry once you have changed it stays.
+    const Store = require('../app/js/store.js'), mine = JSON.parse(JSON.stringify(require('./fixture.js')));
+    mine.moves.find((m) => m.id === 's24').responses = [{ text: 'my own words', alt: '' }];
     await p.evaluate(([key, data]) => localStorage.setItem(key, JSON.stringify({ data, rev: 3, exportedRev: 0, file: '' })), [Store.KEY, mine]);
     await p.reload();
     await p.locator('body[data-ready]').waitFor();
-    const left = JSON.parse(await p.evaluate((key) => localStorage.getItem(key), Store.KEY)).data;
-    assert.deepEqual([left.moves.map((m) => m.id), left.notes.length], [['s14'], 0]);
+    const kept = JSON.parse(await p.evaluate((key) => localStorage.getItem(key), Store.KEY)).data;
+    const left = opened(JSON.stringify(kept)).moves.map((m) => m.id);
+    assert.deepEqual(mine.moves.map((m) => m.id).filter((id) => !left.includes(id)), ['s8', 's49', 's83']);
     assert.match(await p.locator('#main').innerText(), /my own words/);
     await context.close();
-    ok('R177 R178 no notes ship, practice still answers, and only your own are kept');
+    ok('R177 R178 no notes ship, practice still answers, and an unchanged starter note goes');
   }
 
   for (const f of ['js/app.js', 'index.html']) assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, '../app', f), 'utf8'), /showModal|<dialog|window\.(alert|confirm|prompt)/);

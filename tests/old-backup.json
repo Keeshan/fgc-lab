@@ -1,0 +1,576 @@
+{
+ "version": 1,
+ "moves": [
+  {
+   "id": "s17",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "17",
+   "name": "Left Right Dragon Fist Combo",
+   "input": "1,2,2,2",
+   "responses": [
+    {
+     "text": "Crouch under the last punch",
+     "alt": ""
+    }
+   ],
+   "group": "Duck",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s26",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "26",
+   "name": "Shaolin Spin Kicks",
+   "input": "4,3>4",
+   "responses": [
+    {
+     "text": "Crouch before the final kick",
+     "alt": ""
+    }
+   ],
+   "group": "Duck",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s29",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "29",
+   "name": "Wild Dragon's Flight",
+   "input": "3+4>4",
+   "responses": [
+    {
+     "text": "Crouch before the final kick",
+     "alt": ""
+    }
+   ],
+   "group": "Duck",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s14",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "14",
+   "name": "Furious Rush",
+   "input": "1,1,1",
+   "responses": [
+    {
+     "text": "Guard it, grab with 1+3",
+     "alt": ""
+    }
+   ],
+   "group": "Punish by frames",
+   "notes": "",
+   "frames": {
+    "Punish": "12f"
+   },
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s16",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "16",
+   "name": "Left Right Combo",
+   "input": "1,2",
+   "responses": [
+    {
+     "text": "Nothing to take here",
+     "alt": ""
+    }
+   ],
+   "group": "Observe",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s8",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "8",
+   "name": "Dragon Storm",
+   "input": "b+1,2,2",
+   "responses": [
+    {
+     "text": "f+1+2",
+     "alt": ""
+    }
+   ],
+   "group": "Punish by frames",
+   "notes": "",
+   "frames": {
+    "Punish": "14f"
+   },
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s24",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "24",
+   "name": "Feint > Middle Kick",
+   "input": "3,3",
+   "responses": [
+    {
+     "text": "f+1+2",
+     "alt": ""
+    }
+   ],
+   "group": "Punish by frames",
+   "notes": "",
+   "frames": {
+    "Punish": "14f"
+   },
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s48",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "48",
+   "name": "",
+   "input": "df+1+2>1",
+   "responses": [
+    {
+     "text": "Guard everything, then jab",
+     "alt": ""
+    }
+   ],
+   "group": "Punish by frames",
+   "notes": "Made-up: this command needs checking",
+   "frames": {
+    "Punish": "14f"
+   },
+   "unconfirmed": true,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s49",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "49",
+   "name": "Dragon Storm",
+   "input": "b+1,2>2",
+   "responses": [
+    {
+     "text": "f+1+2",
+     "alt": ""
+    }
+   ],
+   "group": "Punish by frames",
+   "notes": "",
+   "frames": {
+    "Punish": "14f"
+   },
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s83",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "83",
+   "name": "Front kick somersault variation",
+   "input": "ws 4,3",
+   "responses": [
+    {
+     "text": "f+1+2",
+     "alt": ""
+    }
+   ],
+   "group": "Punish by frames",
+   "notes": "",
+   "frames": {
+    "Punish": "14f"
+   },
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s28",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "28",
+   "name": "Tornado Claw (nunchucks)",
+   "input": "1+2",
+   "responses": [
+    {
+     "text": "Guard, then grab with 1+3",
+     "alt": ""
+    }
+   ],
+   "group": "Block and throw",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s31",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "31",
+   "name": "Plunging Knock",
+   "input": "f+3>1",
+   "responses": [
+    {
+     "text": "Guard, then grab with 1+3",
+     "alt": ""
+    }
+   ],
+   "group": "Block and throw",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s38",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "38",
+   "name": "Banana Peel",
+   "input": "df+3+4",
+   "responses": [
+    {
+     "text": "Parry low",
+     "alt": ""
+    }
+   ],
+   "group": "Unreactable lows and airbornes",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s85",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "85",
+   "name": "Double Impact",
+   "input": "hFC.3,4",
+   "responses": [
+    {
+     "text": "Guard low first, then high",
+     "alt": ""
+    }
+   ],
+   "group": "Unreactable lows and airbornes",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s75",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "75",
+   "name": "Running Side Kick",
+   "input": "f,f,F+3",
+   "responses": [
+    {
+     "text": "Keep guarding, then grab with 1+3",
+     "alt": "Move aside early"
+    }
+   ],
+   "group": "Unreactable lows and airbornes",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s6",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "6",
+   "name": "Heat Burst",
+   "input": "2+3",
+   "responses": [
+    {
+     "text": "Watch only",
+     "alt": ""
+    }
+   ],
+   "group": "Observe",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "s12",
+   "by": "Law",
+   "vs": "Jin",
+   "number": "12",
+   "name": "Heat Smash",
+   "input": "H.2+3",
+   "responses": [
+    {
+     "text": "Guard until the hits stop",
+     "alt": ""
+    }
+   ],
+   "group": "Observe",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": true,
+   "drill": true
+  },
+  {
+   "id": "f:Claudio:Jin:STB.d+1,2",
+   "by": "Claudio",
+   "vs": "Jin",
+   "number": "",
+   "name": "",
+   "input": "STB.d+1,2",
+   "responses": [
+    {
+     "text": "hop, then jab",
+     "alt": ""
+    }
+   ],
+   "group": "",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": false,
+   "drill": false
+  },
+  {
+   "id": "mine1",
+   "by": "Claudio",
+   "vs": "Jin",
+   "number": "",
+   "name": "My own note",
+   "input": "zz+9",
+   "responses": [
+    {
+     "text": "guard",
+     "alt": ""
+    }
+   ],
+   "group": "",
+   "notes": "",
+   "frames": {},
+   "unconfirmed": false,
+   "mine": false,
+   "sample": false,
+   "drill": false
+  }
+ ],
+ "groups": [],
+ "notes": [
+  {
+   "id": "s-glossary0",
+   "kind": "glossary",
+   "me": "Jin",
+   "them": "Law",
+   "text": "guard = hold back and wait",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-glossary1",
+   "kind": "glossary",
+   "me": "Jin",
+   "them": "Law",
+   "text": "grounded = lying down",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-rules0",
+   "kind": "rules",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Stand close before grabbing",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-rules1",
+   "kind": "rules",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Practise one string at a time",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-rules2",
+   "kind": "rules",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Jab after every guard",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-rules3",
+   "kind": "rules",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Slow moves can be seen coming",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-rules4",
+   "kind": "rules",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Guard early rather than late",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-lessons0",
+   "kind": "lessons",
+   "me": "Jin",
+   "them": "Law",
+   "text": "A made-up guess about pressure",
+   "sample": true,
+   "unconfirmed": true
+  },
+  {
+   "id": "s-lessons1",
+   "kind": "lessons",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Make them miss, then launch",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-lessons2",
+   "kind": "lessons",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Some lows are too quick to see",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-lessons3",
+   "kind": "lessons",
+   "me": "Jin",
+   "them": "Law",
+   "text": "The stance has a long kick",
+   "sample": true,
+   "unconfirmed": false
+  },
+  {
+   "id": "s-lessons4",
+   "kind": "lessons",
+   "me": "Jin",
+   "them": "Law",
+   "text": "Another made-up guess",
+   "sample": true,
+   "unconfirmed": true
+  },
+  {
+   "id": "n1",
+   "kind": "lessons",
+   "me": "Jin",
+   "them": "Claudio",
+   "text": "A made-up stance note"
+  }
+ ],
+ "unplaced": [],
+ "focus": [
+  "f:Claudio:Jin:STB.4,2",
+  "f:Claudio:Jin:STB.f,F+3,2",
+  "f:Claudio:Jin:df+1",
+  "f:Jin:Claudio:f,n,d,df+1"
+ ],
+ "progress": {},
+ "me": "Jin",
+ "them": "Claudio",
+ "tip": "A made-up practice tip.",
+ "sets": [
+  {
+   "name": "stance",
+   "me": "Jin",
+   "them": "Claudio",
+   "ids": [
+    "f:Claudio:Jin:STB.4,2",
+    "f:Claudio:Jin:df+1"
+   ]
+  }
+ ],
+ "frames": {
+  "Claudio": {
+   "stb.b+4,3,2": {
+    "block": "-14",
+    "after_Jin": "f,n,d,df+1"
+   }
+  },
+  "Jin": {
+   "f,n,d,df+4": {
+    "startup": "i13"
+   }
+  }
+ },
+ "react": 22,
+ "layout": [
+  "row.frames",
+  "top.combos",
+  "top.beating",
+  "move.players"
+ ]
+}
