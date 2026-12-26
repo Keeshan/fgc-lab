@@ -1034,6 +1034,15 @@ test('R144 R145 the release zip holds everything in app/, your notes included', 
   reuse('abc');
   assert.equal(fs2.readFileSync(path2.join(out, 'again.exe'), 'utf8'), 'exe');
   assert.throws(() => reuse('other'));
+  // R171: the commit, shown with the version, and each file as git knows it, to tell what main has changed since.
+  const commit = 'abcdef0123456789abcdef0123456789abcdef01';
+  execFileSync('python3', ['-B', tool, '--root', dir, '--exe', path2.join(dir, 'x.exe'), '--exe-source', 'abc', '--version', 'v2', '--commit', commit, '--out', out]);
+  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab-v2.zip'), path2.join(out, 'two')]);
+  const two = everyFile(path2.join(out, 'two/fgc-lab-v2')), second = JSON.parse(two['app/manifest.json']);
+  assert.equal(second.commit, commit);
+  assert.match(two['app/js/version.js'], /APP_VERSION = "v2 · abcdef0"/);
+  assert.equal(second.blobs['index.html'], execFileSync('git', ['hash-object', '--no-filters', path2.join(dir, 'app/index.html')], { encoding: 'utf8' }).trim());
+  assert.ok(!('js/version.js' in second.blobs));
   fs2.rmSync(dir, { recursive: true });
 });
 test('R172 a game.js holding your settings is the shipped one once they are cut off, as the updater does it', () => {

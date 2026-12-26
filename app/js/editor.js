@@ -253,7 +253,7 @@
     const about = [h('h2', {}, `Files for ${g.name}`),
       h('p', { class: 'small' }, `Everything is in app/js/packs/${g.id}/: one file per character, one per matchup, and the game’s rules and your settings.`),
       h('p', { class: 'small' }, 'Your notes are in those files. Anyone who has them can read your notes.')];
-    if (ctx.hosted) return { controls: [title], body: [h('p', {}, 'This app reads and writes the app folder beside it. Commit with git.'), ...about] };
+    if (ctx.hosted) return { controls: [title], body: [h('p', {}, 'This app reads and writes the app folder beside it.'), ...about] };
     if (!folder) {
       return { controls: [title], body: [
         h('p', {}, 'Pick the repo, or the app folder in it, once. Every change is then written to its file straight away.'),
