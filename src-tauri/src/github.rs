@@ -180,7 +180,9 @@ fn unpack(zip: Vec<u8>, tag: &str, into: &Path) -> Result<(), String> {
         if entry.is_dir() {
             continue;
         }
-        let name = entry.name().strip_prefix(&top).ok_or_else(damaged)?.to_string();
+        // A release's folder is `fgc-lab-v1.2.3` or plain `fgc-lab`.
+        let inside = entry.name().strip_prefix(&top).or_else(|| entry.name().strip_prefix("fgc-lab/"));
+        let name = inside.ok_or_else(damaged)?.to_string();
         let ok = name == "fgc-lab.exe" || name.strip_prefix("app/").is_some_and(update::safe);
         if !ok || entry.is_symlink() {
             return Err("The download holds a file it shouldn't. Nothing was installed.".into());
