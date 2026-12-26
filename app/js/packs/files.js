@@ -75,5 +75,6 @@ PackFiles.load([
 "tekken8/characters/xiaoyu.js",
 "tekken8/characters/yoshimitsu.js",
 "tekken8/characters/zafina.js",
-"tekken8/game.js"
+"tekken8/game.js",
+"tekken8/matchups/jin/vs-law.js"
 ]);
