@@ -476,16 +476,26 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.locator('summary', { hasText: 'How to practice' }).click();
   await move('Furious Rush').locator('input[type=checkbox]').check();
   await page.click('.go button.primary');
-  await page.fill('[aria-label="Set name"]', 'Rush drill');
-  await page.click('text=Save set');
   await has(/How to practice[\s\S]*My own guide/);
   await page.click('button:has-text("Change")');
   await move('Furious Rush').locator('input[type=checkbox]').uncheck();
-  await page.locator('button', { hasText: 'Rush drill' }).click();
-  await has(/moves?\n[\s\S]*Furious Rush[\s\S]*Save set/);
-  await page.click('button:has-text("Change")');
-  await move('Furious Rush').locator('input[type=checkbox]').uncheck();
-  ok('R50 to R52 reaction line, guide and practice sets');
+  ok('R50 and R51 reaction line and guide');
+
+  // A session: made in the editor from Practice, its answers chosen there, then practised.
+  await page.click('button:has-text("+ New session")');
+  assert.equal(await page.inputValue('[aria-label="Session name"]'), 'Against Law 1');
+  const picking = page.locator('.pickmove', { hasText: 'Furious Rush' }).first();
+  await picking.locator('input[aria-label^="Answer"]').check();
+  assert.equal(await picking.locator('.option input:checked').count(), 1);
+  assert.match(await picking.locator('.option').first().innerText(), /Recommended[\s\S]*Reward:[\s\S]*Risk:[\s\S]*Use it when:/);
+  await picking.locator('[aria-label="Write my own answer"]').fill('Backdash and wait');
+  await picking.locator('[aria-label="Write my own answer"]').press('Enter');
+  await page.click('#done');
+  await page.click('[aria-label="Start Against Law 1"]');
+  await has(/Furious Rush[\s\S]*Backdash and wait[\s\S]*How to practice/);
+  await page.click('#main button:text-is("Back")');
+  await has(/Against Law 1\s*1 move/);
+  ok('R183 to R187 practice sessions');
 
   await editing();
   await page.locator('.editmove .movehead').first().click();

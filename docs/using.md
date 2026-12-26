@@ -5,6 +5,18 @@
 
 Every matchup lists the opponent's moves on the left, with hit levels and on block (red when you can punish), and your answer on the right: your own note, or your punish pick, or the best punish the frame data gives, with **More** under it: why that move was picked, then your other options, including throws as a gamble. Practice and Moves only show; you change things under **Edit**. Tap your move to see its frames, tap theirs for more, or show **Punishable** ones only. **Show shorter** lists the places they can cut a string short. The screen starts minimal: tap for more, or choose what always shows under ••• then **Settings**, **Look**. Your choices are saved with your data. Ticked moves can be saved as a named set.
 
+## Practice sessions
+
+A session is a set of their moves and your answers to them.
+
+1. On **Practice**, tap **+ New session**. It opens in **Edit**, on the **Sessions** tab, with a name filled in.
+2. Tick their moves. The answers for each appear beneath it, the recommended one already chosen. Choose others, or type your own.
+3. Tap **Done**.
+
+**Start** shows every move of the session with your answers on one screen. Changing and deleting sessions is in **•••**, **Edit**, **Sessions**.
+
+The answers come from the move data and common fighting-game principles, not from any player or coach. Reach isn't judged, **level** is a rough guide, and **Unverified** marks what the data doesn't say.
+
 ## The menu
 
 | Under **•••** | Does |

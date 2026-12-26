@@ -1,6 +1,6 @@
 // Edit: one editor for everything, kept until Done. The moves part.
 // ---- Edit: one editor for everything, kept until Done
-const EDIT_TABS = [['moves', 'Moves'], ['matchup', 'Matchup'], ['characters', 'Characters'], ['rules', 'Rules']];
+const EDIT_TABS = [['moves', 'Moves'], ['matchup', 'Matchup'], ['sessions', 'Sessions'], ['characters', 'Characters'], ['rules', 'Rules']];
 // The game's pack as it is kept now, or null where the game can't be changed here.
 const packNow = () => (disk.get(game.id) || {}).pack || (Games.preloaded(game.id) ? null : shelf.get(game.id) || null);
 const edited = () => !!draft && JSON.stringify([draftPack, draft]) !== opened;
@@ -38,6 +38,18 @@ const stopped = (data) => {
   return R.listed(book, Games.original(game.id).mechanics).filter((r) => !now.some((x) => x.id === r.id)).map((r) => r.name);
 };
 async function finishEditing(sure) {
+  // A session with no moves is not kept, and each needs a name of its own.
+  if (draft.sets) {
+    draft.sets = draft.sets.filter((s) => s.ids.length);
+    if (!draft.sets.length && !JSON.parse(opened)[1].sets) delete draft.sets;
+  }
+  const names = new Set();
+  for (const s of draft.sets || []) {
+    s.name = s.name.trim();
+    const key = JSON.stringify([s.name, s.me, s.them]);
+    if (!s.name || names.has(key)) return say(s.name ? `Two sessions are called ${s.name}.` : 'Give the session a name.');
+    names.add(key);
+  }
   if (!edited()) return stopEditing();
   // What you typed stays on screen until it can be kept.
   if (held()) return say(held());

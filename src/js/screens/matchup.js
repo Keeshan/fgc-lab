@@ -86,7 +86,6 @@ function matchupEditor() {
     button('+ Add to ' + title.toLowerCase(), () => { draft.notes.push({ id: M.uid(), kind, text: '', ...extra }); render(); })];
   const ours = (n) => n.me === me && n.them === them;
   const newGroup = h('input', { placeholder: 'New group name', 'aria-label': 'New group name' });
-  const sets = (draft.sets || []).filter((s) => s.me === me && s.them === them);
   const find = finder(`Search ${them}’s moves`, shown, (m) => `${m.number} ${m.name} ${searched(m)} ${m.input} ${m.group}`, row);
   return [h('div', { class: 'frameboxes sides' }, side('me', 'You'), side('them', 'Opponent')),
     toPick(moves.filter((m) => m.input), framesOf(them)),
@@ -101,8 +100,6 @@ function matchupEditor() {
     })),
     fold_('tips', 'Matchup tips', notes('tips', `Tips against ${them}`, (n) => n.them === them, { me: '', them })),
     fold_('notes', 'Notes', notes('glossary', 'Glossary', ours, { me, them }), notes('rules', 'Matchup rules', ours, { me, them }), notes('lessons', 'Lessons learned', ours, { me, them })),
-    sets.length ? fold_('sets', 'Practice sets', sets.map((s) => h('div', { class: 'row' }, h('span', {}, s.name),
-      remove('Delete set ' + s.name, () => { draft.sets = draft.sets.filter((x) => x !== s); render(); })))) : null,
     fold_('adding', 'Add from notes',
       game.rules.rulebook === 'tekken8' ? paste('Paste notes', 'Paste your notes for this matchup', 'Read notes', (text) => {
         const r = I.parseNotes(text, me, them, gameRows(them));
@@ -133,6 +130,6 @@ function editScreen() {
     ui.open = ui.find = '';
     render();
   }, { role: 'tab', 'aria-selected': String(ui.tab === k) })));
-  const body = ui.tab === 'moves' ? movesEditor : ui.tab === 'matchup' ? matchupEditor : ui.tab === 'characters' ? charactersEditor : rulesEditor;
+  const body = ui.tab === 'moves' ? movesEditor : ui.tab === 'matchup' ? matchupEditor : ui.tab === 'sessions' ? sessionsEditor : ui.tab === 'characters' ? charactersEditor : rulesEditor;
   return { controls: [tabs], body: body() };
 }

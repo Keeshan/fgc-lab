@@ -8,21 +8,25 @@ function practiceTab() {
     change((d) => { d.me = view.me; d.them = view.them; });
   }));
   const matchupRow = h('div', { class: 'duo names' }, h('span', { class: 'tick' }), side('them', 'Opponent', 'Opponent'), side('me', 'Your character', 'You'));
-  const mySets = (data.sets || []).filter((s) => s.me === me && s.them === them);
-  const setName = h('input', { placeholder: 'Name this practice set', 'aria-label': 'Set name' });
-  const sets = mySets.length ? bar(h('b', {}, 'Sets'), mySets.map((s) =>
-    button(s.name, () => { view.run = true; change((d) => M.useSet(d, s, moves.map((m) => m.id))); window.scrollTo(0, 0); }))) : null;
-  if (view.run && chosen.length) {
+  const mySets = sessionsOf(data);
+  const session = mySets.find((s) => s.name === view.run);
+  const back = () => button('Back', () => { view.run = false; redraw(); });
+  const sessions = moves.length ? h('div', { class: 'sessions' },
+    mySets.map((s) => h('div', { class: 'card session' }, h('b', {}, s.name), h('span', { class: 'dim small' }, `${s.ids.length} ${s.ids.length === 1 ? 'move' : 'moves'}`),
+      button('Start', () => { view.run = s.name; redraw(); window.scrollTo(0, 0); }, { class: 'primary end', 'aria-label': 'Start ' + s.name }))),
+    h('div', { class: 'row' }, button('+ New session', startSession))) : null;
+  if (session) {
+    return {
+      controls: [matchupRow, h('h1', {}, session.name)],
+      body: [bar(back()), sessionRun(session, moves), h('h2', {}, 'How to practice'), howTo()],
+    };
+  }
+  if (view.run === true && chosen.length) {
     return {
       controls: [matchupRow, h('h1', {}, `Practicing against ${them}`)],
       body: [bar(h('b', {}, count), button('Change', () => { view.run = false; redraw(); })),
         chosen.map((m) => card('drill', h('div', {}, h('span', { class: 'number' }, m.number), ' ', m.name, tags(m)), h('div', { class: 'input' }, m.input),
           h('div', { class: 'answer' }, answers(m)), h('div', { class: 'frames' }, quick(m)))),
-        bar(setName, button('Save set', () => {
-          const name = setName.value.trim();
-          if (!name) return say('Give the set a name.');
-          undoable('Set saved.', () => change((d) => M.saveSet(d, name, me, them, chosen.map((m) => m.id))));
-        })),
         h('h2', {}, 'How to practice'), howTo()],
     };
   }
@@ -68,7 +72,7 @@ function practiceTab() {
   const allRow = moves.length ? h('label', { class: 'duo selectall' }, all, h('span', { class: 'dim small' }, 'Select all')) : null;
   return {
     controls: [tools, box, matchupRow, allRow],
-    body: [sets,
+    body: [sessions,
       chosen.length > 3 ? h('p', { class: 'dim' }, 'Three at a time works best.') : null,
       list,
       chosen.length ? h('div', { class: 'go' }, button('Practice ' + count, () => { view.run = true; redraw(); window.scrollTo(0, 0); }, { class: 'primary' })) : null,

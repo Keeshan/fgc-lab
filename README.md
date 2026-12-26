@@ -16,7 +16,7 @@ Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
 
 ## Use it
 
-- **Practice:** pick you and your opponent, tick the moves you want to work on, then tap **Practice** to see only those.
+- **Practice:** pick you and your opponent, then **+ New session**: tick their moves, keep or change the suggested answers, and **Start** it whenever you practise.
 - **Moves:** one character's full move list with frame data.
 - **•••:** edit your notes, save a copy, open one, or update.
 

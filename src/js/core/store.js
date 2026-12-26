@@ -30,7 +30,8 @@
     // Your advice rules, and the rules you switched off.
     && (d.rules === undefined || Rules.checkAll(d.rules))
     && (d.off === undefined || (Array.isArray(d.off) && d.off.every((k) => typeof k === 'string')))
-    && (d.sets === undefined || (Array.isArray(d.sets) && d.sets.every((s) => s && typeof s.name === 'string' && Array.isArray(s.ids))));
+    && (d.sets === undefined || (Array.isArray(d.sets) && d.sets.every((s) => s && typeof s.name === 'string' && Array.isArray(s.ids)
+      && (s.answers === undefined || (isMap(s.answers) && Object.values(s.answers).every((a) => Array.isArray(a) && a.every((t) => typeof t === 'string')))))));
 
   // Data saved under an earlier app name is found by its shape, not its key, and moved across.
   // The old entry is removed only once the new one is written.

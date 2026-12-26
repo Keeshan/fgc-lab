@@ -35,14 +35,7 @@
     return '';
   }
   // Practice sets: the ticked moves of one matchup, kept by name.
-  function saveSet(data, name, me, them, ids) {
-    data.sets = (data.sets || []).filter((s) => !(s.name === name && s.me === me && s.them === them));
-    data.sets.push({ name, me, them, ids: [...ids] });
-  }
-  // Ticks the set's moves in place of whatever was ticked in this matchup.
-  function useSet(data, set, matchupIds) {
-    data.focus = [...data.focus.filter((id) => !matchupIds.includes(id)), ...set.ids.filter((id) => matchupIds.includes(id))];
-  }
+  const rekey = (set, turn) => { if (set.answers) set.answers = Object.fromEntries(Object.entries(set.answers).map(([id, v]) => [turn(id), v])); };
 
   // Commands written slightly differently still match: "4,3>4" and "4,3,4". Capitals mean a direction or button
   // is held, so "uf+4" and "UF+4" are two moves.
@@ -179,7 +172,7 @@
       return id;
     };
     data.focus = data.focus.map(tick);
-    for (const set of data.sets || []) set.ids = set.ids.map(tick);
+    for (const set of data.sets || []) { rekey(set, tick); set.ids = set.ids.map(tick); }
     return data;
   }
   // A character or a command you rename in your own game takes your notes with it.
@@ -209,7 +202,7 @@
     }
     const now = (id) => ids.get(id) || id;
     data.focus = data.focus.map(now);
-    for (const set of data.sets || []) set.ids = set.ids.map(now);
+    for (const set of data.sets || []) { rekey(set, now); set.ids = set.ids.map(now); }
     for (const [old, id] of ids) if (data.progress[old] !== undefined) { data.progress[id] = data.progress[old]; delete data.progress[old]; }
   }
   function renameMove(data, who, old, next) {
@@ -226,9 +219,10 @@
   function removeMove(data, id) {
     data.moves = data.moves.filter((m) => m.id !== id);
     data.focus = data.focus.filter((f) => f !== id);
+    for (const set of data.sets || []) { set.ids = set.ids.filter((f) => f !== id); if (set.answers) delete set.answers[id]; }
     delete data.progress[id];
   }
 
-  const api = { APP, VERSION, GROUPS, empty, uid, clone, move, matchup, search, sortBy, toggleFocus, command, byCommand, meant, recase, corrections, movelist, removeMove, saveSet, useSet, renamed, renameCharacter, renameMove };
+  const api = { APP, VERSION, GROUPS, empty, uid, clone, move, matchup, search, sortBy, toggleFocus, command, byCommand, meant, recase, corrections, movelist, removeMove, renamed, renameCharacter, renameMove };
   if (typeof module !== 'undefined') module.exports = api; else root.Model = api;
 })(this);

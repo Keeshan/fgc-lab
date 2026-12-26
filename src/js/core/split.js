@@ -115,6 +115,7 @@
     return out;
   });
   const inOff = (keys, turn) => keys.map((k) => { const p = k.split('|'); return p.length === 4 ? [p[0], p[1], p[2], turn(p[2], p[3])].join('|') : k; });
+  const rekey = (o, turn) => Object.fromEntries(Object.entries(o).map(([k, v]) => [turn(k), v]));
   const inId = (id, turn) => { const f = TICK.exec(id); return f ? `f:${f[1]}:${f[2]}:${turn(f[1], f[3])}` : id; };
 
   function write(data, pack) {
@@ -181,6 +182,7 @@
     const refId = (id) => inId(id, at.ref);
     for (const s of data.sets || []) {
       const { me, them, ids: picked, ...rest } = s;
+      if (rest.answers) rest.answers = rekey(rest.answers, refId);
       if (me && them) list(get(matchup(me, them), 'practice'), 'sets').push({ ...rest, ids: picked.map(refId) });
       else list(doc.settings, 'sets').push({ ...s, ids: picked.map(refId) });
     }
@@ -257,13 +259,13 @@
       }
       for (const n of tips || []) note(n, 'tips', you, opponent);
       for (const n of written || []) note(n, '', you, opponent);
-      for (const s of practice.sets || []) (data.sets || (data.sets = [])).push({ ...s, me: you, them: opponent, ids: s.ids.map(refId) });
+      for (const s of practice.sets || []) (data.sets || (data.sets = [])).push({ ...s, me: you, them: opponent, ids: s.ids.map(refId), ...(s.answers ? { answers: rekey(s.answers, refId) } : {}) });
       data.focus.push(...(practice.ticks || []).map(refId));
       for (const [id, v] of Object.entries(practice.results || {})) data.progress[refId(id)] = v;
     }
     for (const x of doc.waiting || []) { const { by, vs, ...more } = x; record(more, by, vs); }
     for (const n of notes || []) data.notes.push(n);
-    for (const s of sets || []) (data.sets || (data.sets = [])).push({ ...s, ids: s.ids.map(refId) });
+    for (const s of sets || []) (data.sets || (data.sets = [])).push({ ...s, ids: s.ids.map(refId), ...(s.answers ? { answers: rekey(s.answers, refId) } : {}) });
     data.focus.push(...(ticks || []).map(refId));
     for (const [id, v] of Object.entries(results || {})) data.progress[refId(id)] = v;
     data.unplaced = clone(doc.unplaced || []);

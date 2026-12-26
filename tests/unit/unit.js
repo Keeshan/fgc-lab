@@ -253,15 +253,39 @@ test('R48 R49 motions are not strings, buttons keep their +, short data is not g
   assert.match(suggest({ level: 'l, h', startup: '16, i20' }, []).hints.join(), /Read \(i16\): Block or parry the low/);
 });
 
-test('R52 a practice set keeps ticks by name and brings them back for its matchup', () => {
-  const M = require('../../src/js/core/model.js');
-  const d = M.empty();
-  M.saveSet(d, 'Lows', 'Jin', 'Law', ['a', 'b']);
-  M.saveSet(d, 'Lows', 'Jin', 'Law', ['b']);
-  assert.deepEqual(d.sets.map((s) => s.ids), [['b']]);
-  d.focus = ['a', 'other'];
-  M.useSet(d, d.sets[0], ['a', 'b']);
-  assert.deepEqual(d.focus, ['other', 'b']);
+test('R185 a session keeps the answers of each move, stored against the move and brought back', () => {
+  const M = require('../../src/js/core/model.js'), Split = require('../../src/js/core/split.js');
+  const pack = { characters: [{ name: 'Jin', moves: [] }, { name: 'Law', moves: [{ id: 'lawa', input: 'df+1' }] }] };
+  const d = M.empty(), id = 'f:Law:Jin:df+1';
+  d.sets = [{ name: 'One', me: 'Jin', them: 'Law', ids: [id], answers: { [id]: ['Block it'] } }];
+  const stored = Split.write(d, pack), kept = stored.matchups[0].practice.sets[0];
+  assert.deepEqual(Object.keys(kept.answers), kept.ids);
+  assert.deepEqual(Split.read(stored, pack).sets, d.sets);
+  M.removeMove(d, id);
+  assert.deepEqual([d.sets[0].ids, d.sets[0].answers], [[], {}]);
+});
+
+test('R186 the answers offered fit the move: nothing to punish or parry unless the data allows it', () => {
+  const { options } = require('../../src/js/advice/answers.js');
+  const S = require('../../src/js/advice/suggest.js');
+  const yours = [['1', 'Jab', 'h', '5', 'i10', '+1', '+8', '', ''], ['df+1', 'Poke', 'm', '13', 'i13', '-1', '+5', '', '']];
+  const rows = new Map(yours.map((r) => [r[0], r]));
+  const cards = (data) => {
+    const res = S.suggest(data, yours, {}), ways = S.evade(data, yours);
+    return options({ move: { responses: [] }, data, advice: { res, ways, mine: [], extras: [], words: (t) => t }, rows, stop: S.stop, damage: S.damage, combo: () => '', rulebook: 'tekken8' });
+  };
+  const texts = (data) => cards(data).map((c) => c.text);
+  // Into -12 the i10 jab fits and the i13 poke does not.
+  const punished = texts({ level: 'm', block: '-12' });
+  assert.equal(punished[0], '1');
+  assert.ok(!punished.includes('df+1'));
+  const safe = texts({ level: 'm', block: '+4' });
+  assert.equal(safe[0], 'Block it');
+  assert.ok(!safe.includes('1') && !safe.includes('df+1') && !safe.includes('Low parry'));
+  assert.ok(texts({ level: 'l', block: '-12' }).includes('Low parry'));
+  assert.ok(!texts({ level: 'l', block: '-12', notes: '* Unparryable' }).includes('Low parry'));
+  assert.ok(!texts({ level: 'm', block: '-5', tags: 'hom' }).some((t) => t.startsWith('Sidestep')));
+  assert.equal(cards({ level: 'm' }).find((c) => c.text === 'Block it').unverified, true);
 });
 
 test('R53 to R55 responses name real moves; grounded notes; knockdowns', () => {
