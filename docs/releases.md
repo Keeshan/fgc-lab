@@ -1,6 +1,6 @@
 # Releases and installed copies
 
-**Make a release:** run **windows app** by hand from `main` under **Actions** with a version like `v1.3.0` in **release**. Merging builds nothing. It publishes the zip, its checksum and `exe-source.txt`. If `src-tauri/` hasn't changed since the last release, its exe is reused and only Linux runs; otherwise Windows builds it.
+**Make a release:** run **windows app** by hand from `main` under **Actions** with a version like `v1.3.0` in **release**. Merging builds nothing. It publishes `fgc-lab.zip` for people to download (a plain `fgc-lab` folder), the versioned zip and its checksum for Update, and `exe-source.txt`. If `src-tauri/` hasn't changed since the last release, its exe is reused and only Linux runs; otherwise Windows builds it.
 
 The zip holds `fgc-lab.exe` and `app/`, which is everything committed under `src/`, notes and settings included, so everyone who downloads it gets them. Releases are checksummed, not signed: whoever can publish one here can run code on a user's PC.
 
