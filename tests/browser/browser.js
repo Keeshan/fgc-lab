@@ -220,6 +220,10 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await low.locator('.answer').innerText(), /wait and see/);
   await page.click('#note >> text=Undo');
   assert.doesNotMatch(await low.innerText(), /wait and see/);
+  await low.locator('button:text-is("Change answer ›")').click();
+  await page.locator('.sheet .option', { hasText: 'Low parry' }).locator('input').click();
+  assert.match(await low.innerText(), /Low parry[\s\S]*Tap down-forward as the low comes/);
+  await page.click('#note >> text=Undo');
   ok('R238 an answer is picked or written, saved at once with Undo, and can go back to the app’s');
 
   // Checks: a homing low at -37 can only be punished.

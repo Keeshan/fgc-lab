@@ -44,6 +44,9 @@
   function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '', card) {
     if (/\bduck/i.test(text)) return 'Hold down to crouch under it';
     if (/side ?step/i.test(text)) return 'Tap up or down once to step';
+    if (/side ?walk/i.test(text)) return 'Tap up or down twice and hold';
+    if (/back ?dash/i.test(text)) return 'Tap back twice';
+    if (/low parry/i.test(text)) return 'Tap down-forward as the low comes';
     if (/\bjab before/i.test(text)) return 'Press 1 to jab';
     const cut = /^interrupt after hit (\d+), then (\S+)/i.exec(text);
     if (cut) return `Press ${cut[2]} right after you block the ${nth(+cut[1])} hit`;

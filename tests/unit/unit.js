@@ -1524,6 +1524,13 @@ test('R229 every answer of the app says how: the right button for an interrupt, 
   assert.equal(how('Block 1st, jab before the 2nd'), 'Press 1 to jab');
   assert.equal(how('1+3'), 'Press 1+3');
   assert.equal(how('ub+4', { when: 'When you read it coming' }), 'Press ub+4');
-  assert.equal(how('Low parry', { when: 'When you expect this move' }), 'When you expect this move');
+  assert.equal(how('Wake-up kick', { when: 'When you expect this move' }), 'When you expect this move');
   assert.equal(how('wait and see'), '');
+});
+test('R229 parry, backdash and sidewalk say what to press', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const how = (text) => C.how('l', undefined, undefined, text);
+  assert.equal(how('Low parry'), 'Tap down-forward as the low comes');
+  assert.equal(how('Backdash'), 'Tap back twice');
+  assert.equal(how('Sidewalk left'), 'Tap up or down twice and hold');
 });

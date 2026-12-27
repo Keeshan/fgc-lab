@@ -102,10 +102,10 @@ function answerCard(found) {
   const next = pending(found)[0], ok = works(found);
   const tested = !!(entry.tried || entry.checked || entry.beatenBy);
   const combo = said.input && comboOf(view.me, said.input);
-  const picked_ = said.from === 'app' ? found.cards.find((c) => c.text === (said.input || said.text) || c.text === said.text) : null;
-  const rule = picked_ && picked_.rule;
+  const picked_ = found.cards.find((c) => c.text === (said.input || said.text) || c.text === said.text);
+  const rule = said.from === 'app' && picked_ && picked_.rule;
   const hits = levelsOf(g.level).length;
-  const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: levelsOf(g.level).map((l, i) => i + 1).filter((n) => hitMarks(g, n).some((x) => x.wavu)), card: picked_ });
+  const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: levelsOf(g.level).map((l, i) => i + 1).filter((n) => hitMarks(g, n).some((x) => x.wavu)), card: said.from === 'check' ? null : picked_ });
   const way = said.from === 'check' ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text, picked_);
   return card('drill versus',
     h('div', { class: 'theirs' }, button([h('span', {}, m.name || m.input), ' ›'], () => { sheet = { type: 'move', id: m.id }; render(); }, { class: 'link move-name' }),
