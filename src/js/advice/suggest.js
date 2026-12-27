@@ -95,7 +95,7 @@
       const lines = (notes || '').split('\n').map((l) => l.replace(/^[* ]+/, '').trim());
       const button = /throw break:? *(1 or 2|1\+2|1|2)(?![+\d])/i.exec(notes || '');
       const note = lines.some((l) => /^(unbreakable|unbreakable throw|throw is unbreakable)$/i.test(l)) ? 'Can’t be broken'
-        : crushes ? 'Can’t be broken after a power crush (unconfirmed)'
+        : crushes ? 'Can’t be broken after a power crush'
         : button ? `Can be broken with ${button[1]}` : 'Can be broken';
       return [{ input, name, frames: frames[2] ? `${frames[1]}~${frames[2]}` : frames[1], slowest, damage: hurt, note,
         risk: plus ? `They are ${block.text}: it works if they block or wait, and a quick attack can beat it` : '' }];
