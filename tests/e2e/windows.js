@@ -171,7 +171,8 @@ async function open(folder) {
   for (const left of ['journal', 'backup', 'new', 'go']) assert.ok(!fs.existsSync(at('.update/' + left)), left);
   ok('R173 a version that does not open is rolled back');
   // R211: a reset, with the fresh app put where a download would leave it: nothing of yours is left.
-  const mineAt = 'js/packs/tekken8/matchups/jin/vs-law.js';
+  const mineAt = 'mine.txt';
+  fs.writeFileSync(at(mineAt), 'a file of your own');
   const staging = at('.update/reset');
   for (const f of [...Object.keys(listed), 'manifest.json']) {
     const to = path.join(staging, 'app', f);
@@ -185,7 +186,8 @@ async function open(folder) {
     && !fs.existsSync(at('.update/reset.go')) && !fs.existsSync(at(mineAt));
   for (const until = Date.now() + 150000; !settled() && Date.now() < until;) await wait(1000);
   await wait(3000);
-  assert.ok(settled(), `the reset did not finish: ${fs.readdirSync(install)}\n${running_()}`);
+  const found = (p) => fs.existsSync(p) ? fs.readFileSync(p, 'utf8').slice(0, 300) : 'none';
+  assert.ok(settled(), `the reset did not finish: beside app/: ${fs.readdirSync(install)}; report: ${found(at('.update/report.json'))}; go: ${fs.existsSync(at('.update/reset.go'))}; yours: ${fs.existsSync(at(mineAt))}; download: ${fs.existsSync(path.join(staging, 'app/index.html'))}; exit: ${resetting.exitCode}\n${running_()}`);
   assert.equal(fs.readFileSync(css, 'utf8'), shipped['css/app.css']);
   resetting.kill();
   try { execFileSync('taskkill', ['/F', '/IM', 'fgc-lab.exe'], { stdio: 'ignore' }); } catch (e) { /* none left */ }
