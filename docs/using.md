@@ -53,7 +53,7 @@ Their rules can be changed (**Rules**); only what differs is kept, in `game.js` 
 | **SSL**, **SSR**, **SS** | sidesteppable left, right or either way |
 | **I** | interruptible. The number is the slowest move that works: 10 is i10 or faster |
 
-Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). A **D** you haven't tested is Wavu's word, and the legend says so. Hit levels show as the game's letters (h, m, l, t, sm, sp). The legend stays at the top of the screen.
+Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). An icon with a dot rests on Wavu's word: you haven't tested it yet. Hit levels show as the game's letters (h, m, l, t, sm, sp). The legend stays at the top of the screen.
 
 ## Reset
 

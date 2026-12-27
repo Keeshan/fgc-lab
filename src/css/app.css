@@ -300,8 +300,9 @@ header nav[hidden] { display: none; }
 .banner.go button { width: 100%; border: 0; background: none; color: var(--on); font-weight: 700; }
 .banner.go:has(button:disabled) { background: var(--line); }
 .banner.go button:disabled { color: var(--text); cursor: default; }
-#note { position: fixed; top: 0; left: 0; right: 0; z-index: 4; max-width: 720px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--text); color: var(--card); font-weight: 600; }
+#note { flex-wrap: wrap; position: fixed; top: 0; left: 0; right: 0; z-index: 4; max-width: 720px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--text); color: var(--card); font-weight: 600; }
 #note[hidden], .legend[hidden] { display: none; }
+#note > span { flex: 1 1 12em; }
 #note button { flex: none; background: var(--card); color: var(--text); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px -12px 0; padding: 4px 14px 0; font-size: 12px; color: var(--text); }
 .legend > span { display: inline-flex; align-items: center; gap: 4px; }
@@ -335,3 +336,8 @@ body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
 .quad .mv > .input { text-align: center; }
 .quad .facts { justify-content: center; }
 @media (max-width: 360px) { .line-try { flex-wrap: wrap; } .taps { margin-left: auto; } }
+/* An icon that rests on Wavu's word alone, until you test it. */
+.mk.wavu { position: relative; }
+.mk.wavu::after, .legend .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text); border: 1px solid var(--on); }
+.mk.wavu::after { content: ""; position: absolute; top: -3px; right: -3px; }
+.legend .dot { display: inline-block; }

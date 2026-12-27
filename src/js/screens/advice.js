@@ -182,13 +182,24 @@ function drawLegend() {
   const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
   const has = (action, text) => shown.some((e) => e.classList.contains(action) && (!text || e.textContent === text));
   const sides = Object.values(SIDES || {}).flatMap(([text, short]) => [short, LETTERS[short]].filter((s) => s && has('sidestep', s)).map((s) => [text, s]));
-  const untested = (action) => shown.some((e) => e.classList.contains(action) && e.classList.contains('wavu')) ? ' (Wavu’s word until you test it)' : '';
-  const wavu = shown.some((e) => e.classList.contains('duck') && e.classList.contains('wavu'));
+  const untested = shown.some((e) => e.classList.contains('wavu'));
   legend.append(...[
-    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], wavu ? 'Duckable (Wavu’s word until you test it)' : 'Duckable') : null,
-    sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}${untested('sidestep')}`)),
-    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], `Interruptible (10 = i10 or faster)${untested('interrupt')}`) : null,
+    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
+    sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
+    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
+    untested ? h('span', {}, h('span', { class: 'dot' }), ' not tested yet') : null,
     letters ? h('span', {}, letters) : null].flat().filter(Boolean));
+  holdHeight(legend);
+}
+// While you practise, the legend keeps the tallest it has been, so that a tap never moves the card.
+// Another matchup, other moves or another screen width start again.
+function holdHeight(legend) {
+  const practice = document.body.classList.contains('running') ? `${view.me} ${view.them} ${window.innerWidth}` : '';
+  legend.style.minHeight = '';
+  if (practice !== holdHeight.practice) Object.assign(holdHeight, { practice, tall: 0 });
+  if (!practice) return;
+  holdHeight.tall = Math.max(holdHeight.tall, legend.offsetHeight);
+  legend.style.minHeight = `${holdHeight.tall}px`;
 }
 // Your moves by command, so a move named anywhere on your side opens where it is.
 const mineByCommand = () => M.byCommand(framesOf(view.me), (r) => r[0]);

@@ -120,8 +120,9 @@ function enter(id) {
   draft = draftPack = null;
   if (screen === 'edit') screen = '';
   // An Undo or a question left on screen belongs to the game being left.
+  say.waiting = null;
+  unsay();
   $('note').replaceChildren();
-  $('note').hidden = true;
   showMatchup();
 }
 const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); };
@@ -131,12 +132,25 @@ const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.min
 // Glossary words are underlined under Why, or everywhere if you ask.
 const linkWords = (node) => (shows('all.links') ? [node] : node.querySelectorAll('.why')).forEach(window.Terms.link);
 // No pop-ups: messages and editing are part of the page.
+// kind: 'practice' for an Undo of something done in practice, which saving a result takes away.
+const show = (nodes, kind = '') => {
+  clearTimeout(say.timer);
+  $('note').replaceChildren(...nodes);
+  $('note').dataset.kind = kind;
+  $('note').hidden = false;
+};
+// A message that waits for you stays until you answer it, and comes back after a short one.
+const hold = (nodes) => { say.waiting = nodes; show(nodes); };
+const unsay = () => {
+  if (say.waiting) return show(say.waiting);
+  clearTimeout(say.timer);
+  $('note').hidden = true;
+};
+const answered = () => { say.waiting = null; unsay(); };
 const say = (msg, undo) => {
   if (!msg) return;
-  $('note').replaceChildren(h('span', {}, msg), ...(undo ? [button('Undo', undo)] : []));
-  $('note').hidden = false;
-  clearTimeout(say.timer);
-  say.timer = setTimeout(() => { $('note').hidden = true; }, undo ? 10000 : 5000);
+  show([h('span', {}, msg), ...(undo ? [button('Undo', undo)] : [])]);
+  say.timer = setTimeout(unsay, undo ? 10000 : 5000);
 };
 // Do it at once, and offer the way back, instead of asking first.
 const undoable = (msg, act) => {
@@ -149,7 +163,7 @@ const undoable = (msg, act) => {
     if (d && pack && d.pack !== pack && id === game.id) { d.pack = pack; readMoves(pack); }
     store.restore(before);
     showMatchup();
-    $('note').hidden = true;
+    unsay();
     render();
   });
 };

@@ -2,11 +2,14 @@
 // to pick from, and all about their move. Every tap is saved at once.
 // Saves a change to your data and offers it back. False where it was refused.
 function saveTap(fn, saved = 'Saved.') {
+  let done = false;
   undoable(saved, () => {
     const refused = store.change(fn);
     if (refused) { say(refused); return false; }
+    done = true;
     render();
   });
+  if (done) $('note').dataset.kind = 'practice';
 }
 // Your entry for one of their moves, made if need be and dropped once it holds nothing.
 function onEntry(d, m, fn) {
@@ -32,8 +35,8 @@ function result(found, check, value) {
     if (MARKED[check.kind]) e.beatenBy = Split.setMark(e.beatenBy || found.g.beatenBy, MARKED[check.kind], check.hit, markFor(check, value));
   }));
   if (refused) return say(refused);
-  // An Undo still on offer would take this back with it.
-  $('note').hidden = true;
+  // An Undo still on offer for practice would take this back with it. Anything else stays.
+  if ($('note').dataset.kind === 'practice') unsay();
   render();
   window.scrollBy(0, at() - before);
 }

@@ -81,7 +81,7 @@ async function finishEditing(sure) {
     // A corrected value went into the game itself, so the game goes back as well.
     if (beforePack) try { await setPack(beforePack); } catch (e) { return say(refusedPack()); }
     store.restore(before);
-    $('note').hidden = true;
+    unsay();
     reenter();
   });
 }
