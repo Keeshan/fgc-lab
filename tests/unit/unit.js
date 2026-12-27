@@ -307,6 +307,18 @@ test('R190 a throw that punishes a blocked Rage Art is not said to be breakable'
   assert.doesNotMatch(card.why, /broken with/);
 });
 
+test('R191 Tekken: the further ahead they are, the less is offered; a high throw can be ducked', () => {
+  const { options } = require('../../src/js/advice/answers.js');
+  const rows = new Map([['1', ['1', 'Jab', 'h', '5', 'i10', '+1', '+8', '', '']]]);
+  const texts = (data, rulebook = 'tekken8') => options({ move: { responses: [] }, data, advice: { res: null, ways: [], mine: [], extras: [], words: (t) => t },
+    rows, stop: (l) => (l === 't' ? 'Break it' : 'Block it'), damage: (d) => d, combo: () => '', rulebook }).map((c) => c.text);
+  assert.deepEqual(texts({ level: 'm', block: '+6' }), ['Block it', 'Block, then back dash (b,b)', 'Block, then duck']);
+  assert.deepEqual(texts({ level: 'm', block: '+9' }), ['Block it']);
+  assert.ok(texts({ level: 'th' }).includes('Duck it'));
+  assert.ok(!texts({ level: 'tm' }).includes('Duck it'));
+  assert.ok(!texts({ level: 'th' }, 'sf6').includes('Duck it'));
+});
+
 test('R53 to R55 responses name real moves; grounded notes; knockdowns', () => {
   const { refs, grounded, COMMON } = require('../../src/js/advice/suggest.js');
   const rows = [['uf+2', 'Kick', 'm', '20', 'i15', '-13', '+20d', '', ''], ['1', 'Jab', 'h', '7', 'i10', '+1', '+8', '', '* Can hit grounded']];
@@ -426,7 +438,7 @@ test('R95 to R98 throws are offered as a gamble', () => {
   const at = (block, level = 'm', tags) => suggest({ level, block, tags }, yours).throws;
   assert.deepEqual(at('-14').map((x) => [x.input, x.note]), [['uf+1+2', 'Can be broken with 1+2'], ['1+3', 'Can be broken with 1 or 2']]);
   assert.deepEqual(at('-12').map((x) => x.input), ['uf+1+2']);
-  assert.match(at('-14', 'm', 'pc')[0].note, /after a power crush.*unconfirmed/);
+  assert.match(at('-14', 'm', 'pc')[0].note, /after a power crush$/);
   assert.equal(at('-5').length, 0);
   assert.equal(at('-14', 'l').length, 0);
   assert.match(at('+4')[0].risk, /They are \+4/);
