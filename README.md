@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **Proof of concept.** This app is being built to try out **arki**, a Claude Code plugin I am working on.
-> It is a personal project: not accepting contributions until the proof of concept is done.
+> It is a personal project: not accepting contributions until the proof of concept is done. How changes are made and checked: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Matchup practice for fighting games. It comes with Tekken 8 and Street Fighter 6: frame data, movelists and matchups.
 
@@ -16,7 +16,7 @@ Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
 
 ## Use it
 
-- **Practice:** pick you and your opponent, then **+ New session**: tick their moves, keep or change the suggested answers, and **Start** it whenever you practise.
+- **Practice:** pick you and your opponent, then **Defence** or **Offence** (Tekken 8). **Start** the suggested session, **Change** it, or make your own with **+ New session**.
 - **Moves:** one character's full move list with frame data.
 - **•••:** edit your notes, save a copy, open one, or update.
 
