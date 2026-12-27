@@ -369,7 +369,7 @@
         const mine = left[id] || {};
         delete left[id];
         const move = { id, ...(follows === undefined ? {} : { follows }), command: input, ...m };
-        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (k === 'beatenBy') move[k] = joinMarks(move[k], v, () => {}); else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
+        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (k === 'beatenBy') move[k] = joinMarks(move[k], v, (was) => doc.unplaced.push({ id: Model.uid(), text: `${c.name} ${(follows || '') + input} beatenBy: ${JSON.stringify(was)}`, why: 'Differed when your data was carried into the files' })); else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
         return move;
       }) };
       if (pack.punishers && pack.punishers[c.name]) file.punishers = pack.punishers[c.name];

@@ -262,7 +262,7 @@ function markBoxes(c, item) {
   const upTo = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
   // A high after the first: a single high can always be ducked.
   const high = ducks() ? upTo(2, hits).filter((n) => levels[n - 1].startsWith('h')) : [];
-  const wavu = S.duckable({ level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8] });
+  const wavu = !ducks() ? [] : S.duckable({ level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8] });
   const SPEEDS = [10, 11, 12, 13, 14, 15];
   return h('div', {}, high.map((n) => tickbox(`Can duck hit ${n}${wavu.includes(n) ? ' (Wavu says so)' : ''}`, !!of('duck', n).hit, (on) => set('duck', n, on ? {} : null))),
     steps() ? h('div', { class: 'markboxes' },

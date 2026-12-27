@@ -1417,3 +1417,12 @@ test('STD-010 carrying over another copy adds its marks to yours, and lists what
   assert.deepEqual(Split.mergeMoves(pack({ duck: [{ hits: [2] }] }), pack({ interrupt: [{ frames: 10, hits: [2] }] }), data).characters[0].moves[0].beatenBy,
     { duck: [{ hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] });
 });
+
+test('STD-010 a mark a write replaces is listed', () => {
+  const Split = require('../../src/js/core/split.js');
+  const pack = { pack: 2, id: 'tekken8', characters: [{ name: 'Law', moves: [{ input: '1,2', level: 'h, h', beatenBy: { sidestep: [{ side: 'left', hits: [2] }] } }] }] };
+  const data = { ...M.empty(), frames: { Law: { '1,2': { beatenBy: { sidestep: [{ side: 'right', hits: [2] }] } } } } };
+  const files = Split.split(pack, data);
+  assert.match(JSON.stringify(files['unplaced.js']), /left/);
+  assert.equal(files['characters/law.js'].moves[0].beatenBy.sidestep[0].side, 'right');
+});

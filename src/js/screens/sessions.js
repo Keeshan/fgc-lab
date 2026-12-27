@@ -142,12 +142,17 @@ function sessionsEditor() {
     h('div', { class: 'row tools' }, chip),
     finder(`Search ${view.them}’s moves`, focusFirst(moves.filter((m) => !ui.punish || punishes(m))), (m) => `${m.number} ${m.name} ${searched(m)} ${m.input}`, row)];
 }
+// Said under a duck that rests on Wavu's note alone.
+function unsure(g, answers) {
+  const hits = answers.map((t) => +((/^Duck hit (\d+)/.exec(t) || [])[1] || 0));
+  return g && ducks() && hits.some((n) => n && !S.marked(g.beatenBy).includes(n)) ? h('div', { class: 'small dim' }, 'Ducking is from Wavu’s note: not confirmed') : null;
+}
 // ---- practising a session: theirs on the left, your answers on the right
 function sessionRun(s, moves) {
   if (s.kind === 'offence') return offenceRun(s);
   const known = mineByCommand();
   const heads = h('div', { class: 'versus heads' }, h('b', {}, `${view.them} does`), h('b', {}, 'You answer'));
   return [heads, s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).sort((a, b) => focusRank(a) - focusRank(b)).map((m) => card('drill versus',
-    h('div', {}, h('div', {}, num(m), m.name), h('div', { class: 'input' }, m.input), h('span', { class: 'frames' }, quick(m))),
-    h('div', {}, answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t))))))];
+    h('div', {}, h('div', {}, num(m), m.name), h('div', { class: 'input' }, m.input), dataOf.get(m) ? chips(dataOf.get(m).level, dataOf.get(m)) : null, h('span', { class: 'frames' }, quick(m))),
+    h('div', {}, answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t))), unsure(dataOf.get(m), answersFor(s, m)))))];
 }
