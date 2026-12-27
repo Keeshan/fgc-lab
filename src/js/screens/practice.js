@@ -102,12 +102,17 @@ function answerCard(found) {
   const next = pending(found)[0], ok = works(found);
   const tested = !!(entry.tried || entry.checked || entry.beatenBy);
   const combo = said.input && comboOf(view.me, said.input);
-  const rule = said.from === 'app' && (found.cards.find((c) => c.text === (said.input || said.text)) || {}).rule;
+  const picked_ = said.from === 'app' ? found.cards.find((c) => c.text === (said.input || said.text) || c.text === said.text) : null;
+  const rule = picked_ && picked_.rule;
+  const hits = levelsOf(g.level).length;
+  const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: levelsOf(g.level).map((l, i) => i + 1).filter((n) => hitMarks(g, n).some((x) => x.wavu)), card: picked_ });
+  const way = said.from === 'check' ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text);
   return card('drill versus',
     h('div', { class: 'theirs' }, button([h('span', {}, m.name || m.input), ' ›'], () => { sheet = { type: 'move', id: m.id }; render(); }, { class: 'link move-name' }),
       h('div', { class: 'input' }, m.input), g.level ? h('div', { class: 'levels' }, chips(g.level, g, true)) : null),
     h('div', { class: 'yours' }, h('div', { class: 'answer' }, said.from === 'you' && !said.input ? linked(known, said.text) : said.text),
-      said.from === 'check' ? null : h('div', { class: 'small dim' }, window.Checks.how(g.level, said.input, (l) => S.stop(l))),
+      way ? h('div', { class: 'small dim' }, way) : null,
+      doubtful ? tag(true, doubtful, 'unconfirmed') : null,
       ok ? h('div', { class: 'small ok' }, `✓ ${ok}${said.from === 'you' ? '' : ', you checked'}`) : null,
       rule ? h('div', { class: 'small dim' }, ruleTitle(rule)) : null,
       combo ? h('div', { class: 'small dim lines' }, `Your combo: ${combo}`) : null,

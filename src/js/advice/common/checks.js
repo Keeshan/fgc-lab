@@ -40,8 +40,13 @@
   const forget = (tried, me) => write(new Map([...read(tried)].filter(([k]) => k.startsWith('punish ') && !k.startsWith(`punish ${me} `))));
   const record = (tried, key, result) => write(read(tried).set(key, result));
 
-  // How to block it, in plain words, and then what to press. stop: how the game says to stop one level.
-  function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it') {
+  // How to do the answer in plain words. stop: how the game says to stop one level. text: the answer shown.
+  function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '') {
+    if (/\bduck/i.test(text)) return 'Hold down to crouch under it';
+    if (/side ?step/i.test(text)) return 'Tap up or down once to step';
+    if (/\b(jab|interrupt)/i.test(text)) return 'Press 1 to jab';
+    // Words of your own say what to do themselves.
+    if (text && !input && !/^(block|break)/i.test(text)) return '';
     const hit = levels(level), broken = (l) => /throw/i.test(stop(l));
     if (hit.length && hit.every(broken)) return 'Break the throw';
     const stance = hit.filter((l) => !broken(l)).map((l) => /low|crouch/i.test(stop(l)) ? 'crouch' : 'stand').filter((s, i, all) => s !== all[i - 1]);
@@ -81,6 +86,13 @@
     return { from: 'app', input, text: after(input) || text };
   }
 
-  const api = { checks, answer, how, record, forget, read };
+  // Why an answer is not to be taken as fact, if it isn't. hits: the move's; wavu: those Wavu alone says can be ducked.
+  function doubt({ text, hits, wavu = [], card }) {
+    const duck = /\bduck(?: hit (\d+))?/i.exec(text);
+    if (duck && wavu.includes(+(duck[1] || hits))) return 'Not confirmed: from Wavu’s note';
+    return card && card.unverified ? 'Unverified' : '';
+  }
+
+  const api = { doubt, checks, answer, how, record, forget, read };
   if (typeof module !== 'undefined') module.exports = api; else root.Checks = api;
 })(this);

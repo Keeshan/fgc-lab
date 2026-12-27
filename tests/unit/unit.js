@@ -1498,3 +1498,22 @@ test('R235 tried is written with the move, and read back from a backup', () => {
   assert.match(JSON.stringify(stored), /duck 2=no/);
   assert.deepEqual(Split.read(stored, pack).frames, d.frames);
 });
+test('R229 the how-to line agrees with the answer', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const how = (text, input) => C.how('m, h', input, undefined, text);
+  assert.equal(how('Block 1st, duck 2nd, then ws2', 'ws2'), 'Hold down to crouch under it');
+  assert.equal(how('Sidestep left'), 'Tap up or down once to step');
+  assert.equal(how('Block 1st, jab before the 2nd'), 'Press 1 to jab');
+  assert.equal(how('Block it'), 'Stand and hold back');
+  assert.equal(how('Block it, then 1,2', '1,2'), 'Stand and hold back, then press 1,2');
+  assert.equal(how('wait and see'), '');
+});
+test('STD-004 an answer the data does not confirm says so', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const note = (text, extra) => C.doubt({ text, hits: 2, wavu: [2], ...extra });
+  assert.equal(note('Duck hit 2, then ws2'), 'Not confirmed: from Wavu’s note');
+  assert.equal(note('Duck it'), 'Not confirmed: from Wavu’s note');
+  assert.equal(note('Duck hit 2', { wavu: [] }), '');
+  assert.equal(note('Low parry', { card: { unverified: true } }), 'Unverified');
+  assert.equal(note('Block it'), '');
+});

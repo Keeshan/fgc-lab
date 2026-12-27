@@ -184,6 +184,11 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await more.locator('> summary').click();
   await has(/How to practice[\s\S]*Beating Law/);
   await has(/Frame data: Wavu Wiki/);
+  await page.reload();
+  await ready();
+  await tick(page, '1,1,1');
+  await page.click('.go button');
+  assert.equal(await more.getAttribute('open'), null, 'More is shut again after a restart');
   ok('R231 everything else is under one More, shut until tapped');
 
   // Your own answer: written over by picking one, saved at once, with Undo.
