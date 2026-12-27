@@ -19,7 +19,13 @@ Files, backups, packs and browser data from before move IDs are converted when t
 "beatenBy": { "duck": [{ "hits": [4] }], "sidestep": [{ "side": "left", "hits": [4] }], "interrupt": [{ "frames": 10, "hits": [3] }] }
 ```
 
-Commit and merge a character file and your marks come with the app.
+`fields` holds what you added with **+ Add field**, as names and text:
+
+```json
+"fields": { "Weakness": "low parry" }
+```
+
+Commit and merge a character file and your marks and fields come with the app.
 
 A file exists only when it has something in it. Notes committed to this repo are public. Commit and push with git:
 
@@ -37,6 +43,6 @@ git push
 2. Click **Choose the app folder** (also under **•••**, **Open**), pick the repo or its `src` folder, and allow editing.
 3. Edit and practise. Each change is written at once, and the top of the screen says whether it was.
 
-After restarting the browser you may see **Reconnect**: click it and allow. Until then you can practise, but nothing can be changed. If a file was changed outside the app, it asks before writing over it. **Reset to original** is off here: go back with git.
+After restarting the browser you may see **Reconnect**: click it and allow. Until then you can practise, but nothing can be changed. If a file was changed outside the app, it asks before writing over it. **•••**, **Reset** forgets the folder and leaves its files alone: to undo file changes, use git.
 
 Writing files has been tried in Chromium on Linux only. Firefox and Safari can't do it: use **Save**.
