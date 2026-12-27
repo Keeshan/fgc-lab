@@ -1367,7 +1367,8 @@ test('R203 R204 a duck is the answer only where the last hit is known to be duck
 
 test('R207 R208 marks saved the old way are read the new way, and what cannot be read is listed', () => {
   const Split = require('../../src/js/core/split.js');
-  const old = M.clone(sample);
+  // cleared: these are marks that are kept, set since results began to name your character.
+  const old = { ...M.clone(sample), cleared: 1 };
   old.frames = { Law: { '1,2,2,2': { step: 'left', stepHit: '4', intr: '8', intrHit: '2' }, '1,1': { intr: '10' }, df1: { step: 'right' }, '2,2': { intr: 'soon', intrHit: '1' } } };
   const read = Split.read(old);
   assert.deepEqual(read.frames.Law['1,2,2,2'], { beatenBy: { sidestep: [{ side: 'left', hits: [4] }], interrupt: [{ frames: 8, hits: [3] }] } });
@@ -1386,6 +1387,7 @@ test('R206 R208 marks live on the move in its character file, old ones converted
   const files = Split.split(pack, M.empty());
   const file = files['characters/law.js'];
   Object.assign(file.moves[0], { step: 'left', intr: '10', intrHit: '1' });
+  files['game.js'].settings = { cleared: 1 };
   const joined = Split.join(M.clone(files));
   const marks = { sidestep: [{ side: 'left', hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] };
   assert.deepEqual(joined.data.frames.Law['1,2'], { beatenBy: marks });
@@ -1458,10 +1460,10 @@ test('R233 a check is offered only where the data allows it could work', () => {
   const base = { me: 'Jin', duck: true, sidestep: true, jab: 10, entry: {} };
   const kinds = (about) => C.checks({ ...base, ...about }).map((c) => c.key);
   assert.deepEqual(kinds({ level: 'l', tags: 'hom', punishable: true, punishes: ['ws2'] }), ['punish Jin ws2']);
-  assert.deepEqual(kinds({ level: 'm, h', notes: '* Interrupt with i2' }), ['duck 2', 'sidestep 2']);
-  assert.deepEqual(kinds({ level: 'm, m', notes: '* Interrupt with i13' }), ['sidestep 2', 'jab']);
-  assert.deepEqual(kinds({ level: 'h' }), ['sidestep 1']);
-  assert.deepEqual(kinds({ level: 'm', punishable: false, punishes: ['1'] }), ['sidestep 1']);
+  assert.deepEqual(kinds({ level: 'm, h', notes: '* Interrupt with i2' }), ['duck 2', 'sidestep Jin 2']);
+  assert.deepEqual(kinds({ level: 'm, m', notes: '* Interrupt with i13' }), ['sidestep Jin 2', 'jab Jin 2']);
+  assert.deepEqual(kinds({ level: 'h' }), ['sidestep Jin 1']);
+  assert.deepEqual(kinds({ level: 'm', punishable: false, punishes: ['1'] }), ['sidestep Jin 1']);
 });
 test('R252 a result is kept by name, a punish with the move and your character, and ? takes it back', () => {
   const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
@@ -1490,7 +1492,7 @@ test('R260 a duck or a sidestep can be tried on any of its hits, one picked for 
   assert.deepEqual(shown(), [['duck', 2, [2, 3]], ['sidestep', 3, [1, 2, 3]]]);
   assert.deepEqual(shown({ at: { duck: 3, sidestep: 1 } }).map((c) => c[1]), [3, 1]);
   assert.deepEqual(shown({ beatenBy: Split.setMark(undefined, 'sidestep', 2, { side: 'left' }), entry: { tried: 'duck 3=yes' } }).map((c) => c[1]), [3, 2]);
-  assert.deepEqual(shown({ entry: { tried: 'duck 2=no;duck 3=yes;sidestep 1=no' } }).map((c) => c[1]), [3, 1]);
+  assert.deepEqual(shown({ entry: { tried: 'duck 2=no;duck 3=yes;sidestep Jin 1=no' } }).map((c) => c[1]), [3, 1]);
 });
 test('R252 R258 a sidestep and a jab start from what the data says, and every mark has a line', () => {
   const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
@@ -1590,4 +1592,48 @@ test('R229 parry, backdash and sidewalk say what to press', () => {
   assert.equal(how('Low parry'), 'Tap down-forward as the low comes');
   assert.equal(how('Backdash'), 'Tap back twice');
   assert.equal(how('Sidewalk left'), 'Tap up or down twice and hold');
+});
+
+const packOf = () => ({ pack: 2, id: 'tekken8', characters: ['Law', 'Jin', 'Devil Jin', 'Paul'].map((name) => ({ name, moves: name === 'Law' ? [{ id: 'm1', input: '1,1,1', level: 'h, h, m' }] : [{ id: name, input: 'b+1,2', level: 'm' }] })) });
+const TRIED = 'duck 2=yes;sidestep Jin 3=right;jab Jin 2=yes;punish Jin b+1,2=yes;sidestep Devil Jin 3=no';
+
+test('R266 R270 your results are written in the matchup file, a duck with their character, and read back', () => {
+  const Split = require('../../src/js/core/split.js');
+  const data = { ...M.empty(), frames: { Law: { '1,1,1': { tried: TRIED } } } };
+  const doc = Split.write(data, packOf());
+  assert.equal(doc.characters.Law.moves.m1.tried, 'duck 2=yes');
+  const of = (you) => doc.matchups.find((x) => x.you === you && x.opponent === 'Law').tried;
+  assert.deepEqual(of('Jin'), { '#m1': 'sidestep Jin 3=right;jab Jin 2=yes;punish Jin b+1,2=yes' });
+  assert.deepEqual(of('Devil Jin'), { '#m1': 'sidestep Devil Jin 3=no' });
+  assert.equal(doc.settings.cleared, undefined, 'nothing to flag without a mark');
+  const back = Split.read(M.clone(doc), packOf()).frames.Law['1,1,1'].tried;
+  assert.deepEqual(back.split(';').sort(), TRIED.split(';').sort());
+  const files = Split.split(packOf(), data);
+  assert.ok(files['matchups/jin/vs-law.js'].tried && !/Jin/.test(JSON.stringify(files['characters/law.js'])));
+  assert.equal(Split.join(M.clone(files)).data.frames.Law['1,1,1'].tried.split(';').length, 5);
+});
+
+test('R267 the marks as your character sees them: yours over the ones everyone has, another’s changes nothing', () => {
+  const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
+  const shared = Split.setMark(undefined, 'sidestep', 3, { side: 'left' });
+  const mine = (tried, me = 'Jin') => C.mineOver(shared, tried, me, 10);
+  assert.equal(mine('sidestep Jin 3=no'), undefined);
+  assert.deepEqual(Split.marked(mine('sidestep Jin 3=right'), 'sidestep'), [{ side: 'right', hit: 3 }]);
+  assert.deepEqual(Split.marked(mine('jab Jin 2=yes'), 'interrupt'), [{ frames: 10, hit: 2 }]);
+  assert.deepEqual(mine('sidestep Devil Jin 3=no'), shared);
+  const line = (tried, me) => C.checks({ level: 'h, h, m', me, sidestep: true, beatenBy: shared, entry: { tried } })[0].yours;
+  assert.deepEqual([line('sidestep Jin 3=no', 'Jin'), line('sidestep Jin 3=no', 'Paul')], ['no', 'left']);
+});
+
+test('R269 results and marks that name nobody are deleted once; duck, punish and later marks stay', () => {
+  const Split = require('../../src/js/core/split.js');
+  const beatenBy = { duck: [{ hits: [2] }], sidestep: [{ side: 'left', hits: [3] }], interrupt: [{ frames: 10, hits: [2] }] };
+  const old = { ...M.empty(), frames: { Law: { '1,1,1': { beatenBy, tried: 'duck 2=yes;sidestep 3=no;jab=no;jab 3=yes;punish Jin b+1,2=yes' } }, Paul: { df1: { tried: 'jab=yes' } } } };
+  const read = Split.read(M.clone(old), packOf());
+  assert.deepEqual(read.frames, { Law: { '1,1,1': { beatenBy: { duck: [{ hits: [2] }] }, tried: 'duck 2=yes;punish Jin b+1,2=yes' } }, Paul: {} });
+  // A mark set from now on is kept, however often it is read.
+  read.frames.Law['1,1,1'].beatenBy.sidestep = beatenBy.sidestep;
+  const doc = Split.write(read, packOf());
+  assert.equal(doc.settings.cleared, 1);
+  assert.deepEqual(Split.read(M.clone(doc), packOf()).frames.Law['1,1,1'].beatenBy.sidestep, beatenBy.sidestep);
 });

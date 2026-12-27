@@ -20,11 +20,8 @@ function onEntry(d, m, fn) {
   if (!Object.keys(entry).length) delete moves[at];
   if (!Object.keys(moves).length) delete all[view.them];
 }
-const MARKED = { duck: 'duck', sidestep: 'sidestep', jab: 'interrupt' };
-const SIDE_OF = { left: 'left', right: 'right', both: 'either' };
-// What a mark holds for a result, or null where it did not work.
-const markFor = (check, value) => check.kind === 'sidestep' ? (SIDE_OF[value] ? { side: SIDE_OF[value] } : null)
-  : value !== 'yes' ? null : check.kind === 'jab' ? { frames: jabStartup() } : {};
+// What a duck mark holds for a result, or null where it did not work.
+const markFor = (check, value) => value === 'yes' ? {} : null;
 // Saves a result, or takes it back where value is empty. No message, and the card stays where it is on screen.
 function result(found, check, value) {
   if (held()) return say(held());
@@ -32,7 +29,8 @@ function result(found, check, value) {
   const before = at();
   const refused = store.change((d) => onEntry(d, found.m, (e) => {
     e.tried = window.Checks.record(e.tried, check.key, value);
-    if (MARKED[check.kind]) e.beatenBy = Split.setMark(e.beatenBy || found.g.beatenBy, MARKED[check.kind], check.hit, markFor(check, value));
+    // Only a duck is true for everyone: a sidestep or a jab stays your own result.
+    if (check.kind === 'duck') e.beatenBy = Split.setMark(e.beatenBy || found.shared, 'duck', check.hit, markFor(check, value));
   }));
   if (refused) return say(refused);
   // An Undo still on offer for practice would take this back with it. Anything else stays.
