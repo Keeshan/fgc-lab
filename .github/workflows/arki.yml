@@ -1,0 +1,26 @@
+# From arki's templates/arki-check.yml. Needs the secret ARKI_DESIGNS_TOKEN (read-only Contents on Keeshan/designs).
+# scripts/merge-check.sh is copied to .github/arki/; copy it again when an arki release changes it.
+# pull_request_target takes this file and the script from the base branch, so a pull request
+# cannot rewrite its own check. Never check out or run the pull request's code here.
+name: arki
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  arki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # the base branch
+        with:
+          persist-credentials: false
+      - run: bash .github/arki/merge-check.sh
+        env:
+          ARKI_DESIGNS_URL: https://github.com/Keeshan/designs
+          ARKI_DESIGNS_TOKEN: ${{ secrets.ARKI_DESIGNS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR: ${{ github.event.pull_request.number }}
