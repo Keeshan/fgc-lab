@@ -37,6 +37,8 @@ function render() {
     licence && 'Changed from the wiki: markup removed and values reshaped.', game.caution,
     `Unofficial fan tool${game.owner ? `, not affiliated with ${game.owner}` : ''}.`].filter(Boolean).join(' '));
   $('main').replaceChildren(...body.flat(Infinity).filter(Boolean), ...(screen ? [] : [credit]));
+  // The editor shows icons too, once a move is open.
+  if (editing && $('main').querySelector('.hitrow')) $('main').prepend(legend());
   L.paint(current(), document.documentElement.style);
   if (!screen) { linkWords($('main')); linkWords($('controls')); }
 }

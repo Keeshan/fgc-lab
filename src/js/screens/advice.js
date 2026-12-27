@@ -146,7 +146,7 @@ function ideas(m) {
     timing: block(hints.map((t) => h('div', {}, t)),
       hints.some((t) => /^(React|Read) /.test(t)) ? h('div', { class: 'dim small' }, `React: ${react()}+ frames. Read: guess early.`) : null,
       string && string.ends.length > 1 ? h('div', {}, `After ${string.after} they can end with `,
-        string.ends.map((e) => `${e.input} (${[e.level, e.block && e.block + ' on block'].filter(Boolean).join(', ')})`).join(' or '),
+        string.ends.map((e, i) => [i ? ' or ' : '', `${e.input} (${[e.level, e.block && e.block + ' on block'].filter(Boolean).join(', ')})`, lastIcons(view.them, e.input)]),
         string.duck ? h('span', {}, string.duck) : null) : null),
     players: block(said ? h('div', { class: 'said lines' }, 'Your advice: ' + said) : null, picks('Your punish pick', pick ? [pick] : []),
       picks(`${(rows.source || {}).name || 'Listed'} punishes with`, listed.map((p) => ({ ...p, why: `for -${res.minus} on block` })))),
@@ -186,6 +186,11 @@ const chips = (level, g) => levelsOf(level).map((l, i) => {
   const marks = hitMarks(g, i + 1);
   return marks.length ? h('span', { class: 'hitmarks' }, levelChip(l), marks.map((m) => [icon(m), m.speed ? h('small', {}, m.speed) : null])) : levelChip(l);
 });
+// The same for a move named by its command, from its character's rows: all its hits, or the last one alone.
+const moveOf = (c, input) => framesOf(c).find((r) => r[0] === input);
+const asGiven = (r) => ({ level: r[2], notes: r[8], ...(r[14] || {}) });
+const chipsOf = (c, input, level) => { const r = moveOf(c, input); return chips(level, r && asGiven(r)); };
+const lastIcons = (c, input) => { const r = moveOf(c, input); return r ? hitMarks(asGiven(r), levelsOf(r[2]).length).map(icon) : []; };
 // What the icons mean, said once on a screen.
 function legend() {
   const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);

@@ -61,6 +61,7 @@ const { chromium } = require('playwright');
   assert.equal(await card.locator('.hitrow .mk.duck.wavu').count(), 0);
   await card.getByLabel('Add to hit 4').selectOption('sidestep:right');
   await card.getByLabel('Add to hit 4').selectOption('interrupt:11');
+  assert.equal(await p.locator('#main .legend').count(), 1, 'edit');
   await card.locator('button:text-is("+ Add field")').click();
   await card.getByLabel('Field name').fill('Weakness');
   await card.getByLabel('Field value').fill('low parry');

@@ -19,6 +19,8 @@ pub enum Start {
     Run,
     /// Another copy has taken over.
     Leave,
+    /// A reset left the app half swapped and it can't be put back yet: say so and stop.
+    Stuck,
 }
 
 fn report(app: &Path, value: Value) {
@@ -106,6 +108,10 @@ fn reset_step(app: &Path, exe: &Path) -> Start {
         if finished.is_ok() && !ready.is_file() && app.join(update::WORK).is_dir() {
             report(app, json!({ "failed": "The reset didn’t finish. Everything is as it was." }));
         }
+        // Opening again would only fail the same way, over and over.
+        if finished.is_err() {
+            return Start::Stuck;
+        }
         let _ = fs::remove_file(&ready);
         // The program on disk may not be the one running.
         drop(held);
@@ -129,9 +135,11 @@ fn reset_step(app: &Path, exe: &Path) -> Start {
         }
         std::thread::sleep(Duration::from_millis(500));
     }
-    let so = if back { "so everything is as it was" } else { "and the old one couldn’t be put back yet: close the app and open it again" };
+    if !back {
+        return Start::Stuck;
+    }
     let _ = fs::create_dir_all(app.join(update::WORK));
-    report(app, json!({ "failed": format!("The reset didn’t work, {so}.") }));
+    report(app, json!({ "failed": "The reset didn’t work, so everything is as it was." }));
     drop(held);
     open_again(exe);
     Start::Leave
