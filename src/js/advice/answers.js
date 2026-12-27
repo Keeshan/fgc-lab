@@ -95,7 +95,10 @@
       add({ text: i.input, name: i.name, reward: worth(i.input), risk: gamble ? 'They can get out of it or catch you' : 'Needs timing or gauge. Reach is not judged',
         when: 'When you expect this move', level: gamble ? 'hard' : 'medium', why: with_(i.why, i.input) });
     }
-    for (const t of (res && res.throws) || []) {
+    // Reported for Tekken 8: a throw into a blocked Rage Art's recovery can't be broken.
+    const rageArt = rulebook === 'tekken8' && /(^| )ra( |$)/.test(data.tags || '');
+    for (const found of (res && res.throws) || []) {
+      const t = rageArt && minus && found.slowest <= minus ? { ...found, note: 'Can’t be broken' } : found;
       // Fast enough for what they left open, it is a punish: one they may still break, unlike a strike.
       const fits = minus && t.slowest <= minus && !/^Can.t be broken$/.test(t.note);
       add({ text: t.input, name: t.name, reward: `${t.damage} damage`,

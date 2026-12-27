@@ -307,6 +307,14 @@ test('R189 a throw fast enough for the gap is offered as a punish, and said to b
   assert.match(card.risk, /broken with 1: a strike punish/);
 });
 
+test('R190 a throw that punishes a blocked Rage Art is not said to be breakable', () => {
+  const { options } = require('../../src/js/advice/answers.js');
+  const card = options({ move: { responses: [] }, data: { level: 'm', block: '-18', tags: 'ra rbr' }, rows: new Map(), stop: () => 'Block it', damage: (d) => d, combo: () => '', rulebook: 'tekken8',
+    advice: { res: { minus: 18, punishes: [], listed: [], throws: [{ input: '1+3', name: 'Throw', frames: '12', slowest: 12, damage: 35, note: 'Can be broken with 1', risk: '' }] }, ways: [], mine: [], extras: [], words: (t) => t } }).find((c) => c.text === '1+3');
+  assert.equal(card.risk, 'Can’t be broken');
+  assert.doesNotMatch(card.why, /broken with/);
+});
+
 test('R53 to R55 responses name real moves; grounded notes; knockdowns', () => {
   const { refs, grounded, COMMON } = require('../../src/js/advice/suggest.js');
   const rows = [['uf+2', 'Kick', 'm', '20', 'i15', '-13', '+20d', '', ''], ['1', 'Jab', 'h', '7', 'i10', '+1', '+8', '', '* Can hit grounded']];
