@@ -41,6 +41,31 @@
     if (left.length) out[action] = left; else delete out[action];
     return bare(out) ? undefined : out;
   }
+  // ---- results that depend on your character. Their keys name you: "sidestep Jin 3", "jab Jin 2", "punish Jin b+1,2".
+  const items = (tried) => String(tried || '').split(';').filter((t) => t.includes('='));
+  // Sidestep and interrupt results as saved before they named a character.
+  const UNNAMED = /^(sidestep \d+|jab( \d+)?)=/;
+  // Whose result it is, or '' for one that is true whoever you play. names: the game's characters, longest first.
+  const whose = (result, names) => {
+    const kind = /^(sidestep|jab|punish) /.exec(result);
+    return (kind && names.find((n) => result.startsWith(`${kind[0]}${n} `))) || '';
+  };
+  // Drops, from data saved before results named your character, what doesn't: it can't be told whose it was.
+  // Your marks go once; the flag write() leaves says that was done, so a mark you set since stays.
+  function unnamed(data, done) {
+    for (const entries of Object.values(data.frames || {})) {
+      for (const [cmd, entry] of Object.entries(entries)) {
+        if (entry.tried !== undefined) entry.tried = items(entry.tried).filter((t) => !UNNAMED.test(t)).join(';') || undefined;
+        if (!done && entry.beatenBy) {
+          const { sidestep, interrupt, ...rest } = entry.beatenBy;
+          entry.beatenBy = bare(rest) ? undefined : rest;
+        }
+        for (const k of ['tried', 'beatenBy']) if (entry[k] === undefined) delete entry[k];
+        if (bare(entry)) delete entries[cmd];
+      }
+    }
+    return data;
+  }
   const isMarks = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((groups) => Array.isArray(groups)
     && groups.every((g) => !!g && Array.isArray(g.hits) && g.hits.every((n) => Number.isInteger(n) && n >= 1)));
   // Two sets of marks together. Where both mark a hit for an action differently, over wins and lost() gets the other.
@@ -216,13 +241,24 @@
       }
       return found.get(key);
     };
+    const names = (((pack || {}).characters) || []).map((x) => x.name).sort((a, b) => b.length - a.length);
+    let marks = false;
     for (const [c, entries] of Object.entries(data.frames || {})) {
       for (const [cmd, entry] of Object.entries(entries)) {
         const id = at.idOf(c, cmd), facts = {}, picks = {};
         for (const [k, v] of Object.entries(entry)) {
           const mine = /^(punish|after)_(.+)$/.exec(k);
           if (mine) get(picks, mine[2])[mine[1] === 'punish' ? 'punish' : 'followups'] = at.ref(mine[2], v);
-          else facts[onMove(k)] = v;
+          else if (k === 'tried') {
+            // Yours go in the matchup file; what is true for everyone stays with their character.
+            const by = {};
+            for (const t of items(v)) (by[whose(t, names)] || (by[whose(t, names)] = [])).push(t);
+            for (const [you, list] of Object.entries(by)) {
+              if (!you) facts.tried = list.join(';');
+              else get(matchup(you, c), 'tried')[id ? `#${id}` : cmd] = list.join(';');
+            }
+          } else facts[onMove(k)] = v;
+          if (k === 'beatenBy' && (v.sidestep || v.interrupt)) marks = true;
         }
         for (const [you, pick] of Object.entries(picks)) list(matchup(you, c), 'moves').push({ ...(id ? { move: id } : { command: cmd }), ...pick });
         if (Object.keys(facts).length) get(who(c), id ? 'moves' : 'byCommand')[id || cmd] = facts;
@@ -280,6 +316,7 @@
     if (off && off.length) doc.settings.off = inOff(off, at.ref);
     if (gameRules) doc.settings.rules = clone(gameRules);
     if (kept && kept.unplaced) doc.kept = clone(kept.unplaced);
+    if (marks) doc.settings.cleared = 1;
     return doc;
   }
 
@@ -291,7 +328,7 @@
     if (!isDoc(doc)) {
       const old = clone(doc);
       if (old.version === 1) old.version = Model.VERSION;
-      return upgradeData(old, pack);
+      return unnamed(upgradeData(old, pack), old.cleared);
     }
     const at = lookup(pack, other);
     const data = Model.empty();
@@ -330,13 +367,17 @@
       for (const n of it.notes || []) note(n, '', '', c);
     }
     for (const m of doc.matchups) {
-      const { you, opponent, tips, notes: written, moves: held, practice = {}, ...unknown } = m;
+      const { you, opponent, tips, notes: written, moves: held, practice = {}, tried = {}, ...unknown } = m;
       if (Object.keys(unknown).length) ((data.kept || (data.kept = {})).matchups || (data.kept.matchups = {}))[JSON.stringify([you, opponent])] = clone(unknown);
       for (const x of held || []) {
         const key = keyFor(opponent, x);
         if (x.punish !== undefined) entry(opponent, key)['punish_' + you] = at.command(you, x.punish);
         if (x.followups !== undefined) entry(opponent, key)['after_' + you] = at.command(you, x.followups);
         if (x.id !== undefined) record(x, opponent, you);
+      }
+      for (const [at_, list] of Object.entries(tried)) {
+        const e = entry(opponent, at_.startsWith('#') ? at.command(opponent, `${at_}!`) : at_);
+        e.tried = [...new Set([...items(e.tried), ...items(list)])].join(';');
       }
       for (const n of tips || []) note(n, 'tips', you, opponent);
       for (const n of written || []) note(n, '', you, opponent);
@@ -351,7 +392,7 @@
     for (const [id, v] of Object.entries(results || {})) data.progress[refId(id)] = v;
     data.unplaced = clone(doc.unplaced || []);
     if (doc.kept) (data.kept || (data.kept = {})).unplaced = clone(doc.kept);
-    return upgradeData(data, pack);
+    return unnamed(upgradeData(data, pack), data.cleared);
   }
 
   // ---- a game as files.
@@ -524,6 +565,8 @@
     const data = read(doc, pack);
     gather(data, old);
     upgradeData(data, pack);
+    // What came from the layout before the matchup files is old too.
+    unnamed(data, data.cleared);
     data.unplaced.push(...lost);
     if (!bare(punishers)) pack.punishers = punishers;
     return { pack, data, screen, ...(before && game.pack ? { old: true } : {}) };

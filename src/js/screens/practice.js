@@ -86,13 +86,15 @@ function punisher(input, known = mineByCommand()) {
 }
 // Everything about one of their moves: its checks, the answer in force and how to do it.
 function study(m) {
-  const data = dataOf.get(m), row = checkRow(m), g = data || {}, entry = row ? myEntry(m) : {};
+  const data = dataOf.get(m), row = checkRow(m), shared = (data || {}).beatenBy, entry = row ? myEntry(m) : {};
+  // Their move as your character sees it: your own sidestep and jab results are part of its marks.
+  const marks = window.Checks.mineOver(shared, entry.tried, view.me, jabStartup());
+  const g = { ...(data || {}), tried: entry.tried, me: view.me, beatenBy: marks };
   const advice = data ? advise(m) : null, res = advice && advice.res;
   const found = res ? [...new Set([res.pick, ...res.punishes, ...res.listed, ...(res.groups ? res.groups.safe : [])].filter(Boolean).map((p) => p.input))] : [];
   // Launchers first, then what does the most damage.
   const known = mineByCommand(), every = [...new Set([...found, ...((res && res.all) || [])])].map((input) => punisher(input, known));
   const punishes = every.sort((a, b) => b.launch - a.launch || b.damage - a.damage || a.frames - b.frames).map((p) => p.input);
-  const marks = g.beatenBy;
   const list = row ? window.Checks.checks({ level: row[2], notes: g.notes, tags: g.tags, beatenBy: marks, entry, me: view.me, duck: ducks(), sidestep: steps(),
     duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes, pick: picks.get(m.id), at: hitAt.get(m.id) }) : [];
   const cards = cardsFor(m, advice).filter((c) => c.why !== 'You wrote this');
@@ -101,7 +103,7 @@ function study(m) {
   const stop = (res && res.first) || (data ? S.stop(g.level) : 'Block it');
   const said = window.Checks.answer({ level: g.level, written: m.responses.map((r) => r.text), beatenBy: marks, follow: way && way[2], cards: cards.map((c) => c.text),
     punishes, tried: entry.tried, me: view.me, stop: advice ? advice.words(stop) : stop });
-  return { m, g, entry, row, checks: list, cards, said };
+  return { m, g, shared, entry, row, checks: list, cards, said };
 }
 // Every line has a result of your own.
 const isTested = (found) => found.checks.length > 0 && found.checks.every((c) => c.yours);
@@ -125,7 +127,7 @@ function answerCard(found) {
   const lead = !pressed ? said.text : said.text === pressed ? '' : said.text.replace(`, then ${pressed}`, '');
   const el = card('drill versus',
     h('div', { class: 'theirs' }, button([h('span', {}, m.name || m.input), ' ›'], () => { sheet = { type: 'move', id: m.id }; render(); }, { class: 'link move-name' }),
-      h('div', { class: 'input' }, m.input), factsLine(dataOf.get(m))),
+      h('div', { class: 'input' }, m.input), factsLine(g)),
     h('div', { class: 'yours' }, lead ? h('div', { class: 'answer' }, said.from === 'you' && !said.input ? linked(known, lead) : lead) : null,
       pressed ? yourMove(known, pressed) : null,
       way ? h('div', { class: 'small dim' }, way) : null,

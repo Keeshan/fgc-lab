@@ -15,7 +15,7 @@
 
 ## Alternatives
 
-**Alternatives** on a card opens a list of what could work, inside the card: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. Set the game's practice mode to repeat their move, try each one and tap what happened: **✓** works, **✗** doesn't, **?** not known. A sidestep has **Left** and **Right**. Where a duck or a sidestep could be on more than one hit, one is picked for you and **On hit** changes it. Each tap is saved at once, and **?** takes it back.
+**Alternatives** on a card opens a list of what could work, inside the card: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. Set the game's practice mode to repeat their move, try each one and tap what happened: **✓** works, **✗** doesn't, **?** not known. A sidestep has **Left** and **Right**. Where a duck or a sidestep could be on more than one hit, one is picked for you and **On hit** changes it. Each tap is saved at once, and **?** takes it back. A duck counts whoever you play. A sidestep, a jab and a punish are saved for the character you are playing.
 
 A line with nothing from you starts at what the data says, and says so until you test it. Under **Punish**, pick one of the best three, or **Show all** to list every punish that fits, launchers first and then by damage. If a punish can't reach, tap **Whiffs**: it leaves that move's list and the next one is picked. **Bring back** undoes it. Once every line has your own result the button reads **Tested ✓ · Change results**.
 

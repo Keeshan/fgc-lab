@@ -58,8 +58,9 @@
     const line = (kind, h, data, why) => {
       const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === h);
       const marked = mark && (kind === 'sidestep' ? SIDE[mark.side] : 'yes');
-      const key = kind === 'jab' && h === 2 ? 'jab' : `${kind} ${h}`;
-      return { kind, hit: h, key, yours: marked || tried.get(key), data, why };
+      // A duck is true for everyone. A sidestep and a jab depend on your character, and yours wins over a mark.
+      const key = kind === 'duck' ? `duck ${h}` : `${kind} ${me} ${h}`;
+      return { kind, hit: h, key, yours: kind === 'duck' ? marked || tried.get(key) : tried.get(key) || marked, data, why };
     };
     // The hit you are looking at, else the one you found to work, else one you tried, else one the data
     // speaks for, else the first of them.
@@ -109,6 +110,20 @@
     return write(map);
   };
 
+  // The marks as they stand for your character: your sidestep and jab results over the ones everyone has.
+  // frames: your jab's startup, kept with a jab that works.
+  function mineOver(beatenBy, tried, me, frames) {
+    let out = beatenBy;
+    for (const [key, result] of read(tried)) {
+      const found = /^(sidestep|jab) (.+) (\d+)$/.exec(key);
+      if (!found || found[2] !== me) continue;
+      const side = { left: 'left', right: 'right', both: 'either' }[result];
+      const detail = found[1] === 'sidestep' ? (side ? { side } : null) : result === 'yes' ? { frames } : null;
+      out = Split.setMark(out, ACTION[found[1]], +found[3], detail);
+    }
+    return out;
+  }
+
   // How to do the answer in plain words. stop: how the game says to stop one level. text: the answer shown.
   function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '', card) {
     if (/\bduck/i.test(text)) return 'Hold down to crouch under it';
@@ -156,7 +171,7 @@
     const whiffs = (text) => found.get(`punish ${me} ${text}`) === 'whiffs';
     const failed = (text) => found.get(`punish ${me} ${text}`) === 'no' || whiffs(text)
       || [...found].some(([k, v]) => v === 'no' && ((k.startsWith('duck ') && text.startsWith(`Duck hit ${k.slice(5)}`))
-        || (k.startsWith('sidestep ') && text.startsWith('Sidestep'))));
+        || (k.startsWith(`sidestep ${me} `) && text.startsWith('Sidestep'))));
     // Where the app's answer was a punish that whiffs, the next that may reach takes its place.
     const next = cards.length && whiffs(cards[0]) && punishes.find((c) => !failed(c));
     const text = next || cards.find((c) => !failed(c));
@@ -172,6 +187,6 @@
     return card && card.unverified ? 'Unverified' : '';
   }
 
-  const api = { doubt, checks, jails, says, answer, how, record, read };
+  const api = { doubt, checks, jails, says, answer, how, record, read, mineOver };
   if (typeof module !== 'undefined') module.exports = api; else root.Checks = api;
 })(this);

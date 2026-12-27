@@ -145,12 +145,13 @@ function hitMarks(g, n) {
   const side = g && steps() && mine('sidestep'), cut = g && mine('interrupt');
   // What only the data says shows too, unless you tried it and it failed.
   const said = g && ducks() && /Whiffs vs|interrupt with|stp:/i.test(`${g.notes} ${g.tags}`) ? window.Checks.says(g.notes, g.tags, levelsOf(g.level).length, jabStartup()) : { sides: {}, jabs: {} };
-  const failed = (key) => window.Checks.read(g.tried).get(key) === 'no';
-  const fromData = !side && steps() && said.sides[n] && !failed(`sidestep ${n}`) ? { left: 'SSL', right: 'SSR', both: 'SS' }[said.sides[n]] : '';
+  // In Practice g names you, and it is your own ✗ that counts. Moves, which is whoever you play, names nobody.
+  const failed = (kind) => !!g.me && window.Checks.read(g.tried).get(`${kind} ${g.me} ${n}`) === 'no';
+  const fromData = !side && steps() && said.sides[n] && !failed('sidestep') ? { left: 'SSL', right: 'SSR', both: 'SS' }[said.sides[n]] : '';
   const step = side && SIDES[side.side] ? SIDES[side.side] : fromData && SIDES[{ SSL: 'left', SSR: 'right', SS: 'either' }[fromData]];
   if (step) out.push({ action: 'sidestep', icon: step[1], name: `Sidesteppable: ${step[0].toLowerCase()}`, wavu: !!fromData });
   if (cut) out.push({ action: 'interrupt', icon: 'I', name: speeds(cut.frames), speed: String(cut.frames) });
-  else if (said.jabs[n] && !failed(n === 2 ? 'jab' : `jab ${n}`)) out.push({ action: 'interrupt', icon: 'I', name: speeds(said.jabs[n]), speed: String(said.jabs[n]), wavu: true });
+  else if (said.jabs[n] && !failed('jab')) out.push({ action: 'interrupt', icon: 'I', name: speeds(said.jabs[n]), speed: String(said.jabs[n]), wavu: true });
   return out;
 }
 const icon = (m) => h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name }, m.icon);
