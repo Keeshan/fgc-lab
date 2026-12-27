@@ -272,6 +272,11 @@ header nav[hidden] { display: none; }
 #main > label { display: block; margin-bottom: 8px; }
 
 /* Practice sessions */
+.row.kinds { justify-content: center; }
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quad > .card { min-width: 0; text-align: center; overflow-wrap: anywhere; }
+.quad .input { text-align: center; }
+@media (max-width: 520px) { .quad { grid-template-columns: 1fr; } }
 .card.session { display: flex; align-items: center; gap: 10px; }
 .card.session .end { margin-left: auto; }
 .options { margin-top: 8px; }

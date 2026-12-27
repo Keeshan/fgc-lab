@@ -12,6 +12,32 @@ function cardsFor(m) {
 }
 // What a session holds for a move. Where nothing was chosen, the recommended answer is the choice.
 const answersFor = (s, m) => (s.answers || {})[m.id] || cardsFor(m).slice(0, 1).map((c) => c.text);
+// ---- which type you are on: defence, or offence where the game has it
+const kindNow = () => hasOffence() && view.kind === 'offence' ? 'offence' : 'defence';
+const ofKind = (list) => list.filter((s) => (s.kind || 'defence') === kindNow());
+const kindSwitch = (changed) => hasOffence() ? h('div', { class: 'row kinds', role: 'group', 'aria-label': 'Type of practice' },
+  [['defence', 'Defence'], ['offence', 'Offence']].map(([k, label]) => button(label, () => { view.kind = k; changed(); }, { class: 'chip', 'aria-pressed': String(kindNow() === k) }))) : null;
+// The session that is always there, filled in: five of their moves to learn first, or your four offence moves.
+function suggested() {
+  const s = { name: 'Suggested', me: view.me, them: view.them, ids: [], answers: {} };
+  if (kindNow() === 'offence') return { ...s, kind: 'offence', picks: {} };
+  return { ...s, ids: focusFirst(opponent().filter((m) => !m.unconfirmed && cardsFor(m).length)).slice(0, 5).map((m) => m.id) };
+}
+// Change on the Practice screen: that session in the editor. The suggested one becomes yours only if you alter it.
+function changeSession(s) {
+  const name = s && s.name;
+  startEditing('sessions');
+  if (!draft) return;
+  if (name) ui.session = sessionsOf(draft).find((x) => x.name === name) || null;
+  else {
+    const copy = newSession(kindNow() === 'offence' ? 'offence' : undefined);
+    const five = suggested();
+    copy.ids = five.ids;
+    for (const id of copy.ids) copy.answers[id] = answersFor(five, opponent().find((m) => m.id === id));
+    ui.untouched = [copy, JSON.stringify(copy)];
+  }
+  render();
+}
 function newSession(kind) {
   const taken = new Set(sessionsOf(draft).map((s) => s.name));
   const base = kind === 'offence' ? `Offence with ${view.me}` : `Against ${view.them}`;
@@ -21,12 +47,13 @@ function newSession(kind) {
   (draft.sets || (draft.sets = [])).push(s);
   ui.session = s;
   ui.find = '';
+  return s;
 }
 // The one way in from Practice: the editor, on a new session.
 function startSession() {
   startEditing('sessions');
   if (!draft) return;
-  newSession();
+  newSession(kindNow() === 'offence' ? 'offence' : undefined);
   render();
 }
 function answerPicker(s, m) {
@@ -56,7 +83,7 @@ function offencePicks(s) {
     return own ? { ...slot, input: own, name: (known.get(own) || [])[1] || '', facts: '', why: 'Your choice' } : slot;
   });
 }
-const basics = () => h('div', { class: 'card' }, h('b', {}, 'How to attack'), h('ol', {}, window.Offence.BASICS.map((t) => h('li', {}, t))));
+const basics = () => h('details', { class: 'card basics' }, h('summary', {}, 'How to attack'), h('ol', {}, window.Offence.BASICS.map((t) => h('li', {}, t))));
 function offenceEditor(s) {
   return [basics(), h('p', { class: 'small dim' }, 'Suggested from frame data: the best on paper, not a pro’s pick. Reach and ease of use are not judged. Change any.'),
     offencePicks(s).map((slot) => h('div', { class: 'card', 'data-slot': slot.key }, h('b', {}, slot.title), h('div', { class: 'small dim' }, [slot.why, slot.facts].filter(Boolean).join('. ')),
@@ -65,9 +92,9 @@ function offenceEditor(s) {
         pick: (value) => { const picks = s.picks || (s.picks = {}); if (value) picks[slot.key] = value; else delete picks[slot.key]; render(); } })))];
 }
 function offenceRun(s) {
-  return [basics(), offencePicks(s).filter((x) => x.input).map((x) => card('drill versus',
-    h('div', {}, h('div', {}, h('b', {}, x.title)), h('span', { class: 'dim small' }, x.why)),
-    h('div', {}, h('div', { class: 'answer' }, x.name), h('div', { class: 'input' }, x.input), x.facts ? h('span', { class: 'frames' }, x.facts) : null)))];
+  return [h('div', { class: 'quad' }, offencePicks(s).filter((x) => x.input).map((x) => card('drill',
+    h('div', { class: 'dim' }, x.title), h('div', { class: 'input' }, x.input), h('div', { class: 'answer' }, x.name),
+    h('div', { class: 'small dim' }, x.why), x.facts ? h('span', { class: 'frames' }, x.facts) : null))), basics()];
 }
 // What to work on first: moves you can punish, then lows, then moves that leave them plus, then throws, then the rest.
 function focusRank(m) {
@@ -86,12 +113,13 @@ function sessionsEditor() {
     ui.session = null;
     render();
   }));
-  const mine = sessionsOf(draft);
+  if (ui.session && sessionsOf(draft).includes(ui.session)) view.kind = ui.session.kind || 'defence';
+  const mine = ofKind(sessionsOf(draft));
   const s = mine.includes(ui.session) ? ui.session : (ui.session = mine[0] || null);
   const top = [h('div', { class: 'frameboxes sides' }, side('me', 'You'), side('them', 'Opponent')),
+    kindSwitch(() => { ui.session = null; render(); }),
     h('div', { class: 'row tools' }, mine.map((x) => button(x.name || 'Unnamed', () => { ui.session = x; render(); }, { class: 'chip', 'aria-pressed': String(x === s) })),
-      button('+ New session', () => { newSession(); render(); }, { class: 'chip' }),
-      hasOffence() ? button('+ New offence session', () => { newSession('offence'); render(); }, { class: 'chip' }) : null)];
+      button('+ New session', () => { newSession(kindNow() === 'offence' ? 'offence' : undefined); render(); }, { class: 'chip' }))];
   if (!s) return top;
   const name = h('input', { type: 'text', 'aria-label': 'Session name', value: s.name, oninput: (e) => { s.name = e.target.value; } });
   const head = h('div', { class: 'row' }, name, remove('Delete session ' + s.name, () => { draft.sets = draft.sets.filter((x) => x !== s); ui.session = null; render(); }));
