@@ -617,6 +617,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const held = { beatenBy: { sidestep: [{ side: 'left', hits: [5] }], interrupt: [{ frames: 8, hits: [5] }] }, after_Jin: 'zz+9', punish_Jin: 'zz+8' };
   const odd = opened(keep.text);
   odd.frames = { ...odd.frames, Law: { ...(odd.frames || {}).Law, '1,1,1': held } };
+  odd.cleared = 1; // Marks set since results began to name your character, which are kept.
   await load('odd.json', JSON.stringify(odd));
   const stored = async () => (await mineNow()).frames.Law['1,1,1'];
   await editing('Matchup');
