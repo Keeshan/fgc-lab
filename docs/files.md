@@ -13,7 +13,7 @@ Your notes point to a move by its ID and never copy it, so you can change a comm
 
 Files, backups, packs and browser data from before move IDs are converted when they are opened.
 
-`beatenBy` on a move is what you found beats it, with hits counted from 1. A frame data refresh keeps it.
+`beatenBy` on a move is what you found beats it, with hits counted from 1. A frame data refresh keeps it. `"checked": "yes"` says you tried the move, even where nothing beats it.
 
 ```json
 "beatenBy": { "duck": [{ "hits": [4] }], "sidestep": [{ "side": "left", "hits": [4] }], "interrupt": [{ "frames": 10, "hits": [3] }] }

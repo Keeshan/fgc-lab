@@ -11,7 +11,7 @@ A session is a set of their moves and your answers to them.
 
 1. On **Practice**, tap **+ New session**. It opens in **Edit**, on the **Sessions** tab, with a name filled in.
 2. Tick their moves. The answers for each appear beneath it, the recommended one already chosen. Choose others, or type your own.
-3. Tap **Done**.
+3. Tap **Save**.
 
 **Start** shows every move of the session with your answers on one screen. Changing and deleting sessions is in **•••**, **Edit**, **Sessions**.
 
@@ -24,7 +24,7 @@ The answers come from the move data and common fighting-game principles, not fro
 | **New** | a game pack of your own, empty or copied from another |
 | **Open** | a game pack or a saved file, or the folder your games are kept in |
 | **Save** | **With my notes** (everything: moves, your play, practice, settings; Open brings it back) or **Without my notes** (moves and rules only, safe to share) |
-| **Edit** | the one editor, with **Done** and **Cancel** |
+| **Edit** | the one editor, with **Save** and **Cancel** |
 | **Settings** | **Advice** (rules, react frames, reaction guide, practice tip), **Look** (colours, themes, what shows) |
 | **Reset** | puts the app back as it came and keeps nothing of yours, after asking (see [Reset](#reset)) |
 | **Update** | Windows app only: gets the latest from GitHub (see [Windows app](windows-app.md)) |
@@ -33,15 +33,18 @@ The answers come from the move data and common fighting-game principles, not fro
 
 ## Edit
 
-- **Moves:** one character. Number, name, command, hit level, damage, startup, on block, on hit, counter, combo, key move, any field of your own (**+ Add field**; empty a value to remove it), and under **Hits** what beats each hit: tap **+** to add, tap an icon to take it off. Mark a last hit as duckable and ducking it becomes the suggested answer. Add and delete moves, or paste a frame table.
+- **Moves:** one character. Number, name, command, hit level, damage, startup, on block, on hit, counter, combo, key move, any field of your own (**+ Add field**; empty a value to remove it), and under **Hits** what beats each hit: tap a hit, then tap icons on or off, or **Nothing**. Mark a last hit as duckable and ducking it becomes the suggested answer. Add and delete moves, or paste a frame table.
 - **Matchup:** you against one opponent. Your answer, follow-ups, group, punish pick, how to beat it, tips, groups, pasted notes and lines it couldn't place. The move's own facts are read only here.
 - **Characters** and **Rules:** add, rename and remove characters; set the game's name, button and stance names, hit levels and mechanics.
 
-One move is open at a time. Nothing is kept until **Done**, which can be undone. Saved changes go to the browser, or to the app folder where one is in use.
+One move is open at a time. Nothing is kept until **Save**, which can be undone. Saved changes go to the browser, or to the app folder where one is in use.
 
 Tekken 8 and Street Fighter 6 come with the app. Without the app folder their numbers, names and values can be corrected, but their commands and characters can't: make a copy (**Characters**, **Make a copy**, or **New**).
 
 Their rules can be changed (**Rules**); only what differs is kept, in `game.js` with the folder, and **Back to the original rules** removes it. A level's name is how moves are marked, so renaming or removing one leaves their advice reading the old mark, and the tab says so. How a level is blocked sets the "Block" line. Unticking a mechanic stops the ready-made advice that needs it, after asking.
+
+## Checking moves while you practise
+In a session or a drill, a move you haven't checked asks **Try it: what beats this move?** Try it in the game's practice mode, tap the ask, tap a hit and pick what beats it, or **Nothing**. It opens the same move editor as **Edit**. **Save** keeps everything you changed, **Cancel** drops it, and nothing else can be used until you pick one. A checked move keeps a **Try something else** link.
 
 ## Hit icons
 
