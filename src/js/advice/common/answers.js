@@ -2,6 +2,7 @@
 // Everything comes from the move data, the rulebooks' advice and common fighting-game principles.
 // Where the data doesn't say, the card says it is unverified. No DOM, no storage.
 (function (root) {
+  const GAMES = typeof module !== 'undefined' ? { tekken8: require('../tekken8/cards.js') } : root.GameCards || {};
   const levels = (s) => String(s || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
   const onBlock = (s) => { const found = String(s || '').split(',').pop().match(/[+-]\d+|^\s*0(?!\d)/); return found ? +found[0] : null; };
   const startup = (s) => { const m = /i?(\d+)/.exec(s || ''); return m ? +m[1] : null; };
@@ -57,36 +58,10 @@
         why: block === null ? 'On-block frames are not listed' : `${data.block} on block`, unverified: block === null });
     }
     // Nothing to punish: what you can try once you've blocked it, and what beats each try.
-    // Wavu Wiki, frame situations: from +6 it is hard to hit back or sidestep, and from +9 you can only block.
-    const tekken = rulebook === 'tekken8', close = tekken && block >= 6, stuck = tekken && block >= 9;
-    if (tekken && !grab && block !== null && block > -10 && !stuck) {
-      const turn = block > 0 ? `they are +${block}, so they act first` : block < 0 ? `you are ${-block} ahead` : 'neither is ahead';
-      const next = (what, card) => add({ text: `Block, then ${what}`, when: `After you block it: ${turn}`, ...card });
-      const attack = (input, name, level, card) => next(input, { name, reward: worth(input), level, ...card });
-      for (const [input, beats, loses] of close ? [] : [['1', 'A fast check that stops their slower moves', 'Ducking also beats it'], ['df+1', 'A safe mid that catches ducking', 'A sidestep also beats it']]) {
-        const m = mine(input);
-        if (!m || m.startup === null) continue;
-        attack(input, m.name, 'easy', { why: beats,
-          risk: block > 0 ? `It lands like an i${m.startup + block}: their faster moves beat it. ${loses}` : `${loses}, and so does a power crush` });
-      }
-      if (!close) next('sidestep', { reward: 'Straight attacks miss and you can punish', risk: 'Homing and tracking moves hit you', level: 'medium',
-        why: 'The data does not say which side to step', unverified: true });
-      next('back dash (b,b)', { reward: 'Their short moves miss, then you punish', risk: 'Long pokes still reach', level: 'medium',
-        why: 'Reach is not in the data', unverified: true });
-      next('duck', { reward: 'Their high or throw misses and you hit from crouch', risk: 'A mid hits you', level: 'medium', why: 'For when they like a jab or a throw next' });
-      for (const c of crushes.slice(0, 2)) attack(c.input, c.name, 'hard', { risk: 'Lows, throws and blocking beat it',
-        why: 'Power crush: it takes their mid or high and hits back' });
-    }
-    // Most Tekken throws are high, so ducking beats them. Where the data gives no height, it says so.
-    if (tekken && grab && hit.every((l) => /^t( ?\(h\))?$|^th(\(h\))?$/.test(l))) {
-      add({ text: 'Duck it', reward: 'The throw misses and you can hit them from crouch', risk: 'A mid hits you', level: 'medium',
-        when: 'When you expect the throw', why: 'Most throws are high', unverified: hit.some((l) => !l.startsWith('th')) });
-    }
-    const last = hit[hit.length - 1] || '';
-    if (rulebook === 'tekken8' && !grab && last.endsWith('l') && !off.has('parry') && !/unparryable|cannot be (low )?parried/i.test(data.notes || '')) {
-      add({ text: 'Low parry', reward: 'They are left open for a follow-up', risk: 'If it is not the low you read, you are open', when: 'When you see or expect the low',
-        level: 'hard', why: 'A common answer to lows. The data does not say whether this one can be parried', unverified: true });
-    }
+    // What only this game offers, from its folder.
+    const extra = GAMES[rulebook] || {};
+    const stuck = !!extra.stuck && extra.stuck(block);
+    if (extra.more) extra.more({ add, data, hit, grab, block, mine, worth, crushes, off });
     const homing = /(?:^| )hom/.test(data.tags || '');
     for (const w of ways) {
       const [what, why, then, launches] = w, step = what.startsWith('Sidestep'), duck = what.startsWith('Duck'), gap = what.startsWith('Interrupt');
@@ -102,11 +77,9 @@
       add({ text: i.input, name: i.name, reward: worth(i.input), risk: gamble ? 'They can get out of it or catch you' : 'Needs timing or gauge. Reach is not judged',
         when: 'When you expect this move', level: gamble ? 'hard' : 'medium', why: with_(i.why, i.input) });
     }
-    // Reported for Tekken 8: a throw into a blocked Rage Art's recovery can't be broken.
-    const rageArt = rulebook === 'tekken8' && /(^| )ra( |$)/.test(data.tags || '');
     // A mix-up throw comes after blocking: not on offer when all you can do is block.
     for (const found of (!stuck && res && res.throws) || []) {
-      const t = rageArt && minus && found.slowest <= minus ? { ...found, note: 'Can’t be broken' } : found;
+      const t = extra.thrown ? extra.thrown(found, data, minus) : found;
       add({ text: t.input, name: t.name, reward: `${t.damage} damage`, risk: t.risk || t.note, when: 'As a mix-up, close up', level: 'medium', why: `Throw starting in ${t.frames}. ${t.note}` });
     }
     for (const c of (res && res.crushes) || []) for (const i of c.moves) {

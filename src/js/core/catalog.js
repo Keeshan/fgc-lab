@@ -1,6 +1,6 @@
 // How a character's move list is grouped, filtered and sorted. Pure functions over the game data.
 (function (root) {
-  const S = typeof module !== 'undefined' ? require('../advice/suggest.js') : root.Suggest;
+  const S = typeof module !== 'undefined' ? require('../advice/tekken8/suggest.js') : root.Suggest;
   const has = (tags, code) => new RegExp('(^| )' + code).test(tags || '');
   const STANCES = (typeof module !== 'undefined' ? require('./games.js').built.tekken8.game : root.Packs.tekken8).stances;
   const HEAT = 'Heat and Rage', STANDING = 'Standing', RISING = 'While standing up (ws)', THROWS = 'Throws', OWN = 'Your own moves';

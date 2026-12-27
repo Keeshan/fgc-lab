@@ -8,7 +8,8 @@ Plain JavaScript, HTML and CSS. No build step: open `src/index.html`.
 |---|---|
 | `src/index.html`, `src/css/` | the page |
 | `src/js/core/` | your data: model, files, storage, packs |
-| `src/js/advice/` | what the app suggests |
+| `src/js/advice/common/` | what every game’s advice shares |
+| `src/js/advice/tekken8/`, `src/js/advice/sf6/` | each game’s own rules; neither reads the other’s |
 | `src/js/screens/` | what you see |
 | `src/js/ui/` | small pieces the screens are made of |
 | `src/js/packs/` | the games |
