@@ -222,7 +222,7 @@ const standIns = require('./folder.js');
   await check('R213 Reset never touches the files on your disk, and forgets the folder', async (t) => {
     await t.choose();
     await t.answer('years of notes');
-    await t.done();
+    await t.settle();
     const was = t.disk(MATCHUP);
     await t.open('#start-over');
     assert.match(await t.p.locator('#note').innerText(), /Files on disk are not changed/);

@@ -256,12 +256,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.reload();
   await page.locator('body[data-ready]').waitFor();
   assert.equal(await paint(), 'rgb(255, 0, 0)');
+  const localWas = await page.evaluate(() => ({ ...localStorage }));
   await reset();
   assert.equal(await paint(), 'rgb(255, 255, 255)');
-  await settings();
-  await page.fill('[aria-label="Main text"]', '#ff0000');
-  await page.locator('[aria-label="Main text"]').dispatchEvent('change');
-  await leave();
+  // The rest of these tests go on from where they were.
+  await page.evaluate((kept) => Object.assign(localStorage, kept), localWas);
+  await page.reload();
+  await ready();
   assert.equal(await paint(), 'rgb(255, 0, 0)');
   ok('R69 your own text colours, saved and reset');
   await look();
@@ -453,6 +454,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await reset();
   await hasNot(/Wait him out|Step it/);
   await load('typed.json', typed.text);
+  // A fresh app has its folds shut.
+  await page.locator('#main details:has(.tip)').first().locator('> summary').click();
   await has(/Wait him out/);
   await editing();
   await open('Matchup tips');

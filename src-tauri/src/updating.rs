@@ -85,6 +85,13 @@ fn opens(exe: &Path, ready: &Path) -> bool {
 /// Finishes or undoes a reset that was cut off, and starts one that was asked for. Run before anything looks
 /// inside app/, which a cut-off reset may have left missing.
 pub fn reset_on_start(app: &Path, exe: &Path) -> Start {
+    let next = reset_step(app, exe);
+    // Nothing of the app is kept outside app/ (R143). One another start holds can't be deleted, and isn't.
+    let _ = fs::remove_file(app.with_file_name(update::RESET_LOCK));
+    next
+}
+
+fn reset_step(app: &Path, exe: &Path) -> Start {
     if std::env::var_os(VERIFY).is_some() {
         return Start::Run;
     }

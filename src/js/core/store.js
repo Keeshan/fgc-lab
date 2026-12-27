@@ -155,7 +155,8 @@
       // For a reset: every pack and the folders you connected.
       async wipe() {
         if (!db) return;
-        for (const at of [db, db.files]) for (const one of await at.all()) await at.delete(one.id !== undefined ? one.id : one.key);
+        for (const one of await db.all()) await db.delete(one.id);
+        for (const one of await db.files.all()) await db.files.delete(one.key);
         held.clear();
       },
     };
@@ -294,7 +295,7 @@
     return store;
   }
 
-  const api = { create, KEY, PACKS_CHANGED, check, chosen, choose, openDb, shelf, hasData, capture, putBack, remove, freeUp };
+  const api = { create, KEY, PACKS_CHANGED, check, chosen, choose, openDb, shelf, hasData, capture, putBack, remove, freeUp, wipe };
   if (typeof module !== 'undefined') module.exports = api; else root.Store = api;
 })(this);
   const isColors = (o) => !!o && typeof o === 'object' && Object.values(o).every((c) => /^#[0-9a-f]{6}$/i.test(c));
