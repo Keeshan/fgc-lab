@@ -227,6 +227,22 @@ pub fn stage(app: &Path, release: &Release) -> Result<(), String> {
     ready(app, &release.tag)
 }
 
+/// Leaves a whole fresh app, main's files and the program they need, ready to take yours' place at the next start.
+pub fn stage_reset(app: &Path) -> Result<(), String> {
+    let work = app.join(update::WORK);
+    let _ = fs::remove_file(work.join("reset.go"));
+    let release = latest()?;
+    let head = head()?;
+    fs::create_dir_all(&work).map_err(|e| e.to_string())?;
+    let into = work.join("reset");
+    let found = fetch(&release, &into)?;
+    if found.exe != head.exe {
+        return Err("main has changes that need a new program. Reset after the next release. Nothing was changed.".into());
+    }
+    update::overlay(&into.join("app"), &found, &head.files, &head.commit, &mut |path| raw(&head.commit, path), sha256)?;
+    fs::write(work.join("reset.go"), &release.tag).map_err(|e| e.to_string())
+}
+
 /// Leaves main's files ready for the next start, with the latest release's exe when main needs that one.
 pub fn stage_main(app: &Path, installed: &Manifest, head: &Head, release: &Release, with_exe: bool) -> Result<(), String> {
     let work = app.join(update::WORK);

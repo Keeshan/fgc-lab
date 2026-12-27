@@ -50,8 +50,84 @@ fn lock(app: &Path) -> Option<fs::File> {
     how.open(app.join(update::WORK).join("lock")).ok()
 }
 
+/// The same for a reset, whose app/ folder moves: the lock is beside it.
+fn reset_lock(app: &Path) -> Option<fs::File> {
+    let mut how = fs::OpenOptions::new();
+    how.create(true).write(true);
+    #[cfg(windows)]
+    std::os::windows::fs::OpenOptionsExt::share_mode(&mut how, 0);
+    how.open(app.with_file_name(update::RESET_LOCK)).ok()
+}
+
 fn open_again(exe: &Path) {
     let _ = Command::new(exe).env_remove(VERIFY).spawn();
+}
+
+/// Opens the app and waits for it to say it is up. False, with it closed again, where it doesn't.
+fn opens(exe: &Path, ready: &Path) -> bool {
+    let _ = fs::remove_file(ready);
+    let Ok(mut child) = Command::new(exe).env(VERIFY, "1").spawn() else { return false };
+    let until = Instant::now() + PATIENCE;
+    while Instant::now() < until {
+        if ready.is_file() {
+            return true;
+        }
+        if !matches!(child.try_wait(), Ok(None)) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(250));
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+    false
+}
+
+/// Finishes or undoes a reset that was cut off, and starts one that was asked for. Run before anything looks
+/// inside app/, which a cut-off reset may have left missing.
+pub fn reset_on_start(app: &Path, exe: &Path) -> Start {
+    if std::env::var_os(VERIFY).is_some() {
+        return Start::Run;
+    }
+    let ready = app.with_file_name(update::RESET_READY);
+    let go = app.join(update::WORK).join("reset.go");
+    if !update::reset_pending(app) && !update::reset_leftover(app) && !go.is_file() {
+        return Start::Run;
+    }
+    let Some(held) = reset_lock(app) else { return Start::Leave };
+    if update::reset_pending(app) {
+        let finished = if ready.is_file() { update::reset_commit(app) } else { update::reset_undo(app, exe) };
+        if finished.is_ok() && !ready.is_file() && app.join(update::WORK).is_dir() {
+            report(app, json!({ "failed": "The reset didn’t finish. Everything is as it was." }));
+        }
+        let _ = fs::remove_file(&ready);
+        // The program on disk may not be the one running.
+        drop(held);
+        open_again(exe);
+        return Start::Leave;
+    }
+    update::reset_sweep(app);
+    // Taken away first: a reset is tried once, so a failure can never go round and round.
+    if fs::remove_file(&go).is_err() {
+        return Start::Run;
+    }
+    if update::reset_swap(app, exe, &app.join(update::WORK).join("reset")).is_ok() && opens(exe, &ready) {
+        let _ = update::reset_commit(app);
+        return Start::Leave;
+    }
+    let mut back = false;
+    for _ in 0..20 {
+        back = update::reset_undo(app, exe).is_ok();
+        if back {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(500));
+    }
+    let so = if back { "so everything is as it was" } else { "and the old one couldn’t be put back yet: close the app and open it again" };
+    let _ = fs::create_dir_all(app.join(update::WORK));
+    report(app, json!({ "failed": format!("The reset didn’t work, {so}.") }));
+    drop(held);
+    open_again(exe);
+    Start::Leave
 }
 
 pub fn on_start(app: &Path, exe: &Path) -> Start {
@@ -109,23 +185,10 @@ pub fn on_start(app: &Path, exe: &Path) -> Start {
         }
     };
     // The new app is opened and watched. Unless it says it is up, everything goes back.
-    let _ = fs::remove_file(work.join("ready"));
-    let started = Command::new(exe).env(VERIFY, "1").spawn();
-    if let Ok(mut child) = started {
-        let until = Instant::now() + PATIENCE;
-        while Instant::now() < until {
-            if work.join("ready").is_file() {
-                remember(app, &kept);
-                let _ = update::finish(app);
-                return Start::Leave;
-            }
-            if !matches!(child.try_wait(), Ok(None)) {
-                break;
-            }
-            std::thread::sleep(Duration::from_millis(250));
-        }
-        let _ = child.kill();
-        let _ = child.wait();
+    if opens(exe, &work.join("ready")) {
+        remember(app, &kept);
+        let _ = update::finish(app);
+        return Start::Leave;
     }
     // Windows holds on to a program’s file for a moment after it has gone.
     let mut back = false;
@@ -211,6 +274,16 @@ pub async fn update_get(app: State<'_, App>) -> Result<String, String> {
     .await
 }
 
+/// Downloads a fresh app. The restart puts it in place of yours.
+#[tauri::command]
+pub async fn reset_get(app: State<'_, App>) -> Result<(), String> {
+    let folder = app.0.clone();
+    if update::reset_leftover(&folder) {
+        return Err("The last reset isn’t cleared away yet. Close the app, open it and try again.".into());
+    }
+    away(move || github::stage_reset(&folder)).await
+}
+
 /// Closes the app and opens it again, which puts a waiting download in place.
 #[tauri::command]
 pub fn update_restart(handle: AppHandle) -> Result<(), String> {
@@ -223,6 +296,9 @@ pub fn update_restart(handle: AppHandle) -> Result<(), String> {
 /// The page is up. Says how the last update went, once.
 #[tauri::command]
 pub fn update_ready(app: State<App>) -> Option<Value> {
+    if update::reset_pending(&app.0) {
+        let _ = fs::write(app.0.with_file_name(update::RESET_READY), "");
+    }
     let work = app.0.join(update::WORK);
     if !work.is_dir() {
         return None;

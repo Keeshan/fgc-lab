@@ -58,6 +58,10 @@ fn missing(folder: &std::path::Path) {
 fn main() {
     let exe = std::env::current_exe().expect("where this program is");
     let folder = exe.parent().expect("the program's folder").join("app");
+    // A reset swaps the whole folder, so it comes before anything looks in it.
+    if updating::reset_on_start(&folder, &exe) == updating::Start::Leave {
+        return;
+    }
     // Checked before anything starts, so that nothing is created (R142).
     if !folder.join("index.html").is_file() {
         missing(&folder);
@@ -94,6 +98,7 @@ fn main() {
             updating::update_check,
             updating::update_get,
             updating::update_restart,
+            updating::reset_get,
             updating::update_ready,
             updating::send_collect,
             updating::send_open
