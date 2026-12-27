@@ -497,20 +497,31 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await has(/Against Law 1\s*1 move/);
   ok('R183 to R187 practice sessions');
 
-  // An offence session: four suggested moves and the basics, with a swap that stays.
-  await editing('Sessions');
-  await page.click('button:has-text("+ New offence session")');
+  // The switch: a ready session of either type starts in one click, and offence has its own.
+  const type = (name) => page.click(`.kinds button:text-is("${name}")`);
+  await page.click('[aria-label="Start Suggested"]');
+  assert.ok(await page.locator('#main .drill').count() > 0);
+  await page.click('#main button:text-is("Back")');
+  await page.click('[aria-label="Change Suggested"]');
+  await done();
+  assert.equal(await page.locator('[aria-label^="Start Against Law"]').count(), 1, 'an unchanged suggestion is not saved');
+  await type('Offence');
+  assert.equal(await page.locator('.pickmove, .move').count(), 0);
+  await page.click('[aria-label="Start Suggested"]');
+  assert.equal(await page.locator('.quad .card').count(), 4);
+  await has(/Fast poke[\s\S]*Counter hit move[\s\S]*How to attack/);
+  await page.click('#main button:text-is("Back")');
+  await page.click('#main button:has-text("+ New session")');
   assert.equal(await page.locator('[data-slot]').count(), 4);
-  await has(/How to attack[\s\S]*Fast poke[\s\S]*Low[\s\S]*Counter hit move/);
   await pickMove(page.locator('[data-slot="poke"]'), 'Fast poke', '2');
   await done();
   await page.locator('[aria-label^="Start Offence with"]').click();
-  await has(/How to attack[\s\S]*Fast poke[\s\S]*Your choice/);
+  await has(/Your choice/);
   await page.click('#main button:text-is("Back")');
-  await editing('Sessions');
-  await page.click('.chip:has-text("Offence with")');
+  await page.locator('[aria-label^="Change Offence with"]').click();
   await page.locator('[aria-label^="Delete session Offence"]').click();
   await done();
+  await type('Defence');
   ok('R192 to R196 offence sessions');
 
   await editing();

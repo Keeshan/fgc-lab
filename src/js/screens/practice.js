@@ -8,12 +8,18 @@ function practiceTab() {
     change((d) => { d.me = view.me; d.them = view.them; });
   }));
   const matchupRow = h('div', { class: 'duo names' }, h('span', { class: 'tick' }), side('them', 'Opponent', 'Opponent'), side('me', 'Your character', 'You'));
-  const mySets = sessionsOf(data);
-  const session = mySets.find((s) => s.name === view.run);
+  const mySets = ofKind(sessionsOf(data)), offence = kindNow() === 'offence';
+  // view.run: a session's name, true for your ticked moves, or { suggested: true }.
+  const session = view.run && view.run.suggested ? suggested() : mySets.find((s) => s.name === view.run);
   const back = () => button('Back', () => { view.run = false; redraw(); });
-  const sessions = moves.length ? h('div', { class: 'sessions' },
-    mySets.map((s) => h('div', { class: 'card session' }, h('b', {}, s.name), h('span', { class: 'dim small' }, s.kind === 'offence' ? 'Offence' : `${s.ids.length} ${s.ids.length === 1 ? 'move' : 'moves'}`),
-      button('Start', () => { view.run = s.name; redraw(); window.scrollTo(0, 0); }, { class: 'primary end', 'aria-label': 'Start ' + s.name }))),
+  const start = (run) => { view.run = run; redraw(); window.scrollTo(0, 0); };
+  const line = (s, run, about) => h('div', { class: 'card session' }, h('b', {}, s.name), h('span', { class: 'dim small' }, about),
+    button('Start', () => start(run), { class: 'primary end', 'aria-label': 'Start ' + s.name }),
+    button('Change', () => changeSession(run.suggested ? null : s), { 'aria-label': 'Change ' + s.name }));
+  const counted = (n) => `${n} ${n === 1 ? 'move' : 'moves'}`;
+  const sessions = moves.length || offence ? h('div', { class: 'sessions' },
+    line({ name: 'Suggested' }, { suggested: true }, offence ? `Four moves for ${me}` : `${them}’s moves to learn first`),
+    mySets.map((s) => line(s, s.name, offence ? '' : counted(s.ids.length))),
     h('div', { class: 'row' }, button('+ New session', startSession))) : null;
   if (session) {
     return {
@@ -70,8 +76,11 @@ function practiceTab() {
     unread.length ? fold('adding', `Unread lines (${unread.length})`, unread) : null];
   // Just above their moves, in line with the ticks under it.
   const allRow = moves.length ? h('label', { class: 'duo selectall' }, all, h('span', { class: 'dim small' }, 'Select all')) : null;
+  const types = kindSwitch(redraw);
+  // Offence is about your own moves: their list has no place in it.
+  if (offence) return { controls: [matchupRow, types], body: [sessions] };
   return {
-    controls: [tools, box, matchupRow, allRow],
+    controls: [tools, box, matchupRow, types, allRow],
     body: [sessions,
       chosen.length > 3 ? h('p', { class: 'dim' }, 'Three at a time works best.') : null,
       list,

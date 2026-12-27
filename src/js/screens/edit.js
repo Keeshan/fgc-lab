@@ -38,6 +38,8 @@ const stopped = (data) => {
   return R.listed(book, Games.original(game.id).mechanics).filter((r) => !now.some((x) => x.id === r.id)).map((r) => r.name);
 };
 async function finishEditing(sure) {
+  // The suggested session, opened and left as it was, is not saved.
+  if (ui.untouched && JSON.stringify(ui.untouched[0]) === ui.untouched[1]) draft.sets = draft.sets.filter((s) => s !== ui.untouched[0]);
   // A defence session with no moves is not kept, and each needs a name of its own.
   if (draft.sets) {
     draft.sets = draft.sets.filter((s) => s.kind === 'offence' || s.ids.length);
