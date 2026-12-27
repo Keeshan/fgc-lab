@@ -229,6 +229,166 @@ pub fn stage_main(
     Ok(new)
 }
 
+/// Makes `dir`, a whole release, into main's files at a commit: what differs is fetched, and what main no longer
+/// has goes. Nothing of yours is looked at: this is for a reset.
+pub fn overlay(
+    dir: &Path,
+    release: &Manifest,
+    tree: &BTreeMap<String, String>,
+    commit: &str,
+    fetch: &mut dyn FnMut(&str) -> Result<Vec<u8>, String>,
+    hash: Hash,
+) -> Result<(), String> {
+    let failed = |e: io::Error| format!("The download couldn't be kept: {e}");
+    check_tree(tree)?;
+    let mut new = Manifest { version: release.version.clone(), exe: release.exe.clone(), commit: Some(commit.into()), ..Manifest::default() };
+    for (path, sha) in tree.iter().filter(|(p, _)| taken(p)) {
+        let bytes = match same_as(dir, path, sha) {
+            Some(bytes) => bytes,
+            None => {
+                let bytes = fetch(path)?;
+                if &blob(&bytes) != sha {
+                    return Err("A downloaded file is damaged. Nothing was changed.".into());
+                }
+                put(&dir.join(path), &bytes).map_err(failed)?;
+                bytes
+            }
+        };
+        new.blobs.insert(path.clone(), sha.clone());
+        new.files.insert(path.clone(), hash_of(&bytes, hash));
+        if game(path).is_some() {
+            if let Some((bare, _)) = std::str::from_utf8(&unix(&bytes)).ok().and_then(settings) {
+                new.bare.insert(path.clone(), hash(bare.as_bytes()));
+            }
+        }
+    }
+    for path in release.files.keys().filter(|p| taken(p) && safe(p) && !tree.contains_key(*p)) {
+        gone(fs::remove_file(dir.join(path))).map_err(failed)?;
+    }
+    let said = version_js(&label(&release.version, Some(commit)));
+    put(&dir.join(VERSION_FILE), &said).map_err(failed)?;
+    new.files.insert(VERSION_FILE.into(), hash_of(&said, hash));
+    put(&dir.join("manifest.json"), manifest_text(&new).as_bytes()).map_err(failed)
+}
+
+/// manifest.json, written without a JSON library: every key and value is a path or a hash.
+pub fn manifest_text(m: &Manifest) -> String {
+    let quoted = |s: &str| format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""));
+    let map = |of: &BTreeMap<String, String>| of.iter().map(|(k, v)| format!("{}: {}", quoted(k), quoted(v))).collect::<Vec<_>>().join(",\n    ");
+    let commit = m.commit.as_deref().map_or_else(String::new, |c| format!("\n  \"commit\": {},", quoted(c)));
+    format!("{{\n  \"version\": {},\n  \"exe\": {},{commit}\n  \"files\": {{\n    {}\n  }},\n  \"bare\": {{\n    {}\n  }},\n  \"blobs\": {{\n    {}\n  }}\n}}\n",
+        quoted(&m.version), quoted(&m.exe), map(&m.files), map(&m.bare), map(&m.blobs))
+}
+
+// ---- reset: a fresh app takes the place of yours. Everything here is beside app/, as app/ itself is moved.
+
+/// Says a swap is under way and not yet proven. Without it, nothing is ever put back.
+pub const RESET: &str = "reset.json";
+/// Written once the fresh app has opened.
+pub const RESET_READY: &str = "reset.ready";
+pub const RESET_LOCK: &str = "reset.lock";
+const OLD: &str = "app.old";
+const COMING: &str = "app.new";
+const FAILED: &str = "app.failed";
+
+fn beside(app: &Path, name: &str) -> PathBuf {
+    app.with_file_name(name)
+}
+
+pub fn reset_pending(app: &Path) -> bool {
+    beside(app, RESET).is_file()
+}
+
+/// Whether an earlier reset still has something to clear away.
+pub fn reset_leftover(app: &Path) -> bool {
+    beside(app, OLD).exists()
+}
+
+/// Windows holds on to files for a moment after a program has gone.
+fn moved(from: &Path, to: &Path) -> io::Result<()> {
+    let mut tries = 0;
+    loop {
+        match fs::rename(from, to) {
+            Err(_) if tries < 20 => {
+                tries += 1;
+                std::thread::sleep(std::time::Duration::from_millis(250));
+            }
+            done => return done,
+        }
+    }
+}
+
+/// Puts `fresh` (a folder holding app/ and fgc-lab.exe) in place of the app and program. The old ones are kept
+/// until `reset_commit`. On an error the caller calls `reset_undo`.
+pub fn reset_swap(app: &Path, exe: &Path, fresh: &Path) -> io::Result<()> {
+    let bad = |said: &str| io::Error::new(io::ErrorKind::InvalidData, said.to_string());
+    let (coming, old) = (beside(app, COMING), beside(app, OLD));
+    if old.exists() || reset_pending(app) {
+        return Err(bad("an earlier reset isn't cleared away yet"));
+    }
+    if !fresh.join("app/index.html").is_file() {
+        return Err(bad("the fresh app is missing"));
+    }
+    let new_exe = fresh.join("fgc-lab.exe");
+    let swap_exe = match fs::read(&new_exe) {
+        Ok(bytes) => fs::read(exe).map_or(true, |mine| mine != bytes),
+        Err(e) => return Err(e),
+    };
+    let aside = set_aside(exe);
+    let name = if swap_exe { aside.file_name().unwrap_or_default().to_string_lossy().into_owned() } else { String::new() };
+    put(&beside(app, RESET), name.as_bytes())?;
+    if swap_exe {
+        moved(exe, &aside)?;
+        fs::copy(&new_exe, exe)?;
+    }
+    gone(fs::remove_dir_all(&coming))?;
+    // Out of app/ first: app/ is about to move.
+    moved(&fresh.join("app"), &coming)?;
+    moved(app, &old)?;
+    moved(&coming, app)
+}
+
+/// Puts the app and program you had back, from wherever a swap stopped.
+pub fn reset_undo(app: &Path, exe: &Path) -> io::Result<()> {
+    let Ok(name) = fs::read_to_string(beside(app, RESET)) else { return Ok(()) };
+    let (old, failed) = (beside(app, OLD), beside(app, FAILED));
+    if old.is_dir() {
+        if app.exists() {
+            gone(fs::remove_dir_all(&failed))?;
+            moved(app, &failed)?;
+        }
+        moved(&old, app)?;
+    }
+    if !name.is_empty() && safe(&name) {
+        let aside = exe.with_file_name(&name);
+        if aside.is_file() {
+            gone(fs::remove_file(exe))?;
+            moved(&aside, exe)?;
+        }
+    }
+    gone(fs::remove_file(beside(app, RESET)))?;
+    reset_sweep(app);
+    Ok(())
+}
+
+/// The fresh app is up: from here nothing is put back.
+pub fn reset_commit(app: &Path) -> io::Result<()> {
+    gone(fs::remove_file(beside(app, RESET)))?;
+    reset_sweep(app);
+    Ok(())
+}
+
+/// Deletes what a finished reset left. What is locked stays, and is tried again at the next start.
+pub fn reset_sweep(app: &Path) {
+    if reset_pending(app) {
+        return;
+    }
+    for name in [OLD, COMING, FAILED] {
+        let _ = fs::remove_dir_all(beside(app, name));
+    }
+    let _ = fs::remove_file(beside(app, RESET_READY));
+}
+
 /// Of the files an update kept as yours, those that still differ from what is installed. One you sent to
 /// GitHub and then got back from main is no longer yours alone.
 pub fn still_yours(app: &Path, kept: Vec<String>, installed: &Manifest, hash: Hash) -> Vec<String> {
@@ -534,6 +694,93 @@ pub fn finish(app: &Path) -> io::Result<()> {
         gone(fs::remove_dir_all(work.join(folder)))?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod reset_tests {
+    use super::*;
+
+    fn folder(name: &str) -> (PathBuf, PathBuf, PathBuf) {
+        let base = std::env::temp_dir().join(format!("fgc-reset-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&base);
+        let (app, exe) = (base.join("app"), base.join("fgc-lab.exe"));
+        let fresh = app.join(WORK).join("reset");
+        for (path, text) in [(app.join("index.html"), "old"), (app.join("js/packs/t/mine.js"), "my notes"), (app.join(".app-data/profile"), "private"),
+            (exe.clone(), "old exe"), (fresh.join("app/index.html"), "new"), (fresh.join("fgc-lab.exe"), "new exe")] {
+            put(&path, text.as_bytes()).unwrap();
+        }
+        (app, exe, fresh)
+    }
+    fn read(path: PathBuf) -> String {
+        fs::read_to_string(path).unwrap_or_else(|_| "gone".into())
+    }
+
+    #[test]
+    fn reset_leaves_a_fresh_app_and_nothing_of_yours() {
+        let (app, exe, fresh) = folder("done");
+        reset_swap(&app, &exe, &fresh).unwrap();
+        assert_eq!((read(app.join("index.html")), read(exe.clone())), ("new".into(), "new exe".into()));
+        reset_commit(&app).unwrap();
+        assert!(!app.join("js/packs/t/mine.js").exists() && !app.join(".app-data").exists() && !reset_leftover(&app));
+        assert!(!reset_pending(&app));
+    }
+
+    #[test]
+    fn a_fresh_app_that_does_not_open_gives_back_the_app_and_program() {
+        let (app, exe, fresh) = folder("undo");
+        reset_swap(&app, &exe, &fresh).unwrap();
+        reset_undo(&app, &exe).unwrap();
+        assert_eq!((read(app.join("index.html")), read(app.join("js/packs/t/mine.js")), read(exe.clone())), ("old".into(), "my notes".into(), "old exe".into()));
+        assert!(!reset_leftover(&app) && !reset_pending(&app));
+    }
+
+    #[test]
+    fn a_swap_cut_off_with_no_app_folder_is_put_back() {
+        let (app, exe, _) = folder("cut");
+        put(&beside(&app, RESET), b"").unwrap();
+        fs::rename(&app, beside(&app, OLD)).unwrap();
+        reset_undo(&app, &exe).unwrap();
+        assert_eq!(read(app.join("js/packs/t/mine.js")), "my notes");
+    }
+
+    #[test]
+    fn after_the_commit_nothing_is_put_back() {
+        let (app, exe, fresh) = folder("after");
+        reset_swap(&app, &exe, &fresh).unwrap();
+        reset_commit(&app).unwrap();
+        // As if the old folder couldn't all be deleted.
+        put(&beside(&app, OLD).join("index.html"), b"old").unwrap();
+        reset_undo(&app, &exe).unwrap();
+        assert_eq!(read(app.join("index.html")), "new");
+        assert!(reset_swap(&app, &exe, &fresh).is_err());
+        reset_sweep(&app);
+        assert!(!reset_leftover(&app));
+    }
+
+    #[test]
+    fn an_incomplete_download_changes_nothing() {
+        let (app, exe, fresh) = folder("half");
+        fs::remove_file(fresh.join("app/index.html")).unwrap();
+        assert!(reset_swap(&app, &exe, &fresh).is_err());
+        assert_eq!((read(app.join("index.html")), read(exe)), ("old".into(), "old exe".into()));
+        assert!(!reset_pending(&app));
+    }
+
+    #[test]
+    fn the_copy_becomes_main_and_drops_what_main_no_longer_has() {
+        fn sum(b: &[u8]) -> String {
+            format!("{}-{}", b.len(), b.iter().map(|&x| u64::from(x)).sum::<u64>())
+        }
+        let (_, _, fresh) = folder("over");
+        let dir = fresh.join("app");
+        put(&dir.join("gone.js"), b"g").unwrap();
+        let release = Manifest { version: "v1.0.0".into(), exe: "x".into(), files: [("index.html", "a"), ("gone.js", "b")].map(|(a, b)| (a.to_string(), b.to_string())).into(), ..Manifest::default() };
+        let tree: BTreeMap<String, String> = [("index.html".to_string(), blob(b"main"))].into();
+        overlay(&dir, &release, &tree, "0123456789", &mut |_| Ok(b"main".to_vec()), sum).unwrap();
+        assert_eq!(read(dir.join("index.html")), "main");
+        assert!(!dir.join("gone.js").exists());
+        assert!(read(dir.join("manifest.json")).contains("\"commit\": \"0123456789\""));
+    }
 }
 
 #[cfg(test)]

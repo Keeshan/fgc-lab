@@ -31,8 +31,10 @@ function practiceTab() {
     return {
       controls: [matchupRow, h('h1', {}, `Practicing against ${them}`)],
       body: [bar(h('b', {}, count), button('Change', () => { view.run = false; redraw(); })),
+        checkedCount(chosen),
         chosen.map((m) => card('drill', h('div', {}, h('span', { class: 'number' }, m.number), ' ', m.name, tags(m)), h('div', { class: 'input' }, m.input),
-          h('div', { class: 'answer' }, answers(m)), h('div', { class: 'frames' }, quick(m)))),
+          dataOf.get(m) ? chips(dataOf.get(m).level, dataOf.get(m)) : null,
+          h('div', { class: 'answer' }, answers(m)), h('div', { class: 'frames' }, quick(m)), checkBox(m))),
         h('h2', {}, 'How to practice'), howTo()],
     };
   }

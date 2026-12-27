@@ -1426,3 +1426,29 @@ test('STD-010 a mark a write replaces is listed', () => {
   assert.match(JSON.stringify(files['unplaced.js']), /left/);
   assert.equal(files['characters/law.js'].moves[0].beatenBy.sidestep[0].side, 'right');
 });
+
+test('R220 added fields go with your data: saving, loading, merging, writing files and a frame data refresh', () => {
+  const Split = require('../../src/js/core/split.js');
+  const held = { Law: { '1,2': { fields: { Weakness: 'low parry', Range: 'far' } } } };
+  const a = Store.create(mem(), sample);
+  a.change((d) => { d.frames = JSON.parse(JSON.stringify(held)); });
+  assert.equal(a.problem, '');
+  const b = Store.create(mem(), sample);
+  b.openFile(a.exportText(), 'a.json');
+  assert.deepEqual(b.data.frames.Law['1,2'].fields, held.Law['1,2'].fields);
+  // Loading another copy joins by name; the loaded one wins, and what it replaced is listed.
+  const out = Split.merge({ ...M.empty(), frames: held }, { ...M.empty(), frames: { Law: { '1,2': { fields: { Weakness: 'duck' } } } } });
+  assert.deepEqual(out.frames.Law['1,2'].fields, { Weakness: 'duck', Range: 'far' });
+  assert.match(out.unplaced[0].text, /low parry/);
+  // Written into the files: yours over the move's own, and an empty value takes it off.
+  const pack = { pack: 2, id: 'tekken8', characters: [{ name: 'Law', moves: [{ input: '1,2', fields: { Note: 'x', Range: 'near' } }] }] };
+  const files = Split.split(pack, { ...M.empty(), frames: { Law: { '1,2': { fields: { Range: '', Weakness: 'duck' } } } } });
+  assert.deepEqual(files['characters/law.js'].moves[0].fields, { Note: 'x', Weakness: 'duck' });
+  // Read back from the files, they are on the move again.
+  assert.deepEqual(Split.join(files).data.frames.Law['1,2'].fields, { Note: 'x', Weakness: 'duck' });
+  const { execFileSync } = require('node:child_process');
+  const py = 'import sys,json; sys.path.insert(0, sys.argv[1]); import packfile; '
+    + 'print(json.dumps(packfile.carried({"name":"Law","moves":[{"command":"1"}]}, {"name":"Law","moves":[{"id":"a","command":"1","fields":{"A":"b"}}]})["moves"]))';
+  const moves = JSON.parse(execFileSync('python3', ['-B', '-c', py, __dirname + '/../../scripts'], { encoding: 'utf8' }));
+  assert.deepEqual(moves[0].fields, { A: 'b' });
+});

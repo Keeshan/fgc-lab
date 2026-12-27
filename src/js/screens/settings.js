@@ -1,5 +1,5 @@
 // Settings, Open and New.
-// ---- Settings of the game on screen: advice, look and reset. Each change is kept at once, with Undo.
+// ---- Settings of the game on screen: advice and look. Each change is kept at once, with Undo.
 function settingsScreen() {
   const ctx = editorContext(), advice = Editor.rules(ctx);
   if (ui.rule) return { controls: advice.controls, body: advice.body };
@@ -20,20 +20,7 @@ function settingsScreen() {
         box('Reaction guide', d.guide || '', 'guide', (v) => v.trim(), 'textarea', { rows: 2 }),
         box('Practice tip', d.tip || TIP, 'tip', (v) => v.trim(), 'textarea', { rows: 2 })),
       advice.body),
-    fold_('look', 'Look', h('div', { class: 'look' }, L.panel(current(), (key, on) => change((x) => L.toggle(x, key, on)), (fn) => change(fn)))),
-    fold_('reset', 'Reset to original',
-      h('p', { class: 'small' }, folder ? 'With the app folder in use, your data is in its files. Go back with git.' : `Puts your ${game.name} data back as it came with the app. Undo is offered.`),
-      h('div', { class: 'row' }, h('button', { type: 'button', id: 'reset', disabled: !!folder, onclick: reset }, 'Reset to original')))] };
-}
-function reset() {
-  undoable('Back to the default data.', () => {
-    const refused = store.reset();
-    if (refused) { say(refused); return false; }
-    showMatchup();
-    search.moves = search.practice = view.group = view.who = view.open = '';
-    view.run = false;
-    render();
-  });
+    fold_('look', 'Look', h('div', { class: 'look' }, L.panel(current(), (key, on) => change((x) => L.toggle(x, key, on)), (fn) => change(fn))))] };
 }
 // ---- Open: a file, or the folder your games are kept in
 function openScreen_() {
@@ -51,3 +38,29 @@ function newScreen() {
   return { controls: [h('h1', {}, 'New game pack')], body: [h('div', { class: 'form' }, labelled_('Name', name), labelled_('Start from', from),
     h('div', { class: 'row' }, button('Create', () => newGame(name.value.trim(), from.value), { class: 'primary' })))] };
 }
+// ---- Reset: the app as it came. Nothing of yours is kept.
+const WINDOWS_RESET = 'Reset the whole app? Deleted for good: notes, answers, marks, added fields, sessions, settings, game packs and files you added, including what you haven’t sent to GitHub. No backup is kept. Needs a connection.';
+const BROWSER_RESET = 'Clear your data? This clears what this browser holds: notes, answers, marks, added fields, sessions, settings and game packs. No backup is kept. Files on disk are not changed.';
+// Set once the data is gone, so that leaving the page neither asks nor writes it back.
+let resetting = false;
+async function startOver() {
+  if (hosted) {
+    tell('Downloading a fresh app…', []);
+    try {
+      await hosted.invoke('reset_get');
+      resetting = true;
+      await hosted.invoke('update_restart');
+    } catch (e) { resetting = false; tell(String(e)); }
+    return;
+  }
+  resetting = true;
+  await ready;
+  await shelf.wipe();
+  Store.wipe(storage);
+  location.reload();
+}
+$('start-over').addEventListener('click', () => {
+  menu(false);
+  const confirm = h('span', { class: 'danger' }, hosted ? 'Delete everything and reset' : 'Clear and reset');
+  ask(hosted ? WINDOWS_RESET : BROWSER_RESET, [['Cancel', () => {}], [confirm, startOver]]);
+});

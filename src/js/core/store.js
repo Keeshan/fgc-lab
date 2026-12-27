@@ -22,8 +22,8 @@
     && (d.react === undefined || typeof d.react === 'number')
     && (d.layout === undefined || (Array.isArray(d.layout) && d.layout.every((k) => typeof k === 'string')))
     && (d.sort === undefined || typeof d.sort === 'string')
-    // Frame corrections, and your combo, star, advice, punish pick and follow-up for a move: all text, but for what it is beaten by.
-    && (d.frames === undefined || (isMap(d.frames) && Object.values(d.frames).every((c) => isMap(c) && Object.values(c).every((m) => isMap(m) && Object.entries(m).every(([k, v]) => k === 'beatenBy' ? Split.isMarks(v) : typeof v === 'string')))))
+    // Frame corrections, and your combo, star, advice, punish pick and follow-up for a move: all text, but for what it is beaten by and the fields you added.
+    && (d.frames === undefined || (isMap(d.frames) && Object.values(d.frames).every((c) => isMap(c) && Object.values(c).every((m) => isMap(m) && Object.entries(m).every(([k, v]) => k === 'beatenBy' ? Split.isMarks(v) : k === 'fields' ? Split.isFields(v) : typeof v === 'string')))))
     && d.notes.every((n) => n.kind !== 'tips' || typeof n.them === 'string')
     && (d.colors === undefined || isColors(d.colors))
     && (d.themes === undefined || Object.values(d.themes).every(isColors))
@@ -152,7 +152,21 @@
         held.delete(id);
         told();
       },
+      // For a reset: every pack and the folders you connected.
+      async wipe() {
+        if (!db) return;
+        for (const one of await db.all()) await db.delete(one.id);
+        for (const one of await db.files.all()) await db.files.delete(one.key);
+        held.clear();
+      },
     };
+  }
+
+  // Every entry the app keeps in local storage, gone.
+  function wipe(storage) {
+    const keys = [];
+    for (let i = 0; i < storage.length; i++) keys.push(storage.key(i));
+    for (const key of keys) if (key.startsWith('matchup')) storage.removeItem(key);
   }
 
   const hasData = (storage, id) => { try { return !!storage.getItem(keyOf(id)); } catch (e) { return false; } };
@@ -269,12 +283,6 @@
     };
     // Back to the sample, as on a first visit. It counts as a change, so a linked notes file follows:
     // the app keeps what was there first.
-    store.reset = () => {
-      if (refusal()) return refusal();
-      Object.assign(store, { data: Model.clone(sample), rev: 0, exportedRev: 0, file: '' });
-      if (!persist()) saved();
-      return '';
-    };
     // What Undo goes back to.
     store.snapshot = () => ({ data: Model.clone(store.data), file: store.file, rev: store.rev, exportedRev: store.exportedRev });
     store.restore = (s) => {
@@ -287,7 +295,7 @@
     return store;
   }
 
-  const api = { create, KEY, PACKS_CHANGED, check, chosen, choose, openDb, shelf, hasData, capture, putBack, remove, freeUp };
+  const api = { create, KEY, PACKS_CHANGED, check, chosen, choose, openDb, shelf, hasData, capture, putBack, remove, freeUp, wipe };
   if (typeof module !== 'undefined') module.exports = api; else root.Store = api;
 })(this);
   const isColors = (o) => !!o && typeof o === 'object' && Object.values(o).every((c) => /^#[0-9a-f]{6}$/i.test(c));

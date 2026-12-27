@@ -13,3 +13,4 @@ node -e 'const fs = require("fs"), Split = require("./src/js/core/split.js"), at
 node --test tests/unit/unit.js
 node tests/browser/browser.js
 node tests/browser/review.js
+node tests/browser/editing.js

@@ -13,13 +13,19 @@ Your notes point to a move by its ID and never copy it, so you can change a comm
 
 Files, backups, packs and browser data from before move IDs are converted when they are opened.
 
-`beatenBy` on a move is what you found beats it, with hits counted from 1. A frame data refresh keeps it.
+`beatenBy` on a move is what you found beats it, with hits counted from 1. A frame data refresh keeps it. `"checked": "yes"` says you tried the move, even where nothing beats it.
 
 ```json
 "beatenBy": { "duck": [{ "hits": [4] }], "sidestep": [{ "side": "left", "hits": [4] }], "interrupt": [{ "frames": 10, "hits": [3] }] }
 ```
 
-Commit and merge a character file and your marks come with the app.
+`fields` holds what you added with **+ Add field**, as names and text:
+
+```json
+"fields": { "Weakness": "low parry" }
+```
+
+Commit and merge a character file and your marks and fields come with the app.
 
 A file exists only when it has something in it. Notes committed to this repo are public. Commit and push with git:
 
@@ -37,6 +43,6 @@ git push
 2. Click **Choose the app folder** (also under **•••**, **Open**), pick the repo or its `src` folder, and allow editing.
 3. Edit and practise. Each change is written at once, and the top of the screen says whether it was.
 
-After restarting the browser you may see **Reconnect**: click it and allow. Until then you can practise, but nothing can be changed. If a file was changed outside the app, it asks before writing over it. **Reset to original** is off here: go back with git.
+After restarting the browser you may see **Reconnect**: click it and allow. Until then you can practise, but nothing can be changed. If a file was changed outside the app, it asks before writing over it. **•••**, **Reset** forgets the folder and leaves its files alone: to undo file changes, use git.
 
 Writing files has been tried in Chromium on Linux only. Firefox and Safari can't do it: use **Save**.

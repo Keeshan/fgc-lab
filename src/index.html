@@ -19,8 +19,6 @@
     <span id="finder"></span>
     <button type="button" id="more" aria-label="Menu" aria-expanded="false">•••</button>
     <b id="editing" hidden></b>
-    <button type="button" id="cancel" hidden>Cancel</button>
-    <button type="button" id="done" class="primary" hidden>Done</button>
   </div>
   <div id="menu" hidden>
     <small id="status"></small>
@@ -34,7 +32,8 @@
       <button type="button" id="save-plain">Without my notes<small>Safe to share: moves and rules only</small></button>
     </div>
     <button type="button" id="edit">Edit<small>Moves, your play, characters, rules</small></button>
-    <button type="button" id="settings">Settings<small>Advice, look, reset</small></button>
+    <button type="button" id="settings">Settings<small>Advice, look</small></button>
+    <button type="button" id="start-over">Reset<small>Everything, as it came</small></button>
     <button type="button" id="update" hidden>Update<small>Get the latest version</small></button>
     <button type="button" id="send" hidden>Send to GitHub<small>Upload your own files in the browser</small></button>
     <button type="button" id="remove-game" hidden>Delete<small>This game pack</small></button>
@@ -42,6 +41,10 @@
   </div>
   <div id="controls"></div>
 </header>
+<div id="savebar" hidden>
+  <button type="button" id="cancel">Cancel</button>
+  <button type="button" id="done" class="primary">Save</button>
+</div>
 <div id="problem" role="alert" hidden></div>
 <div id="disk" role="status" hidden></div>
 <main id="main"></main>

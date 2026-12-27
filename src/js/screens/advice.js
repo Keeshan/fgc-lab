@@ -36,6 +36,7 @@ const framesOf = (c) => {
     if (!own) return r;
     const row = r.map((v, i) => (LABELS[i - 2] && own[LABELS[i - 2][0]]) ?? (i === 1 && own.title !== undefined ? own.title : v));
     if (own.reach !== undefined) row[14] = { ...(r[14] || {}), reach: own.reach };
+    if (own.fields !== undefined) row[14] = { ...(row[14] || {}), fields: own.fields };
     // Your marks are written the way the data writes them, so advice, search and filters all see them.
     if (own.beatenBy !== undefined) row[14] = { ...(row[14] || {}), beatenBy: own.beatenBy };
     row[8] = [r[8], ...Split.marked(own.beatenBy, 'sidestep').map((m) => SIDES[m.side] && `* Yours: Whiffs vs ${SIDES[m.side][1]} from ${nth(m.hit - 1)} block`),
@@ -145,7 +146,7 @@ function ideas(m) {
     timing: block(hints.map((t) => h('div', {}, t)),
       hints.some((t) => /^(React|Read) /.test(t)) ? h('div', { class: 'dim small' }, `React: ${react()}+ frames. Read: guess early.`) : null,
       string && string.ends.length > 1 ? h('div', {}, `After ${string.after} they can end with `,
-        string.ends.map((e) => `${e.input} (${[e.level, e.block && e.block + ' on block'].filter(Boolean).join(', ')})`).join(' or '),
+        string.ends.map((e, i) => [i ? ' or ' : '', `${e.input} (${[e.level, e.block && e.block + ' on block'].filter(Boolean).join(', ')})`, lastIcons(view.them, e.input)]),
         string.duck ? h('span', {}, string.duck) : null) : null),
     players: block(said ? h('div', { class: 'said lines' }, 'Your advice: ' + said) : null, picks('Your punish pick', pick ? [pick] : []),
       picks(`${(rows.source || {}).name || 'Listed'} punishes with`, listed.map((p) => ({ ...p, why: `for -${res.minus} on block` })))),
@@ -164,16 +165,47 @@ function ideas(m) {
 // Ducking a hit is Tekken 8's advice only.
 const ducks = () => game.rules.rulebook === 'tekken8';
 const duckOf = (g, ways) => ducks() ? S.ducking(g, ways) : undefined;
-// The hit levels of a move, each with what says it can be ducked: 'duck' for a mark, 'duck?' for Wavu's note alone.
-function duckLevels(level, g) {
-  const can = g && ducks() ? S.duckable(g) : [], mine = g && ducks() ? S.marked(g.beatenBy) : [];
-  return (level || '').split(',').map((l) => l.trim()).filter(Boolean)
-    .map((l, i) => [l, can.includes(i + 1) ? mine.includes(i + 1) ? 'duck' : 'duck?' : '']);
+// What a hit is marked with: a letter icon, its name, and whether it rests on Wavu's note alone.
+const speeds = (f) => `Interruptible with i${f} or faster`;
+function hitMarks(g, n) {
+  const out = [], mine = (action) => Split.marked((g || {}).beatenBy, action).find((m) => m.hit === n);
+  if (g && ducks()) {
+    if (S.marked(g.beatenBy).includes(n)) out.push({ action: 'duck', icon: 'D', name: 'Duckable' });
+    else if (S.duckable(g).includes(n)) out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
+  }
+  const side = g && steps() && mine('sidestep'), cut = g && mine('interrupt');
+  if (side && SIDES[side.side]) out.push({ action: 'sidestep', icon: SIDES[side.side][1], name: `Sidesteppable: ${SIDES[side.side][0].toLowerCase()}` });
+  if (cut) out.push({ action: 'interrupt', icon: 'I', name: speeds(cut.frames), speed: String(cut.frames) });
+  return out;
 }
-const levelText = (g) => duckLevels(g.level, g).map((x) => x.filter(Boolean).join(' ')).join(', ');
-const chips = (level, g) => duckLevels(level, g).map(([l, duck], i) => duck
-  ? h('span', { class: 'level duckable', title: duck === 'duck' ? `Hit ${i + 1} can be ducked` : `Wavu calls hit ${i + 1} duckable: not confirmed` }, `${l} ${duck}`)
-  : h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, l));
+const icon = (m) => h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name }, m.icon);
+const levelsOf = (level) => (level || '').split(',').map((l) => l.trim()).filter(Boolean);
+const levelChip = (l) => h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, l);
+// The hit levels of a move, each with its icons under it.
+const chips = (level, g) => levelsOf(level).map((l, i) => {
+  const marks = hitMarks(g, i + 1);
+  return marks.length ? h('span', { class: 'hitmarks' }, levelChip(l), marks.map((m) => [icon(m), m.speed ? h('small', {}, m.speed) : null])) : levelChip(l);
+});
+// The same for a move named by its command, from its character's rows: all its hits, or the last one alone.
+const moveOf = (c, input) => framesOf(c).find((r) => r[0] === input);
+const asGiven = (r) => ({ level: r[2], notes: r[8], ...(r[14] || {}) });
+const chipsOf = (c, input, level) => { const r = moveOf(c, input); return chips(level, r && asGiven(r)); };
+const lastIcons = (c, input) => { const r = moveOf(c, input); return r ? hitMarks(asGiven(r), levelsOf(r[2]).length).map(icon) : []; };
+// What the icons on screen mean, said once. Nothing to explain where there are none.
+function drawLegend() {
+  const main = $('main'), old = main.querySelector(':scope > .legend');
+  if (old) old.remove();
+  const shown = [...main.querySelectorAll('.mk')].filter((e) => e.checkVisibility());
+  if (!shown.length) return;
+  const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
+  const has = (action, text) => shown.some((e) => e.classList.contains(action) && !e.classList.contains('wavu') && (!text || e.textContent === text));
+  const sides = Object.entries(SIDES || {}).filter(([, [, short]]) => has('sidestep', short));
+  main.prepend(h('div', { class: 'legend', 'aria-label': 'What the icons mean' },
+    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
+    sides.map(([, [text, short]]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
+    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
+    shown.some((e) => e.classList.contains('wavu')) ? line([{ action: 'duck', icon: 'D', name: 'Duckable, not confirmed', wavu: true }], 'Faded: from Wavu, not confirmed') : null));
+}
 // Their frames: on block unless you ask for more. The number turns red when you can punish it.
 function theirFrames(m) {
   const g = dataOf.get(m);

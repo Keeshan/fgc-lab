@@ -12,6 +12,10 @@ A file you edited or added (notes, moves, matchups, settings) is never written o
 
 A clone can't update itself this way: use `git pull`.
 
+## Reset
+
+**•••**, **Reset** replaces the whole `app/` folder, `app/.app-data` and `app/.send` included, with a fresh one: the latest release with `main`'s files over it. It needs a connection. The download is finished and checked first, then swapped in at restart. If the new app doesn't open within a minute, or the swap is cut off before it has, the old one comes back. If `main` needs a program no release has yet, it says so and changes nothing.
+
 ## Send to GitHub
 
 **•••**, **Send to GitHub** copies the files you changed or added since your last update into `app/.send/`, then opens that folder and the [upload page](https://github.com/Keeshan/fgc-lab/upload/main). Drag the `src` folder onto the page and commit. The app holds no sign-in: your browser does that.

@@ -4,14 +4,20 @@ const EDIT_TABS = [['moves', 'Moves'], ['matchup', 'Matchup'], ['sessions', 'Ses
 // The game's pack as it is kept now, or null where the game can't be changed here.
 const packNow = () => (disk.get(game.id) || {}).pack || (Games.preloaded(game.id) ? null : shelf.get(game.id) || null);
 const edited = () => !!draft && JSON.stringify([draftPack, draft]) !== opened;
-function startEditing(tab) {
-  menu(false);
-  if (draft) return;
-  if (store.locked || held()) return say(store.problem || held());
+// A copy of your data to change: nothing is kept until Save.
+function startDraft() {
+  if (store.locked || held()) { say(store.problem || held()); return false; }
   const pack = packNow();
   draft = M.clone(store.data);
   draftPack = pack && M.clone(pack);
   opened = JSON.stringify([draftPack, draft]);
+  return true;
+}
+function startEditing(tab) {
+  menu(false);
+  if (draft && (screen === 'edit' || edited())) return;
+  draft = draftPack = null;
+  if (!startDraft()) return;
   const inMoves = view.tab === 'moves';
   screen = 'edit';
   ui = { tab: tab || (inMoves ? 'moves' : 'matchup'), char: (inMoves && view.who) || view.them, open: '', find: '' };
@@ -66,7 +72,7 @@ async function finishEditing(sure) {
   }
   const packChanged = !!draftPack && JSON.stringify(draftPack) !== JSON.stringify(packWas);
   if (packChanged) {
-    if (JSON.stringify(packNow()) !== JSON.stringify(packWas)) return say('The game changed since you opened Edit, so nothing was saved. Press Cancel and open Edit again.');
+    if (JSON.stringify(packNow()) !== JSON.stringify(packWas)) return say('The game changed since you opened Edit, so nothing was saved. Press Cancel and try again.');
     const problem = window.Pack.check(draftPack) || (JSON.stringify(draftPack).length > Games.MAX_PACK ? 'That makes the game too large to keep.' : '');
     if (problem) return say(problem);
   }
@@ -232,7 +238,7 @@ function valueBoxes(c, item) {
       setEntry(c, at, k, undefined);
       readMoves(draftPack);
     });
-  }), rangeBox(c, item));
+  }), rangeBox(c, item), ownFields(c, item));
 }
 // How far the move hits from. The data has it for some moves only, so you can type it in.
 function rangeBox(c, item) {
@@ -248,29 +254,63 @@ function rangeBox(c, item) {
   });
 }
 const STEP_TAGS = [['', 'No, or not known'], ['stp:SSL', 'To the left'], ['stp:SSR', 'To the right'], ['stp:SS', 'Either way']];
-// What you have learned beats it: the hits you can duck, step or interrupt. Kept as the move's beatenBy.
-function markBoxes(c, item) {
-  const at = item.row[0];
-  const marks = entryOf(c, at).beatenBy;
-  const levels = String(item.row[2]).split(',').map((l) => l.trim().toLowerCase()).filter(Boolean);
-  const hits = levels.length || 1;
-  const set = (action, hit, detail) => {
-    setEntry(c, at, 'beatenBy', Split.setMark(entryOf(c, at).beatenBy, action, hit, detail));
+// What you have learned beats it: each hit, with what it can be beaten by. Kept as the move's beatenBy.
+const SPEEDS = [10, 11, 12, 13, 14, 15];
+function hitRow(c, item) {
+  const at = item.row[0], marks = entryOf(c, at).beatenBy;
+  const levels = String(item.row[2]).split(',').map((l) => l.trim()).filter(Boolean);
+  const g = { level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8], beatenBy: marks };
+  const set = (action, hit, detail) => setEntry(c, at, 'beatenBy', Split.setMark(entryOf(c, at).beatenBy, action, hit, detail));
+  // Picking anything, Nothing included, means you have tried it.
+  const tried = () => { setEntry(c, at, 'checked', 'yes'); render(); };
+  const hits = levels.length ? levels : ['?'];
+  const open = ui.hit && ui.hit[0] === at ? ui.hit[1] : 0;
+  const picker = () => {
+    const n = open, on = hitMarks(g, n).filter((m) => !m.wavu), level = hits[n - 1] || '';
+    const has = (action, key) => on.find((m) => m.action === action && (!key || m.icon === key));
+    const pick = (mark, name, held, value) => h('button', { type: 'button', class: 'pickmark', 'aria-label': name, 'aria-pressed': String(!!held),
+      onclick: () => { set(mark.action, n, held ? null : value); tried(); } }, icon(mark));
+    const cut = has('interrupt');
+    const duck = ducks() && n > 1 && level.toLowerCase().startsWith('h');
+    return h('div', { class: 'hitpick', role: 'group', 'aria-label': `Hit ${n}` },
+      duck ? pick({ action: 'duck', icon: 'D', name: 'Duckable' }, 'Duckable', has('duck'), {}) : null,
+      steps() ? Object.entries(SIDES).map(([side, [text, short]]) => pick({ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` },
+        `Sidesteppable: ${text.toLowerCase()}`, has('sidestep', short), { side })) : null,
+      n > 1 ? pick({ action: 'interrupt', icon: 'I', name: 'Interruptible' }, 'Interruptible', cut, { frames: SPEEDS[0] }) : null,
+      button('Nothing', () => { for (const a of ['duck', 'sidestep', 'interrupt']) set(a, n, null); tried(); }, { class: 'pickmark' }),
+      cut ? select({ 'aria-label': 'Interrupt with', class: 'speed' }, SPEEDS.map((f) => [String(f), `i${f} or faster`]), cut.speed, (v) => { set('interrupt', n, { frames: +v }); tried(); }) : null);
+  };
+  return h('div', { class: 'hitrow', role: 'group', 'aria-label': 'Hits' }, h('small', {}, 'Hits'), h('div', {}, hits.map((level, i) => {
+    const n = i + 1;
+    return h('button', { type: 'button', class: 'hit', 'aria-label': `Hit ${n}`, 'aria-expanded': String(open === n),
+      onclick: () => { ui.hit = open === n ? null : [at, n]; render(); } },
+      h('span', { class: 'hitmarks' }, levelChip(level), hitMarks(g, n).map((m) => [icon(m), m.speed ? h('small', {}, m.speed) : null])));
+  })), open ? picker() : null);
+}
+// Anything else you want to keep about a move: a name of your choosing and its value.
+function ownFields(c, item) {
+  const at = item.row[0], held = () => entryOf(c, at).fields || {};
+  const put = (name, value) => {
+    const fields = { ...held() };
+    if (value.trim()) fields[name] = value.trim(); else delete fields[name];
+    setEntry(c, at, 'fields', Object.keys(fields).length ? fields : undefined);
+  };
+  const boxes = Object.entries(held()).map(([name, value]) => input(name, value, (v) => put(name, v)));
+  if (ui.adding !== at) return [boxes, button('+ Add field', () => { ui.adding = at; render(); }, { class: 'addfield' })];
+  const used = [...new Set(Object.values(draft.frames || {}).flatMap((moves) => Object.values(moves).flatMap((e) => Object.keys(e.fields || {}))))];
+  const name = h('input', { 'aria-label': 'Field name', list: 'fieldnames', placeholder: 'Such as Weakness' });
+  const value = h('input', { 'aria-label': 'Field value' });
+  const add = () => {
+    const n = name.value.trim();
+    const reserved = [...R.THEIR.map(([k]) => k), ...VALUE_BOXES.map(([, label]) => label), 'name', 'input', 'notes', 'recovery', 'state', 'into', 'range'];
+    if (!n || n in Object.prototype || reserved.some((r) => r.toLowerCase() === n.toLowerCase())) return say('Pick another name for the field.');
+    if (!value.value.trim()) return say('Give the field a value.');
+    put(n, value.value);
+    ui.adding = '';
     render();
   };
-  const of = (action, hit) => Split.marked(marks, action).find((m) => m.hit === hit) || {};
-  const upTo = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
-  // A high after the first: a single high can always be ducked.
-  const high = ducks() ? upTo(2, hits).filter((n) => levels[n - 1].startsWith('h')) : [];
-  const wavu = !ducks() ? [] : S.duckable({ level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8] });
-  const SPEEDS = [10, 11, 12, 13, 14, 15];
-  return h('div', {}, high.map((n) => tickbox(`Can duck hit ${n}${wavu.includes(n) ? ' (Wavu says so)' : ''}`, !!of('duck', n).hit, (on) => set('duck', n, on ? {} : null))),
-    steps() ? h('div', { class: 'markboxes' },
-      upTo(1, hits).map((n) => choice(`Sidestep hit ${n}`, [['', 'Not marked'], ...Object.entries(SIDES).map(([k, [text]]) => [k, text])],
-        of('sidestep', n).side || '', (v) => set('sidestep', n, v ? { side: v } : null))),
-      upTo(2, Math.max(2, hits)).map((n) => choice(`Interrupt hit ${n}`,
-        keeping([['', 'Not marked'], ...SPEEDS.map((f) => [String(f), `i${f} or faster`])], String(of('interrupt', n).frames || ''), (f) => `i${f} or faster`),
-        String(of('interrupt', n).frames || ''), (v) => set('interrupt', n, v ? { frames: +v } : null)))) : null);
+  return [boxes, h('div', { class: 'newfield' }, labelled_('Field name', name), h('datalist', { id: 'fieldnames' }, used.map((u) => h('option', { value: u }))),
+    labelled_('Field value', value), button('Add', add, { class: 'primary' }))];
 }
 function moveFields(c, item) {
   const at = item.row && item.row[0], pack = item.at !== null ? packMove(c, item) : null;
@@ -286,12 +326,11 @@ function moveFields(c, item) {
   };
   // Something about a move you wrote down, not tied to a move of the game.
   const own = !item.row;
-  return [commandBox(c, item),
+  const rest = [commandBox(c, item),
     item.row ? [valueBoxes(c, item),
       area('Combo from this move', entry.combo, (v) => setEntry(c, at, 'combo', v.trim()), 'What follows when it lands'),
       tickbox('Key move ★', entry.key, (on) => setEntry(c, at, 'key', on ? '1' : undefined))] : null,
     open('marks', 'Marks and notes',
-      item.row && (steps() || ducks()) ? markBoxes(c, item) : null,
       pack && steps() ? choice('Can it be stepped?', STEP_TAGS, String(pack.tags || '').split(/\s+/).filter((t) => t.startsWith('stp:')).join(' '), (v) => {
         pack.tags = [...String(pack.tags || '').split(/\s+/).filter((t) => t && !t.startsWith('stp:')), v].filter(Boolean).join(' ');
         readMoves(draftPack);
@@ -311,12 +350,14 @@ function moveFields(c, item) {
       }, { class: 'shorter' }) : null),
     item.mine.length && item.mine.some((x) => x.unconfirmed) ? tickbox('Unconfirmed', true, (on) => item.mine.forEach((x) => { x.unconfirmed = on; })) : null,
     own ? tickbox('Unconfirmed', m.unconfirmed, (on) => { m.unconfirmed = on; }) : null,
-    pack ? button('Delete move', () => editPack((p) => { p.characters.find((x) => x.name === c).moves.splice(item.at, 1); ui.open = ''; }, 'Move removed. Done keeps that.'), { class: 'shorter' })
+    pack ? button('Delete move', () => editPack((p) => { p.characters.find((x) => x.name === c).moves.splice(item.at, 1); ui.open = ''; }, 'Move removed. Save keeps that.'), { class: 'shorter' })
       : item.mine.length ? button(own ? 'Delete move' : 'Delete my answer and notes', () => {
         item.mine.forEach((x) => M.removeMove(draft, x.id));
         ui.open = '';
         render();
       }, { class: 'shorter' }) : null];
+  // Hits first, the rest under one fold: open in Edit, shut while you practise.
+  return item.row ? [hitRow(c, item), holdFold('all', 'Frame data, notes and fields', rest, screen === 'edit', 'allfields')] : rest;
 }
 const openItem = (key) => () => { ui.open = ui.open === key ? '' : key; render(); };
 // Rows filled into a list that a search box narrows without redrawing the box.

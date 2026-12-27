@@ -46,11 +46,15 @@ fn missing(folder: &std::path::Path) {
         "The app folder isn't beside this program.\n\nPut fgc-lab.exe in the folder that holds \"app\". Looked for:\n{}",
         folder.join("index.html").display()
     );
+    tell(&said);
+}
+
+fn tell(said: &str) {
     #[cfg(windows)]
     unsafe {
         use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR, MB_OK};
         let wide = |s: &str| s.encode_utf16().chain([0]).collect::<Vec<u16>>();
-        MessageBoxW(std::ptr::null_mut(), wide(&said).as_ptr(), wide("FGC Lab").as_ptr(), MB_OK | MB_ICONERROR);
+        MessageBoxW(std::ptr::null_mut(), wide(said).as_ptr(), wide("FGC Lab").as_ptr(), MB_OK | MB_ICONERROR);
     }
     eprintln!("{said}");
 }
@@ -58,6 +62,15 @@ fn missing(folder: &std::path::Path) {
 fn main() {
     let exe = std::env::current_exe().expect("where this program is");
     let folder = exe.parent().expect("the program's folder").join("app");
+    // A reset swaps the whole folder, so it comes before anything looks in it.
+    match updating::reset_on_start(&folder, &exe) {
+        updating::Start::Leave => return,
+        updating::Start::Stuck => {
+            tell("The reset couldn’t be finished or undone, because something is holding the app’s files.\n\nClose anything using the app folder, then open the app again.");
+            std::process::exit(1);
+        }
+        updating::Start::Run => {}
+    }
     // Checked before anything starts, so that nothing is created (R142).
     if !folder.join("index.html").is_file() {
         missing(&folder);
@@ -94,6 +107,7 @@ fn main() {
             updating::update_check,
             updating::update_get,
             updating::update_restart,
+            updating::reset_get,
             updating::update_ready,
             updating::send_collect,
             updating::send_open
