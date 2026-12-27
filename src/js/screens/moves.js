@@ -7,7 +7,7 @@ const DOWN = ['hit', 'counter', 'damage', 'reach', 'tracksLeft', 'tracksRight'];
 function movesTab() {
   const who = view.who || view.them, moves = movesOf(who);
   const by = SORTS.some(([k]) => k === current().sort) ? current().sort : 'number';
-  const setSort = (v) => { view.back = v === by ? !view.back : false; remember(); change((d) => { d.sort = v; }); };
+  const setSort = (v) => { view.back = false; remember(); change((d) => { d.sort = v; }); };
   const value = (m) => {
     // List order is the order of the game’s list, as it comes.
     if (by === 'number') return undefined;
@@ -53,13 +53,12 @@ function movesTab() {
   const pickFilter = ([k, label, choices]) => h('label', {}, h('span', {}, label), select({ 'aria-label': label }, [['', 'Any'], ...(choices || into)], chosen[k] || '', (v) => { view.filters = { ...chosen, [k]: v }; redraw(); }));
   const panel = view.filtering ? h('div', { class: 'filters' },
     h('label', {}, h('span', {}, 'Sort by'), select({ 'aria-label': 'Sort by' }, SORTS.filter(([k]) => steps() || !k.startsWith('tracks')).map(([k, label]) => [k, labelled(k, label)]), by, setSort)),
+    by !== 'number' ? button('Reverse order', () => { view.back = !view.back; redraw(); }, { class: 'chip', 'aria-pressed': String(!!view.back) }) : null,
     C.FILTERS.map(pickFilter),
     h('div', { class: 'row' }, count, button('Clear', () => { view.filters = {}; view.back = false; view.filtering = false; if (by !== 'number') setSort('number'); else redraw(); }, { class: 'end' }),
       button('Done', () => { view.filtering = false; redraw(); }, { class: 'primary' }))) : null;
-  const headings = !view.filtering && moves.length ? h('div', { class: 'headings cols' }, COLUMNS.map(([k, label]) => button(
-    labelled(k, label) + (by === k ? (!view.back === !DOWN.includes(k) ? ' ▲' : ' ▼') : ''), () => setSort(k), { class: k, 'aria-pressed': String(by === k) }))) : null;
   return {
-    controls: [h('div', { class: 'row finding' }, chooser('who', 'Character', who, (c) => { view.who = c; view.filters = {}; redraw(); }), box, toggle), panel, headings],
+    controls: [h('div', { class: 'row finding' }, chooser('who', 'Character', who, (c) => { view.who = c; view.filters = {}; redraw(); }), box, toggle), panel],
     body: [
       by === 'learn' && h('p', { class: 'dim' }, 'Quick safe pokes first, then other safe moves, then punishers and launchers, then the rest.'),
       list,

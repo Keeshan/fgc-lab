@@ -28,23 +28,28 @@ const extras = (g) => {
   const known = game.extras || TEKKEN_EXTRAS;
   return [...known, ...(game.fields || []).filter((f) => !known.some(([k]) => k === f)).map((f) => [f, f])].map(([key, label]) => [label, g[key]]).filter(([, v]) => v);
 };
-// ---- Moves: one move, with its five numbers in the same columns as every other
+// ---- a move, shown the same way on every screen: name, command, then its hits and numbers small
 const COLUMNS = [['startup', 'Startup'], ['block', 'On block'], ['hit', 'On hit'], ['counter', 'Counter'], ['damage', 'Damage']];
-const shown = (g) => ({ startup: String(g.startup || '').split(/[\s,]/)[0], block: String(g.block || '').split(',').pop().trim().split(/[ (]/)[0],
-  hit: String(g.hit || '').split(',').pop().trim().split(/[ (]/)[0], counter: String(g.counter || '').split(',').pop().trim().split(/[ (]/)[0], damage: S.damage(g.damage) || '' });
+const last = (v) => String(v || '').split(',').pop().trim().split(/[ (]/)[0];
+// Damage is given hit by hit, as the game data lists it.
+const numbers = (g) => [String(g.startup || '').split(/[\s,]/)[0], g.block && `block ${last(g.block)}`, g.hit && `hit ${last(g.hit)}`,
+  g.damage && `damage ${String(g.damage).split(',').map((d) => d.trim()).join(', ')}`].filter(Boolean).join(' · ');
+// Icons go with their moves only: what gets past one of yours is not what you are practising.
+const factsLine = (g, marked = true) => g ? h('span', { class: 'facts' }, chips(g.level, marked ? g : undefined, true), numbers(g) ? h('span', {}, numbers(g)) : null) : null;
+// Your move, from its row in the game data.
+const rowData = (r) => ({ level: r[2], damage: r[3], startup: r[4], block: r[5], hit: r[6] });
+const moveBlock = (name, input, g, marked) => h('span', { class: 'mv' }, name ? h('b', {}, name) : null, h('span', { class: 'input' }, input || '—'), factsLine(g, marked));
+const yourMove = (known, input) => { const r = known.get(input); return r ? moveBlock(r[1], input, rowData(r), false) : null; };
 const num = (m) => m.number ? h('span', { class: 'number' }, m.number + '. ') : null;
 function moveCard(m) {
   const g = dataOf.get(m), open = view.open === m.id, by = m.by || view.them;
   const band = !g ? '' : S.punishable(g) ? ' bad' : C.values(g).block > 0 ? ' good' : '';
-  const five = g && shown(g);
   return h('div', { class: 'move full' + band },
     h('button', { type: 'button', class: 'what', 'aria-expanded': String(open), onclick: toggleOpen(m) },
       h('span', { class: 'title' }, num(m), h('b', { class: 'name' }, m.name || m.input || '—'), starred(by, m.input) ? h('span', { class: 'key', title: 'Key move' }, '★') : null, tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed'),
         g ? C.properties(g.tags).filter(([c]) => ['he', 'hs', 'hb', 'ra', 'hom', 'pc', 'armor', 'invuln'].includes(c)).map(([, label]) => h('em', {}, label)) : null),
-      h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g ? chips(g.level, g) : null,
-        g && corrected(by, m.input) ? h('span', { class: 'dim small' }, 'edited') : null),
-      g ? h('span', { class: 'cols' }, COLUMNS.map(([k]) => h('span', { class: k }, five[k] || '–')))
-        : h('span', { class: 'own dim small' }, frames(m))),
+      h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g && corrected(by, m.input) ? h('span', { class: 'dim small' }, 'edited') : null),
+      g ? factsLine(g) : h('span', { class: 'own dim small' }, frames(m))),
     open ? detail(m, g, by) : null);
 }
 // Everything known about a move.
@@ -53,7 +58,7 @@ function detail(m, g, by) {
   const sentence = !g ? '' : [n === undefined ? '' : S.punishable(g) ? `You can punish it (${n}).` : n > 0 ? `It keeps the turn on block (+${n}).` : `Safe on block (${n}).`,
     g.into ? `Continues into ${g.into}.` : ''].filter(Boolean).join(' ');
   const tiles = g ? [['Startup', g.startup], ['On block', g.block], ['On hit', g.hit], [labelled('counter', 'Counter hit'), g.counter], ['Damage', g.damage],
-    ['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Hit level', chips(g.level, g)], ...(steps() ? [['Goes into', g.into]] : []), ...extras(g), ...Object.entries(g.fields || {})] : [];
+    ['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Hit level', chips(g.level, g, true)], ...(steps() ? [['Goes into', g.into]] : []), ...extras(g), ...Object.entries(g.fields || {})] : [];
   return h('div', { class: 'more' },
     m.mine ? h('div', {}, tag(true, 'Mine', 'mine')) : null,
     sentence ? h('p', {}, sentence) : null,

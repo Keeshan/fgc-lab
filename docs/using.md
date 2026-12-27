@@ -7,15 +7,15 @@
 
 **Defence** starts with nothing ticked every time you arrive. The first screen shows only their moves, with a search box. **Change moves** takes you back with your ticks still there.
 
-**Start practice** shows what they do beside what you answer, with how to do it in plain words. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
+**Start practice** shows what they do beside what you answer, with how to do it in plain words. Every move reads the same on every screen: name, command, then hit levels, startup, on block, on hit and damage hit by hit. What to do next, saved messages and the icon legend stay at the top. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
 
 **Change answer** lists the app's answers with why, or lets you write your own. **Use the app's answer** takes you back. Your own answer comes first, then what you found by checking, then the app's answer. The app's answers come from the move data and common fighting-game principles, not from any player or coach. Reach isn't judged, and **Unverified** marks what the data doesn't say.
 
 **Offence** (Tekken 8) lists four of your moves suggested from frame data, and how to attack.
 
-## Checks
+## Test options
 
-A card asks you to try something where the data allows it could work: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. Set the game's practice mode to repeat their move, follow the steps and tap what happened, or **Not sure, skip**. Each tap is saved at once, with **Undo**. A tried check isn't asked again. **Test again** clears this move's marks and your results and asks them all again.
+**Test options** on a card walks you through what could work, where the data allows it could work: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. A finished card says **Tested ✓**. Set the game's practice mode to repeat their move, follow the steps and tap what happened, or **Not sure, skip**. Each tap is saved at once, with **Undo**. A tried check isn't asked again. **Test again** clears this move's marks and your results and asks them all again.
 
 ## The menu
 
@@ -51,7 +51,7 @@ Their rules can be changed (**Rules**); only what differs is kept, in `game.js` 
 | **SSL**, **SSR**, **SS** | sidesteppable left, right or either way |
 | **I** | interruptible. The number is the slowest move that works: 10 is i10 or faster |
 
-In Practice the sidestep icons are **L**, **R** and **B** (either way), only marks you know for yourself show, and the legend stays at the bottom of the screen.
+Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). A faded **D** is what Wavu says and you haven't tested. The legend stays at the top of the screen.
 
 ## Reset
 
@@ -81,7 +81,7 @@ All of it is saved with your data and is in your backups.
 
 ## The Moves list
 
-Every move shows startup, on block, on hit, counter hit and damage in the same columns. Moves are grouped by stance. Tap a column to sort, **Filter** to narrow the list or sort by reach, tracking or total frames, and a move to see everything the wiki records.
+Every move shows its hit levels, startup, on block, on hit and damage in small text under its name. Moves are grouped by stance. **Filter** narrows the list or sorts it, and tapping a move shows everything the wiki records, counter hit included.
 
 After a duck the app names a follow-up. Set your own follow-up per move in **Edit**, **Matchup**. Whether it reaches is for you to test.
 

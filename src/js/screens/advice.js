@@ -35,6 +35,8 @@ const framesOf = (c) => {
     if (own.fields !== undefined) row[14] = { ...(row[14] || {}), fields: own.fields };
     // Your marks are written the way the data writes them, so advice, search and filters all see them.
     if (own.beatenBy !== undefined) row[14] = { ...(row[14] || {}), beatenBy: own.beatenBy };
+    // What you tried, so that a duck that failed is no longer offered on Wavu’s word.
+    if (own.tried !== undefined) row[14] = { ...(row[14] || {}), tried: own.tried };
     row[8] = [r[8], ...Split.marked(own.beatenBy, 'sidestep').map((m) => SIDES[m.side] && `* Yours: Whiffs vs ${SIDES[m.side][1]} from ${nth(m.hit - 1)} block`),
       ...Split.marked(own.beatenBy, 'interrupt').map((m) => `* Yours: Interrupt with i${m.frames} from ${nth(m.hit - 1)} block`)].filter(Boolean).join('\n');
     return row;
@@ -138,7 +140,7 @@ function hitMarks(g, n) {
   const out = [], mine = (action) => Split.marked((g || {}).beatenBy, action).find((m) => m.hit === n);
   if (g && ducks()) {
     if (S.marked(g.beatenBy).includes(n)) out.push({ action: 'duck', icon: 'D', name: 'Duckable' });
-    else if (S.duckable(g).includes(n)) out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
+    else if (S.duckable(g).includes(n) && window.Checks.read(g.tried).get(`duck ${n}`) !== 'no') out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
   }
   const side = g && steps() && mine('sidestep'), cut = g && mine('interrupt');
   if (side && SIDES[side.side]) out.push({ action: 'sidestep', icon: SIDES[side.side][1], name: `Sidesteppable: ${SIDES[side.side][0].toLowerCase()}` });
@@ -148,13 +150,13 @@ function hitMarks(g, n) {
 const icon = (m) => h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name }, m.icon);
 const levelsOf = (level) => (level || '').split(',').map((l) => l.trim()).filter(Boolean);
 const levelChip = (l, text = l) => h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, text);
-// In practice, sidesteps are a single letter, and only what you know for yourself is marked.
+// Outside Edit, sidesteps are a single letter. What rests on Wavu alone stays faded.
 const LETTERS = { SSL: 'L', SSR: 'R', SS: 'B' };
-const found_ = (marks) => marks.filter((m) => !m.wavu).map((m) => m.action === 'sidestep' ? { ...m, icon: LETTERS[m.icon] || m.icon } : m);
+const lettered = (marks) => marks.map((m) => m.action === 'sidestep' ? { ...m, icon: LETTERS[m.icon] || m.icon } : m);
 // The hit levels of a move, each with its icons under it.
 const chips = (level, g, yours) => levelsOf(level).map((l, i) => {
-  const marks = yours ? found_(hitMarks(g, i + 1)) : hitMarks(g, i + 1);
-  // In practice the level is spelt out.
+  const marks = yours ? lettered(hitMarks(g, i + 1)) : hitMarks(g, i + 1);
+  // There the level is spelt out too.
   const chip = levelChip(l, yours ? WORDS[l.toLowerCase()] || l : l);
   return marks.length ? h('span', { class: 'hitmarks' }, chip, marks.map((m) => [icon(m), m.speed ? h('small', {}, m.speed) : null])) : chip;
 });
@@ -165,29 +167,28 @@ const chipsOf = (c, input, level) => { const r = moveOf(c, input); return chips(
 const lastIcons = (c, input) => { const r = moveOf(c, input); return r ? hitMarks(asGiven(r), levelsOf(r[2]).length).map(icon) : []; };
 // What the icons on screen mean, said once. Nothing to explain where there are none.
 function drawLegend() {
-  const main = $('main'), old = main.querySelector(':scope > .legend');
-  if (old) old.remove();
-  const shown = [...main.querySelectorAll('.mk')].filter((e) => e.checkVisibility());
-  if (!shown.length) return;
+  const legend = $('legend');
+  const shown = [...$('main').querySelectorAll('.mk')].filter((e) => e.checkVisibility());
+  legend.hidden = !shown.length;
+  legend.replaceChildren();
   const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
   const has = (action, text) => shown.some((e) => e.classList.contains(action) && !e.classList.contains('wavu') && (!text || e.textContent === text));
   const sides = Object.values(SIDES || {}).flatMap(([text, short]) => [short, LETTERS[short]].filter((s) => s && has('sidestep', s)).map((s) => [text, s]));
-  main.prepend(h('div', { class: 'legend', 'aria-label': 'What the icons mean' },
+  legend.append(...[
     has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
     sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
     has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
-    shown.some((e) => e.classList.contains('wavu')) ? line([{ action: 'duck', icon: 'D', name: 'Duckable, not confirmed', wavu: true }], 'Faded: from Wavu, not confirmed') : null));
+    shown.some((e) => e.classList.contains('wavu')) ? line([{ action: 'duck', icon: 'D', name: 'Duckable, not confirmed', wavu: true }], 'Faded: Wavu says so, not tested') : null].flat().filter(Boolean));
 }
 // Your moves by command, so a move named anywhere on your side opens where it is.
 const mineByCommand = () => M.byCommand(framesOf(view.me), (r) => r[0]);
 function peek(known, input, ...label) {
   const r = known.get(input);
   if (!r) return [h('span', {}, label)];
-  const [, name, level, damage, startup, block, hit, counter, notes] = r;
+  const name = r[1], notes = r[8];
   const box = h('div', { class: 'peek', hidden: true });
   // Filled when first opened: most are never looked at.
-  const fill = () => box.append(h('b', {}, name), h('div', {}, chips(level, { level, notes, ...(r[14] || {}) })),
-    h('div', { class: 'frames' }, [(startup || '').split(/[\s,]/)[0], block && 'OB ' + block, hit && 'OH ' + hit, counter && 'CH ' + counter, damage && 'Dmg ' + S.damage(damage)].filter(Boolean).join(' · ')));
+  const fill = () => box.append(moveBlock(name, input, { ...rowData(r), notes, ...(r[14] || {}) }));
   const link = button(label, () => {
     if (!box.firstChild) fill();
     box.hidden = !box.hidden;

@@ -63,6 +63,22 @@ const { chromium } = require('playwright');
   assert.equal(await choice(card, 'Duckable').getAttribute('aria-pressed'), 'true');
   await p.click('#cancel');
   ok('R216 a duck from Wavu’s note alone is faded until you make it yours');
+  await tab('Moves');
+  assert.ok(await p.locator('.move .facts .mk.duck.wavu').count() > 0);
+  assert.match(await p.locator('header .legend').innerText(), /Faded: Wavu says so, not tested/);
+  await tab('Practice');
+  await p.locator('.move.choose', { has: p.locator('.input:text-is("f,F+3,1")') }).first().locator('input').check();
+  await p.click('.go button');
+  const tried = p.locator('.drill:has(.theirs .input:text-is("f,F+3,1"))');
+  assert.equal(await tried.locator('.theirs .mk.duck.wavu').count(), 1);
+  await tried.locator('button.try').click();
+  await p.locator('.sheet button:text-is("No, it hit me")').click();
+  if (await p.locator('.sheet').count()) await p.locator('.sheet .close').click();
+  assert.equal(await tried.locator('.theirs .mk.duck').count(), 0, 'a duck you tried and failed is not offered');
+  await p.click('#note >> text=Undo');
+  assert.equal(await tried.locator('.theirs .mk.duck.wavu').count(), 1);
+  await p.click('button:text-is("‹ Change moves")');
+  ok('R243 a Wavu-only duck shows faded, and the legend says so');
 
   await p.selectOption('header [aria-label="Opponent"]', 'Law');
   card = await editing();
@@ -71,7 +87,7 @@ const { chromium } = require('playwright');
   await choice(card, 'Sidesteppable: right').click();
   await choice(card, 'Interruptible').click();
   await card.getByLabel('Interrupt with').selectOption('11');
-  assert.equal(await p.locator('#main .legend').count(), 1, 'edit');
+  assert.equal(await p.locator('.legend:visible').count(), 1, 'edit');
   await card.locator('button:text-is("+ Add field")').click();
   await card.getByLabel('Field name').fill('Weakness');
   await card.getByLabel('Field value').fill('low parry');
@@ -83,7 +99,7 @@ const { chromium } = require('playwright');
   // R217: one legend wherever icons can appear.
   for (const name of ['Practice', 'Moves']) {
     if (name === 'Practice') await practise(); else await tab(name);
-    assert.equal(await p.locator('#main .legend').count(), 1, name);
+    assert.equal(await p.locator('.legend:visible').count(), 1, name);
   }
   await tab('Practice');
   ok('R217 one legend on Practice and Moves');
