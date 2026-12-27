@@ -23,7 +23,7 @@ const keyOf = (c, input) => {
 };
 const corrections = (c, input) => ((current().frames || {})[c] || {})[keyOf(c, input)] || {};
 // The entry for a move holds frame corrections and marks, and also your own notes on it.
-const EDITS = ['level', 'damage', 'startup', 'block', 'hit', 'counter', 'step', 'stepHit', 'intr', 'intrHit', 'reach'];
+const EDITS = ['level', 'damage', 'startup', 'block', 'hit', 'counter', 'beatenBy', 'reach'];
 const corrected = (c, input) => Object.keys(corrections(c, input)).some((k) => EDITS.includes(k));
 const comboOf = (c, input) => corrections(c, input).combo || '';
 const starred = (c, input) => !!input && !!corrections(c, input).key;
@@ -37,8 +37,9 @@ const framesOf = (c) => {
     const row = r.map((v, i) => (LABELS[i - 2] && own[LABELS[i - 2][0]]) ?? (i === 1 && own.title !== undefined ? own.title : v));
     if (own.reach !== undefined) row[14] = { ...(r[14] || {}), reach: own.reach };
     // Your marks are written the way the data writes them, so advice, search and filters all see them.
-    row[8] = [r[8], own.step && `* Yours: Whiffs vs ${SIDES[own.step][1]} from ${nth(own.stepHit - 1)} block`,
-      own.intr && `* Yours: Interrupt with i${own.intr} from ${nth(own.intrHit)} block`].filter(Boolean).join('\n');
+    if (own.beatenBy !== undefined) row[14] = { ...(row[14] || {}), beatenBy: own.beatenBy };
+    row[8] = [r[8], ...Split.marked(own.beatenBy, 'sidestep').map((m) => SIDES[m.side] && `* Yours: Whiffs vs ${SIDES[m.side][1]} from ${nth(m.hit - 1)} block`),
+      ...Split.marked(own.beatenBy, 'interrupt').map((m) => `* Yours: Interrupt with i${m.frames} from ${nth(m.hit - 1)} block`)].filter(Boolean).join('\n');
     return row;
   }) : gameRows(c);
 };
@@ -154,13 +155,22 @@ function ideas(m) {
   const rest = Object.entries(parts).filter(([k, el]) => el && !shows('move.' + k)).map(([, el]) => el);
   const why = rest.length ? fold('why', 'Why, and more ideas', ...rest) : null;
   if (why) why.className = 'why';
-  const todo = words(S.doThis(g, res));
+  const { ways, mine } = advise(m);
+  const todo = words(S.doThis(g, res, mine.length ? undefined : duckOf(g, ways)));
   return [todo ? h('p', { class: 'do' }, 'To try: ' + todo) : null,
     Object.entries(parts).filter(([k]) => shows('move.' + k)).map(([, el]) => el), why];
 }
 // ---- the practice row: their move on the left, your answer on the right
-const chips = (level) => (level || '').split(',').map((l) => l.trim()).filter(Boolean)
-  .map((l) => h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, l));
+// Ducking a hit is Tekken 8's advice only.
+const ducks = () => game.rules.rulebook === 'tekken8';
+const duckOf = (g, ways) => ducks() ? S.ducking(g, ways) : undefined;
+// The hit levels of a move, with those you can duck saying so.
+function chips(level, g) {
+  const can = g && ducks() ? S.duckable(g) : [];
+  return (level || '').split(',').map((l) => l.trim()).filter(Boolean).map((l, i) => can.includes(i + 1)
+    ? h('span', { class: 'level duckable', title: `Hit ${i + 1} can be ducked` }, l + ' duck')
+    : h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, l));
+}
 // Their frames: on block unless you ask for more. The number turns red when you can punish it.
 function theirFrames(m) {
   const g = dataOf.get(m);
@@ -178,10 +188,10 @@ const mineByCommand = () => M.byCommand(framesOf(view.me), (r) => r[0]);
 function peek(known, input, ...label) {
   const r = known.get(input);
   if (!r) return [h('span', {}, label)];
-  const [, name, level, damage, startup, block, hit, counter] = r;
+  const [, name, level, damage, startup, block, hit, counter, notes] = r;
   const box = h('div', { class: 'peek', hidden: true });
   // Filled when first opened: most are never looked at.
-  const fill = () => box.append(h('b', {}, name), h('div', {}, chips(level)),
+  const fill = () => box.append(h('b', {}, name), h('div', {}, chips(level, { level, notes, ...(r[14] || {}) })),
     h('div', { class: 'frames' }, [(startup || '').split(/[\s,]/)[0], block && 'OB ' + block, hit && 'OH ' + hit, counter && 'CH ' + counter, damage && 'Dmg ' + S.damage(damage)].filter(Boolean).join(' · ')));
   const link = button(label, () => {
     if (!box.firstChild) fill();
@@ -267,18 +277,22 @@ function yourSide(m, known) {
   const [only, ...others] = m.responses;
   const own = only && !(best && !others.length && !only.alt && M.command(only.text) === M.command(best.input));
   const rule = !own && !(res && res.pick) ? advice.mine[0] : null;
+  const duck = !own && !rule && g && !(res && res.pick) ? duckOf(g, advice.ways) : undefined;
+  const then = duck && duck[2];
   const said = own ? linked(known, m.responses.map((r) => r.text).join(', ')) : null;
-  const dmg = best && known.get(M.command(best.input));
+  const dmg = duck ? then && known.get(then) : best && known.get(M.command(best.input));
   // Shown with the answer once More is open, so it is clear which move the reason is for.
-  const reason = !own && !rule && res && S.reason(g, res);
+  const reason = !own && !rule && !duck && res && S.reason(g, res);
   const why = own ? { label: 'Your answer' } : rule ? { label: ruleTitle(rule), text: rule.because }
+    : duck ? { label: 'Duck', text: words(`Hit ${duck[0].replace(/\D/g, '')} can be ducked.`) }
     : reason && (words(reason.text) || !reason.text) ? { label: reason.label, text: words(reason.text) } : null;
   const reply = own ? h('div', { class: 'reply' }, said)
     : rule ? h('div', { class: 'reply app' }, rule.text ? h('b', {}, rule.text) : rule.items.map((x) => myMove(known, x)))
-    : best ? h('div', { class: 'reply app' }, myMove(known, best),
+    : duck || best ? h('div', { class: 'reply app' }, duck ? h('b', {}, duck[0]) : null,
+      duck ? then ? myMove(known, { input: then, name: (known.get(then) || [])[1] }) : null : myMove(known, best),
       dmg && S.damage(dmg[3]) ? h('div', { class: 'dim small' }, S.damage(dmg[3]) + ' dmg') : null)
     : h('div', { class: 'reply app' }, g ? words((res && res.first) ?? S.stop(g.level)) : '');
-  const combo = !own && !rule && best && comboOf(view.me, best.input);
+  const combo = duck ? duck[4] : !own && !rule && best && comboOf(view.me, best.input);
   return h('div', { class: 'yours' },
     why ? h('div', { class: 'chosen' }, h('b', { class: 'chosen-label' }, why.label), reply,
       why.text ? h('div', { class: 'chosen-why small dim' }, why.text) : null) : reply,
@@ -286,7 +300,7 @@ function yourSide(m, known) {
     rule ? h('div', { class: 'small dim from-rule' }, ruleTitle(rule)) : null,
     combo ? h('div', { class: 'small dim lines' }, `Your combo: ${combo}`) : null,
     tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed'),
-    alternatives(known, m, advice, own || rule ? null : best, why && (why.text || why.label), rule));
+    alternatives(known, m, duck ? { ...advice, ways: advice.ways.filter((w) => w !== duck) } : advice, own || rule || duck ? null : best, why && (why.text || why.label), rule));
 }
 const tickBox = (m) => h('input', { type: 'checkbox', checked: picked(m), 'aria-label': 'Practice ' + (m.name || m.input),
   onchange: () => { let refused; change((d) => { refused = M.toggleFocus(d, m); }); say(refused); } });

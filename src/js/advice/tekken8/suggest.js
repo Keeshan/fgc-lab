@@ -10,6 +10,23 @@
   // Launches or knocks down on hit: "+30a", "+43d".
   const launches = (s) => /\d\s*[ad](?![a-z])/i.test(s || '');
 
+  // The hits of a move that can be ducked, counted from 1: those you marked, and those Wavu's notes call duckable.
+  // "Duckable" alone is read as the last hit, "from 2nd block" or "on 2nd block" as the one after. Only a high counts.
+  function duckable({ level, notes, beatenBy }) {
+    const hit = levels(level);
+    const found = new Set((((beatenBy || {}).duck) || []).flatMap((g) => g.hits));
+    for (const line of (notes || '').split('\n')) {
+      const said = /^[* ]*Duckable(?: (?:from|on) (\d+)\w\w block)?(?: \([^)]*\))?\s*$/i.exec(line);
+      if (said) found.add(said[1] ? +said[1] + 1 : hit.length);
+    }
+    return [...found].filter((n) => n >= 1 && n <= hit.length && isHigh(hit[n - 1])).sort((a, b) => a - b);
+  }
+  // Among the ways past a move, ducking the last hit of its string: the answer when it can be done.
+  function ducking({ level }, ways) {
+    const n = levels(level).length;
+    return n > 1 ? ways.find(([what]) => what === `Duck hit ${n}`) : undefined;
+  }
+
   // The last value on block. A range counts as its smallest minus.
   function onBlock(s) {
     const last = (s || '').split(',').pop();
@@ -58,8 +75,7 @@
         return { input: r.parts[own.length - 1].trim(), level: level ? WORDS[level.replace(/[^a-z]/g, '')] || level : 'level not listed', known: !!level, high: isHigh(level), block: r.block };
       });
     const highs = ends.filter((e) => e.high).length;
-    const duck = highs && highs === ends.length ? 'Every ending is high: ducking is safe'
-      : highs && ends.some((e) => e.known && !e.high) ? 'Ducking is a gamble: not every ending is high' : '';
+    const duck = highs && ends.some((e) => e.known && !e.high) ? 'Ducking is a gamble: not every ending is high' : '';
     return { after: own.slice(0, -1).join(','), ends, duck };
   }
 
@@ -114,7 +130,9 @@
     // Lows just under the line can still be blocked on sight with practice.
     const seen = (low) => first >= react ? 'React' : low && first >= react - 3 ? 'Borderline' : 'Read';
     const when = (i, low) => i > 0 ? `Hit ${i + 1}: ` : first === null ? '' : `${seen(low)} (i${first}): `;
-    const high = hit.findIndex(isHigh), low = hit.findIndex(isLow);
+    // Past the first hit, a high is only called duckable where it is known to be.
+    const can = duckable(their);
+    const high = hit.findIndex((l, i) => isHigh(l) && (i === 0 || can.includes(i + 1))), low = hit.findIndex(isLow);
     if (high >= 0) hints.push(when(high) + 'Duck the high hit');
     if (low >= 0) hints.push(when(low, true) + 'Block or parry the low hit');
     if (homing(their.tags)) hints.push('Homing');
@@ -190,14 +208,20 @@
   // Ways past a move other than punishing it, only as far as the data says.
   // Each way is [what to do, why, your move to follow with, whether that move launches, your combo from it].
   // `own` is the follow-up you chose; comboOf(command) is the combo you saved from it.
-  function evade({ level, tags, notes }, yours = [], own, comboOf = () => '') {
-    const hit = levels(level).filter((l) => !isThrow(l)), ways = [], n = hit.length;
-    if (n && isHigh(hit[n - 1])) {
-      // Ducked, you are crouching: your while standing launcher if you have one, else your hardest.
-      const after = yours.filter(([input]) => /^ws\d/i.test(input) && !input.includes(','))
-        .sort((a, b) => launches(b[6]) - launches(a[6]) || damage(b[3]) - damage(a[3]))[0];
-      ways.push([n > 1 ? `Duck hit ${n}` : 'Duck it', '', after && after[0], !!after && launches(after[6])]);
-    }
+  function evade({ level, tags, notes, beatenBy }, yours = [], own, comboOf = () => '') {
+    const all = levels(level), hit = all.filter((l) => !isThrow(l)), ways = [];
+    // Ducked, you are crouching: your while standing launcher if you have one, else your hardest.
+    const after = yours.filter(([input]) => /^ws\d/i.test(input) && !input.includes(','))
+      .sort((a, b) => launches(b[6]) - launches(a[6]) || damage(b[3]) - damage(a[3]))[0];
+    // What follows a duck belongs to the last hit: after an earlier one their string goes on.
+    let last = null;
+    const duck = (what, follow) => {
+      const way = [what, '', follow ? after && after[0] : undefined, follow && !!after && launches(after[6])];
+      if (follow) last = way;
+      ways.push(way);
+    };
+    if (all.length === 1 && hit.length === 1 && isHigh(hit[0])) duck('Duck it', true);
+    else for (const n of duckable({ level, notes, beatenBy }).reverse()) duck(`Duck hit ${n}`, n === all.length);
     if (homing(tags)) ways.push(['Homing', '']);
     ways.push(...tracking(notes).map((t) => [t, '']));
     // "Whiffs vs SSR, SW from 2nd block": once you block that hit, step and the next one misses.
@@ -220,7 +244,7 @@
     // After a step they have missed: the follow-up you chose. None is guessed.
     for (const way of ways) {
       const stepped = way[0].startsWith('Sidestep');
-      if (own && (stepped || way[0].startsWith('Duck'))) way[2] = own;
+      if (own && (stepped || way === last)) way[2] = own;
       const route = way[2] && comboOf(way[2]);
       if (route) way[4] = route;
     }
@@ -234,7 +258,8 @@
       .filter((p) => /\d/.test(p[p.length - 1])).map((p) => p.join(''));
   }
   // The one thing to do about a move, from what suggest() found.
-  function doThis({ level, block: onblock }, { punishes, pick, listed, note, first: given }) {
+  function doThis({ level, block: onblock }, { punishes, pick, listed, note, first: given }, duck) {
+    if (duck && !pick) return duck[2] ? `${duck[0]}, then punish with ${duck[2]}` : duck[0];
     if (allThrows(levels(level))) return given || stop(level);
     const best = pick || punishes[0] || listed[0];
     const first = given || stop(level);
@@ -253,6 +278,6 @@
     return group * 1000 + (frames === null ? 999 : frames);
   }
 
-  const api = { reason, evade, stop, punishable, stops, doThis, learnRank, REACT, suggest, damage, crush, homing, loose, followups, COMMON, refs, grounded };
+  const api = { duckable, ducking, reason, evade, stop, punishable, stops, doThis, learnRank, REACT, suggest, damage, crush, homing, loose, followups, COMMON, refs, grounded };
   if (typeof module !== 'undefined') module.exports = api; else root.Suggest = api;
 })(this);

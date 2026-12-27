@@ -34,7 +34,7 @@ function duel(m, tick, known) {
       tick ? tickBox(m) : h('span', { class: 'tick' }),
       h('button', { type: 'button', class: 'what theirs', 'aria-expanded': String(open), onclick: toggleOpen(m) },
         h('span', { class: 'name' }, num(m), cutName.has(m) ? '↳ ' + cutName.get(m) : m.name || '—', h('span', { class: 'chevron' }, open ? ' ▾' : ' ›'), starred(view.them, m.input) ? h('span', { class: 'key', title: 'Key move' }, ' ★') : null),
-        h('span', { class: 'command' }, h('span', { class: 'input' }, m.input || '—'), chips(g.level)),
+        h('span', { class: 'command' }, h('span', { class: 'input' }, m.input || '—'), chips(g.level, g)),
         theirFrames(m),
         dataOf.get(m) ? S.evade(dataOf.get(m), framesOf(view.me)).filter(fact).map(([what]) => h('span', { class: 'fact' }, what)) : null),
       yourSide(m, known)),
@@ -70,7 +70,7 @@ function moveCard(m) {
     h('button', { type: 'button', class: 'what', 'aria-expanded': String(open), onclick: toggleOpen(m) },
       h('span', { class: 'title' }, num(m), h('b', { class: 'name' }, m.name || m.input || '—'), starred(by, m.input) ? h('span', { class: 'key', title: 'Key move' }, '★') : null, tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed'),
         g ? C.properties(g.tags).filter(([c]) => ['he', 'hs', 'hb', 'ra', 'hom', 'pc', 'armor', 'invuln'].includes(c)).map(([, label]) => h('em', {}, label)) : null),
-      h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g ? chips(g.level) : null,
+      h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g ? chips(g.level, g) : null,
         g && corrected(by, m.input) ? h('span', { class: 'dim small' }, 'edited') : null),
       g ? h('span', { class: 'cols' }, COLUMNS.map(([k]) => h('span', { class: k }, five[k] || '–')))
         : h('span', { class: 'own dim small' }, frames(m))),

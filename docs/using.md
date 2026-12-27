@@ -32,7 +32,7 @@ The answers come from the move data and common fighting-game principles, not fro
 
 ## Edit
 
-- **Moves:** one character. Number, name, command, hit level, damage, startup, on block, on hit, counter, combo, key move, and under **Marks and notes** the sidestep and interrupt marks and your notes. Add and delete moves, or paste a frame table.
+- **Moves:** one character. Number, name, command, hit level, damage, startup, on block, on hit, counter, combo, key move, and under **Marks and notes** what beats the move (the hits you can duck, step or interrupt) and your notes. Tick a last hit as duckable and ducking it becomes the suggested answer. Add and delete moves, or paste a frame table.
 - **Matchup:** you against one opponent. Your answer, follow-ups, group, punish pick, how to beat it, tips, groups, pasted notes and lines it couldn't place. The move's own facts are read only here.
 - **Characters** and **Rules:** add, rename and remove characters; set the game's name, button and stance names, hit levels and mechanics.
 

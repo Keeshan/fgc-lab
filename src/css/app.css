@@ -129,6 +129,7 @@ button.x { padding: 9px 12px; color: var(--red); }
 .theirs .input { text-align: left; color: var(--them); font-size: 13px; }
 .level { display: inline-block; min-width: 18px; text-align: center; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font: 700 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .level.low { border-color: var(--them); color: var(--them); }
+.level.duckable { border-style: dashed; border-width: 2px; }
 .theirs .frames { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; }
 .frames b { font-weight: 600; }
 .frames b.punish { color: var(--red); font-weight: 800; }

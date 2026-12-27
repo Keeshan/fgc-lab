@@ -22,8 +22,8 @@
     && (d.react === undefined || typeof d.react === 'number')
     && (d.layout === undefined || (Array.isArray(d.layout) && d.layout.every((k) => typeof k === 'string')))
     && (d.sort === undefined || typeof d.sort === 'string')
-    // Frame corrections, and your combo, star, advice, punish pick and follow-up for a move: all text.
-    && (d.frames === undefined || (isMap(d.frames) && Object.values(d.frames).every((c) => isMap(c) && Object.values(c).every((m) => isMap(m) && Object.values(m).every((v) => typeof v === 'string')))))
+    // Frame corrections, and your combo, star, advice, punish pick and follow-up for a move: all text, but for what it is beaten by.
+    && (d.frames === undefined || (isMap(d.frames) && Object.values(d.frames).every((c) => isMap(c) && Object.values(c).every((m) => isMap(m) && Object.entries(m).every(([k, v]) => k === 'beatenBy' ? Split.isMarks(v) : typeof v === 'string')))))
     && d.notes.every((n) => n.kind !== 'tips' || typeof n.them === 'string')
     && (d.colors === undefined || isColors(d.colors))
     && (d.themes === undefined || Object.values(d.themes).every(isColors))
