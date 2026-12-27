@@ -48,9 +48,9 @@ $('game').addEventListener('change', (e) => {
 });
 // A question on the page itself, with its answers beside it.
 function ask(question, answers) {
-  clearTimeout(say.timer);
-  $('note').replaceChildren(h('span', {}, question), ...answers.map(([label, act]) => button(label, () => { $('note').hidden = true; act(); })));
-  $('note').hidden = false;
+  const nodes = [h('span', {}, question), ...answers.map(([label, act]) => button(label, () => { answered(); act(); }))];
+  // With nothing to answer it only says what is going on.
+  (answers.length ? hold : show)(nodes);
 }
 // A load that changes game or brings a pack: everything it touches is kept, so Undo can put it back.
 async function across(id, message, act) {
@@ -74,7 +74,7 @@ async function across(id, message, act) {
   if (refused) { await back(); return say(refused); }
   render();
   if (typeof message === 'function') message = message();
-  say(shelf.database || !loaded().length ? message : `${message} ${NO_DATABASE}`, () => { $('note').hidden = true; back(); });
+  say(shelf.database || !loaded().length ? message : `${message} ${NO_DATABASE}`, () => { unsay(); back(); });
 }
 function openText(textIn, name) {
   const found = Games.read(textIn);
@@ -177,19 +177,18 @@ $('remove-game').addEventListener('click', async () => {
   switchTo(Games.FIRST);
   render();
   const offer = (message) => {
-    clearTimeout(say.timer);
-    $('note').replaceChildren(h('span', {}, message),
+    hold([h('span', {}, message),
       button('Undo', async () => {
         try { await Store.putBack(shelf, storage, held); } catch (e) { return offer('Could not undo: storage is full or blocked.'); }
-        $('note').hidden = true;
+        answered();
         await keepRemoved(removed.filter((x) => x !== id));
         await switchTo(id);
         render();
       }),
       button('Download its backup', async () => {
         try { await saveFile(file, backup); } catch (e) { offer('Not saved.'); }
-      }));
-    $('note').hidden = false;
+      }),
+      button('✕', answered, { 'aria-label': 'Close' })]);
   };
   offer(`Removed ${name}.`);
 });

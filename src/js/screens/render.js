@@ -51,6 +51,7 @@ for (const type of ['input', 'change']) $('main').addEventListener(type, saveBar
 // Searching and opening a move put icons on screen or take them off without a redraw.
 for (const type of ['input', 'change', 'click']) document.addEventListener(type, drawLegend);
 $('main').addEventListener('toggle', drawLegend, true);
+window.addEventListener('resize', drawLegend);
 const SCREENS = { edit: editScreen, settings: settingsScreen, open: openScreen_, new: newScreen };
 const menu = (open) => {
   $('menu').hidden = !open;

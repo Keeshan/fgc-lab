@@ -65,7 +65,7 @@ const { chromium } = require('playwright');
   ok('R216 a duck from Wavu’s note alone is yours once you pick it');
   await tab('Moves');
   assert.ok(await p.locator('.move .facts .mk.duck.wavu').count() > 0);
-  assert.match(await p.locator('header .legend').innerText(), /Wavu’s word until you test it/);
+  assert.match(await p.locator('header .legend').innerText(), /not tested yet/);
   await tab('Practice');
   await p.locator('.move.choose', { has: p.locator('.input:text-is("f,F+3,1")') }).first().locator('input').check();
   await p.click('.go button');

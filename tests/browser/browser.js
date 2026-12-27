@@ -362,6 +362,33 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   });
   assert.ok(explained && await page.locator('#main .mk').count() > 0, 'no unexplained icon');
   ok('R250 R258 a message shifts nothing, and the legend explains every icon on screen');
+  // A question outlives a tap on a result and a short message.
+  await page.evaluate(() => ask('An update?', [['Later', () => {}]]));
+  if (!(await low.locator('button.shut').count())) await alt(low).click();
+  await tapOn(low, 'Punish: does not work');
+  assert.match(await page.locator('#note').innerText(), /An update\?/, 'a result leaves the question up');
+  await low.locator('button:text-is("Change answer ›")').click();
+  await page.locator('.sheet .option input').nth(1).click();
+  assert.match(await page.locator('#note').innerText(), /Saved\.\s*Undo/);
+  await page.click('#note >> text=Undo');
+  assert.match(await page.locator('#note').innerText(), /An update\?/, 'and it comes back after a short message');
+  await page.click('#note >> text=Later');
+  assert.ok(await page.locator('#note').isHidden());
+  await tapOn(low, 'Punish: not known');
+  ok('R262 a message waiting for you stays through a result and comes back after a short one');
+  // The legend never gets shorter while you practise, so nothing under it moves.
+  await page.setViewportSize({ width: 320, height: 640 });
+  const tall = () => page.locator('#legend').evaluate((el) => el.offsetHeight);
+  const short = await tall();
+  await page.evaluate(() => { $('legend').append(h('span', { class: 'wide' }, 'x'.repeat(60))); holdHeight($('legend')); });
+  const grown = await tall();
+  assert.ok(grown > short);
+  await page.evaluate(() => drawLegend());
+  assert.equal(await tall(), grown);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.evaluate(() => drawLegend());
+  assert.ok(await tall() < grown, 'another width starts again');
+  ok('R265 the legend keeps its height while you practise');
   await tab('Moves');
   assert.equal(await block(move('df+1,2').locator('.facts')), facts, 'the same on Moves');
   await page.click('button.chip:has-text("Filter")');
@@ -917,6 +944,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     assert.ok(!(await stored()).includes('big'));
     assert.equal(await page.evaluate(() => localStorage.getItem('matchup-data:big')), null);
     assert.ok(!(await page.locator('#game option').allInnerTexts()).includes('Big'));
+    assert.equal(await page.locator('#note button[aria-label="Close"]').count(), 1, 'R263 Removed can be closed');
     const [gone] = await Promise.all([page.waitForEvent('download'), page.click('#note button:text-is("Download its backup")')]);
     assert.equal(JSON.parse(fs.readFileSync(await gone.path(), 'utf8')).pack.id, 'big');
     await page.click('#note button:text-is("Undo")');
