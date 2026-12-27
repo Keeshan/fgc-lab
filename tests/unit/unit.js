@@ -162,7 +162,7 @@ test('your notes lie over the matching game move; the rest of the list comes fro
 });
 
 test('R32 to R35 suggestions fit the speed, the position and the outcome', () => {
-  const { suggest } = require('../../src/js/advice/suggest.js');
+  const { suggest } = require('../../src/js/advice/tekken8/suggest.js');
   const row = (input, level, damage, startup, hit = '+1') => [input, input, level, damage, startup, '', hit];
   const yours = [row('1', 'h', '10', 'i10'), row('df+1', 'm', '13', 'i12'), row('df+2', 'm', '15', 'i14', '+30a'),
     row('ws4', 'm', '16', 'i11'), row('ws1', 'm', '40', 'i13'), row('f,f+2', 'm', '50', 'i12'), row('1,2,3', 'h,h,m', '60', 'i10'), row('df+3', 'm', '30', 'i11')];
@@ -179,7 +179,7 @@ test('R32 to R35 suggestions fit the speed, the position and the outcome', () =>
 });
 
 test('R40 crushing moves: warned about theirs, offered from yours', () => {
-  const { suggest } = require('../../src/js/advice/suggest.js');
+  const { suggest } = require('../../src/js/advice/tekken8/suggest.js');
   const row = (input, tags) => [input, input, 'm', '20', 'i14', '', '', '', '', tags];
   const yours = [row('d+1', 'cs6~'), row('uf+4', 'js9~'), row('df+1+2', 'pc8~'), row('b+1', '')];
   const offered = (level) => suggest({ level, block: '' }, yours).crushes.map((c) => [c.label, c.moves[0].input]);
@@ -190,7 +190,7 @@ test('R40 crushing moves: warned about theirs, offered from yours', () => {
 });
 
 test('R41 homing and the throw break are called out', () => {
-  const { suggest } = require('../../src/js/advice/suggest.js');
+  const { suggest } = require('../../src/js/advice/tekken8/suggest.js');
   assert.ok(suggest({ level: 'm', tags: 'hom' }, []).hints.includes('Homing'));
   assert.deepEqual(suggest({ level: 't', notes: '* Homing\n* Throw break: 1 or 2\n* Side switch' }, []).hints, ['Break the throw: 1 or 2']);
 });
@@ -203,7 +203,7 @@ test('R6 R27 notes made on Moves show in the matchup, matchup notes first', () =
 });
 
 test('R41 throw break without a colon, R7 pasted moves of yours are marked', () => {
-  const { suggest } = require('../../src/js/advice/suggest.js');
+  const { suggest } = require('../../src/js/advice/tekken8/suggest.js');
   assert.deepEqual(suggest({ level: 't', notes: '* Throw break 1 or 2' }, []).hints, ['Break the throw: 1 or 2']);
   const I = require('../../src/js/core/import.js'), M = require('../../src/js/core/model.js');
   const d = M.empty();
@@ -212,7 +212,7 @@ test('R41 throw break without a colon, R7 pasted moves of yours are marked', () 
 });
 
 test('R43 R47 your punish pick and Wavu’s list; step and string notes', () => {
-  const { suggest, reason, doThis } = require('../../src/js/advice/suggest.js');
+  const { suggest, reason, doThis } = require('../../src/js/advice/tekken8/suggest.js');
   const list = [['standing', 10, '1,1'], ['standing', 12, '3,4'], ['standing', 15, 'uf+4'], ['crouching', 11, 'ws4']];
   const listed = (level, block) => suggest({ level, block }, [], { list }).listed.map((p) => p.input);
   assert.deepEqual(listed('m', '-13'), ['3,4', '1,1']);
@@ -227,7 +227,7 @@ test('R43 R47 your punish pick and Wavu’s list; step and string notes', () => 
 });
 
 test('R48 React or Read by the first hit; R49 the other ways a string can end', () => {
-  const { suggest, followups } = require('../../src/js/advice/suggest.js');
+  const { suggest, followups } = require('../../src/js/advice/tekken8/suggest.js');
   const hint = (level, startup) => suggest({ level, startup }, []).hints[0];
   assert.equal(hint('h', 'i25'), 'React (i25): Duck the high hit');
   assert.match(hint('h', 'i23'), /^Read/);
@@ -244,7 +244,7 @@ test('R48 React or Read by the first hit; R49 the other ways a string can end', 
 });
 
 test('R48 R49 motions are not strings, buttons keep their +, short data is not guessed', () => {
-  const { suggest, followups } = require('../../src/js/advice/suggest.js');
+  const { suggest, followups } = require('../../src/js/advice/tekken8/suggest.js');
   const rows = [['f,F+3', '', 'm'], ['f,F+4', '', 'h'], ['df+3,2,1', '', 'm, h'], ['df+3,2,uf+1+2', '', 'm, h, m']];
   assert.equal(followups(rows, 'f,F+3'), null);
   const f = followups(rows, 'df+3,2,1');
@@ -266,8 +266,8 @@ test('R185 a session keeps the answers of each move, stored against the move and
 });
 
 test('R186 the answers offered fit the move: nothing to punish or parry unless the data allows it', () => {
-  const { options } = require('../../src/js/advice/answers.js');
-  const S = require('../../src/js/advice/suggest.js');
+  const { options } = require('../../src/js/advice/common/answers.js');
+  const S = require('../../src/js/advice/tekken8/suggest.js');
   const yours = [['1', 'Jab', 'h', '5', 'i10', '+1', '+8', '', ''], ['df+1', 'Poke', 'm', '13', 'i13', '-1', '+5', '', '']];
   const rows = new Map(yours.map((r) => [r[0], r]));
   const cards = (data) => {
@@ -289,7 +289,7 @@ test('R186 the answers offered fit the move: nothing to punish or parry unless t
 });
 
 test('R188 a move you can’t punish offers what to try next, with what beats it', () => {
-  const { options } = require('../../src/js/advice/answers.js');
+  const { options } = require('../../src/js/advice/common/answers.js');
   const rows = new Map([['1', ['1', 'Jab', 'h', '5', 'i10', '+1', '+8', '', '']]]);
   const cards = (block) => options({ move: { responses: [] }, data: { level: 'm', block }, advice: { res: null, ways: [], mine: [], extras: [], words: (t) => t },
     rows, stop: () => 'Block it', damage: (d) => d, combo: () => '', rulebook: 'tekken8', crushes: [{ input: 'd+1', name: 'Crush' }] });
@@ -300,7 +300,7 @@ test('R188 a move you can’t punish offers what to try next, with what beats it
 });
 
 test('R190 a throw that punishes a blocked Rage Art is not said to be breakable', () => {
-  const { options } = require('../../src/js/advice/answers.js');
+  const { options } = require('../../src/js/advice/common/answers.js');
   const card = options({ move: { responses: [] }, data: { level: 'm', block: '-18', tags: 'ra rbr' }, rows: new Map(), stop: () => 'Block it', damage: (d) => d, combo: () => '', rulebook: 'tekken8',
     advice: { res: { minus: 18, punishes: [], listed: [], throws: [{ input: '1+3', name: 'Throw', frames: '12', slowest: 12, damage: 35, note: 'Can be broken with 1', risk: '' }] }, ways: [], mine: [], extras: [], words: (t) => t } }).find((c) => c.text === '1+3');
   assert.equal(card.risk, 'Can’t be broken');
@@ -308,7 +308,7 @@ test('R190 a throw that punishes a blocked Rage Art is not said to be breakable'
 });
 
 test('R191 Tekken: the further ahead they are, the less is offered; a high throw can be ducked', () => {
-  const { options } = require('../../src/js/advice/answers.js');
+  const { options } = require('../../src/js/advice/common/answers.js');
   const rows = new Map([['1', ['1', 'Jab', 'h', '5', 'i10', '+1', '+8', '', '']]]);
   const texts = (data, rulebook = 'tekken8') => options({ move: { responses: [] }, data, advice: { res: null, ways: [], mine: [], extras: [], words: (t) => t },
     rows, stop: (l) => (l === 't' ? 'Break it' : 'Block it'), damage: (d) => d, combo: () => '', rulebook }).map((c) => c.text);
@@ -320,7 +320,7 @@ test('R191 Tekken: the further ahead they are, the less is offered; a high throw
 });
 
 test('R53 to R55 responses name real moves; grounded notes; knockdowns', () => {
-  const { refs, grounded, COMMON } = require('../../src/js/advice/suggest.js');
+  const { refs, grounded, COMMON } = require('../../src/js/advice/tekken8/suggest.js');
   const rows = [['uf+2', 'Kick', 'm', '20', 'i15', '-13', '+20d', '', ''], ['1', 'Jab', 'h', '7', 'i10', '+1', '+8', '', '* Can hit grounded']];
   assert.deepEqual(refs('Block, throw uf+2 then 1.', rows).map((r) => [r.input, r.down]), [['uf+2', true], ['1', false]]);
   assert.deepEqual(refs('the 2nd kick', rows), []);
@@ -338,7 +338,7 @@ test('R56 glossary words are found in text, and only whole words', () => {
 });
 
 test('R61 Learn first: safe quick pokes, then safe, then punishers, then the rest', () => {
-  const { learnRank } = require('../../src/js/advice/suggest.js');
+  const { learnRank } = require('../../src/js/advice/tekken8/suggest.js');
   const rank = (input, block, startup, damage = '10', hit = '+1') => learnRank({ level: 'm', block, startup, damage, hit }, input);
   const order = [rank('df+1', '-3', 'i13'), rank('df+4', '-9', 'i15'), rank('f+3', '+4', 'i20'), rank('df+2', '-12', 'i15', '13', '+30a'), rank('H.1', '+1', 'i10')];
   assert.deepEqual(order.map((n) => Math.floor(n / 1000)), [1, 1, 2, 3, 4]);
@@ -353,7 +353,7 @@ test('R62 to R64 the layout is minimal by default, and what to do is one line', 
   L.toggle(d, 'row.hit', true);
   L.toggle(d, 'row.frames', false);
   assert.deepEqual([L.shows(d, 'row.hit'), L.shows(d, 'row.frames')], [true, false]);
-  const { suggest, doThis } = require('../../src/js/advice/suggest.js');
+  const { suggest, doThis } = require('../../src/js/advice/tekken8/suggest.js');
   const yours = [['1,2', 'x', 'h', '10', 'i10', '', '+1']];
   const say = (level, block) => doThis({ level, block }, suggest({ level, block }, yours));
   assert.equal(say('h, h, m', '-12'), 'Block it, then punish with 1,2');
@@ -363,19 +363,19 @@ test('R62 to R64 the layout is minimal by default, and what to do is one line', 
 });
 
 test('R72 punishable means -10 or worse on block, and never a throw', () => {
-  const { punishable, stop } = require('../../src/js/advice/suggest.js');
+  const { punishable, stop } = require('../../src/js/advice/tekken8/suggest.js');
   const is = (block, level = 'm') => punishable({ level, block });
   assert.deepEqual([is('-10'), is('-13~12'), is('-9'), is('+1'), is(''), is('-12', 't')], [true, true, false, false, false, false]);
   assert.deepEqual([stop('h'), stop('m, l'), stop('t')], ['Duck it, or block', 'Block low', 'Break the throw']);
 });
 
 test('R79 the places a string can be cut short', () => {
-  const { stops } = require('../../src/js/advice/suggest.js');
+  const { stops } = require('../../src/js/advice/tekken8/suggest.js');
   assert.deepEqual([stops('1,1,1'), stops('f,F+3'), stops('df+1')], [['1,1', '1'], [], []]);
 });
 
 test('R81 ducking and sidestepping are offered as far as the data says', () => {
-  const { evade } = require('../../src/js/advice/suggest.js');
+  const { evade } = require('../../src/js/advice/tekken8/suggest.js');
   assert.deepEqual(evade({ level: 'h, h, m' }), []);
   const row = (input, dmg, hit) => [input, '', 'm', dmg, 'i14', '', hit, '', '', ''];
   const yours = [row('ws3', '20', '+10g'), row('ws2', '14', '+39a'), row('ws4,4', '28', '+4')];
@@ -405,7 +405,7 @@ test('R84 moves group by stance as in the game, and filter and sort by any value
 });
 
 test('R89 R103 your follow-up after a duck or sidestep, with your combo', () => {
-  const { evade } = require('../../src/js/advice/suggest.js');
+  const { evade } = require('../../src/js/advice/tekken8/suggest.js');
   const combo = (input) => ({ 'd+3+4': 'df+2, 4' })[input];
   const their = { level: 'm, h, m', notes: '* Whiffs vs SS, SW from 2nd block' };
   const step = evade(their, [], 'd+3+4', combo).find((w) => w[0] === 'Sidestep hit 3');
@@ -415,7 +415,7 @@ test('R89 R103 your follow-up after a duck or sidestep, with your combo', () => 
 });
 
 test('R93 the reason matches why the answer was picked', () => {
-  const { suggest, reason } = require('../../src/js/advice/suggest.js');
+  const { suggest, reason } = require('../../src/js/advice/tekken8/suggest.js');
   const why = (their, yours = []) => reason(their, suggest(their, yours));
   const row = (input, start, onHit) => [input, input, 'm', '20', start, '-5', onHit];
   const their = { level: 'm', block: '-12' };
@@ -432,7 +432,7 @@ test('R93 the reason matches why the answer was picked', () => {
 });
 
 test('R95 to R98 throws are offered as a gamble', () => {
-  const { suggest } = require('../../src/js/advice/suggest.js');
+  const { suggest } = require('../../src/js/advice/tekken8/suggest.js');
   const t = (input, start, dmg, notes = '* Throw break 1+2', level = 't') => [input, input, level, dmg, start, '', '', '', notes];
   const yours = [t('uf+1+2', 'i12', '40'), t('1+3', 'i12~14', '35', 'Throw break 1 or 2'), t('Back throw', 'i12', '50'), t('(Back Throw)', 'i12', '55'), t('db+1+3', 'i20', '60')];
   const at = (block, level = 'm', tags) => suggest({ level, block, tags }, yours).throws;
@@ -604,7 +604,7 @@ test('review F1: the import script can refresh a pack that is already there', ()
 });
 
 const Games = require('../../src/js/core/games.js'), Pack = require('../../src/js/core/pack.js'), C = require('../../src/js/core/catalog.js');
-const sf6 = require('../../src/js/advice/sf6.js'), sfMoves = Pack.rows(Games.built.sf6.moves);
+const sf6 = require('../../src/js/advice/sf6/rules.js'), sfMoves = Pack.rows(Games.built.sf6.moves);
 const sfGame = (rows, input) => M.movelist(rows, [], 'x', '').find(([m]) => m.input === input)[1];
 
 test('R112 R117 Street Fighter 6 is preloaded, built from SuperCombo and credited', () => {
@@ -634,18 +634,19 @@ test('R123 R121 a minus Street Fighter move gets a punish and a reason, and noth
   // 3 minus is safe: nothing starts in 3.
   assert.ok(!sf6.punishable({ level: 'm', block: '-3' }) && sf6.punishable({ level: 'm', block: '-4' }) && !sf6.punishable({ level: 'm', block: '-6(+3)' }));
 });
-test('R123 R125 Drive Impact, jumps, strings, grabs and knockdowns have their own options', () => {
+test('R123 R125 Street Fighter keeps to the basics: Drive Impact, jumps, grabs and blocking', () => {
   const drive = sfGame(sfMoves.Ken, 'HPHK'), di = sf6.suggest(drive, sfMoves.Ryu);
-  assert.deepEqual([di.groups.reward.some((x) => x.input === 'HPHK'), di.groups.gamble.some((x) => x.input === 'LPLK')], [true, true]);
-  assert.match(di.first, /Drive Impact, or throw/);
+  assert.ok(di.groups.reward.some((x) => x.input === 'HPHK'));
+  assert.equal(di.first, 'Answer with your own Drive Impact');
   const jump = sf6.suggest(sfGame(sfMoves.Ken, 'j.HK'), sfMoves.Ryu);
   assert.deepEqual(jump.punishes, []);
   assert.ok(jump.groups.reward.some((x) => x.input.startsWith('623') && /Anti-air/.test(x.why)));
-  const rush = Object.values(sfMoves.Ken).find((r) => / driverush/.test(r[9]));
-  assert.ok(sf6.suggest(sfGame(sfMoves.Ken, rush[0]), sfMoves.Ryu).groups.reward.every((x) => /starts in [1-5]$/.test(x.why)));
   assert.equal(sf6.suggest(sfGame(sfMoves.Ken, 'LPLK'), sfMoves.Ryu).first, 'Tech the throw: LP and LK');
-  assert.match(sf6.suggest({ level: 'm', hit: 'KD +30' }, sfMoves.Ryu).groups.gamble[0].why, /knocks you down.*invincibility 1-\d+ Full/);
-  assert.ok(sf6.suggest({ level: 'm, m', block: '-2' }, sfMoves.Ryu).groups.gamble.some((x) => x.input === 'MPMK'));
+  // Nothing beyond the basics is offered: no knockdown, string or rush ideas.
+  const plain = sf6.suggest({ level: 'm, m', block: '-2', hit: 'KD +30', tags: 'driverush' }, sfMoves.Ryu);
+  assert.deepEqual(Object.values(plain.groups).flat(), []);
+  const R = require('../../src/js/advice/common/rules.js');
+  assert.deepEqual(R.listed('sf6').map((r) => r.id), ['punish', 'highlow', 'tech', 'antiair', 'impact', 'react', 'miss']);
 });
 test('R120 nothing Tekken is said in Street Fighter, for any move of any character', () => {
   const ryu = sfMoves.Ryu;
@@ -809,7 +810,7 @@ test('review F11 a character can’t take a name the app’s own objects already
 });
 
 // ---- step 4: your own games and advice rules
-const R = require('../../src/js/advice/rules.js'), shared = require('../../src/js/advice/shared.js'), S = require('../../src/js/advice/suggest.js');
+const R = require('../../src/js/advice/common/rules.js'), shared = require('../../src/js/advice/common/shared.js'), S = require('../../src/js/advice/tekken8/suggest.js');
 const row = (input, o = {}) => [input, o.name || '', o.level || 'm', o.damage || '', o.startup || '', o.block || '', o.hit || '', '', o.notes || '', o.tags || '', '', '', '', [], o.extra || {}];
 const yours = [row('1', { name: 'Jab', startup: '10', damage: '7', level: 'h' }), row('2', { name: 'Poke', startup: '12', damage: '20' }), row('f+2', { name: 'Big', startup: '15', damage: '30' }), row('b+3', { startup: '', damage: '40' })];
 const rule = (o) => ({ id: 'r1', name: 'R', because: 'so', group: 'safe', when: [{ field: 'block', op: 'atMost', value: -10 }], suggest: { text: 'Do it' }, ...o });
@@ -1163,8 +1164,8 @@ test('first-version F12 pasted notes keep the name written after the command, an
   assert.equal(r.ask, 3);
 });
 test('R160 to R163 a preloaded game’s rules can be changed, and its advice keeps working', () => {
-  const Games = require('../../src/js/core/games.js'), R = require('../../src/js/advice/rules.js'), S = require('../../src/js/advice/suggest.js');
-  const { relevel } = require('../../src/js/advice/shared.js');
+  const Games = require('../../src/js/core/games.js'), R = require('../../src/js/advice/common/rules.js'), S = require('../../src/js/advice/tekken8/suggest.js');
+  const { relevel } = require('../../src/js/advice/common/shared.js');
   assert.equal(Games.changes('tekken8', Games.original('tekken8')), null);
   assert.equal(Games.changes('tekken8', { name: '', levels: [['l', 'sideways']], mechanics: 'all' }), null);
   const wanted = { name: 'Mine', levels: [['high', 'stand'], ['m', 'stand'], ['l', 'either'], ['t', 'none']], mechanics: ['sidestep', 'throws', 'stances'] };

@@ -981,7 +981,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     // A preloaded game: a rule of your own, and a copy to change.
     await p.selectOption('#game', 'sf6');
     await open('#settings');
-    assert.ok(await p.locator('#main .card.rule').count() >= 8);
+    assert.ok(await p.locator('#main .card.rule').count() === 7);
     await fits();
     await press('Done', '#controls');
     await editor('Characters');

@@ -1,6 +1,6 @@
 // A game pack is one game as plain data: never code. This checks it and gives the move rows the app works with.
 (function (root) {
-  const Rules = typeof module !== 'undefined' ? require('../advice/rules.js') : root.Rules;
+  const Rules = typeof module !== 'undefined' ? require('../advice/common/rules.js') : root.Rules;
   const TEXT = ['name', 'level', 'damage', 'startup', 'block', 'hit', 'counter', 'notes', 'tags', 'recovery', 'state', 'into'];
   const isMap = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
   const isText = (v) => v === undefined || typeof v === 'string';

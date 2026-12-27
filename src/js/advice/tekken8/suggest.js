@@ -1,6 +1,6 @@
 // Ideas to try against a move, worked out from frame data. Reach and string gaps can't be judged.
 (function (root) {
-  const { command, byCommand } = typeof module !== 'undefined' ? require('../core/model.js') : root.Model;
+  const { command, byCommand } = typeof module !== 'undefined' ? require('../../core/model.js') : root.Model;
   const levels = (s) => (s || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
   const isThrow = (l) => l.startsWith('t');
   const isHigh = (l) => l.startsWith('h');

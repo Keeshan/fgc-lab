@@ -1,7 +1,7 @@
 // Advice every game gets: punish when minus, and how to block. No sidestep, stance or string advice.
-// It has the same names as js/suggest.js, which is Tekken 8's rulebook, so the screens can use either.
+// It has the same names as tekken8/suggest.js, which is Tekken 8's rulebook, so the screens can use either.
 (function (root) {
-  const { command, byCommand } = typeof module !== 'undefined' ? require('../core/model.js') : root.Model;
+  const { command, byCommand } = typeof module !== 'undefined' ? require('../../core/model.js') : root.Model;
   const levels = (s) => (s || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
   // Frames as one plain number. Anything else, such as "3+8" or "210 (total)", is unknown and never guessed.
   const startup = (s) => { const m = /^\s*(\d+)~?\s*$/.exec(s || ''); return m ? +m[1] : null; };

@@ -1,7 +1,7 @@
 // The only code that touches storage. A backend could replace it later.
 (function (root) {
   const Model = typeof module !== 'undefined' ? require('./model.js') : root.Model;
-  const Rules = typeof module !== 'undefined' ? require('../advice/rules.js') : root.Rules;
+  const Rules = typeof module !== 'undefined' ? require('../advice/common/rules.js') : root.Rules;
   const Split = typeof module !== 'undefined' ? require('./split.js') : root.Split;
   // Not named after the app, so a rename never touches saved data.
   const KEY = 'matchup-data', PREF = 'matchup-data-view';
