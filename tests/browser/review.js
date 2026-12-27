@@ -219,15 +219,21 @@ const standIns = require('./folder.js');
     assert.match(t.disk(MATCHUP), /three/);
   });
 
-  await check('review F20 Reset to original never touches the files', async (t) => {
+  await check('R213 Reset never touches the files on your disk, and forgets the folder', async (t) => {
     await t.choose();
     await t.answer('years of notes');
-    await t.open('#settings');
-    await t.p.evaluate(() => { document.getElementById('note').hidden = true; });
-    await t.p.click('summary:text-is("Reset to original")');
-    assert.ok(await t.p.locator('#reset').isDisabled());
-    assert.match(await t.p.locator('#main').innerText(), /your data is in its files/);
-    assert.match(t.disk(MATCHUP), /years of notes/);
+    await t.done();
+    const was = t.disk(MATCHUP);
+    await t.open('#start-over');
+    assert.match(await t.p.locator('#note').innerText(), /Files on disk are not changed/);
+    await t.p.click('#note button:has-text("Cancel")');
+    assert.match(await t.notes(), /years of notes/);
+    await t.open('#start-over');
+    await Promise.all([t.p.waitForEvent('load'), t.p.click('#note button:has-text("Clear and reset")')]);
+    await t.p.locator('body[data-ready]').waitFor();
+    assert.equal(t.disk(MATCHUP), was);
+    assert.equal(await t.p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('matchup') && k !== 'matchup-data-view').length), 0);
+    assert.doesNotMatch(await t.p.locator('#status').textContent(), /files/);
   });
 
   await check('R128 until the folder is reconnected you can practise but not change, and one click reconnects', async (t) => {
@@ -523,11 +529,9 @@ const standIns = require('./folder.js');
     await p.locator('[aria-label="React from frames"]').press('Tab');
     await p.click('#controls button:text-is("Done")');
     const saved = await saveMine(t);
-    await t.open('#settings');
-    await p.evaluate(() => { document.getElementById('note').hidden = true; });
-    await p.click('summary:text-is("Reset to original")');
-    await p.click('#reset');
-    await p.click('#controls button:text-is("Done")');
+    await t.open('#start-over');
+    await Promise.all([p.waitForEvent('load'), p.click('#note button:has-text("Clear and reset")')]);
+    await p.locator('body[data-ready]').waitFor();
     assert.doesNotMatch(await t.notes(), /round trip answer|My jab|-31/);
     await t.load(saved);
     const again = await saveMine(t);

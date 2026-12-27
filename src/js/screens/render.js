@@ -27,6 +27,7 @@ function render() {
   let { find, controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
   if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { screen = ''; ui = {}; render(); }, { class: 'end' }))];
   else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
+  else if (!screen) body = [legend(), ...body];
   $('finder').replaceChildren(...(find ? [find] : []));
   $('controls').replaceChildren(...controls.filter(Boolean));
   // The wiki gives no game version for its moves, so what is said is when they were read.

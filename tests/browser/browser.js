@@ -68,7 +68,11 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   };
   const settings = async () => { await menu('#settings'); };
   const leave = () => page.click('#controls button:text-is("Done")');
-  const reset = async () => { await settings(); await open('Reset to original'); await page.click('#reset'); await leave(); };
+  const reset = async () => {
+    await menu('#start-over');
+    await Promise.all([page.waitForEvent('load'), page.click('#note button:has-text("Clear and reset")')]);
+    await ready();
+  };
   const done = () => page.click('#done');
   const open = async (summary) => { const d = page.locator(`#main details:has(> summary:has-text("${summary}"))`); if (!(await d.getAttribute('open') !== null)) await d.locator('> summary').click(); };
   const save = async () => {
@@ -81,7 +85,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.deepEqual(await page.locator('nav button').allInnerTexts(), ['Practice', 'Moves']);
   assert.equal(await page.locator('header select[aria-label="Show"]').count(), 0);
   assert.equal(await page.locator('a.word').count(), 0);
-  assert.deepEqual(await page.locator('#menu > button').evaluateAll((els) => els.filter((e) => !e.hidden).map((e) => e.id)), ['new', 'open', 'save', 'edit', 'settings']);
+  assert.deepEqual(await page.locator('#menu > button').evaluateAll((els) => els.filter((e) => !e.hidden).map((e) => e.id)), ['new', 'open', 'save', 'edit', 'settings', 'start-over']);
   for (const [name, selected] of [['Moves', 'Moves'], ['Practice', 'Matchup']]) {
     await page.click(`nav >> button:text-is("${name}")`);
     assert.equal(await page.locator('#main textarea, #main .pencil').count(), 0, name + ' only shows');
@@ -135,9 +139,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // R203 R205: tick the last hit, and the duck is the answer, said on the hit too.
   await editing('Moves');
   let marked = await command('1,2,2,2');
-  await marked.locator('summary', { hasText: 'Marks and notes' }).click();
-  assert.equal(await marked.getByLabel('Can duck hit 3').count(), 0);
-  await marked.getByLabel('Can duck hit 4').check();
+  const offered = (n) => marked.getByLabel(`Add to hit ${n}`).locator('option').allTextContents();
+  // R218: a hit offers only what it can take.
+  assert.ok(!(await offered(3)).includes('Duckable') && (await offered(4)).includes('Duckable'));
+  assert.ok(!(await offered(1)).some((o) => /Interruptible|Duckable/.test(o)));
+  await marked.getByLabel('Add to hit 4').selectOption('duck');
+  await marked.getByLabel('Add to hit 4').selectOption('interrupt:12');
+  await marked.getByLabel('Remove from hit 4: Interruptible with i12 or faster').click();
   await done();
   // Your own answer still comes first. Without it, the duck is the answer.
   assert.match(await fist.locator('.yours').innerText(), /Crouch under the last punch/);
@@ -146,7 +154,11 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await openCard().locator('button:text-is("Use app’s answer")').click();
   await done();
   assert.match(await fist.locator('.yours').textContent(), /Duck\s*Duck hit 4[\s\S]*ws2/i);
-  assert.deepEqual(await fist.locator('.theirs .level').allInnerTexts(), ['h', 'h', 'm', 'h duck']);
+  assert.deepEqual(await fist.locator('.theirs .level').allInnerTexts(), ['h', 'h', 'm', 'h']);
+  // R215 R217: the icon is under its hit, and the legend says what it is, once.
+  assert.deepEqual(await fist.locator('.theirs .hitmarks').allInnerTexts().then((x) => x.map((t) => t.replace(/\s+/g, ''))), ['hD']);
+  assert.equal(await page.locator('#main .legend').count(), 1);
+  assert.match(await page.locator('#main .legend').innerText(), /Duckable[\s\S]*Interruptible/);
   const storm = move('b+1,2,2');
   assert.match(await storm.locator('.yours').innerText(), /f\+1\+2\s+\d+ dmg/);
   assert.equal(await storm.locator('.chosen-why').isVisible(), false);
@@ -193,8 +205,16 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // Your own mark: advice shows it, labelled as yours.
   await editing('Moves');
   card = await command('3,3');
-  await card.locator('summary', { hasText: 'Marks and notes' }).click();
-  await card.getByLabel('Sidestep hit 2').selectOption('left');
+  await card.getByLabel('Add to hit 2').selectOption('sidestep:left');
+  // R219: a field of your own, with any name, on any move.
+  await card.locator('button:text-is("+ Add field")').click();
+  await card.getByLabel('Field name').fill('startup');
+  await card.locator('.newfield button:text-is("Add")').click();
+  assert.match(await page.locator('#note').innerText(), /another name/);
+  await card.getByLabel('Field name').fill('Weakness');
+  await card.getByLabel('Field value').fill('low parry');
+  await card.locator('.newfield button:text-is("Add")').click();
+  assert.equal(await card.getByLabel('Weakness').inputValue(), 'low parry');
   await onTab('Matchup');
   await page.locator('.editmove[data-command="3,3"] .movehead').click();
   await pickMove(openCard(), 'Follow-up', 'd+3+4');
@@ -238,7 +258,10 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.equal(await paint(), 'rgb(255, 0, 0)');
   await reset();
   assert.equal(await paint(), 'rgb(255, 255, 255)');
-  await page.click('#note >> text=Undo');
+  await settings();
+  await page.fill('[aria-label="Main text"]', '#ff0000');
+  await page.locator('[aria-label="Main text"]').dispatchEvent('change');
+  await leave();
   assert.equal(await paint(), 'rgb(255, 0, 0)');
   ok('R69 your own text colours, saved and reset');
   await look();
@@ -627,11 +650,12 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   ok('R13 R22 notes and table paste');
 
   // The whole round trip: save, reset, load.
+  const unreset = await save();
   await reset();
+  await tab('Moves');
   await hasNot(/Zzjab/);
-  await page.click('#note >> text=Undo');
+  await load('before.json', unreset.text);
   await has(/Zzjab/);
-  ok('reset happens at once, and can be undone');
   const mine = await save();
   assert.match(mine.name, /^fgc-lab-jin-vs-law-\d{4}-\d\d-\d\d\.json$/);
   assert.match(await page.locator('#status').textContent(), /Backed up to fgc-lab-jin-vs-law/);

@@ -232,7 +232,7 @@ function valueBoxes(c, item) {
       setEntry(c, at, k, undefined);
       readMoves(draftPack);
     });
-  }), rangeBox(c, item));
+  }), rangeBox(c, item), ownFields(c, item));
 }
 // How far the move hits from. The data has it for some moves only, so you can type it in.
 function rangeBox(c, item) {
@@ -248,29 +248,54 @@ function rangeBox(c, item) {
   });
 }
 const STEP_TAGS = [['', 'No, or not known'], ['stp:SSL', 'To the left'], ['stp:SSR', 'To the right'], ['stp:SS', 'Either way']];
-// What you have learned beats it: the hits you can duck, step or interrupt. Kept as the move's beatenBy.
-function markBoxes(c, item) {
-  const at = item.row[0];
-  const marks = entryOf(c, at).beatenBy;
-  const levels = String(item.row[2]).split(',').map((l) => l.trim().toLowerCase()).filter(Boolean);
-  const hits = levels.length || 1;
+// What you have learned beats it: each hit, with what it can be beaten by. Kept as the move's beatenBy.
+const SPEEDS = [10, 11, 12, 13, 14, 15];
+function hitRow(c, item) {
+  const at = item.row[0], marks = entryOf(c, at).beatenBy;
+  const levels = String(item.row[2]).split(',').map((l) => l.trim()).filter(Boolean);
   const set = (action, hit, detail) => {
     setEntry(c, at, 'beatenBy', Split.setMark(entryOf(c, at).beatenBy, action, hit, detail));
     render();
   };
-  const of = (action, hit) => Split.marked(marks, action).find((m) => m.hit === hit) || {};
-  const upTo = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
-  // A high after the first: a single high can always be ducked.
-  const high = ducks() ? upTo(2, hits).filter((n) => levels[n - 1].startsWith('h')) : [];
-  const wavu = !ducks() ? [] : S.duckable({ level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8] });
-  const SPEEDS = [10, 11, 12, 13, 14, 15];
-  return h('div', {}, high.map((n) => tickbox(`Can duck hit ${n}${wavu.includes(n) ? ' (Wavu says so)' : ''}`, !!of('duck', n).hit, (on) => set('duck', n, on ? {} : null))),
-    steps() ? h('div', { class: 'markboxes' },
-      upTo(1, hits).map((n) => choice(`Sidestep hit ${n}`, [['', 'Not marked'], ...Object.entries(SIDES).map(([k, [text]]) => [k, text])],
-        of('sidestep', n).side || '', (v) => set('sidestep', n, v ? { side: v } : null))),
-      upTo(2, Math.max(2, hits)).map((n) => choice(`Interrupt hit ${n}`,
-        keeping([['', 'Not marked'], ...SPEEDS.map((f) => [String(f), `i${f} or faster`])], String(of('interrupt', n).frames || ''), (f) => `i${f} or faster`),
-        String(of('interrupt', n).frames || ''), (v) => set('interrupt', n, v ? { frames: +v } : null)))) : null);
+  const g = { level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8], beatenBy: marks };
+  return h('div', { class: 'hitrow', role: 'group', 'aria-label': 'Hits' }, h('small', {}, 'Hits'), h('div', {}, (levels.length ? levels : ['?']).map((level, i) => {
+    const n = i + 1, on = hitMarks(g, n);
+    // A single high can always be ducked, so only a high after the first is offered.
+    const can = [...(ducks() && n > 1 && level.toLowerCase().startsWith('h') && !on.some((m) => m.action === 'duck' && !m.wavu) ? [['duck', 'Duckable']] : []),
+      ...(steps() ? Object.entries(SIDES).map(([k, [text]]) => ['sidestep:' + k, `Sidesteppable: ${text.toLowerCase()}`]) : []),
+      ...(n > 1 ? SPEEDS.map((f) => ['interrupt:' + f, speeds(f)]) : [])];
+    return h('span', { class: 'hitmarks' }, levelChip(level), on.map((m) => m.wavu ? [icon(m)]
+      : h('button', { type: 'button', class: 'unmark', 'aria-label': `Remove from hit ${n}: ${m.name}`, onclick: () => set(m.action, n, null) }, icon(m), m.speed ? h('small', {}, m.speed) : null)),
+      can.length ? select({ 'aria-label': `Add to hit ${n}`, class: 'addmark' }, [['', '+'], ...can], '', (v) => {
+        const [action, value] = v.split(':');
+        if (v) set(action, n, action === 'duck' ? {} : action === 'sidestep' ? { side: value } : { frames: +value });
+      }) : null);
+  })));
+}
+// Anything else you want to keep about a move: a name of your choosing and its value.
+function ownFields(c, item) {
+  const at = item.row[0], held = () => entryOf(c, at).fields || {};
+  const put = (name, value) => {
+    const fields = { ...held() };
+    if (value.trim()) fields[name] = value.trim(); else delete fields[name];
+    setEntry(c, at, 'fields', Object.keys(fields).length ? fields : undefined);
+  };
+  const boxes = Object.entries(held()).map(([name, value]) => input(name, value, (v) => put(name, v)));
+  if (ui.adding !== at) return [boxes, button('+ Add field', () => { ui.adding = at; render(); }, { class: 'addfield' })];
+  const used = [...new Set(Object.values(draft.frames || {}).flatMap((moves) => Object.values(moves).flatMap((e) => Object.keys(e.fields || {}))))];
+  const name = h('input', { 'aria-label': 'Field name', list: 'fieldnames', placeholder: 'Such as Weakness' });
+  const value = h('input', { 'aria-label': 'Field value' });
+  const add = () => {
+    const n = name.value.trim();
+    const reserved = [...R.THEIR.map(([k]) => k), ...VALUE_BOXES.map(([, label]) => label), 'name', 'input', 'notes', 'recovery', 'state', 'into', 'range'];
+    if (!n || n in Object.prototype || reserved.some((r) => r.toLowerCase() === n.toLowerCase())) return say('Pick another name for the field.');
+    if (!value.value.trim()) return say('Give the field a value.');
+    put(n, value.value);
+    ui.adding = '';
+    render();
+  };
+  return [boxes, h('div', { class: 'newfield' }, labelled_('Field name', name), h('datalist', { id: 'fieldnames' }, used.map((u) => h('option', { value: u }))),
+    labelled_('Field value', value), button('Add', add, { class: 'primary' }))];
 }
 function moveFields(c, item) {
   const at = item.row && item.row[0], pack = item.at !== null ? packMove(c, item) : null;
@@ -287,11 +312,10 @@ function moveFields(c, item) {
   // Something about a move you wrote down, not tied to a move of the game.
   const own = !item.row;
   return [commandBox(c, item),
-    item.row ? [valueBoxes(c, item),
+    item.row ? [valueBoxes(c, item), hitRow(c, item),
       area('Combo from this move', entry.combo, (v) => setEntry(c, at, 'combo', v.trim()), 'What follows when it lands'),
       tickbox('Key move ★', entry.key, (on) => setEntry(c, at, 'key', on ? '1' : undefined))] : null,
     open('marks', 'Marks and notes',
-      item.row && (steps() || ducks()) ? markBoxes(c, item) : null,
       pack && steps() ? choice('Can it be stepped?', STEP_TAGS, String(pack.tags || '').split(/\s+/).filter((t) => t.startsWith('stp:')).join(' '), (v) => {
         pack.tags = [...String(pack.tags || '').split(/\s+/).filter((t) => t && !t.startsWith('stp:')), v].filter(Boolean).join(' ');
         readMoves(draftPack);

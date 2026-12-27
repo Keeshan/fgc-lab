@@ -11,7 +11,7 @@
   // The version of a game pack. 1 had no move IDs.
   const FORMAT = 2;
   // What you keep on a move in its character file, and the app calls yours: [in the app, on the move].
-  const KEPT = [['beatenBy', 'beatenBy'], ['combo', 'combo'], ['key', 'key'],
+  const KEPT = [['beatenBy', 'beatenBy'], ['fields', 'fields'], ['combo', 'combo'], ['key', 'key'],
     ['title', 'title'], ['num', 'number'], ['advice', 'advice'], ['mynote', 'myNote']];
   const MARKS = KEPT.map(([, k]) => k);
   const onMove = (k) => (KEPT.find(([a]) => a === k) || [k, k])[1];
@@ -55,6 +55,17 @@
         }
         out = setMark(out, action, hit, detail);
       }
+    }
+    return out;
+  }
+  // What you added to a move yourself: names and text.
+  const isFields = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((t) => typeof t === 'string');
+  // Two sets of them together, by name. over wins, and lost() gets what it replaced.
+  function joinFields(base, over, lost) {
+    const out = { ...(base || {}) };
+    for (const [k, v] of Object.entries(over || {})) {
+      if (Object.hasOwn(out, k) && out[k] !== v) lost({ [k]: out[k] });
+      Object.defineProperty(out, k, { value: v, enumerable: true, writable: true, configurable: true });
     }
     return out;
   }
@@ -369,7 +380,7 @@
         const mine = left[id] || {};
         delete left[id];
         const move = { id, ...(follows === undefined ? {} : { follows }), command: input, ...m };
-        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (k === 'beatenBy') move[k] = joinMarks(move[k], v, (was) => doc.unplaced.push({ id: Model.uid(), text: `${c.name} ${(follows || '') + input} beatenBy: ${JSON.stringify(was)}`, why: 'Differed when your data was carried into the files' })); else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
+        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (k === 'beatenBy') move[k] = joinMarks(move[k], v, (was) => doc.unplaced.push({ id: Model.uid(), text: `${c.name} ${(follows || '') + input} beatenBy: ${JSON.stringify(was)}`, why: 'Differed when your data was carried into the files' })); else if (k === 'fields') move[k] = joinFields(move[k], v, (was) => doc.unplaced.push({ id: Model.uid(), text: `${c.name} ${(follows || '') + input} fields: ${JSON.stringify(was)}`, why: 'Differed when your data was carried into the files' })); else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
         return move;
       }) };
       if (pack.punishers && pack.punishers[c.name]) file.punishers = pack.punishers[c.name];
@@ -594,6 +605,7 @@
     const fill = (into, from, label) => {
       for (const [k, v] of Object.entries(from)) {
         if (into[k] === undefined) into[k] = clone(v);
+        else if (k === 'fields') into[k] = joinFields(into[k], v, (was) => replaced(`${label}${k}`, was));
         else if (k === 'beatenBy') into[k] = joinMarks(into[k], v, (was) => replaced(`${label}${k}`, was));
         else if (!same(into[k], v)) { replaced(`${label}${k}`, into[k]); into[k] = clone(v); }
       }
@@ -638,6 +650,7 @@
           const both = joinMarks(here.beatenBy, theirs.beatenBy, (was) => differed(`${c.name} ${full(m)} beatenBy`, was));
           theirs.beatenBy = both;
         }
+        if (here.fields && theirs.fields) theirs.fields = joinFields(here.fields, theirs.fields, (was) => differed(`${c.name} ${full(m)} fields`, was));
         if (!same(here, theirs)) {
           differed(`${c.name} move`, now.moves[at]);
           now.moves[at] = { ...(kept ? { id: kept } : {}), ...clone(theirs) };
@@ -697,6 +710,6 @@
     return moves.length === data.moves.length && notes.length === data.notes.length ? data : { ...data, moves, notes };
   }
 
-  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS, marked, setMark, isMarks };
+  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS, marked, setMark, isMarks, isFields };
   if (typeof module !== 'undefined') module.exports = api; else root.Split = api;
 })(this);

@@ -219,5 +219,5 @@ window.addEventListener('storage', async (e) => {
 });
 window.addEventListener('beforeunload', (e) => {
   const unwritten = [...disk.values()].some((d) => d.state === 'saving' || d.state === 'failed' || d.state === 'ask');
-  if ((store.dirty() && !folder) || unwritten || edited()) { e.preventDefault(); e.returnValue = ''; }
+  if (!resetting && ((store.dirty() && !folder) || unwritten || edited())) { e.preventDefault(); e.returnValue = ''; }
 });
