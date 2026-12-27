@@ -93,7 +93,14 @@ function alternatives(found) {
 }
 // ---- the answers: one is picked, and it is yours
 function answerSheet(found) {
-  const { m, cards, said } = found, known = mineByCommand();
+  const { m, said, entry } = found, known = mineByCommand();
+  // A punish that whiffs is not offered here either, and the app’s answer comes first.
+  const tried = window.Checks.read(entry.tried);
+  const cards = found.cards.filter((c) => tried.get(`punish ${view.me} ${c.text}`) !== 'whiffs');
+  if (said.from === 'app' && said.input) {
+    const at = cards.findIndex((c) => c.text === said.input);
+    cards.unshift(at < 0 ? { text: said.input, why: 'The next punish that may reach' } : cards.splice(at, 1)[0]);
+  }
   const written = m.responses.map((r) => r.text);
   const set = (texts) => {
     sheet = null;

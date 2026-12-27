@@ -1496,6 +1496,7 @@ test('R252 R258 a sidestep and a jab start from what the data says, and every ma
   const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
   assert.deepEqual(C.says('* Whiffs vs SSR, SWR from 1st block', '', 3, 10), { sides: { 2: 'right' }, jabs: {} });
   assert.deepEqual(C.says('* Interrupt with i13 from 2nd block', 'stp:SS', 3, 10), { sides: { 3: 'both' }, jabs: { 3: 13 } });
+  assert.deepEqual(C.says('* Yours: Whiffs vs SSR from 1st block', 'stp:SSL', 3, 10).sides, { 3: 'left' }, 'your own mark is not data');
   assert.deepEqual(C.says('* Yours: Interrupt with i13 from 1st block\n* Interrupt with i2', '', 3, 10).jabs, {});
   const about = { level: 'm, m, m', me: 'Jin', duck: true, sidestep: true, jab: 10 };
   const lines = (more) => C.checks({ ...about, ...more }).map((c) => [c.kind, c.hit, c.data]);

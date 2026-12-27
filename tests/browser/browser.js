@@ -332,6 +332,9 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.ok(!(await low.locator('.punishers .input').allInnerTexts()).includes(first), 'one that whiffs is off the list');
   assert.notEqual(await low.locator('.yours .input').innerText(), first);
   assert.match(await low.locator('.hidden-punish').innerText(), /whiffs here, hidden/);
+  await low.locator('button:text-is("Change answer ›")').click();
+  assert.ok(!(await page.locator('.sheet .option .input').allInnerTexts()).includes(first), 'nor is it offered in Change answer');
+  await page.locator('.sheet .close').click();
   await tapOn(low, `Bring back ${first}`);
   assert.equal(await low.locator('.punishers .input').first().innerText(), first);
   const other = await low.locator('.punishers .input').nth(1).innerText();
