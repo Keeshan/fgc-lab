@@ -130,6 +130,6 @@ function editScreen() {
     ui.open = ui.find = '';
     render();
   }, { role: 'tab', 'aria-selected': String(ui.tab === k) })));
-  const body = ui.tab === 'moves' ? movesEditor : ui.tab === 'matchup' ? matchupEditor : ui.tab === 'sessions' ? sessionsEditor : ui.tab === 'characters' ? charactersEditor : rulesEditor;
+  const body = ui.tab === 'moves' ? movesEditor : ui.tab === 'matchup' ? matchupEditor : ui.tab === 'characters' ? charactersEditor : rulesEditor;
   return { controls: [tabs], body: body() };
 }

@@ -1,11 +1,8 @@
 // What shows on screen. The minimum by default; anything else can be added. Saved with your data.
 (function (root) {
-  const DEFAULT = ['row.frames'];
+  const DEFAULT = [];
   const GROUPS = [
-    ['Practice rows', [['row.frames', 'On block'], ['row.startup', 'Startup'], ['row.hit', 'On hit']]],
-    ['Already open', [['top.filter', 'Filter at the top'], ['top.howto', 'How to practice'], ['top.beating', 'Beating your opponent'], ['top.combos', 'Combos and punishes']]],
-    ['Opened move, not behind Why', [['move.timing', 'Timing and string endings'], ['move.players', 'Your advice, your pick and listed punishes'],
-      ['move.ideas', 'More ideas from the frames'], ['move.used', 'Frames of the moves in your response']]],
+    ['Already open', [['top.combos', 'Combos and punishes']]],
     ['Everywhere', [['all.links', 'Underline glossary words']]],
   ];
   // Text colours you can change: [saved name, the CSS colour it sets, label, default].

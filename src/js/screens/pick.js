@@ -1,14 +1,4 @@
 // Picking a move from a move list.
-// Each response, with the frames of the moves it names, and what hits them if they are knocked down.
-const answers = (m, full = shows('move.used')) => m.responses.map((r) => {
-  const yours = framesOf(view.me), used = full ? S.refs(r.text + ' ' + r.alt, yours) : [];
-  const down = used.some((u) => u.down) ? S.grounded(yours) : [];
-  return h('div', {}, r.text, r.alt ? h('small', { class: 'dim' }, ' or ' + r.alt) : null,
-    used.map((u) => h('div', { class: 'dim small' }, `${u.input} ${u.name}`.trim(), u.level ? [' · ', chipsOf(view.me, u.input, u.level)] : null,
-      [u.startup, u.block && u.block + ' on block'].filter(Boolean).map((t) => ' · ' + t))),
-    down.length ? h('details', {}, h('summary', {}, 'They’re down: moves noted about grounded opponents'),
-      down.map((g) => h('div', { class: 'small' }, `${g.input} ${g.name}: ${g.note}`))) : null);
-});
 // A move is picked from a move list, so it is written the way the game writes it. Each choice shows what tells
 // two apart: command (capitals count), name, level and on block. Rows are [command, name, level, , , on block].
 const describe = (r) => [r[0], r[1], r[2], r[5] && 'on block ' + r[5]].filter(Boolean).join(' · ');

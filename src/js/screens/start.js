@@ -113,7 +113,7 @@ function enter(id) {
   if (first) for (const m of store.data.moves) if (m.by === 'Law' && m.name === 'Heat Smash' && !m.input) m.input = 'H.2+3';
   // Always start on the full list, not on the practice screen you left.
   const tab = view && view.tab;
-  view = Object.assign({ tab: 'practice', group: '', who: '', sort: 'number', open: '' }, store.view(), { run: false }, tab ? { tab } : {});
+  view = Object.assign({ tab: 'practice', group: '', who: '', sort: 'number', open: '' }, store.view(), { run: false, more: false }, tab ? { tab } : {});
   view.filters = view.filters || {};
   view.sections = view.sections || {};
   search.moves = search.practice = '';
@@ -124,7 +124,7 @@ function enter(id) {
   $('note').hidden = true;
   showMatchup();
 }
-const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; enter(id); };
+const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); };
 const { h, button, bar, card, tag, select, textarea, field, remove } = window.UI;
 const shows = (key) => L.shows(current(), key);
 const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine')];

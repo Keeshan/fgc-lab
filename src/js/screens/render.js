@@ -8,11 +8,6 @@ function render() {
   $('more').classList.toggle('dot', backup && !folder);
   for (const tab in TABS) $('tab-' + tab).setAttribute('aria-selected', String(view.tab === tab));
   const editing = screen === 'edit';
-  // A move open in practice with nothing changed yet follows your data, or is let go once it is off screen.
-  if (draft && !editing && !edited()) {
-    draft = draftPack = null;
-    if (!screen && view.tab === 'practice' && view.run && checking) startDraft();
-  }
   $('more').hidden = document.querySelector('header nav').hidden = editing;
   $('editing').hidden = !editing;
   $('editing').textContent = editing ? `Edit ${game.name}` : '';
@@ -28,10 +23,11 @@ function render() {
   // Where the notes about larger storage matter: once there is a game of your own.
   drawDisk();
   $('shelf').textContent = !shelf.database && loaded().length ? NO_DATABASE : '';
-  let { find, controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
+  let { controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
   if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { screen = ''; ui = {}; render(); }, { class: 'end' }))];
   else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
-  $('finder').replaceChildren(...(find ? [find] : []));
+  document.body.classList.toggle('running', !screen && view.tab === 'practice' && !!view.run);
+  document.body.classList.toggle('sheeting', !!sheet);
   $('controls').replaceChildren(...controls.filter(Boolean));
   // The wiki gives no game version for its moves, so what is said is when they were read.
   const { name: from, site, licence, fetched, patch, patched } = rows.source || {};
@@ -45,14 +41,11 @@ function render() {
   L.paint(current(), document.documentElement.style);
   if (!screen) { linkWords($('main')); linkWords($('controls')); }
 }
-// Save and Cancel, the same in Edit and in practice. With changes unsaved in practice, nothing else can be used.
+// Save and Cancel, in Edit.
 function saveBar() {
-  const editing = screen === 'edit', unsaved = !editing && edited();
-  $('savebar').hidden = !editing && !unsaved;
-  document.body.classList.toggle('saving', editing || unsaved);
-  // An Undo from before would drop, or be undone by, what is not saved yet.
-  if (unsaved && $('note').querySelector('button')) $('note').hidden = true;
-  for (const el of [document.querySelector('header'), $('controls'), ...$('main').querySelectorAll('.bar')]) el.inert = unsaved;
+  const editing = screen === 'edit';
+  $('savebar').hidden = !editing;
+  document.body.classList.toggle('saving', editing);
 }
 for (const type of ['input', 'change']) $('main').addEventListener(type, saveBar);
 // Searching and opening a move put icons on screen or take them off without a redraw.
@@ -66,7 +59,7 @@ const menu = (open) => {
   if (!open) { $('saving').hidden = true; $('save').setAttribute('aria-expanded', 'false'); }
 };
 $('more').addEventListener('click', () => menu($('menu').hidden));
-for (const tab in TABS) $('tab-' + tab).addEventListener('click', () => { view.tab = tab; view.open = ''; screen = ''; ui = {}; menu(false); redraw(); });
+for (const tab in TABS) $('tab-' + tab).addEventListener('click', () => { view.tab = tab; view.open = ''; leavePractice(); screen = ''; ui = {}; menu(false); redraw(); });
 
 // ---- changing games and advice rules
 const NO_DATABASE = 'This browser won’t let the app use its larger storage, so your games are kept in the smaller one, about 5 MB with your notes.';
@@ -74,6 +67,7 @@ function openScreen(name) {
   menu(false);
   screen = name;
   ui = {};
+  leavePractice();
   render();
   window.scrollTo(0, 0);
 }
@@ -89,7 +83,6 @@ function reenter() {
   const id = game.id, run = view.run;
   remember();
   enter(id);
-  // Saving or cancelling in practice leaves you in your session.
   view.run = run;
   render();
 }

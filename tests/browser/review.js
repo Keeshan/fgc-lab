@@ -536,8 +536,10 @@ const standIns = require('./folder.js');
     await t.load(saved);
     const again = await saveMine(t);
     assert.deepStrictEqual(withoutStamps(again), withoutStamps(saved));
-    await p.click('#tab-practice');
-    assert.match(await p.locator('#main').innerText(), /99\. My jab[\s\S]*-31/);
+    await p.click('#tab-moves');
+    await p.selectOption('[aria-label="Character"]', 'Law');
+    await p.fill('[aria-label="Search Law’s moves"]', 'My jab');
+    assert.match(await p.locator('#main').innerText(), /99\.\s*My jab[\s\S]*-31/);
   });
 
   await check('R158 a saved file brings back the moves of a game of your own, asking where they differ', async (t) => {

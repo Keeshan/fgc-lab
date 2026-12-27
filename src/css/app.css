@@ -27,7 +27,6 @@ nav button[aria-selected="true"] { background: var(--line); color: var(--text); 
 .row select[aria-label="Show"] { flex: 0 1 76px; font-size: 14px; font-weight: 400; }
 .row select[aria-label="Sort by"] { flex: 0 1 112px; font-size: 14px; font-weight: 400; }
 .row input { flex: 1; min-width: 0; }
-#finder:empty { display: none; }
 h1 { font-size: 17px; margin: 8px 0 0; text-align: center; }
 input, select, textarea, button { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; min-height: 44px; }
 input, select { max-width: 100%; }
@@ -63,9 +62,6 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .data { grid-column: 2 / -1; display: flex; gap: 4px; font-size: 13px; color: var(--dim); overflow-wrap: anywhere; }
 .data > span { flex: 1 1 0; min-width: 0; }
 .headings .data span { font-size: 11px; }
-.ideas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
-.ideas > div { flex-basis: 100%; }
-.ideas > div > span { display: block; }
 .said { color: var(--green); }
 .lines { white-space: pre-line; }
 .word { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
@@ -109,21 +105,10 @@ button.x { padding: 9px 12px; color: var(--red); }
 /* The practice screen: their side left, yours right. */
 .duo { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; }
 .names { max-width: 696px; margin: 8px auto -8px; padding: 0 4px 6px; align-items: end; border-bottom: 2px solid var(--line); }
-.selectall { max-width: 696px; margin: 8px auto -6px; padding: 6px 4px 0; align-items: center; min-height: 34px; }
-.selectall input.all { width: 20px; height: 20px; }
 .side small { display: block; font-size: 12px; font-weight: 600; color: var(--dim); }
 .side select { border: 0; background: none; padding: 0; min-height: 36px; font-size: 18px; font-weight: 800; }
 .side.them select { color: var(--them); }
 .side.me select { color: var(--green); }
-.tools .chip { min-height: 36px; padding: 4px 12px; border-radius: 18px; font-size: 14px; }
-.tools .chip[aria-pressed="true"] { background: var(--blue); color: var(--on); font-weight: 700; }
-.tools .find { margin-left: auto; min-height: 36px; padding: 4px 12px; border-radius: 18px; font-size: 14px; }
-.duel { padding: 6px 4px; font-size: 14px; line-height: 1.35; }
-.duel:has(input[type="checkbox"]:checked) { background: var(--card); }
-.duel input[type="checkbox"] { margin: 1px 0 0; width: 20px; height: 20px; min-height: 0; accent-color: var(--blue); }
-.duo .what.theirs { display: block; padding: 0; }
-.theirs > span, .yours b, .yours code { display: block; }
-.theirs .name, .yours b { font-weight: 600; }
 .chevron { color: var(--dim); }
 .theirs .command { display: flex; flex-wrap: wrap; gap: 3px 4px; align-items: center; margin: 2px 0 4px; }
 .theirs .input { text-align: left; color: var(--them); font-size: 13px; }
@@ -148,7 +133,6 @@ button.x { padding: 9px 12px; color: var(--red); }
 .allfields { margin-top: 8px; }
 .checkmove { grid-column: 1 / -1; margin-top: 8px; min-width: 0; }
 .checkmove .try { width: 100%; text-align: left; border: 1px dashed var(--them); color: var(--them); background: none; }
-.checkmove .link { border: 0; background: none; color: var(--blue); padding-left: 0; }
 #savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; background: var(--card); border-top: 1px solid var(--line); }
 #savebar[hidden] { display: none; }
 body.saving { padding-bottom: 70px; }
@@ -161,21 +145,12 @@ body.saving #note { bottom: 76px; }
 .theirs .frames { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; }
 .frames b { font-weight: 600; }
 .frames b.punish { color: var(--red); font-weight: 800; }
-.yours { min-width: 0; overflow-wrap: anywhere; }
-.yours code { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--green); }
 button.link { display: inline; min-height: 0; border: 0; border-radius: 0; background: none; padding: 0; text-align: left; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
 .peek { border-left: 2px solid var(--line); padding-left: 8px; margin: 4px 0; font-size: 13px; }
-.alternatives { margin: 0; }
-.alternatives summary { padding: 6px 0; font-size: 13px; }
-.duel .small { font-size: 12px; }
-.tools .chip, .tools .find { font-size: 13px; }
 /* Where the name already shows above, don't say it twice. */
-.tier.safe .peek > b, .app > .peek > b { display: none; }
 .key { color: var(--them); }
-.duel.cut .theirs { padding-left: 10px; }
 button.shorter { margin-left: 28px; min-height: 32px; border: 0; background: none; padding: 4px 0; font-size: 12px; color: var(--blue); }
 .way { padding: 3px 0; }
-.yours .way b, .way code { display: inline; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips .chip { min-height: 36px; padding: 4px 10px; border-radius: 16px; font-size: 13px; }
 .frameboxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
@@ -206,7 +181,6 @@ button.shorter { margin-left: 28px; min-height: 32px; border: 0; background: non
 .tiles div { background: var(--bg); border-radius: 9px; padding: 6px 8px; overflow-wrap: anywhere; }
 .tiles small { display: block; color: var(--dim); font-size: 11px; }
 .props span { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 2px 8px; margin: 0 4px 4px 0; font-size: 11px; }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
 button.section { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; padding: 10px 4px; font-weight: 700; text-align: left; }
 button.section::after { content: attr(data-count); color: var(--dim); font-weight: 400; }
 .filters label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 0; }
@@ -218,23 +192,13 @@ button.section::after { content: attr(data-count); color: var(--dim); font-weigh
 /* All the filters together are taller than a phone: the box scrolls, so the list stays in reach. */
 .filters { max-height: 45vh; }
 .filters .row button { min-height: 36px; }
-.acts a { color: var(--blue); }
 .markboxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .markboxes label { font-size: 11px; color: var(--dim); min-width: 0; }
 .markboxes select { width: 100%; min-height: 36px; padding: 4px 6px; margin-top: 2px; }
 .markboxes.wide { grid-template-columns: minmax(0, 1fr); }
 .fact { display: block; font-size: 12px; color: var(--dim); }
 .tier { margin: 10px 0 0; }
-.why-pick { border-left: 4px solid; padding-left: 8px; margin-bottom: 4px; }
-.why-pick small { display: block; color: var(--dim); }
-.tier.safe .why-pick { color: #7ee2a0; }
-.tier.reward .why-pick { color: #ffcb47; }
-.tier.gamble .why-pick { color: #ff7b72; }
 .tier .way { padding-left: 12px; }
-.yours .chosen-label, .chosen-why { display: none; }
-.yours:has(> .alternatives[open]) > .chosen { border-left: 4px solid #7ee2a0; padding-left: 8px; }
-.yours:has(> .alternatives[open]) .chosen-label { display: block; color: #7ee2a0; font-size: 12px; }
-.yours:has(> .alternatives[open]) .chosen-why { display: block; margin-top: 4px; }
 
 .tip.row { flex-wrap: nowrap; }
 .tip.row > span { flex: 1; }
@@ -271,9 +235,7 @@ button.section::after { content: attr(data-count); color: var(--dim); font-weigh
 .card.rule .row.actions { margin-top: 6px; }
 .actions .end { margin-left: auto; }
 .ruleline { align-items: center; justify-content: space-between; gap: 6px; }
-.from-rule { overflow-wrap: anywhere; }
 .ruletoggle { min-height: 32px; padding: 2px 8px; font-size: 12px; flex: none; }
-.yours:has(> .alternatives[open]) > .from-rule { display: none; }
 #disk { padding: 4px 12px; font-size: 12px; }
 .diskline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--dim); }
 .diskline.off, .diskline.ask, .diskline.unreadable, .diskline.failed, .diskline.gone { color: var(--text, inherit); border-left: 4px solid #ffb454; padding: 4px 8px; margin: 4px 0; }
@@ -300,20 +262,50 @@ header nav[hidden] { display: none; }
 .noterow textarea { flex: 1; min-height: 56px; }
 #main > label { display: block; margin-bottom: 8px; }
 
-/* Practice sessions */
+/* Practice */
 .row.kinds { justify-content: center; }
 .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .quad > .card { min-width: 0; text-align: center; overflow-wrap: anywhere; }
 .quad .input { text-align: center; }
 @media (max-width: 520px) { .quad { grid-template-columns: 1fr; } }
-.card.session { display: flex; align-items: center; gap: 10px; }
-.card.session .end { margin-left: auto; }
-.options { margin-top: 8px; }
-.option { display: flex; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
-.option input { flex: none; margin-top: 4px; }
-.options > input { width: 100%; }
-.drill .answer code { margin-left: 8px; }
-.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.versus.heads { max-width: 696px; margin: 8px auto 0; padding: 0 12px; }
+.move.choose label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 6px 4px; cursor: pointer; }
+.move.choose input { margin: 0; width: 24px; height: 24px; min-height: 0; accent-color: var(--blue); }
+.move.choose:has(input:checked) { background: var(--card); }
+.move.choose.cut label { padding-left: 14px; }
+.what-theirs b, .what-theirs small { display: block; }
+.go button:disabled { background: var(--card); border-color: var(--line); color: var(--dim); cursor: default; }
+.versus { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+.versus.heads { margin: 0 0 6px; padding: 0 14px; }
+.versus.heads .them { color: var(--them); }
+.versus.heads .me { color: var(--blue); }
 .versus > div { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 520px) { .versus { grid-template-columns: 1fr; gap: 6px; } .versus.heads { display: none; } }
+.drill .versus .input, .drill.versus .input { font-size: 22px; }
+.drill.versus .answer { font-size: 18px; font-weight: 700; margin: 0; }
+.drill.versus button.link { border: 0; background: none; color: var(--blue); padding: 0; text-align: left; }
+.drill.versus .move-name { font-size: 13px; color: var(--dim); text-decoration: none; }
+.what-theirs b { color: var(--text); }
+.drill.versus .ok { color: var(--blue); }
+.levels { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+body.running main { padding-bottom: 80px; }
+body.running .legend { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; margin: 0; padding: 10px 14px; justify-content: center; background: var(--card); border-top: 1px solid var(--line); }
+body.running #note { bottom: 56px; }
+body.sheeting #note { top: 12px; bottom: auto; }
+.backdrop { position: fixed; inset: 0; z-index: 3; background: #000a; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; max-width: 720px; max-height: 85vh; overflow-y: auto; margin: 0 auto; padding: 16px; background: var(--card); border-top: 2px solid var(--them); border-radius: 20px 20px 0 0; }
+.sheet h3 { margin: 6px 0; font-size: 20px; }
+.sheet li { margin: 6px 0; }
+.sheet .close { float: right; border: 0; background: none; }
+.sheet > button.link { display: block; margin: 8px auto 0; border: 0; background: none; color: var(--dim); text-decoration: underline; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices button { font-weight: 700; }
+.option { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.option input { flex: none; width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; accent-color: var(--blue); }
+.sheet > input[type="text"] { width: 100%; }
+.tier.safe .peek > b, .app > .peek > b { display: none; }
+.tier { margin: 10px 0 0; }
+.why-pick { border-left: 4px solid; padding-left: 8px; margin-bottom: 4px; }
+.why-pick small { display: block; color: var(--dim); }
+.tier.safe .why-pick { color: #7ee2a0; }
+.tier.reward .why-pick { color: #ffcb47; }
+.tier.gamble .why-pick { color: #ff7b72; }
+.tier .way { padding-left: 12px; }

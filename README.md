@@ -16,7 +16,7 @@ Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
 
 ## Use it
 
-- **Practice:** pick you and your opponent, then **Defence** or **Offence** (Tekken 8). **Start** the suggested session, **Change** it, or make your own with **+ New session**.
+- **Practice:** pick you and your opponent, then **Defence** or **Offence** (Tekken 8). In Defence, tick the moves that hit you and tap **Start practice**.
 - **Moves:** one character's full move list with frame data.
 - **•••:** edit your notes, save a copy, open one, or update.
 
