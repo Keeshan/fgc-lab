@@ -106,7 +106,7 @@ function answerCard(found) {
   const rule = picked_ && picked_.rule;
   const hits = levelsOf(g.level).length;
   const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: levelsOf(g.level).map((l, i) => i + 1).filter((n) => hitMarks(g, n).some((x) => x.wavu)), card: picked_ });
-  const way = said.from === 'check' ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text);
+  const way = said.from === 'check' ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text, picked_);
   return card('drill versus',
     h('div', { class: 'theirs' }, button([h('span', {}, m.name || m.input), ' ›'], () => { sheet = { type: 'move', id: m.id }; render(); }, { class: 'link move-name' }),
       h('div', { class: 'input' }, m.input), g.level ? h('div', { class: 'levels' }, chips(g.level, g, true)) : null),

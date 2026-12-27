@@ -41,12 +41,14 @@
   const record = (tried, key, result) => write(read(tried).set(key, result));
 
   // How to do the answer in plain words. stop: how the game says to stop one level. text: the answer shown.
-  function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '') {
+  function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '', card) {
     if (/\bduck/i.test(text)) return 'Hold down to crouch under it';
     if (/side ?step/i.test(text)) return 'Tap up or down once to step';
-    if (/\b(jab|interrupt)/i.test(text)) return 'Press 1 to jab';
-    // Words of your own say what to do themselves.
-    if (text && !input && !/^(block|break)/i.test(text)) return '';
+    if (/\bjab before/i.test(text)) return 'Press 1 to jab';
+    const cut = /^interrupt after hit (\d+), then (\S+)/i.exec(text);
+    if (cut) return `Press ${cut[2]} right after you block the ${nth(+cut[1])} hit`;
+    // Neither a punish nor a block: a command is pressed, the app's other answers say when, and your words speak for themselves.
+    if (text && !input && !/^(block|break)/i.test(text)) return /^\S*\d\S*$/.test(text) ? `Press ${text}` : (card && card.when) || '';
     const hit = levels(level), broken = (l) => /throw/i.test(stop(l));
     if (hit.length && hit.every(broken)) return 'Break the throw';
     const stance = hit.filter((l) => !broken(l)).map((l) => /low|crouch/i.test(stop(l)) ? 'crouch' : 'stand').filter((s, i, all) => s !== all[i - 1]);

@@ -1517,3 +1517,13 @@ test('STD-004 an answer the data does not confirm says so', () => {
   assert.equal(note('Low parry', { card: { unverified: true } }), 'Unverified');
   assert.equal(note('Block it'), '');
 });
+test('R229 every answer of the app says how: the right button for an interrupt, and no line lost', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const how = (text, card, input) => C.how('m, h', input, undefined, text, card);
+  assert.equal(how('Interrupt after hit 2, then df+1'), 'Press df+1 right after you block the 2nd hit');
+  assert.equal(how('Block 1st, jab before the 2nd'), 'Press 1 to jab');
+  assert.equal(how('1+3'), 'Press 1+3');
+  assert.equal(how('ub+4', { when: 'When you read it coming' }), 'Press ub+4');
+  assert.equal(how('Low parry', { when: 'When you expect this move' }), 'When you expect this move');
+  assert.equal(how('wait and see'), '');
+});
