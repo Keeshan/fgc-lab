@@ -23,7 +23,7 @@ const keyOf = (c, input) => {
 };
 const corrections = (c, input) => ((current().frames || {})[c] || {})[keyOf(c, input)] || {};
 // The entry for a move holds frame corrections and marks, and also your own notes on it.
-const EDITS = ['level', 'damage', 'startup', 'block', 'hit', 'counter', 'step', 'stepHit', 'intr', 'intrHit'];
+const EDITS = ['level', 'damage', 'startup', 'block', 'hit', 'counter', 'step', 'stepHit', 'intr', 'intrHit', 'reach'];
 const corrected = (c, input) => Object.keys(corrections(c, input)).some((k) => EDITS.includes(k));
 const comboOf = (c, input) => corrections(c, input).combo || '';
 const starred = (c, input) => !!input && !!corrections(c, input).key;
@@ -35,6 +35,7 @@ const framesOf = (c) => {
     const own = mine[M.command(r[0])];
     if (!own) return r;
     const row = r.map((v, i) => (LABELS[i - 2] && own[LABELS[i - 2][0]]) ?? (i === 1 && own.title !== undefined ? own.title : v));
+    if (own.reach !== undefined) row[14] = { ...(r[14] || {}), reach: own.reach };
     // Your marks are written the way the data writes them, so advice, search and filters all see them.
     row[8] = [r[8], own.step && `* Yours: Whiffs vs ${SIDES[own.step][1]} from ${nth(own.stepHit - 1)} block`,
       own.intr && `* Yours: Interrupt with i${own.intr} from ${nth(own.intrHit)} block`].filter(Boolean).join('\n');

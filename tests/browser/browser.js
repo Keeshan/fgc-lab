@@ -456,11 +456,11 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await tab('Moves');
   await pick('Character', 'Paul');
   await page.click('button.chip:has-text("Filter")');
-  await page.selectOption('[aria-label="Reach"]', '2');
+  await page.selectOption('[aria-label="Range"]', '2');
   await page.selectOption('[aria-label="Sort by"]', 'reach');
   assert.ok(await rows() > 0);
   await page.locator('.move .what').first().click();
-  await has(/Reach\n[\d.∞]+/);
+  await has(/Range\n[\d.∞]+/);
   await page.locator('.move .what').first().click();
   await page.click('.filters >> text=Clear');
   await pick('Character', 'Law');
@@ -496,6 +496,22 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.click('#main button:text-is("Back")');
   await has(/Against Law 1\s*1 move/);
   ok('R183 to R187 practice sessions');
+
+  // An offence session: four suggested moves and the basics, with a swap that stays.
+  await editing('Sessions');
+  await page.click('button:has-text("+ New offence session")');
+  assert.equal(await page.locator('[data-slot]').count(), 4);
+  await has(/How to attack[\s\S]*Fast poke[\s\S]*Low[\s\S]*Counter hit move/);
+  await pickMove(page.locator('[data-slot="poke"]'), 'Fast poke', '2');
+  await done();
+  await page.locator('[aria-label^="Start Offence with"]').click();
+  await has(/How to attack[\s\S]*Fast poke[\s\S]*Your choice/);
+  await page.click('#main button:text-is("Back")');
+  await editing('Sessions');
+  await page.click('.chip:has-text("Offence with")');
+  await page.locator('[aria-label^="Delete session Offence"]').click();
+  await done();
+  ok('R192 to R196 offence sessions');
 
   await editing();
   await page.locator('.editmove .movehead').first().click();

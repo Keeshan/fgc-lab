@@ -1,7 +1,7 @@
 // The Moves screen.
 // ---- Moves: one character's own moves, grouped by stance until you sort
 const SORTS = [['number', 'List order'], ['learn', 'Learn first'], ['name', 'Name'], ...COLUMNS, ['recovery', 'Recovery'],
-  ['total', 'Total frames'], ['reach', 'Reach'], ['tracksLeft', 'Tracking left'], ['tracksRight', 'Tracking right']];
+  ['total', 'Total frames'], ['reach', 'Range'], ['tracksLeft', 'Tracking left'], ['tracksRight', 'Tracking right']];
 // Most first for what you want more of; fewest first for the rest.
 const DOWN = ['hit', 'counter', 'damage', 'reach', 'tracksLeft', 'tracksRight'];
 function movesTab() {

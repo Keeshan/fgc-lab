@@ -12,11 +12,12 @@ function cardsFor(m) {
 }
 // What a session holds for a move. Where nothing was chosen, the recommended answer is the choice.
 const answersFor = (s, m) => (s.answers || {})[m.id] || cardsFor(m).slice(0, 1).map((c) => c.text);
-function newSession() {
+function newSession(kind) {
   const taken = new Set(sessionsOf(draft).map((s) => s.name));
+  const base = kind === 'offence' ? `Offence with ${view.me}` : `Against ${view.them}`;
   let n = 1;
-  while (taken.has(`Against ${view.them} ${n}`)) n++;
-  const s = { name: `Against ${view.them} ${n}`, me: view.me, them: view.them, ids: [], answers: {} };
+  while (taken.has(`${base} ${n}`)) n++;
+  const s = { name: `${base} ${n}`, me: view.me, them: view.them, ids: [], answers: {}, ...(kind ? { kind, picks: {} } : {}) };
   (draft.sets || (draft.sets = [])).push(s);
   ui.session = s;
   ui.find = '';
@@ -45,6 +46,38 @@ function answerPicker(s, m) {
   return h('div', { class: 'options' }, own.map((t) => card_({ text: t, reward: 'Your own call', risk: 'Not judged by the app', when: 'As you decide', level: '' }, -1)),
     cards.map(card_), cards.length ? null : h('p', { class: 'dim small' }, 'No frame data for this move: unverified, so nothing is suggested.'), write);
 }
+// ---- offence: four of your moves, suggested from frame data, each yours to swap. Tekken 8 only.
+const hasOffence = () => game.rules.rulebook === 'tekken8';
+// The session's four moves: your swap where you made one, else the suggestion.
+function offencePicks(s) {
+  const known = mineByCommand();
+  return window.Offence.suggest(framesOf(view.me)).map((slot) => {
+    const own = (s.picks || {})[slot.key];
+    return own ? { ...slot, input: own, name: (known.get(own) || [])[1] || '', facts: '', why: 'Your choice' } : slot;
+  });
+}
+const basics = () => h('div', { class: 'card' }, h('b', {}, 'How to attack'), h('ol', {}, window.Offence.BASICS.map((t) => h('li', {}, t))));
+function offenceEditor(s) {
+  return [basics(), h('p', { class: 'small dim' }, 'Suggested from frame data: the best on paper, not a pro’s pick. Reach and ease of use are not judged. Change any.'),
+    offencePicks(s).map((slot) => h('div', { class: 'card', 'data-slot': slot.key }, h('b', {}, slot.title), h('div', { class: 'small dim' }, [slot.why, slot.facts].filter(Boolean).join('. ')),
+      movePick(slot.title, framesOf(view.me), { value: (s.picks || {})[slot.key] || '',
+        first: slot.input && !(s.picks || {})[slot.key] ? `Suggested: ${slot.name} (${slot.input})` : slot.input ? 'Suggested move' : 'Nothing in the data fits: pick your own',
+        pick: (value) => { const picks = s.picks || (s.picks = {}); if (value) picks[slot.key] = value; else delete picks[slot.key]; render(); } })))];
+}
+function offenceRun(s) {
+  return [basics(), offencePicks(s).filter((x) => x.input).map((x) => card('drill versus',
+    h('div', {}, h('div', {}, h('b', {}, x.title)), h('span', { class: 'dim small' }, x.why)),
+    h('div', {}, h('div', { class: 'answer' }, x.name), h('div', { class: 'input' }, x.input), x.facts ? h('span', { class: 'frames' }, x.facts) : null)))];
+}
+// What to work on first: moves you can punish, then lows, then moves that leave them plus, then throws, then the rest.
+function focusRank(m) {
+  const g = dataOf.get(m);
+  if (!g) return 5;
+  const hit = String(g.level || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
+  const block = /[+-]?\d+/.exec(String(g.block || '').split(',').pop());
+  return S.punishable(g) ? 1 : hit.some((l) => !l.startsWith('t') && l.endsWith('l')) ? 2 : block && +block[0] > 0 ? 3 : hit.some((l) => l.startsWith('t')) ? 4 : 5;
+}
+const focusFirst = (list) => sortedBy(list, (m) => m.number).sort((a, b) => focusRank(a) - focusRank(b));
 function sessionsEditor() {
   const side = (key, label) => h('label', {}, h('span', {}, label), chooser('s-' + key, label, view[key], (c) => {
     view[key] = c;
@@ -57,8 +90,12 @@ function sessionsEditor() {
   const s = mine.includes(ui.session) ? ui.session : (ui.session = mine[0] || null);
   const top = [h('div', { class: 'frameboxes sides' }, side('me', 'You'), side('them', 'Opponent')),
     h('div', { class: 'row tools' }, mine.map((x) => button(x.name || 'Unnamed', () => { ui.session = x; render(); }, { class: 'chip', 'aria-pressed': String(x === s) })),
-      button('+ New session', () => { newSession(); render(); }, { class: 'chip' }))];
+      button('+ New session', () => { newSession(); render(); }, { class: 'chip' }),
+      hasOffence() ? button('+ New offence session', () => { newSession('offence'); render(); }, { class: 'chip' }) : null)];
   if (!s) return top;
+  const name = h('input', { type: 'text', 'aria-label': 'Session name', value: s.name, oninput: (e) => { s.name = e.target.value; } });
+  const head = h('div', { class: 'row' }, name, remove('Delete session ' + s.name, () => { draft.sets = draft.sets.filter((x) => x !== s); ui.session = null; render(); }));
+  if (s.kind === 'offence') return [...top, head, ...offenceEditor(s)];
   const moves = opponent().filter((m) => !m.unconfirmed);
   const punishes = (m) => !!dataOf.get(m) && S.punishable(dataOf.get(m));
   const row = (m) => {
@@ -71,18 +108,18 @@ function sessionsEditor() {
       } }), num(m), m.name, ' ', h('code', {}, m.input), ' ', theirFrames(m)),
       on ? answerPicker(s, m) : null);
   };
-  const name = h('input', { type: 'text', 'aria-label': 'Session name', value: s.name, oninput: (e) => { s.name = e.target.value; } });
   const chip = button('Punishable', () => { ui.punish = !ui.punish; render(); }, { class: 'chip', 'aria-pressed': String(!!ui.punish) });
-  return [...top, h('div', { class: 'row' }, name, remove('Delete session ' + s.name, () => { draft.sets = draft.sets.filter((x) => x !== s); ui.session = null; render(); })),
-    h('p', { class: 'small dim' }, 'Tick their moves. The recommended answer is already chosen. Level is a rough guide, not from the data.'),
+  return [...top, head,
+    h('p', { class: 'small dim' }, 'Tick their moves, listed with the ones to learn first at the top. The recommended answer is already chosen. Level is a rough guide, not from the data.'),
     h('div', { class: 'row tools' }, chip),
-    finder(`Search ${view.them}’s moves`, sortedBy(moves.filter((m) => !ui.punish || punishes(m)), (m) => m.number), (m) => `${m.number} ${m.name} ${searched(m)} ${m.input}`, row)];
+    finder(`Search ${view.them}’s moves`, focusFirst(moves.filter((m) => !ui.punish || punishes(m))), (m) => `${m.number} ${m.name} ${searched(m)} ${m.input}`, row)];
 }
 // ---- practising a session: theirs on the left, your answers on the right
 function sessionRun(s, moves) {
+  if (s.kind === 'offence') return offenceRun(s);
   const known = mineByCommand();
   const heads = h('div', { class: 'versus heads' }, h('b', {}, `${view.them} does`), h('b', {}, 'You answer'));
-  return [heads, s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).map((m) => card('drill versus',
+  return [heads, s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).sort((a, b) => focusRank(a) - focusRank(b)).map((m) => card('drill versus',
     h('div', {}, h('div', {}, num(m), m.name), h('div', { class: 'input' }, m.input), h('span', { class: 'frames' }, quick(m))),
     h('div', {}, answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t))))))];
 }

@@ -31,6 +31,8 @@
     && (d.rules === undefined || Rules.checkAll(d.rules))
     && (d.off === undefined || (Array.isArray(d.off) && d.off.every((k) => typeof k === 'string')))
     && (d.sets === undefined || (Array.isArray(d.sets) && d.sets.every((s) => s && typeof s.name === 'string' && Array.isArray(s.ids)
+      // An offence session holds the moves you swapped in, by slot.
+      && (s.kind === undefined || s.kind === 'offence') && (s.picks === undefined || (isMap(s.picks) && Object.values(s.picks).every((t) => typeof t === 'string')))
       && (s.answers === undefined || (isMap(s.answers) && Object.values(s.answers).every((a) => Array.isArray(a) && a.every((t) => typeof t === 'string')))))));
 
   // Data saved under an earlier app name is found by its shape, not its key, and moved across.

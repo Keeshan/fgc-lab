@@ -12,7 +12,7 @@ function practiceTab() {
   const session = mySets.find((s) => s.name === view.run);
   const back = () => button('Back', () => { view.run = false; redraw(); });
   const sessions = moves.length ? h('div', { class: 'sessions' },
-    mySets.map((s) => h('div', { class: 'card session' }, h('b', {}, s.name), h('span', { class: 'dim small' }, `${s.ids.length} ${s.ids.length === 1 ? 'move' : 'moves'}`),
+    mySets.map((s) => h('div', { class: 'card session' }, h('b', {}, s.name), h('span', { class: 'dim small' }, s.kind === 'offence' ? 'Offence' : `${s.ids.length} ${s.ids.length === 1 ? 'move' : 'moves'}`),
       button('Start', () => { view.run = s.name; redraw(); window.scrollTo(0, 0); }, { class: 'primary end', 'aria-label': 'Start ' + s.name }))),
     h('div', { class: 'row' }, button('+ New session', startSession))) : null;
   if (session) {
