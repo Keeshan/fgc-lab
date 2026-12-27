@@ -143,21 +143,26 @@ function hitMarks(g, n) {
     else if (S.duckable(g).includes(n) && window.Checks.read(g.tried).get(`duck ${n}`) !== 'no') out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
   }
   const side = g && steps() && mine('sidestep'), cut = g && mine('interrupt');
-  if (side && SIDES[side.side]) out.push({ action: 'sidestep', icon: SIDES[side.side][1], name: `Sidesteppable: ${SIDES[side.side][0].toLowerCase()}` });
+  // What only the data says shows too, unless you tried it and it failed.
+  const said = g && ducks() && /Whiffs vs|interrupt with|stp:/i.test(`${g.notes} ${g.tags}`) ? window.Checks.says(g.notes, g.tags, levelsOf(g.level).length, jabStartup()) : { sides: {}, jabs: {} };
+  const failed = (key) => window.Checks.read(g.tried).get(key) === 'no';
+  const fromData = !side && steps() && said.sides[n] && !failed(`sidestep ${n}`) ? { left: 'SSL', right: 'SSR', both: 'SS' }[said.sides[n]] : '';
+  const step = side && SIDES[side.side] ? SIDES[side.side] : fromData && SIDES[{ SSL: 'left', SSR: 'right', SS: 'either' }[fromData]];
+  if (step) out.push({ action: 'sidestep', icon: step[1], name: `Sidesteppable: ${step[0].toLowerCase()}`, wavu: !!fromData });
   if (cut) out.push({ action: 'interrupt', icon: 'I', name: speeds(cut.frames), speed: String(cut.frames) });
+  else if (said.jabs[n] && !failed(n === 2 ? 'jab' : `jab ${n}`)) out.push({ action: 'interrupt', icon: 'I', name: speeds(said.jabs[n]), speed: String(said.jabs[n]), wavu: true });
   return out;
 }
 const icon = (m) => h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name }, m.icon);
 const levelsOf = (level) => (level || '').split(',').map((l) => l.trim()).filter(Boolean);
 const levelChip = (l, text = l) => h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, text);
-// Outside Edit, sidesteps are a single letter. What rests on Wavu alone stays faded.
+// Outside Edit, sidesteps are a single letter.
 const LETTERS = { SSL: 'L', SSR: 'R', SS: 'B' };
 const lettered = (marks) => marks.map((m) => m.action === 'sidestep' ? { ...m, icon: LETTERS[m.icon] || m.icon } : m);
-// The hit levels of a move, each with its icons under it.
+// The hit levels of a move as the game's letters, each with its icons under it.
 const chips = (level, g, yours) => levelsOf(level).map((l, i) => {
   const marks = yours ? lettered(hitMarks(g, i + 1)) : hitMarks(g, i + 1);
-  // There the level is spelt out too.
-  const chip = levelChip(l, yours ? WORDS[l.toLowerCase()] || l : l);
+  const chip = levelChip(l);
   return marks.length ? h('span', { class: 'hitmarks' }, chip, marks.map((m) => [icon(m), m.speed ? h('small', {}, m.speed) : null])) : chip;
 });
 // The same for a move named by its command, from its character's rows: all its hits, or the last one alone.
@@ -165,20 +170,25 @@ const moveOf = (c, input) => framesOf(c).find((r) => r[0] === input);
 const asGiven = (r) => ({ level: r[2], notes: r[8], ...(r[14] || {}) });
 const chipsOf = (c, input, level) => { const r = moveOf(c, input); return chips(level, r && asGiven(r)); };
 const lastIcons = (c, input) => { const r = moveOf(c, input); return r ? hitMarks(asGiven(r), levelsOf(r[2]).length).map(icon) : []; };
-// What the icons on screen mean, said once. Nothing to explain where there are none.
+// What the letters and icons on screen mean, said once. Nothing to explain where there are none.
+const LETTERED = [['h', 'high'], ['m', 'mid'], ['l', 'low'], ['t', 'throw'], ['sm', 'special mid'], ['sp', 'special'], ['oh', 'overhead']];
 function drawLegend() {
   const legend = $('legend');
   const shown = [...$('main').querySelectorAll('.mk')].filter((e) => e.checkVisibility());
-  legend.hidden = !shown.length;
+  const written = new Set([...$('main').querySelectorAll('.level')].filter((e) => e.checkVisibility()).map((e) => e.textContent.toLowerCase().replace(/[^a-z]/g, '')));
+  const letters = LETTERED.filter(([code]) => written.has(code)).map(([code, word]) => `${code} ${word}`).join(' · ');
+  legend.hidden = !shown.length && !letters;
   legend.replaceChildren();
   const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
-  const has = (action, text) => shown.some((e) => e.classList.contains(action) && !e.classList.contains('wavu') && (!text || e.textContent === text));
+  const has = (action, text) => shown.some((e) => e.classList.contains(action) && (!text || e.textContent === text));
   const sides = Object.values(SIDES || {}).flatMap(([text, short]) => [short, LETTERS[short]].filter((s) => s && has('sidestep', s)).map((s) => [text, s]));
+  const untested = (action) => shown.some((e) => e.classList.contains(action) && e.classList.contains('wavu')) ? ' (Wavu’s word until you test it)' : '';
+  const wavu = shown.some((e) => e.classList.contains('duck') && e.classList.contains('wavu'));
   legend.append(...[
-    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
-    sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
-    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
-    shown.some((e) => e.classList.contains('wavu')) ? line([{ action: 'duck', icon: 'D', name: 'Duckable, not confirmed', wavu: true }], 'Faded: Wavu says so, not tested') : null].flat().filter(Boolean));
+    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], wavu ? 'Duckable (Wavu’s word until you test it)' : 'Duckable') : null,
+    sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}${untested('sidestep')}`)),
+    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], `Interruptible (10 = i10 or faster)${untested('interrupt')}`) : null,
+    letters ? h('span', {}, letters) : null].flat().filter(Boolean));
 }
 // Your moves by command, so a move named anywhere on your side opens where it is.
 const mineByCommand = () => M.byCommand(framesOf(view.me), (r) => r[0]);

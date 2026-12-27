@@ -1,5 +1,5 @@
-// The sheets that open over a practice: a check to try, the answers to pick from, and all about their move.
-// Every tap here is saved at once, with Undo.
+// What to try against their move, inside its card, and the sheets that open over a practice: the answers
+// to pick from, and all about their move. Every tap is saved at once.
 // Saves a change to your data and offers it back. False where it was refused.
 function saveTap(fn, saved = 'Saved.') {
   undoable(saved, () => {
@@ -18,59 +18,89 @@ function onEntry(d, m, fn) {
   if (!Object.keys(moves).length) delete all[view.them];
 }
 const MARKED = { duck: 'duck', sidestep: 'sidestep', jab: 'interrupt' };
-// detail is what a mark holds when it worked, or null when it didn't.
-// What a tap found, said back to you.
-const SAVED = {
-  duck: (c, v) => v === 'yes' ? `you can duck the ${nth(c.hit)} hit` : `you can’t duck the ${nth(c.hit)} hit`,
-  sidestep: (c, v) => ({ left: 'stepping left works', right: 'stepping right works', both: 'stepping either way works', no: 'stepping does not work' })[v],
-  jab: (c, v) => v === 'yes' ? 'your jab gets in between' : 'your jab does not get in',
-  punish: (c, v) => v === 'yes' ? `${c.command} punishes it` : `${c.command} does not punish it`,
-};
-function result(found, check, value, detail) {
-  saveTap((d) => onEntry(d, found.m, (e) => {
-    const tried = e.tried;
-    // Marks you had from before stay, now that results are kept one by one.
-    e.tried = window.Checks.record(tried, check.key, value);
-    if (MARKED[check.kind]) e.beatenBy = Split.setMark(e.beatenBy || found.g.beatenBy, MARKED[check.kind], check.hit, detail);
-  }), `Saved: ${SAVED[check.kind](check, value)}`);
-}
-function testAgain(m) {
-  sheet = null;
-  saveTap((d) => onEntry(d, m, (e) => {
-    delete e.beatenBy;
-    delete e.checked;
-    e.tried = window.Checks.forget(e.tried, view.me);
+const SIDE_OF = { left: 'left', right: 'right', both: 'either' };
+// What a mark holds for a result, or null where it did not work.
+const markFor = (check, value) => check.kind === 'sidestep' ? (SIDE_OF[value] ? { side: SIDE_OF[value] } : null)
+  : value !== 'yes' ? null : check.kind === 'jab' ? { frames: jabStartup() } : {};
+// Saves a result, or takes it back where value is empty. No message, and the card stays where it is on screen.
+function result(found, check, value) {
+  if (held()) return say(held());
+  const at = () => { const el = $('main').querySelector(`.drill[data-id="${CSS.escape(found.m.id)}"]`); return el ? el.getBoundingClientRect().top : 0; };
+  const before = at();
+  const refused = store.change((d) => onEntry(d, found.m, (e) => {
+    e.tried = window.Checks.record(e.tried, check.key, value);
+    if (MARKED[check.kind]) e.beatenBy = Split.setMark(e.beatenBy || found.g.beatenBy, MARKED[check.kind], check.hit, markFor(check, value));
   }));
+  if (refused) return say(refused);
+  // An Undo still on offer would take this back with it.
+  $('note').hidden = true;
+  render();
+  window.scrollBy(0, at() - before);
 }
-// ---- the check: what to press in the game, and what happened
-const STEPS = {
-  duck: (c) => [`Block the hits before the ${nth(c.hit)}`, 'Right away, hold down', `Did the ${nth(c.hit)} hit go over your head?`],
-  sidestep: (c) => [c.hit > 1 ? `Block the hits before the ${nth(c.hit)}` : 'Wait for the move to start', 'Tap up or down once to step', 'Try both sides'],
-  jab: () => ['Block the 1st hit', 'Right away, press 1', 'Did your jab hit before their next one?'],
-  punish: (c) => ['Block all of it', /^ws/i.test(c.command) ? `Press ${c.command.slice(2)} as you stand up` : `Press ${c.command} at once`, 'Did it hit them?'],
+// ---- what to try in the game, one line each, and what happened
+const before = (n) => n === 1 ? 'as it starts' : n === 2 ? 'block 1st' : `block the first ${n - 1}`;
+// The name of a line and how to try it. With more than one hit to choose from, the buttons under it say which.
+const LINES = {
+  duck: (c) => [c.hits.length > 1 ? 'Duck' : `Duck ${nth(c.hit)} hit`, `${before(c.hit)}, then hold down`],
+  sidestep: (c) => [c.hits.length > 1 ? 'Sidestep' : 'Sidestep it', c.hit > 1 ? `${before(c.hit)}, then step` : 'tap up or down'],
+  jab: (c) => [c.hits.length > 1 ? 'Jab' : `Jab ${nth(c.hit)} hit`, `${before(c.hit)}, then press 1`],
+  punish: (c) => ['Punish', c.command ? 'after blocking it all' : 'none of yours reaches'],
 };
-function answers_(found, check) {
-  const say_ = (label, value, detail, cls) => button(label, () => result(found, check, value, detail), cls ? { class: cls } : {});
-  if (check.kind === 'duck') return [say_('Yes, it missed', 'yes', {}, 'primary'), say_('No, it hit me', 'no', null)];
-  if (check.kind === 'sidestep') return [say_('Left worked', 'left', { side: 'left' }), say_('Right worked', 'right', { side: 'right' }),
-    say_('Both', 'both', { side: 'either' }), say_('Neither', 'no', null)];
-  if (check.kind === 'jab') return [say_('Yes, my jab hit', 'yes', { frames: jabStartup() }, 'primary'), say_('No, it did not', 'no', null)];
-  return [say_('Yes, it landed', 'yes', null, 'primary'), say_('No, it did not', 'no', null)];
-}
-function checkSheet(found) {
-  const left = pending(found).filter((c) => !sheet.skipped.includes(c.key));
-  const check = left[0];
-  if (!check) return null;
-  const done = found.checks.length - pending(found).length;
-  return [h('small', { class: 'dim' }, `${found.m.name || ''} ${found.m.input} · step ${done + 1} of ${found.checks.length}`),
-    h('h3', {}, 'Test options'),
-    h('ol', {}, h('li', {}, `In practice mode, set ${view.them} to repeat ${found.m.input}`), STEPS[check.kind](check).map((t) => h('li', {}, t))),
-    h('div', { class: 'choices' }, answers_(found, check)),
-    button('Not sure, skip', () => { sheet.skipped.push(check.key); render(); }, { class: 'link' })];
+function alternatives(found) {
+  const { m, checks } = found;
+  const tap = (check, label, on, value, name) => button(label, () => result(found, check, value), { 'aria-pressed': String(on), 'aria-label': name });
+  const line = (check) => {
+    const [title, how] = LINES[check.kind](check);
+    const state = check.yours || check.data;
+    const buttons = check.kind === 'sidestep'
+      ? ['left', 'right'].map((side) => {
+        const on = state === side || state === 'both', other = side === 'left' ? 'right' : 'left';
+        // Each side goes on and off on its own. A tap on what only the data says makes it yours.
+        const mine = check.yours === side || check.yours === 'both';
+        const next = mine ? (check.yours === 'both' ? other : '') : check.yours === other ? 'both' : side;
+        return tap(check, side === 'left' ? 'Left' : 'Right', on, next, `${title}: ${side}`);
+      })
+      : [tap(check, '✓', state === 'yes', 'yes', `${title}: works`)];
+    buttons.push(tap(check, '✗', state === 'no', 'no', `${title}: does not work`), tap(check, '?', !state, '', `${title}: not known`));
+    // Out of reach is not the same as not working: it takes the punish off this move’s list.
+    if (check.kind === 'punish') buttons.splice(-1, 0, button('Whiffs', () => result(found, check, 'whiffs'), { class: 'whiffs', 'aria-label': `${title}: whiffs` }));
+    if (check.kind === 'punish' && !check.command) buttons.length = 0;
+    return h('div', { class: 'line-try', role: 'group', 'aria-label': title },
+      h('div', {}, h('b', {}, title), h('small', {}, how), !check.yours && check.why ? h('small', {}, `${check.why}, not tested`) : null),
+      h('div', { class: 'taps' }, buttons),
+      (check.hits || []).length > 1 ? h('div', { class: 'on-hit', role: 'group', 'aria-label': `${title} on hit` }, 'On hit', check.hits.map((n) => button(nth(n), () => {
+        hitAt.set(m.id, { ...hitAt.get(m.id), [check.kind]: n });
+        render();
+      }, { 'aria-pressed': String(n === check.hit) }))) : null);
+  };
+  const punishes = (check) => {
+    // The best three, and the one you are looking at, until you ask for all.
+    const all = wide.has(m.id), more = check.commands.length > 3;
+    const shown = check.commands.filter((c, i) => all || i < 3 || c === check.command);
+    return h('div', { class: 'punishers', role: 'radiogroup', 'aria-label': 'Your punishes' }, shown.map((input) => {
+    const p = punisher(input);
+    return h('label', {}, h('input', { type: 'radio', name: `punish-${m.id}`, checked: input === check.command, onchange: () => { picks.set(m.id, input); render(); } }),
+      h('span', { class: 'mv' }, h('span', { class: 'input' }, input), p.name ? h('b', {}, p.name) : null,
+        h('span', { class: 'facts' }, [p.frames && `i${p.frames}`, p.damage && `${p.damage} damage`, p.launch && 'launches'].filter(Boolean).join(' · '))));
+    }), more ? button(all ? 'Show fewer' : `Show all (${check.commands.length})`, () => { if (all) wide.delete(m.id); else wide.add(m.id); render(); }, { class: 'link', 'aria-expanded': String(all) }) : null,
+    check.hidden.map((input) => h('div', { class: 'hidden-punish' }, h('span', {}, `${[input, punisher(input).name].filter(Boolean).join(' ')} whiffs here, hidden`),
+      button('Bring back', () => result(found, { kind: 'punish', key: `punish ${view.me} ${input}` }, ''), { class: 'link', 'aria-label': `Bring back ${input}` }))));
+  };
+  return h('div', { class: 'alts' },
+    h('p', {}, `Set ${view.them} to repeat `, h('span', { class: 'input' }, m.input), ', then try:'),
+    checks.map((c) => [line(c), c.kind === 'punish' ? punishes(c) : null]),
+    button('Close ⌃', () => { unfolded.delete(m.id); picks.delete(m.id); hitAt.delete(m.id); wide.delete(m.id); render(); }, { class: 'shut' }));
 }
 // ---- the answers: one is picked, and it is yours
 function answerSheet(found) {
-  const { m, cards, said } = found, known = mineByCommand();
+  const { m, said, entry } = found, known = mineByCommand();
+  // A punish that whiffs is not offered here either, and the app’s answer comes first.
+  const tried = window.Checks.read(entry.tried);
+  const cards = found.cards.filter((c) => tried.get(`punish ${view.me} ${c.text}`) !== 'whiffs');
+  if (said.from === 'app' && said.input) {
+    const at = cards.findIndex((c) => c.text === said.input);
+    cards.unshift(at < 0 ? { text: said.input, why: 'The next punish that may reach' } : cards.splice(at, 1)[0]);
+  }
   const written = m.responses.map((r) => r.text);
   const set = (texts) => {
     sheet = null;
@@ -95,20 +125,19 @@ function answerSheet(found) {
   const own = written.filter((t) => !cards.some((c) => c.text === t));
   const write = h('input', { type: 'text', 'aria-label': 'Write my own', placeholder: '+ Write my own', autocapitalize: 'off',
     onchange: (e) => { const text = e.target.value.trim(); if (text) set([text]); } });
-  return [h('small', { class: 'dim' }, `${m.name || ''} ${m.input}`), h('h3', {}, 'Change answer'),
+  return [h('span', { class: 'mv' }, m.name ? h('b', {}, m.name) : null, h('span', { class: 'input' }, m.input)), h('h3', {}, 'Change answer'),
     own.length ? h('label', { class: 'option' }, h('input', { type: 'radio', name: 'answer', checked: true }), h('div', {}, own.map((t) => h('div', {}, said_(t))), h('div', { class: 'small dim' }, 'You wrote this'))) : null,
     cards.map(option), write,
     written.length ? button('Use the app’s answer', () => set([]), { class: 'link' }) : null];
 }
 function moveSheet(found) {
   const { m, g } = found;
-  return [h('small', { class: 'dim' }, view.them), h('h3', {}, `${m.name || ''} ${m.input}`), detail(m, dataOf.get(m), view.them)];
+  return [h('small', { class: 'dim' }, view.them), h('h3', { class: 'mv' }, m.name ? h('b', {}, m.name) : null, h('span', { class: 'input' }, m.input)), detail(m, dataOf.get(m), view.them)];
 }
 function sheetFor(found) {
-  const body = sheet.type === 'check' ? checkSheet(found) : sheet.type === 'answer' ? answerSheet(found) : moveSheet(found);
-  if (!body) { sheet = null; return null; }
+  const body = sheet.type === 'answer' ? answerSheet(found) : moveSheet(found);
   const close = () => { sheet = null; render(); };
   return [h('div', { class: 'backdrop', onclick: close }),
-    h('div', { class: 'sheet', role: 'dialog', 'aria-label': { check: 'Test options', answer: 'Change answer', move: 'Move details' }[sheet.type] },
+    h('div', { class: 'sheet', role: 'dialog', 'aria-label': { answer: 'Change answer', move: 'Move details' }[sheet.type] },
       button('✕', close, { class: 'close', 'aria-label': 'Close' }), body)];
 }

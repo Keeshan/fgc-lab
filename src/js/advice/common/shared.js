@@ -56,7 +56,6 @@
     const punishers = (yours, minus) => read(yours)
       .filter((m) => m.frames !== null && m.frames <= minus && m.damage > 0 && !(how ? throwing(m.level) : m.level.includes('t')) && !stanced(m.input) && usable(m))
       .sort((a, b) => starter(b) - starter(a) || b.damage - a.damage || a.frames - b.frames)
-      .slice(0, 3)
       .map((m) => ({ input: m.input, name: m.name, frames: m.frames, starter: starter(m) }));
     function suggest(their, yours, own = {}) {
       const off = own.off || new Set(), used = new Set();
@@ -74,8 +73,10 @@
       if (!block || throwing(hit)) return res;
       if (!block.safe) res.minus = block.minus;
       if (punishable(their)) {
-        if (punishers(yours, block.minus).length && !on('punish')) return res;
-        res.punishes = punishers(yours, block.minus).map((m) => ({ ...m, why: `${block.text} on block, yours starts in ${m.frames}${m.starter ? ' and can be cancelled' : ''}` }));
+        const fit = punishers(yours, block.minus);
+        if (fit.length && !on('punish')) return res;
+        res.all = fit.map((m) => m.input);
+        res.punishes = fit.slice(0, 3).map((m) => ({ ...m, why: `${block.text} on block, yours starts in ${m.frames}${m.starter ? ' and can be cancelled' : ''}` }));
         if (!res.punishes.length && !pick) res.note = `${block.text} on block: none of yours is fast enough`;
       } else if (block.worst > 0) res.note = `${block.text} on block: they move first`;
       else if (!pick) res.note = `${block.text} on block: safe, don’t punish`;

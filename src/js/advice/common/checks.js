@@ -13,34 +13,101 @@
     .map((t) => [t.slice(0, t.lastIndexOf('=')), t.slice(t.lastIndexOf('=') + 1)]));
   const write = (map) => [...map].map(([k, v]) => `${k}=${v}`).join(';');
 
-  // The checks a move gets, only where the data allows each could work.
-  // about: { level, notes, tags, beatenBy (the marks in force), entry (yours: tried, checked, beatenBy), me,
-  //   duck and sidestep (the game has them), duckable (hits), jab (your jab's startup), punishable, punishes (commands) }
-  function checks({ level, notes, tags, beatenBy, entry = {}, me, duck, sidestep, duckable = [], jab, punishable, punishes = [] }) {
+  // The hits Wavu's notes say jail: block the hit before and you can't duck them. n: the move's hits.
+  // "Jail from 1st block" covers the hits after the 1st, "Jails" alone every later one. What is about a
+  // hit landing, or about the buttons you press while blocking, says nothing about ducking.
+  const JAILS = /^[* ]*Jails?(?:\s*$| if any hit is blocked| (?:from|on) (?:(\d+)\w\w(?: (?:or|to) \d+\w\w)? |first |any )?(?:block|attack)(?! inputs))/i;
+  function jails(notes, n) {
+    const out = new Set();
+    for (const line of String(notes || '').split('\n')) {
+      const said = JAILS.exec(line) || (/^[* ]*Both hits jail on block/i.test(line) ? [] : null);
+      if (said) for (let at = (+said[1] || 1) + 1; at <= n; at++) out.add(at);
+    }
+    return [...out].sort((a, b) => a - b);
+  }
+
+  // What the data says gets past a hit, besides ducking: sides { hit: 'left' | 'right' | 'both' } and
+  // jabs { hit: the speed Wavu names }. n: the move's hits. jab: your jab's startup.
+  function says(notes, tags, n, jab) {
+    const found = {}, sides = {}, jabs = {};
+    const side = (hit, code) => {
+      if (hit >= 1 && hit <= n) (found[hit] || (found[hit] = new Set())).add(/L$/.test(code) ? 'left' : /R$/.test(code) ? 'right' : 'both');
+    };
+    for (const line of String(notes || '').split('\n')) {
+      const whiff = /^[* ]*Whiffs vs ([SWLR, /]+(?:(?:and|or) [SWLR, /]+)*)(?:hit )?(?:from|after) (\d+)\w\w (?:block|hit)/i.exec(line);
+      if (whiff) for (const code of whiff[1].toUpperCase().match(/S[SW][LR]?/g) || []) side(+whiff[2] + 1, code);
+      const gap = !/^[* ]*Yours:/.test(line) && /interrupt with i(\d+)(?: from (\d+)\w\w (?:block|hit))?/i.exec(line);
+      const hit = gap && (+gap[2] || 1) + 1;
+      if (gap && jab && +gap[1] >= jab && hit <= n) jabs[hit] = +gap[1];
+    }
+    if (!Object.keys(found).length) for (const [, code] of String(tags || '').matchAll(/stp:(\w+)/g)) side(n, code.toUpperCase());
+    for (const [hit, set] of Object.entries(found)) sides[hit] = set.has('both') || set.size > 1 ? 'both' : [...set][0];
+    return { sides, jabs };
+  }
+
+  // The lines a move gets, only where the data allows each could work. A duck, a sidestep or a jab can be on more
+  // than one hit: hits lists them and hit is the one shown. yours: your own result
+  // ('yes', 'no', 'left', 'right', 'both'). data: what holds until you have one, and why says so.
+  // about: { level, notes, tags, beatenBy (the marks in force), entry (yours: tried), me,
+  //   duck and sidestep (the game has them), duckable (hits), jab (your jab's startup), punishable,
+  //   punishes (commands, best first), pick (the punish you are looking at), at (the hits you are looking at, by kind) }
+  function checks({ level, notes, tags, beatenBy, entry = {}, me, duck, sidestep, duckable = [], jab, punishable, punishes = [], pick, at = {} }) {
     const hit = levels(level), n = hit.length, tried = read(entry.tried);
-    // Checked before results were kept one by one: all of it counts.
-    const old = !entry.tried && !!(entry.checked || entry.beatenBy);
     const out = [];
-    const add = (kind, at, key) => out.push({ kind, hit: at, key,
-      done: old || tried.has(key) || Split.marked(beatenBy, ACTION[kind]).some((m) => m.hit === at) });
-    if (duck) for (let at = 2; at <= n; at++) if (isHigh(hit[at - 1]) || duckable.includes(at)) add('duck', at, `duck ${at}`);
-    if (sidestep && n && !/(?:^| )hom/.test(tags || '')) add('sidestep', n, `sidestep ${n}`);
+    const SIDE = { left: 'left', right: 'right', either: 'both' };
+    const line = (kind, h, data, why) => {
+      const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === h);
+      const marked = mark && (kind === 'sidestep' ? SIDE[mark.side] : 'yes');
+      const key = kind === 'jab' && h === 2 ? 'jab' : `${kind} ${h}`;
+      return { kind, hit: h, key, yours: marked || tried.get(key), data, why };
+    };
+    // The hit you are looking at, else the one you found to work, else one you tried, else one the data
+    // speaks for, else the first of them.
+    const choose = (kind, lines) => {
+      const shown = lines.find((l) => l.hit === at[kind]) || lines.find((l) => l.yours && l.yours !== 'no') || lines.find((l) => l.yours)
+        || lines.find((l) => l.data === 'yes' || (kind === 'sidestep' && l.data)) || lines[0];
+      if (shown) out.push({ ...shown, hits: lines.map((l) => l.hit).sort((a, b) => a - b) });
+    };
+    const data = says(notes, tags, n, jab);
+    // A hit you marked, in Edit or before, has its line whatever the data allows.
+    const mine = (l) => !!l.yours;
+    if (duck) {
+      const jailed = jails(notes, n), lines = [];
+      for (let h = 1; h <= n; h++) {
+        const said = duckable.includes(h) ? ['yes', 'Wavu says it works'] : jailed.includes(h) ? ['no', 'Wavu says it jails'] : [];
+        const l = line('duck', h, ...said);
+        if ((h > 1 && (isHigh(hit[h - 1]) || duckable.includes(h))) || mine(l)) lines.push(l);
+      }
+      choose('duck', lines);
+    }
+    // The last hit comes first: it is the one a step is most often for.
+    if (sidestep) {
+      const homing = /(?:^| )hom/.test(tags || '');
+      choose('sidestep', hit.map((_, i) => n - i).map((h) => line('sidestep', h, ...(data.sides[h] ? [data.sides[h], 'Wavu says it works'] : [])))
+        .filter((l) => !homing || mine(l)));
+    }
     const gap = /interrupt with i(\d+)/i.exec(notes || '');
-    if (duck && n > 1 && jab && !(gap && +gap[1] < jab)) add('jab', 2, 'jab');
+    const open = !!jab && !(gap && +gap[1] < jab);
+    if (duck) choose('jab', hit.map((_, i) => i + 1).map((h) => line('jab', h, ...(data.jabs[h] ? ['yes', 'Wavu says it works'] : [])))
+      .filter((l) => (l.hit > 1 && (data.jabs[l.hit] || (l.hit === 2 && open))) || mine(l)));
     if (punishable && punishes.length) {
       const key = (c) => `punish ${me} ${c}`;
-      const landed = punishes.find((c) => tried.get(key(c)) === 'yes'), next = punishes.find((c) => !tried.has(key(c)));
-      const command = landed || next;
-      out.push({ kind: 'punish', command, key: command ? key(command) : `punish ${me}`, done: old || !!landed || !next });
+      // One that whiffs can't reach after this move: it is not offered again until you bring it back.
+      const commands = punishes.filter((c) => tried.get(key(c)) !== 'whiffs'), hidden = punishes.filter((c) => !commands.includes(c));
+      // The one you are looking at, else the best you found to work, else the best there is.
+      const command = commands.includes(pick) ? pick : commands.find((c) => tried.get(key(c)) === 'yes') || commands[0];
+      // With none left that reaches, the line is answered: none does.
+      out.push({ kind: 'punish', command, commands, hidden, key: command && key(command), yours: command ? tried.get(key(command)) : 'no', data: 'yes', why: 'frame data says it works' });
     }
     return out;
   }
 
-  // Test again: your punishes against this move and its other results are forgotten; other characters' punishes stay.
-  const forget = (tried, me) => write(new Map([...read(tried)].filter(([k]) => k.startsWith('punish ') && !k.startsWith(`punish ${me} `))));
-  // Whether there is anything of yours for Test again to forget.
-  const started = (tried, me) => read(tried).size > read(forget(tried, me)).size;
-  const record = (tried, key, result) => write(read(tried).set(key, result));
+  // A result under its key; none takes it back.
+  const record = (tried, key, result) => {
+    const map = read(tried);
+    if (result) map.set(key, result); else map.delete(key);
+    return write(map);
+  };
 
   // How to do the answer in plain words. stop: how the game says to stop one level. text: the answer shown.
   function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '', card) {
@@ -84,10 +151,15 @@
     if (step) return way(step.hit, step.side === 'either' ? 'sidestep either way' : `sidestep ${step.side}`);
     const cut = marks('interrupt')[0];
     if (cut) return way(cut.hit, `jab before the ${nth(cut.hit)}`);
-    const failed = (text) => found.get(`punish ${me} ${text}`) === 'no'
+    const landed = punishes.find((c) => found.get(`punish ${me} ${c}`) === 'yes');
+    if (landed) return { from: 'check', text: after(landed), input: landed, punish: true };
+    const whiffs = (text) => found.get(`punish ${me} ${text}`) === 'whiffs';
+    const failed = (text) => found.get(`punish ${me} ${text}`) === 'no' || whiffs(text)
       || [...found].some(([k, v]) => v === 'no' && ((k.startsWith('duck ') && text.startsWith(`Duck hit ${k.slice(5)}`))
         || (k.startsWith('sidestep ') && text.startsWith('Sidestep'))));
-    const text = cards.find((c) => !failed(c));
+    // Where the app's answer was a punish that whiffs, the next that may reach takes its place.
+    const next = cards.length && whiffs(cards[0]) && punishes.find((c) => !failed(c));
+    const text = next || cards.find((c) => !failed(c));
     if (!text) return { from: 'app', text: stop, input: '' };
     const input = punishOf(text);
     return { from: 'app', input, text: after(input) || text };
@@ -100,6 +172,6 @@
     return card && card.unverified ? 'Unverified' : '';
   }
 
-  const api = { doubt, checks, answer, how, record, forget, read, started };
+  const api = { doubt, checks, jails, says, answer, how, record, read };
   if (typeof module !== 'undefined') module.exports = api; else root.Checks = api;
 })(this);

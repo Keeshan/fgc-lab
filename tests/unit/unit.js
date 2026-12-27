@@ -869,6 +869,7 @@ test('R122 R125 with every ready rule on, Tekken 8 advice is as it was; each one
       assert.equal(all.words(S.doThis(g, all.res)), S.doThis(g, res));
       const gone = R.tekken(everything, g, res, ways);
       assert.deepEqual([gone.res.punishes, gone.res.listed, gone.res.crushes, gone.res.throws], [[], [], [], []], `${them} ${m.input}`);
+      assert.ok(!(gone.res.all || []).length, 'nor are the rest of your punishes offered');
       assert.ok(!gone.ways.some(([w]) => /^(Sidestep|Duck|Interrupt)/.test(w)));
       assert.doesNotMatch(gone.res.hints.join(' '), /Duck the high|parry the low|Break the throw|power crushes|ducks highs/);
       all.used.forEach((id) => hit.add(id));
@@ -1462,21 +1463,74 @@ test('R233 a check is offered only where the data allows it could work', () => {
   assert.deepEqual(kinds({ level: 'h' }), ['sidestep 1']);
   assert.deepEqual(kinds({ level: 'm', punishable: false, punishes: ['1'] }), ['sidestep 1']);
 });
-test('R235 a result is kept by name, a punish with the move and your character, and Test again forgets yours', () => {
-  const C = require('../../src/js/advice/common/checks.js');
-  let tried = C.record(C.record(C.record(undefined, 'duck 2', 'yes'), 'punish Jin ws2', 'no'), 'punish Devil Jin ws2', 'yes');
+test('R252 a result is kept by name, a punish with the move and your character, and ? takes it back', () => {
+  const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
+  let tried = C.record(C.record(undefined, 'duck 2', 'yes'), 'punish Devil Jin ws2', 'yes');
   const about = { level: 'm, h', me: 'Jin', duck: true, sidestep: true, entry: { tried }, punishable: true, punishes: ['ws2', 'ws4'] };
-  const found = C.checks(about);
-  assert.deepEqual(found.map((c) => [c.kind, c.done]), [['duck', true], ['sidestep', false], ['punish', false]]);
-  // The next punish is offered after one that did not land, and none once all have failed.
-  assert.equal(found[2].command, 'ws4');
-  tried = C.record(tried, 'punish Jin ws4', 'no');
-  assert.ok(C.checks({ ...about, entry: { tried } })[2].done);
-  assert.equal(C.forget(tried, 'Jin'), 'punish Devil Jin ws2=yes');
-  // Checked before results were kept one by one: all of it counts.
-  assert.ok(C.checks({ ...about, entry: { checked: 'yes' } }).every((c) => c.done));
+  assert.deepEqual(C.checks(about).map((c) => [c.kind, c.yours, c.data]), [['duck', 'yes', undefined], ['sidestep', undefined, undefined], ['punish', undefined, 'yes']]);
+  assert.equal(C.record(tried, 'duck 2', ''), 'punish Devil Jin ws2=yes');
+  // Marks made before, or in Edit, are results too. An old "checked" with no result is not.
+  const marks = Split.setMark(Split.setMark(undefined, 'sidestep', 2, { side: 'either' }), 'duck', 2, {});
+  assert.deepEqual(C.checks({ ...about, entry: {}, beatenBy: marks }).map((c) => c.yours), ['yes', 'both', undefined]);
+  assert.ok(C.checks({ ...about, entry: { checked: 'yes' } }).every((c) => !c.yours));
 });
-test('R229 R235 R238 the answer is yours, then what you found, then the app’s, then how to stop it', () => {
+test('R254 the punish line is on the best one you found to work, else the best there is, or the one you look at', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const at = (tried, pick) => C.checks({ level: 'l', tags: 'hom', me: 'Jin', entry: { tried }, punishable: true, punishes: ['a', 'b', 'c'], pick })[0];
+  assert.equal(at().command, 'a');
+  assert.equal(at('punish Jin c=yes;punish Jin b=yes').command, 'b');
+  assert.equal(at('punish Jin a=no').command, 'a');
+  assert.equal(at('punish Jin b=yes', 'c').command, 'c');
+  assert.deepEqual(at().commands, ['a', 'b', 'c']);
+});
+test('R260 a duck or a sidestep can be tried on any of its hits, one picked for you', () => {
+  const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
+  const about = { level: 'h, h, h', me: 'Jin', duck: true, sidestep: true };
+  const shown = (more) => C.checks({ ...about, ...more }).map((c) => [c.kind, c.hit, c.hits]);
+  assert.deepEqual(shown(), [['duck', 2, [2, 3]], ['sidestep', 3, [1, 2, 3]]]);
+  assert.deepEqual(shown({ at: { duck: 3, sidestep: 1 } }).map((c) => c[1]), [3, 1]);
+  assert.deepEqual(shown({ beatenBy: Split.setMark(undefined, 'sidestep', 2, { side: 'left' }), entry: { tried: 'duck 3=yes' } }).map((c) => c[1]), [3, 2]);
+  assert.deepEqual(shown({ entry: { tried: 'duck 2=no;duck 3=yes;sidestep 1=no' } }).map((c) => c[1]), [3, 1]);
+});
+test('R252 R258 a sidestep and a jab start from what the data says, and every mark has a line', () => {
+  const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
+  assert.deepEqual(C.says('* Whiffs vs SSR, SWR from 1st block', '', 3, 10), { sides: { 2: 'right' }, jabs: {} });
+  assert.deepEqual(C.says('* Interrupt with i13 from 2nd block', 'stp:SS', 3, 10), { sides: { 3: 'both' }, jabs: { 3: 13 } });
+  assert.deepEqual(C.says('* Yours: Whiffs vs SSR from 1st block', 'stp:SSL', 3, 10).sides, { 3: 'left' }, 'your own mark is not data');
+  assert.deepEqual(C.says('* Yours: Interrupt with i13 from 1st block\n* Interrupt with i2', '', 3, 10).jabs, {});
+  const about = { level: 'm, m, m', me: 'Jin', duck: true, sidestep: true, jab: 10 };
+  const lines = (more) => C.checks({ ...about, ...more }).map((c) => [c.kind, c.hit, c.data]);
+  assert.deepEqual(lines({ notes: '* Whiffs vs SSL from 1st block' }), [['sidestep', 2, 'left'], ['jab', 2, undefined]]);
+  const marks = Split.setMark(Split.setMark(undefined, 'interrupt', 3, { frames: 10 }), 'sidestep', 2, { side: 'left' });
+  assert.deepEqual(C.checks({ ...about, tags: 'hom', beatenBy: marks }).map((c) => [c.kind, c.hit, c.yours]), [['sidestep', 2, 'left'], ['jab', 3, 'yes']]);
+});
+test('R261 a punish that whiffs is off this move’s list until brought back, and the next takes its place', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const line = (tried) => C.checks({ level: 'l', tags: 'hom', me: 'Jin', entry: { tried }, punishable: true, punishes: ['a', 'b'] })[0];
+  assert.deepEqual([line('punish Jin a=whiffs').commands, line('punish Jin a=whiffs').hidden, line('punish Jin a=whiffs').command], [['b'], ['a'], 'b']);
+  assert.equal(line('punish Jin a=whiffs;punish Jin b=whiffs').yours, 'no');
+  assert.deepEqual(line('punish Kazuya a=whiffs').hidden, []);
+  const said = (tried) => C.answer({ level: 'm', me: 'Jin', stop: 'Block it', cards: ['a'], punishes: ['a', 'b'], tried }).text;
+  assert.equal(said(''), 'Block it, then a');
+  assert.equal(said('punish Jin a=whiffs'), 'Block it, then b');
+  assert.equal(said('punish Jin a=whiffs;punish Jin b=whiffs'), 'Block it');
+});
+test('R253 a duck starts from what the notes say: duckable, jails or unknown', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const jails = (note, n = 4) => C.jails(note, n);
+  for (const note of ['* Jails', 'Jails', '* Jails from 1st block', '* Jail from 1st attack with 2f delay', '* Jail from 1st block?', '* Jails on block with 5f? delay',
+    '* Jails on 1st block', '* Both hits jail on block', '* Jails if any hit is blocked', '* Jail from any attack', '* Jails from first attack', '* Jails from 1st to 4st attack',
+    '** Jail from 1st block', '* Jail from 1st or 2nd block with ?F delay']) assert.deepEqual(jails(note), [2, 3, 4], note);
+  assert.deepEqual(jails('* Jail from 3rd block'), [4]);
+  assert.deepEqual(jails('text\n* Jail from 2nd attack\nmore'), [3, 4]);
+  for (const note of ['* Jails from 1st hit', '* jails on hit', '* Jail on 1st hit', '* Jail from 2nd normal hit', '* Jails attack inputs from 1st block',
+    '* Jails attack inputs (movement bufferable)', '* Not jail on block', 'Does not jail', '', undefined]) assert.deepEqual(jails(note), [], String(note));
+  const duck = (notes, duckable) => C.checks({ level: 'h, h', me: 'Jin', duck: true, notes, duckable })[0];
+  assert.equal(duck('* Jail from 1st block').data, 'no');
+  assert.equal(duck('* Jail from 1st block', [2]).data, 'yes', 'a duckable note wins');
+  assert.equal(duck('').data, undefined);
+});
+test('R229 R257 the answer is yours, then what you found, then the app’s, then how to stop it', () => {
   const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
   const base = { level: 'm, h', me: 'Jin', stop: 'Block it', cards: ['ws2', 'ws4'], punishes: ['ws2', 'ws4'] };
   const duck = Split.setMark(undefined, 'duck', 2, {});
@@ -1485,6 +1539,9 @@ test('R229 R235 R238 the answer is yours, then what you found, then the app’s,
   assert.equal(C.answer({ ...base, beatenBy: Split.setMark(undefined, 'sidestep', 2, { side: 'left' }) }).text, 'Block 1st, sidestep left');
   assert.equal(C.answer({ ...base, tried: 'punish Jin ws2=no' }).text, 'Block it, then ws4');
   assert.equal(C.answer({ ...base, cards: [] }).text, 'Block it');
+  // A punish you found to work comes before the app's answer, after any way past.
+  assert.equal(C.answer({ ...base, tried: 'punish Jin ws4=yes' }).text, 'Block it, then ws4');
+  assert.equal(C.answer({ ...base, beatenBy: duck, tried: 'punish Jin ws4=yes' }).text, 'Block 1st, duck 2nd');
   assert.equal(C.how('l', 'ws2'), 'Crouch and hold back, then press 2 as you stand up');
   assert.equal(C.how('m, l'), 'Stand, then crouch');
   assert.equal(C.how('t', ''), 'Break the throw');
@@ -1527,14 +1584,6 @@ test('R229 every answer of the app says how: the right button for an interrupt, 
   assert.equal(how('Wake-up kick', { when: 'When you expect this move' }), 'When you expect this move');
   assert.equal(how('wait and see'), '');
 });
-test('R244 results for another character do not make a move look started', () => {
-  const C = require('../../src/js/advice/common/checks.js');
-  assert.equal(C.started('punish Kazuya df+2=no', 'Jin'), false);
-  assert.equal(C.started('punish Kazuya df+2=no;punish Jin ws2=no', 'Jin'), true);
-  assert.equal(C.started('duck 2=no', 'Jin'), true);
-  assert.equal(C.started(undefined, 'Jin'), false);
-});
-
 test('R229 parry, backdash and sidewalk say what to press', () => {
   const C = require('../../src/js/advice/common/checks.js');
   const how = (text) => C.how('l', undefined, undefined, text);

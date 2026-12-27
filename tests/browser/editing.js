@@ -62,23 +62,25 @@ const { chromium } = require('playwright');
   assert.equal(await card.locator('.hitrow button.hit .mk.duck.wavu').count(), 0);
   assert.equal(await choice(card, 'Duckable').getAttribute('aria-pressed'), 'true');
   await p.click('#cancel');
-  ok('R216 a duck from Wavu’s note alone is faded until you make it yours');
+  ok('R216 a duck from Wavu’s note alone is yours once you pick it');
   await tab('Moves');
   assert.ok(await p.locator('.move .facts .mk.duck.wavu').count() > 0);
-  assert.match(await p.locator('header .legend').innerText(), /Faded: Wavu says so, not tested/);
+  assert.match(await p.locator('header .legend').innerText(), /Wavu’s word until you test it/);
   await tab('Practice');
   await p.locator('.move.choose', { has: p.locator('.input:text-is("f,F+3,1")') }).first().locator('input').check();
   await p.click('.go button');
   const tried = p.locator('.drill:has(.theirs .input:text-is("f,F+3,1"))');
   assert.equal(await tried.locator('.theirs .mk.duck.wavu').count(), 1);
-  await tried.locator('button.try').click();
-  await p.locator('.sheet button:text-is("No, it hit me")').click();
-  if (await p.locator('.sheet').count()) await p.locator('.sheet .close').click();
+  await tried.locator('button.alt').click();
+  const duck = (what) => tried.getByRole('button', { name: new RegExp(`^Duck .*: ${what}$`) }).first();
+  assert.equal(await duck('works').getAttribute('aria-pressed'), 'true', 'it starts as Wavu says');
+  assert.match(await tried.locator('.alts').innerText(), /Wavu says it works, not tested/);
+  await duck('does not work').click();
   assert.equal(await tried.locator('.theirs .mk.duck').count(), 0, 'a duck you tried and failed is not offered');
-  await p.click('#note >> text=Undo');
+  await duck('not known').click();
   assert.equal(await tried.locator('.theirs .mk.duck.wavu').count(), 1);
   await p.click('button:text-is("‹ Change moves")');
-  ok('R243 a Wavu-only duck shows faded, and the legend says so');
+  ok('R243 R252 R255 a Wavu-only duck says so, starts ticked, and a failed one is not offered');
 
   await p.selectOption('header [aria-label="Opponent"]', 'Law');
   card = await editing();
@@ -93,7 +95,7 @@ const { chromium } = require('playwright');
   await card.getByLabel('Field value').fill('low parry');
   await card.locator('.newfield button:text-is("Add")').click();
   await done();
-  assert.deepEqual(await icons(), ['highDRI11']);
+  assert.deepEqual(await icons(), ['hDRI11']);
   ok('R215 R216 R218 icons under the hit, several at once, and a faded D made yours');
 
   // R217: one legend wherever icons can appear.
@@ -110,11 +112,11 @@ const { chromium } = require('playwright');
   await unstep();
   assert.equal(await card.locator('.hitrow button.hit .mk.sidestep').count(), 0);
   await p.click('#cancel');
-  assert.deepEqual(await icons(), ['highDRI11']);
+  assert.deepEqual(await icons(), ['hDRI11']);
   card = await editing();
   await unstep();
   await done();
-  assert.deepEqual(await icons(), ['highDI11']);
+  assert.deepEqual(await icons(), ['hDI11']);
   ok('R223 R224 an icon is taken off by tapping it, and Cancel keeps what was there');
 
   // R219 R220: the field shows on the opened move, is offered by name elsewhere, and goes when emptied.

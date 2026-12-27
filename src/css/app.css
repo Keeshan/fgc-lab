@@ -110,7 +110,6 @@ button.x { padding: 9px 12px; color: var(--red); }
 .hitmarks small { font-size: 10px; line-height: 1; color: var(--dim); }
 .mk { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; font: 800 10px/1 system-ui, sans-serif; color: var(--on); }
 .mk.duck { background: var(--blue); } .mk.sidestep { background: #c9b6ff; } .mk.interrupt { background: #ffb38a; }
-.mk.wavu { opacity: .4; }
 .legend > span { display: inline-flex; align-items: center; gap: 4px; }
 .hitrow > small { display: block; font-size: 11px; color: var(--dim); }
 .hitrow > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
@@ -122,8 +121,6 @@ button.x { padding: 9px 12px; color: var(--red); }
 .hitpick .pickmark[aria-pressed="true"] { border-color: var(--blue); background: var(--line); }
 .hitpick .speed { min-height: 40px; }
 .allfields { margin-top: 8px; }
-.checkmove { grid-column: 1 / -1; margin-top: 8px; min-width: 0; }
-.checkmove .try { width: 100%; text-align: left; border: 1px dashed var(--them); color: var(--them); background: none; }
 #savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; background: var(--card); border-top: 1px solid var(--line); }
 #savebar[hidden] { display: none; }
 body.saving { padding-bottom: 70px; }
@@ -158,7 +155,8 @@ button.shorter { margin-left: 28px; min-height: 32px; border: 0; background: non
 .full .title em { margin-left: auto; font-style: normal; font-size: 11px; color: #c9b8ff; }
 .full .title em ~ em { margin-left: 0; }
 .full .command { padding: 3px 10px 5px; border-bottom: 1px solid var(--line); }
-.full .command code { color: var(--them); font-weight: 700; margin-right: 4px; }
+.full .title .name { font-size: 14px; }
+.full .command code { font-size: 18px; color: var(--them); font-weight: 700; margin-right: 4px; }
 .full .more { padding: 4px 10px 10px; margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .tiles div { background: var(--bg); border-radius: 9px; padding: 6px 8px; overflow-wrap: anywhere; }
@@ -284,38 +282,56 @@ header nav[hidden] { display: none; }
 
 /* A move, the same on every screen. */
 .mv { display: block; min-width: 0; }
-.mv > b { display: block; font-size: 15px; }
-.mv > .input { display: block; text-align: left; font-size: 15px; font-weight: 700; color: var(--blue); }
+.mv > b { display: block; font-size: 13px; }
+.mv > .input { display: block; text-align: left; font-size: 18px; font-weight: 700; color: var(--blue); }
 .facts { display: flex; flex-wrap: wrap; gap: 3px 6px; align-items: flex-start; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--dim); }
 .facts .level { border: 0; padding: 0; min-width: 0; font: inherit; }
 .facts .level.low { color: var(--them); }
 .full .command { border-bottom: 0; padding-bottom: 0; }
 .full .facts { padding-bottom: 6px; }
-.theirs .input, .drill.versus .theirs .input { font-size: 15px; font-weight: 700; color: var(--them); }
-.drill.versus button.link.move-name { font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; }
+.theirs .input, .drill.versus .theirs .input { font-size: 18px; font-weight: 700; color: var(--them); }
+.drill.versus button.link.move-name { font-size: 13px; font-weight: 700; color: var(--text); text-decoration: none; }
 #main .what-theirs { color: var(--text); }
 .what-theirs b { display: block; font-size: 15px; color: var(--text); }
 #main .move.choose .input { display: inline; font-size: 15px; color: var(--them); }
-.try small { color: var(--dim); }
-button.tested { color: var(--dim); }
-/* What to do next, messages and the legend stay at the top. */
-.banner { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; margin: 8px -12px 0; padding: 8px 14px; background: var(--blue); color: var(--on); font-weight: 700; }
-.banner > span { flex: 1; min-width: 50%; }
-.banner .count { border-radius: 8px; padding: 3px 8px; background: var(--on); color: var(--blue); }
-.banner button.link { border: 0; background: none; color: var(--on); text-align: left; padding: 0; min-height: 28px; text-decoration: underline; }
+/* Starting practice, messages and the legend stay at the top. */
+.banner { margin: 8px -12px 0; background: var(--blue); color: var(--on); font-weight: 700; }
 .banner.go { padding: 6px 14px; }
 .banner.go button { width: 100%; border: 0; background: none; color: var(--on); font-weight: 700; }
 .banner.go:has(button:disabled) { background: var(--line); }
 .banner.go button:disabled { color: var(--text); cursor: default; }
-#note { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 6px -12px 0; padding: 8px 14px; background: var(--text); color: var(--card); font-weight: 600; }
+#note { position: fixed; top: 0; left: 0; right: 0; z-index: 4; max-width: 720px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--text); color: var(--card); font-weight: 600; }
 #note[hidden], .legend[hidden] { display: none; }
 #note button { flex: none; background: var(--card); color: var(--text); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px -12px 0; padding: 4px 14px 0; font-size: 12px; color: var(--text); }
 .legend > span { display: inline-flex; align-items: center; gap: 4px; }
 .sheet { position: fixed; left: 0; right: 0; top: 0; z-index: 3; max-width: 720px; max-height: 85vh; overflow-y: auto; margin: 0 auto; padding: 16px; background: var(--card); border-bottom: 2px solid var(--them); border-radius: 0 0 20px 20px; }
-body.sheeting #note { position: fixed; top: 0; left: 0; right: 0; z-index: 4; max-width: 720px; margin: 0 auto; }
 body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
-.checkmove button.try { width: 100%; justify-content: center; text-align: center; border: 1px solid var(--them); color: var(--them); font-weight: 700; }
-.checkmove button.tested { width: 100%; }
+/* What to try against their move, inside its card. */
+.drill.versus .yours button.alt { display: block; width: 100%; margin: 8px 0; border: 1px solid var(--them); border-radius: 10px; color: var(--them); font-weight: 700; padding: 8px; text-align: center; }
+.drill.versus .yours button.alt.tested { border-color: var(--line); color: var(--dim); }
+.intro { margin: 0 0 8px; }
+.alts { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 4px; min-width: 0; }
+.drill.versus .alts p .input { font-size: 18px; color: var(--them); }
+.line-try { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.line-try > div:first-child { flex: 1; min-width: 0; font-size: 14px; }
+.line-try small { display: block; font-size: 12px; color: var(--dim); }
+.taps { display: flex; flex: none; gap: 4px; }
+.taps button { min-width: 44px; padding: 6px; font-weight: 700; }
+.taps button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on); }
+.on-hit { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 6px; font-size: 12px; color: var(--dim); }
+.on-hit button { min-width: 56px; min-height: 36px; padding: 2px 8px; font-size: 13px; }
+.on-hit button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on); font-weight: 700; }
+.punishers label { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 6px; cursor: pointer; }
+.punishers label:has(input:checked) { border-color: var(--blue); }
+.punishers input { flex: none; width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--blue); }
+.punishers .mv > .input { color: var(--them); }
+.punishers > button.link { display: block; min-height: 40px; margin-top: 4px; }
+.taps button.whiffs { border-color: var(--them); color: var(--them); }
+.hidden-punish { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 13px; color: var(--dim); }
+.hidden-punish button.link { flex: none; min-height: 36px; }
+.alts button.shut { width: 100%; margin-top: 10px; }
+.sheet h3.mv .input { display: block; }
 .quad .mv > .input { text-align: center; }
 .quad .facts { justify-content: center; }
+@media (max-width: 360px) { .line-try { flex-wrap: wrap; } .taps { margin-left: auto; } }

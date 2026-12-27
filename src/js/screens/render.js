@@ -28,9 +28,6 @@ function render() {
   else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
   document.body.classList.toggle('running', !screen && view.tab === 'practice' && !!view.run);
   document.body.classList.toggle('sheeting', !!sheet);
-  // A message stays at the top: under the header, or over the steps while they are open.
-  if (sheet) document.body.append($('note'));
-  else $('legend').before($('note'));
   $('controls').replaceChildren(...controls.filter(Boolean));
   // The wiki gives no game version for its moves, so what is said is when they were read.
   const { name: from, site, licence, fetched, patch, patched } = rows.source || {};

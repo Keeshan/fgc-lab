@@ -1,10 +1,15 @@
 // The Practice screen: choose their moves, then answer them.
-// ---- ticks last only as long as the practice you are in
+// ---- ticks, and the cards you have open, last only as long as the practice you are in
 let ticks = new Set(), sheet = null;
+const unfolded = new Set(), picks = new Map(), hitAt = new Map(), wide = new Set();
 // Called on the way to any other screen, tab, character or game.
 function leavePractice() {
   ticks = new Set();
   sheet = null;
+  unfolded.clear();
+  picks.clear();
+  hitAt.clear();
+  wide.clear();
   search.practice = '';
   if (view) Object.assign(view, { run: false, more: false });
 }
@@ -13,7 +18,6 @@ const hasOffence = () => game.rules.rulebook === 'tekken8';
 const kindNow = () => hasOffence() && view.kind === 'offence' ? 'offence' : 'defence';
 const kindSwitch = () => hasOffence() ? h('div', { class: 'row kinds', role: 'group', 'aria-label': 'Type of practice' },
   [['defence', 'Defence'], ['offence', 'Offence']].map(([k, label]) => button(label, () => { view.kind = k; leavePractice(); redraw(); }, { class: 'chip', 'aria-pressed': String(kindNow() === k) }))) : null;
-const WORDS = { h: 'high', m: 'mid', l: 'low', t: 'throw', sm: 'special mid', sp: 'special' };
 function practiceTab() {
   const { me, them } = view, moves = opponent(), chosen = moves.filter((m) => !m.unconfirmed && ticks.has(m.id));
   const side = (key, label, caption) => h('div', { class: 'side ' + key }, h('small', {}, caption), chooser(key, label, view[key], (c) => {
@@ -25,7 +29,8 @@ function practiceTab() {
   if (kindNow() === 'offence') return { controls: [matchupRow, kindSwitch()], body: offenceList() };
   if (view.run && chosen.length) {
     const found = sortedBy(chosen, (m) => m.number).map(study);
-    return { controls: [matchupRow, progress(found)], body: practiceRun(found) };
+    const back = button('‹ Change moves', () => { view.run = false; sheet = null; unfolded.clear(); picks.clear(); redraw(); }, { class: 'link' });
+    return { controls: [matchupRow, h('div', { class: 'row' }, back)], body: practiceRun(found) };
   }
   view.run = false;
   const list = h('div', { class: 'list' });
@@ -72,15 +77,24 @@ function checkRow(m) {
   return row && levelsOf(row[2]).length ? row : null;
 }
 const myEntry = (m) => (((current().frames || {})[view.them]) || {})[keyOf(view.them, m.input)] || {};
-const jabStartup = () => { const r = mineByCommand().get('1'); return r ? +((/\d+/.exec(r[4] || '') || [])[0] || 0) : 0; };
+// Looked up without building the whole list of your moves: every icon asks.
+const jabStartup = () => { const r = gameRows(view.me).find((x) => x[0] === '1'); return r ? +((/\d+/.exec((corrections(view.me, '1').startup) || r[4] || '') || [])[0] || 0) : 0; };
+// One of your punishes, as its line shows it.
+function punisher(input, known = mineByCommand()) {
+  const r = known.get(input) || [];
+  return { input, name: r[1] || '', frames: +((/\d+/.exec(r[4] || '') || [])[0] || 0), damage: S.damage(r[3] || ''), launch: /\d\s*[ad](?![a-z])/i.test(r[6] || '') };
+}
 // Everything about one of their moves: its checks, the answer in force and how to do it.
 function study(m) {
   const data = dataOf.get(m), row = checkRow(m), g = data || {}, entry = row ? myEntry(m) : {};
   const advice = data ? advise(m) : null, res = advice && advice.res;
-  const punishes = res ? [...new Set([res.pick, ...res.punishes, ...res.listed, ...(res.groups ? res.groups.safe : [])].filter(Boolean).map((p) => p.input))] : [];
+  const found = res ? [...new Set([res.pick, ...res.punishes, ...res.listed, ...(res.groups ? res.groups.safe : [])].filter(Boolean).map((p) => p.input))] : [];
+  // Launchers first, then what does the most damage.
+  const known = mineByCommand(), every = [...new Set([...found, ...((res && res.all) || [])])].map((input) => punisher(input, known));
+  const punishes = every.sort((a, b) => b.launch - a.launch || b.damage - a.damage || a.frames - b.frames).map((p) => p.input);
   const marks = g.beatenBy;
   const list = row ? window.Checks.checks({ level: row[2], notes: g.notes, tags: g.tags, beatenBy: marks, entry, me: view.me, duck: ducks(), sidestep: steps(),
-    duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes }) : [];
+    duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes, pick: picks.get(m.id), at: hitAt.get(m.id) }) : [];
   const cards = cardsFor(m, advice).filter((c) => c.why !== 'You wrote this');
   const last = levelsOf(g.level).length;
   const way = advice && advice.ways.find(([what]) => what === `Duck hit ${last}` || what === 'Duck it');
@@ -89,10 +103,8 @@ function study(m) {
     punishes, tried: entry.tried, me: view.me, stop: advice ? advice.words(stop) : stop });
   return { m, g, entry, row, checks: list, cards, said };
 }
-// The checks still to do, those you skipped last time you looked left till last.
-const pending = (found) => found.checks.filter((c) => !c.done);
-const isChecked = (found) => found.checks.length > 0 && !pending(found).length;
-const ASKS = { duck: (c) => `can you duck the ${nth(c.hit)} hit?`, sidestep: () => 'can you sidestep it?', jab: () => 'can you jab between the hits?', punish: () => 'can you punish it?' };
+// Every line has a result of your own.
+const isTested = (found) => found.checks.length > 0 && found.checks.every((c) => c.yours);
 const works = (found) => {
   const marked = (action) => Split.marked(found.g.beatenBy, action).length;
   const punished = [...window.Checks.read(found.entry.tried)].some(([k, v]) => v === 'yes' && k.startsWith(`punish ${view.me} `));
@@ -100,20 +112,18 @@ const works = (found) => {
     : [marked('duck') && 'Duck works', marked('sidestep') && 'Sidestep works', marked('interrupt') && 'Jab works', punished && 'Punish works'].filter(Boolean).join(', ');
 };
 function answerCard(found) {
-  const { m, g, said, checks, entry } = found, known = mineByCommand();
-  const tried = window.Checks.started(entry.tried, view.me) || !!(entry.checked || entry.beatenBy);
-  const next = pending(found)[0], ok = works(found);
-  const done = checks.length - pending(found).length;
+  const { m, g, said, checks } = found, known = mineByCommand();
+  const ok = works(found), open = unfolded.has(m.id);
   const combo = said.input && comboOf(view.me, said.input);
   const picked_ = found.cards.find((c) => c.text === (said.input || said.text) || c.text === said.text);
   const rule = said.from === 'app' && picked_ && picked_.rule;
   const hits = levelsOf(g.level).length;
   const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: ducks() ? S.duckable(g).filter((n) => !S.marked(g.beatenBy).includes(n)) : [], card: said.from === 'check' ? null : picked_ });
-  const way = said.from === 'check' ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text, picked_);
+  const way = said.from === 'check' && !said.punish ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text, picked_);
   // The move your answer presses, if it presses one, is shown like any other; the words before it lead to it.
   const pressed = [said.input, said.text, said.text.split(', then ').pop()].find((c) => c && known.get(c));
   const lead = !pressed ? said.text : said.text === pressed ? '' : said.text.replace(`, then ${pressed}`, '');
-  return card('drill versus',
+  const el = card('drill versus',
     h('div', { class: 'theirs' }, button([h('span', {}, m.name || m.input), ' ›'], () => { sheet = { type: 'move', id: m.id }; render(); }, { class: 'link move-name' }),
       h('div', { class: 'input' }, m.input), factsLine(dataOf.get(m))),
     h('div', { class: 'yours' }, lead ? h('div', { class: 'answer' }, said.from === 'you' && !said.input ? linked(known, lead) : lead) : null,
@@ -123,19 +133,13 @@ function answerCard(found) {
       ok ? h('div', { class: 'small ok' }, `✓ ${ok}${said.from === 'you' ? '' : ', you checked'}`) : null,
       rule ? h('div', { class: 'small dim' }, ruleTitle(rule)) : null,
       combo ? h('div', { class: 'small dim lines' }, `Your combo: ${combo}`) : null,
+      // Open, it is under the card; its Close is there.
+      checks.length && !open ? button(isTested(found) ? 'Tested ✓ · Change results' : 'Alternatives ⌄', () => { unfolded.add(m.id); render(); },
+        { class: isTested(found) ? 'alt tested' : 'alt' }) : null,
       button('Change answer ›', () => { sheet = { type: 'answer', id: m.id }; render(); }, { class: 'link' })),
-    next ? h('div', { class: 'checkmove' }, button(['Test options ›', tried ? h('small', {}, ` ${pending(found).length} left`) : null], () => { sheet = { type: 'check', id: m.id, skipped: [] }; render(); }, { class: 'try' })) : null,
-    next && tried ? h('div', { class: 'checkmove' }, button('Test again', () => testAgain(m), { class: 'link small' })) : null,
-    !next && checks.length ? h('div', { class: 'checkmove' }, button('Tested ✓ · Test again', () => testAgain(m), { class: 'tested' })) : null);
-}
-// What to do next, and how far you have got. It stays at the top.
-function progress(found) {
-  const checkable = found.filter((f) => f.checks.length), done = checkable.filter(isChecked).length, all = checkable.length;
-  const next = checkable.find((f) => !isChecked(f));
-  const text = !all ? `Set ${view.them} to each move and try your answer` : !next ? (all === 1 ? 'Your move is tested ✓' : `All ${all} moves tested ✓`)
-    : done ? `Next: test ${next.m.name || next.m.input}` : `Set ${view.them} to each move and test your answer`;
-  return h('div', { class: 'banner progress' }, h('span', {}, text), all ? h('b', { class: 'count' }, `${done} of ${all} tested`) : null,
-    button('‹ Change moves', () => { view.run = false; sheet = null; redraw(); }, { class: 'link' }));
+    open ? alternatives(found) : null);
+  el.dataset.id = m.id;
+  return el;
 }
 function practiceRun(found) {
   const notes = (kind, title) => {
@@ -146,6 +150,7 @@ function practiceRun(found) {
   const open = found.find((f) => sheet && f.m.id === sheet.id);
   return [
     h('div', { class: 'versus heads' }, h('b', { class: 'them' }, `${view.them} does`), h('b', { class: 'me' }, 'You answer')),
+    found.some((f) => f.checks.length) ? h('p', { class: 'small dim intro' }, 'Alternatives: try other ways to beat a move and save what works.') : null,
     found.map(answerCard),
     fold('more', 'More', h('h2', {}, 'How to practice'), howTo(), beating(view.them),
       notes('glossary', 'Glossary'), notes('rules', 'Matchup rules'), notes('lessons', 'Lessons learned'),
