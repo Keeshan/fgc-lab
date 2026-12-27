@@ -353,6 +353,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const shown = await top();
   await page.locator('#note').evaluate((el) => { el.hidden = true; });
   assert.ok(Math.abs(await top() - shown) < 1, 'the card is where it was with no message');
+  await page.locator('#note').evaluate((el) => { el.hidden = false; });
+  await page.click('#note >> text=Undo');
   const explained = await page.evaluate(() => {
     const names = (at) => new Set([...document.querySelectorAll(at)].filter((e) => e.checkVisibility()).map((e) => [...e.classList].find((c) => ['duck', 'sidestep', 'interrupt'].includes(c)) + e.textContent));
     const legend = names('#legend .mk');
