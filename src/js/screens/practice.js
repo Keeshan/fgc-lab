@@ -100,7 +100,8 @@ const works = (found) => {
     : [marked('duck') && 'Duck works', marked('sidestep') && 'Sidestep works', marked('interrupt') && 'Jab works', punished && 'Punish works'].filter(Boolean).join(', ');
 };
 function answerCard(found) {
-  const { m, g, said, checks } = found, known = mineByCommand();
+  const { m, g, said, checks, entry } = found, known = mineByCommand();
+  const tried = !!(entry.tried || entry.checked || entry.beatenBy);
   const next = pending(found)[0], ok = works(found);
   const done = checks.length - pending(found).length;
   const combo = said.input && comboOf(view.me, said.input);
@@ -123,8 +124,8 @@ function answerCard(found) {
       rule ? h('div', { class: 'small dim' }, ruleTitle(rule)) : null,
       combo ? h('div', { class: 'small dim lines' }, `Your combo: ${combo}`) : null,
       button('Change answer ›', () => { sheet = { type: 'answer', id: m.id }; render(); }, { class: 'link' })),
-    next ? h('div', { class: 'checkmove' }, button(['Test options ›', done ? h('small', {}, ` ${pending(found).length} left`) : null], () => { sheet = { type: 'check', id: m.id, skipped: [] }; render(); }, { class: 'try' })) : null,
-    next && done ? h('div', { class: 'checkmove' }, button('Test again', () => testAgain(m), { class: 'link small' })) : null,
+    next ? h('div', { class: 'checkmove' }, button(['Test options ›', tried ? h('small', {}, ` ${pending(found).length} left`) : null], () => { sheet = { type: 'check', id: m.id, skipped: [] }; render(); }, { class: 'try' })) : null,
+    next && tried ? h('div', { class: 'checkmove' }, button('Test again', () => testAgain(m), { class: 'link small' })) : null,
     !next && checks.length ? h('div', { class: 'checkmove' }, button('Tested ✓ · Test again', () => testAgain(m), { class: 'tested' })) : null);
 }
 // What to do next, and how far you have got. It stays at the top.

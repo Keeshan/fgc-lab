@@ -96,7 +96,7 @@ function answerSheet(found) {
   const write = h('input', { type: 'text', 'aria-label': 'Write my own', placeholder: '+ Write my own', autocapitalize: 'off',
     onchange: (e) => { const text = e.target.value.trim(); if (text) set([text]); } });
   return [h('small', { class: 'dim' }, `${m.name || ''} ${m.input}`), h('h3', {}, 'Change answer'),
-    own.length ? h('label', { class: 'option' }, h('input', { type: 'radio', name: 'answer', checked: true }), h('div', {}, h('b', {}, own.join(', ')), h('div', { class: 'small dim' }, 'You wrote this'))) : null,
+    own.length ? h('label', { class: 'option' }, h('input', { type: 'radio', name: 'answer', checked: true }), h('div', {}, own.map(said_), h('div', { class: 'small dim' }, 'You wrote this'))) : null,
     cards.map(option), write,
     written.length ? button('Use the app’s answer', () => set([]), { class: 'link' }) : null];
 }

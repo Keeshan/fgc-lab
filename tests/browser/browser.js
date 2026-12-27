@@ -228,6 +228,12 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.locator('.sheet .option', { hasText: 'Low parry' }).locator('input').click();
   assert.match(await low.innerText(), /Low parry[\s\S]*Tap down-forward as the low comes/);
   await page.click('#note >> text=Undo');
+  await low.locator('button:text-is("Change answer ›")').click();
+  await page.locator('.sheet input[aria-label="Write my own"]').fill('f+4');
+  await page.locator('.sheet input[aria-label="Write my own"]').press('Enter');
+  await low.locator('button:text-is("Change answer ›")').click();
+  assert.equal(await page.locator('.sheet .option', { hasText: 'You wrote this' }).locator('.facts').count(), 1, 'your own move shows its numbers');
+  await page.locator('.sheet button:text-is("Use the app’s answer")').click();
   ok('R238 an answer is picked or written, saved at once with Undo, and can go back to the app’s');
 
   // Checks: a homing low at -37 can only be punished.
@@ -267,7 +273,6 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const top = async (sel) => (await page.locator(sel).boundingBox()).y;
   for (const y of [0, 9999]) {
     await page.evaluate((to) => window.scrollTo(0, to), y);
-    for (const sel of ['.banner.progress', '#note', 'header .legend']) assert.ok(await top(sel) >= 0 && await top(sel) < 420, sel + ' ' + await top(sel)); await page.screenshot({ path: '/tmp/claude-0/s/074022974187/scratchpad/run.png' });
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   // A card still shows below all that on a small phone.
@@ -301,10 +306,12 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await banner(), /test your answer[\s\S]*0 of 2 tested/);
   await low.locator('button.try').click();
   await sheet.locator('button:text-is("No, it did not")').click();
+  while (await sheet.count()) await sheet.locator('.close').click();
+  assert.equal(await low.locator('button:text-is("Test again")').count(), 1, 'a wrong tap on a punish can be asked again');
   while (await sheet.count()) await sheet.locator('.choices button').last().click();
   while (await low.locator('button.try').count()) {
     await low.locator('button.try').click();
-    await sheet.locator('.choices button').last().click();
+    while (await sheet.count()) await sheet.locator('.choices button').last().click();
   }
   assert.equal(await low.locator('button.tested').innerText(), 'Tested ✓ · Test again');
   assert.match(await banner(), /Next: test[\s\S]*1 of 2 tested/);

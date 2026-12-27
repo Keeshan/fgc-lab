@@ -35,6 +35,8 @@ const framesOf = (c) => {
     if (own.fields !== undefined) row[14] = { ...(row[14] || {}), fields: own.fields };
     // Your marks are written the way the data writes them, so advice, search and filters all see them.
     if (own.beatenBy !== undefined) row[14] = { ...(row[14] || {}), beatenBy: own.beatenBy };
+    // What you tried, so that a duck that failed is no longer offered on Wavu’s word.
+    if (own.tried !== undefined) row[14] = { ...(row[14] || {}), tried: own.tried };
     row[8] = [r[8], ...Split.marked(own.beatenBy, 'sidestep').map((m) => SIDES[m.side] && `* Yours: Whiffs vs ${SIDES[m.side][1]} from ${nth(m.hit - 1)} block`),
       ...Split.marked(own.beatenBy, 'interrupt').map((m) => `* Yours: Interrupt with i${m.frames} from ${nth(m.hit - 1)} block`)].filter(Boolean).join('\n');
     return row;
@@ -138,7 +140,7 @@ function hitMarks(g, n) {
   const out = [], mine = (action) => Split.marked((g || {}).beatenBy, action).find((m) => m.hit === n);
   if (g && ducks()) {
     if (S.marked(g.beatenBy).includes(n)) out.push({ action: 'duck', icon: 'D', name: 'Duckable' });
-    else if (S.duckable(g).includes(n)) out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
+    else if (S.duckable(g).includes(n) && window.Checks.read(g.tried).get(`duck ${n}`) !== 'no') out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
   }
   const side = g && steps() && mine('sidestep'), cut = g && mine('interrupt');
   if (side && SIDES[side.side]) out.push({ action: 'sidestep', icon: SIDES[side.side][1], name: `Sidesteppable: ${SIDES[side.side][0].toLowerCase()}` });
