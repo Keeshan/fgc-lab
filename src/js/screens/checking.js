@@ -1,8 +1,8 @@
 // The sheets that open over a practice: a check to try, the answers to pick from, and all about their move.
 // Every tap here is saved at once, with Undo.
 // Saves a change to your data and offers it back. False where it was refused.
-function saveTap(fn) {
-  undoable('Saved.', () => {
+function saveTap(fn, saved = 'Saved.') {
+  undoable(saved, () => {
     const refused = store.change(fn);
     if (refused) { say(refused); return false; }
     render();
@@ -19,13 +19,20 @@ function onEntry(d, m, fn) {
 }
 const MARKED = { duck: 'duck', sidestep: 'sidestep', jab: 'interrupt' };
 // detail is what a mark holds when it worked, or null when it didn't.
+// What a tap found, said back to you.
+const SAVED = {
+  duck: (c, v) => v === 'yes' ? `you can duck the ${nth(c.hit)} hit` : `you can’t duck the ${nth(c.hit)} hit`,
+  sidestep: (c, v) => ({ left: 'stepping left works', right: 'stepping right works', both: 'stepping either way works', no: 'stepping does not work' })[v],
+  jab: (c, v) => v === 'yes' ? 'your jab gets in between' : 'your jab does not get in',
+  punish: (c, v) => v === 'yes' ? `${c.command} punishes it` : `${c.command} does not punish it`,
+};
 function result(found, check, value, detail) {
   saveTap((d) => onEntry(d, found.m, (e) => {
     const tried = e.tried;
     // Marks you had from before stay, now that results are kept one by one.
     e.tried = window.Checks.record(tried, check.key, value);
     if (MARKED[check.kind]) e.beatenBy = Split.setMark(e.beatenBy || found.g.beatenBy, MARKED[check.kind], check.hit, detail);
-  }));
+  }), `Saved: ${SAVED[check.kind](check, value)}`);
 }
 function testAgain(m) {
   sheet = null;
@@ -42,8 +49,6 @@ const STEPS = {
   jab: () => ['Block the 1st hit', 'Right away, press 1', 'Did your jab hit before their next one?'],
   punish: (c) => ['Block all of it', /^ws/i.test(c.command) ? `Press ${c.command.slice(2)} as you stand up` : `Press ${c.command} at once`, 'Did it hit them?'],
 };
-const TITLES = { duck: (c) => `Duck the ${nth(c.hit)} hit`, sidestep: (c) => c.hit > 1 ? `Sidestep the ${nth(c.hit)} hit` : 'Sidestep it',
-  jab: () => 'Jab between the hits', punish: (c) => `Punish with ${c.command}` };
 function answers_(found, check) {
   const say_ = (label, value, detail, cls) => button(label, () => result(found, check, value, detail), cls ? { class: cls } : {});
   if (check.kind === 'duck') return [say_('Yes, it missed', 'yes', {}, 'primary'), say_('No, it hit me', 'no', null)];
@@ -57,8 +62,8 @@ function checkSheet(found) {
   const check = left[0];
   if (!check) return null;
   const done = found.checks.length - pending(found).length;
-  return [h('small', { class: 'dim' }, `Check ${done + 1} of ${found.checks.length} · ${found.m.name || found.m.input}`),
-    h('h3', {}, TITLES[check.kind](check)),
+  return [h('small', { class: 'dim' }, `${found.m.name || ''} ${found.m.input} · step ${done + 1} of ${found.checks.length}`),
+    h('h3', {}, 'Test options'),
     h('ol', {}, h('li', {}, `In practice mode, set ${view.them} to repeat ${found.m.input}`), STEPS[check.kind](check).map((t) => h('li', {}, t))),
     h('div', { class: 'choices' }, answers_(found, check)),
     button('Not sure, skip', () => { sheet.skipped.push(check.key); render(); }, { class: 'link' })];
@@ -77,10 +82,14 @@ function answerSheet(found) {
     });
   };
   const picked_ = written.length === 1 ? written[0] : written.length || said.from === 'check' ? '' : said.input || said.text;
+  // A move shows as it does everywhere; an answer in words keeps its words, with the move it presses under them.
+  const said_ = (text) => {
+    const pressed = [text, text.split(', then ').pop()].find((t) => known.get(t));
+    return [pressed === text ? null : h('b', {}, text), pressed ? yourMove(known, pressed) : null];
+  };
   const option = (c, i) => {
-    const name = (known.get(c.text) || [])[1];
     return h('label', { class: 'option' }, h('input', { type: 'radio', name: 'answer', checked: picked_ === c.text, onchange: () => set([c.text]) }),
-      h('div', {}, h('b', {}, name ? `${c.text} ${name}` : c.text), i === 0 ? tag(true, 'Recommended', 'mine') : null, tag(c.unverified, 'Unverified', 'unconfirmed'),
+      h('div', {}, said_(c.text), i === 0 ? tag(true, 'Recommended', 'mine') : null, tag(c.unverified, 'Unverified', 'unconfirmed'),
         h('div', { class: 'small dim' }, [c.why, c.reward && `Reward: ${c.reward}`, c.risk && `Risk: ${c.risk}`].filter(Boolean).join('. '))));
   };
   const own = written.filter((t) => !cards.some((c) => c.text === t));
@@ -100,6 +109,6 @@ function sheetFor(found) {
   if (!body) { sheet = null; return null; }
   const close = () => { sheet = null; render(); };
   return [h('div', { class: 'backdrop', onclick: close }),
-    h('div', { class: 'sheet', role: 'dialog', 'aria-label': { check: 'Check', answer: 'Change answer', move: 'Move details' }[sheet.type] },
+    h('div', { class: 'sheet', role: 'dialog', 'aria-label': { check: 'Test options', answer: 'Change answer', move: 'Move details' }[sheet.type] },
       button('✕', close, { class: 'close', 'aria-label': 'Close' }), body)];
 }

@@ -39,6 +39,8 @@
     <input type="file" id="chosen" accept=".json,application/json" aria-label="Open a data file" hidden>
   </div>
   <div id="controls"></div>
+  <div id="note" role="status" hidden></div>
+  <div id="legend" class="legend" aria-label="What the icons mean" hidden></div>
 </header>
 <div id="savebar" hidden>
   <button type="button" id="cancel">Cancel</button>
@@ -47,7 +49,6 @@
 <div id="problem" role="alert" hidden></div>
 <div id="disk" role="status" hidden></div>
 <main id="main"></main>
-<div id="note" role="status" hidden></div>
 <script src="js/version.js"></script>
 <script src="js/core/model.js"></script>
 <script src="js/core/split.js"></script>
