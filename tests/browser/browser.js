@@ -345,6 +345,21 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.notEqual(await low.locator('.yours .input').innerText(), other);
   await low.locator('button.shut').click();
   ok('R254 R257 your punishes are listed to pick from, and the one that works is the answer');
+  // A message lies over the top and pushes nothing; every icon on screen has its line in the legend.
+  const top = async () => (await low.boundingBox()).y;
+  await low.locator('button:text-is("Change answer ›")').click();
+  await page.locator('.sheet .option input').nth(1).click();
+  assert.equal(await page.locator('#note').evaluate((el) => getComputedStyle(el).position), 'fixed');
+  const shown = await top();
+  await page.locator('#note').evaluate((el) => { el.hidden = true; });
+  assert.ok(Math.abs(await top() - shown) < 1, 'the card is where it was with no message');
+  const explained = await page.evaluate(() => {
+    const names = (at) => new Set([...document.querySelectorAll(at)].filter((e) => e.checkVisibility()).map((e) => [...e.classList].find((c) => ['duck', 'sidestep', 'interrupt'].includes(c)) + e.textContent));
+    const legend = names('#legend .mk');
+    return [...names('#main .mk')].every((n) => legend.has(n));
+  });
+  assert.ok(explained && await page.locator('#main .mk').count() > 0, 'no unexplained icon');
+  ok('R250 R258 a message shifts nothing, and the legend explains every icon on screen');
   await tab('Moves');
   assert.equal(await block(move('df+1,2').locator('.facts')), facts, 'the same on Moves');
   await page.click('button.chip:has-text("Filter")');
