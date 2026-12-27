@@ -56,7 +56,7 @@
     ['damage', 'Damage', [['20', '20 or more'], ['30', '30 or more'], ['50', '50 or more']], (g, v, want) => v.damage >= +want],
     ['property', 'Property', PROPERTIES, (g, v, want) => properties(g.tags).some(([code]) => code === want)],
     ['step', 'Sidestep', [['any', 'Can be sidestepped']], steppable],
-    ['reach', 'Reach', [['2', '2 or more'], ['2.5', '2.5 or more'], ['3', '3 or more']], (g, v, want) => v.reach >= +want],
+    ['reach', 'Range', [['2', '2 or more'], ['2.5', '2.5 or more'], ['3', '3 or more']], (g, v, want) => v.reach >= +want],
     ['tracking', 'Tracking score', [['any', 'Recorded'], ['left', 'Left 10 or more'], ['right', 'Right 10 or more']],
       (g, v, want) => want === 'any' ? v.tracksLeft !== undefined || v.tracksRight !== undefined : (want === 'left' ? v.tracksLeft : v.tracksRight) >= 10],
     ['total', 'Total frames', [['40', 'up to 40'], ['50', 'up to 50'], ['60', 'up to 60']], (g, v, want) => v.total <= +want],

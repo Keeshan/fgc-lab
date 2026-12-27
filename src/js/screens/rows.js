@@ -52,7 +52,7 @@ function row(m, { answer, tick, known } = {}) {
   return answer ? duel(m, tick, known) : moveCard(m);
 }
 // Whatever else the wiki records about a move, where it says something.
-const TEKKEN_EXTRAS = [['total', 'Total frames'], ['reach', 'Reach'], ['left', 'Tracking left'], ['right', 'Tracking right'],
+const TEKKEN_EXTRAS = [['total', 'Total frames'], ['reach', 'Range'], ['left', 'Tracking left'], ['right', 'Tracking right'],
   ['crush', 'Crush'], ['alias', 'Also called'], ['alt', 'Also written'], ['num', 'Move list number']];
 const extras = (g) => {
   const known = game.extras || TEKKEN_EXTRAS;

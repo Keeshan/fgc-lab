@@ -1313,3 +1313,17 @@ test('R178 a starter note left in a browser goes only while unchanged and never 
   for (const m of other.moves) m.notes = 'changed';
   assert.deepEqual(Split.withoutStarter(other), other);
 });
+
+test('R192 R193 offence suggests a poke, a mid, a low and a counter hit move from frame data', () => {
+  const O = require('../../src/js/advice/tekken8/offence.js'), Games = require('../../src/js/core/games.js'), Pack = require('../../src/js/core/pack.js');
+  const all = Pack.rows(Games.built.tekken8.moves);
+  for (const [name, rows] of Object.entries(all)) {
+    const got = O.suggest(rows);
+    assert.deepEqual(got.map((x) => x.key), ['poke', 'mid', 'low', 'counter']);
+    const inputs = got.map((x) => x.input).filter(Boolean);
+    assert.equal(new Set(inputs).size, inputs.length, name);
+    assert.ok(!inputs.some((i) => i === '2+3' || /[.,]/.test(i)), name + ' ' + inputs);
+    assert.ok(got.slice(0, 3).every((x) => x.input), name + ' has a poke, mid and low');
+  }
+  assert.equal(O.suggest(all.Law)[0].input, '1');
+});

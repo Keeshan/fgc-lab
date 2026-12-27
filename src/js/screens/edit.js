@@ -38,9 +38,9 @@ const stopped = (data) => {
   return R.listed(book, Games.original(game.id).mechanics).filter((r) => !now.some((x) => x.id === r.id)).map((r) => r.name);
 };
 async function finishEditing(sure) {
-  // A session with no moves is not kept, and each needs a name of its own.
+  // A defence session with no moves is not kept, and each needs a name of its own.
   if (draft.sets) {
-    draft.sets = draft.sets.filter((s) => s.ids.length);
+    draft.sets = draft.sets.filter((s) => s.kind === 'offence' || s.ids.length);
     if (!draft.sets.length && !JSON.parse(opened)[1].sets) delete draft.sets;
   }
   const names = new Set();
@@ -230,7 +230,20 @@ function valueBoxes(c, item) {
       setEntry(c, at, k, undefined);
       readMoves(draftPack);
     });
-  }));
+  }), rangeBox(c, item));
+}
+// How far the move hits from. The data has it for some moves only, so you can type it in.
+function rangeBox(c, item) {
+  const at = item.row[0], was = ((gameRows(c).find((r) => r[0] === at) || [])[14] || {}).reach || '';
+  return input('Range', ((item.row[14] || {}).reach) || '', (v) => {
+    const value = v.trim();
+    if (item.at === null || Games.preloaded(game.id)) return setEntry(c, at, 'reach', value === was ? undefined : value);
+    const move = packMove(c, item), extra = { ...(move.extra || {}) };
+    if (value) extra.reach = value; else delete extra.reach;
+    move.extra = extra;
+    setEntry(c, at, 'reach', undefined);
+    readMoves(draftPack);
+  });
 }
 const STEP_TAGS = [['', 'No, or not known'], ['stp:SSL', 'To the left'], ['stp:SSR', 'To the right'], ['stp:SS', 'Either way']];
 // What you have learned can be done to it: which side to step which hit, and where to interrupt.
