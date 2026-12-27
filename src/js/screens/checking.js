@@ -133,7 +133,7 @@ function answerSheet(found) {
 }
 function moveSheet(found) {
   const { m, g } = found;
-  return [h('small', { class: 'dim' }, view.them), h('h3', { class: 'mv' }, m.name ? h('b', {}, m.name) : null, h('span', { class: 'input' }, m.input)), detail(m, dataOf.get(m), view.them)];
+  return [h('small', { class: 'dim' }, view.them), h('h3', { class: 'mv' }, m.name ? h('b', {}, m.name) : null, h('span', { class: 'input' }, m.input)), detail(m, g, view.them)];
 }
 function sheetFor(found) {
   const body = sheet.type === 'answer' ? answerSheet(found) : moveSheet(found);

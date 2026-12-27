@@ -1637,3 +1637,11 @@ test('R269 results and marks that name nobody are deleted once; duck, punish and
   assert.equal(doc.settings.cleared, 1);
   assert.deepEqual(Split.read(M.clone(doc), packOf()).frames.Law['1,1,1'].beatenBy.sidestep, beatenBy.sidestep);
 });
+
+test('R269 marks still in the layout before the matchup files are deleted too', () => {
+  const Split = require('../../src/js/core/split.js');
+  const files = Split.split(packOf(), M.empty());
+  files['settings.js'] = { version: M.VERSION };
+  files['matchups/jin/vs-law.js'] = { me: 'Jin', them: 'Law', frames: { '1,1,1': { beatenBy: { sidestep: [{ side: 'left', hits: [3] }], duck: [{ hits: [2] }] }, tried: 'jab=no' } } };
+  assert.deepEqual(Split.join(M.clone(files)).data.frames.Law['1,1,1'], { beatenBy: { duck: [{ hits: [2] }] } });
+});

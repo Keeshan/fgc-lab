@@ -89,7 +89,7 @@ function study(m) {
   const data = dataOf.get(m), row = checkRow(m), shared = (data || {}).beatenBy, entry = row ? myEntry(m) : {};
   // Their move as your character sees it: your own sidestep and jab results are part of its marks.
   const marks = window.Checks.mineOver(shared, entry.tried, view.me, jabStartup());
-  const g = { ...(data || {}), beatenBy: marks };
+  const g = { ...(data || {}), tried: entry.tried, me: view.me, beatenBy: marks };
   const advice = data ? advise(m) : null, res = advice && advice.res;
   const found = res ? [...new Set([res.pick, ...res.punishes, ...res.listed, ...(res.groups ? res.groups.safe : [])].filter(Boolean).map((p) => p.input))] : [];
   // Launchers first, then what does the most damage.

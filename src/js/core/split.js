@@ -565,6 +565,8 @@
     const data = read(doc, pack);
     gather(data, old);
     upgradeData(data, pack);
+    // What came from the layout before the matchup files is old too.
+    unnamed(data, data.cleared);
     data.unplaced.push(...lost);
     if (!bare(punishers)) pack.punishers = punishers;
     return { pack, data, screen, ...(before && game.pack ? { old: true } : {}) };

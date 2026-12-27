@@ -389,6 +389,10 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.evaluate(() => drawLegend());
   assert.ok(await tall() < grown, 'another width starts again');
   ok('R265 the legend keeps its height while you practise');
+  // Your own ✗ takes Wavu’s icon away in Practice. Moves names nobody, so it keeps it.
+  const stepped = { level: 'm', notes: '* Whiffs vs SSR from start', tags: 'stp:SSR', tried: 'sidestep Jin 1=no;jab Jin 1=no' };
+  assert.deepEqual(await page.evaluate((g) => [hitMarks({ ...g, me: 'Jin' }, 1).length, hitMarks({ ...g, me: 'Paul' }, 1).length, hitMarks(g, 1).length], stepped), [0, 1, 1]);
+  ok('R267 R268 your ✗ hides Wavu’s icon for your character only');
   await tab('Moves');
   assert.equal(await block(move('df+1,2').locator('.facts')), facts, 'the same on Moves');
   await page.click('button.chip:has-text("Filter")');
