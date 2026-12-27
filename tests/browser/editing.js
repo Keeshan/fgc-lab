@@ -95,7 +95,7 @@ const { chromium } = require('playwright');
   await card.getByLabel('Field value').fill('low parry');
   await card.locator('.newfield button:text-is("Add")').click();
   await done();
-  assert.deepEqual(await icons(), ['highDRI11']);
+  assert.deepEqual(await icons(), ['hDRI11']);
   ok('R215 R216 R218 icons under the hit, several at once, and a faded D made yours');
 
   // R217: one legend wherever icons can appear.
@@ -112,11 +112,11 @@ const { chromium } = require('playwright');
   await unstep();
   assert.equal(await card.locator('.hitrow button.hit .mk.sidestep').count(), 0);
   await p.click('#cancel');
-  assert.deepEqual(await icons(), ['highDRI11']);
+  assert.deepEqual(await icons(), ['hDRI11']);
   card = await editing();
   await unstep();
   await done();
-  assert.deepEqual(await icons(), ['highDI11']);
+  assert.deepEqual(await icons(), ['hDI11']);
   ok('R223 R224 an icon is taken off by tapping it, and Cancel keeps what was there');
 
   // R219 R220: the field shows on the opened move, is offered by name elsewhere, and goes when emptied.

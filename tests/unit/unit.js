@@ -1482,6 +1482,15 @@ test('R254 the punish line is on the best one you found to work, else the best t
   assert.equal(at('punish Jin b=yes', 'c').command, 'c');
   assert.deepEqual(at().commands, ['a', 'b', 'c']);
 });
+test('R260 a duck or a sidestep can be tried on any of its hits, one picked for you', () => {
+  const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
+  const about = { level: 'h, h, h', me: 'Jin', duck: true, sidestep: true };
+  const shown = (more) => C.checks({ ...about, ...more }).map((c) => [c.kind, c.hit, c.hits]);
+  assert.deepEqual(shown(), [['duck', 2, [2, 3]], ['sidestep', 3, [1, 2, 3]]]);
+  assert.deepEqual(shown({ at: { duck: 3, sidestep: 1 } }).map((c) => c[1]), [3, 1]);
+  assert.deepEqual(shown({ beatenBy: Split.setMark(undefined, 'sidestep', 2, { side: 'left' }), entry: { tried: 'duck 3=yes' } }).map((c) => c[1]), [3, 2]);
+  assert.deepEqual(shown({ entry: { tried: 'duck 2=no;duck 3=yes;sidestep 1=no' } }).map((c) => c[1]), [3, 1]);
+});
 test('R253 a duck starts from what the notes say: duckable, jails or unknown', () => {
   const C = require('../../src/js/advice/common/checks.js');
   const jails = (note, n = 4) => C.jails(note, n);

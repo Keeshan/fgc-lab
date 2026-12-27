@@ -1,13 +1,14 @@
 // The Practice screen: choose their moves, then answer them.
 // ---- ticks, and the cards you have open, last only as long as the practice you are in
 let ticks = new Set(), sheet = null;
-const unfolded = new Set(), picks = new Map(), wide = new Set();
+const unfolded = new Set(), picks = new Map(), hitAt = new Map(), wide = new Set();
 // Called on the way to any other screen, tab, character or game.
 function leavePractice() {
   ticks = new Set();
   sheet = null;
   unfolded.clear();
   picks.clear();
+  hitAt.clear();
   wide.clear();
   search.practice = '';
   if (view) Object.assign(view, { run: false, more: false });
@@ -92,7 +93,7 @@ function study(m) {
   const punishes = [...new Set([...found, ...((res && res.all) || [])])].sort((a, b) => { const x = punisher(a), y = punisher(b); return y.launch - x.launch || y.damage - x.damage || x.frames - y.frames; });
   const marks = g.beatenBy;
   const list = row ? window.Checks.checks({ level: row[2], notes: g.notes, tags: g.tags, beatenBy: marks, entry, me: view.me, duck: ducks(), sidestep: steps(),
-    duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes, pick: picks.get(m.id) }) : [];
+    duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes, pick: picks.get(m.id), at: hitAt.get(m.id) }) : [];
   const cards = cardsFor(m, advice).filter((c) => c.why !== 'You wrote this');
   const last = levelsOf(g.level).length;
   const way = advice && advice.ways.find(([what]) => what === `Duck hit ${last}` || what === 'Duck it');

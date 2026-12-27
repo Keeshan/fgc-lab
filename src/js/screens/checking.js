@@ -38,9 +38,11 @@ function result(found, check, value) {
   window.scrollBy(0, at() - before);
 }
 // ---- what to try in the game, one line each, and what happened
+const before = (n) => n === 2 ? 'block 1st' : `block the first ${n - 1}`;
+// The name of a line and how to try it. With more than one hit to choose from, the buttons under it say which.
 const LINES = {
-  duck: (c) => [`Duck ${nth(c.hit)} hit`, 'block, then hold down'],
-  sidestep: (c) => [c.hit > 1 ? `Sidestep ${nth(c.hit)} hit` : 'Sidestep it', 'tap up or down'],
+  duck: (c) => [c.hits.length > 1 ? 'Duck' : `Duck ${nth(c.hit)} hit`, `${before(c.hit)}, then hold down`],
+  sidestep: (c) => [c.hits.length > 1 ? 'Sidestep' : 'Sidestep it', c.hit > 1 ? `${before(c.hit)}, then step` : 'tap up or down'],
   jab: (c) => [`Jab ${nth(c.hit)} hit`, 'block, then press 1'],
   punish: () => ['Punish', 'after blocking it all'],
 };
@@ -61,7 +63,11 @@ function alternatives(found) {
     buttons.push(tap(check, '✗', state === 'no', 'no', `${title}: does not work`), tap(check, '?', !state, '', `${title}: not known`));
     return h('div', { class: 'line-try', role: 'group', 'aria-label': title },
       h('div', {}, h('b', {}, title), h('small', {}, how), !check.yours && check.why ? h('small', {}, `${check.why}, not tested`) : null),
-      h('div', { class: 'taps' }, buttons));
+      h('div', { class: 'taps' }, buttons),
+      (check.hits || []).length > 1 ? h('div', { class: 'on-hit', role: 'group', 'aria-label': `${title} on hit` }, 'On hit', check.hits.map((n) => button(nth(n), () => {
+        hitAt.set(m.id, { ...hitAt.get(m.id), [check.kind]: n });
+        render();
+      }, { 'aria-pressed': String(n === check.hit) }))) : null);
   };
   const punishes = (check) => {
     const all = wide.has(m.id), more = check.commands.some((c) => !found.short.has(c));
@@ -76,7 +82,7 @@ function alternatives(found) {
   return h('div', { class: 'alts' },
     h('p', {}, `Set ${view.them} to repeat `, h('span', { class: 'input' }, m.input), ', then try:'),
     checks.map((c) => [line(c), c.kind === 'punish' ? punishes(c) : null]),
-    button('Close ⌃', () => { unfolded.delete(m.id); picks.delete(m.id); wide.delete(m.id); render(); }, { class: 'shut' }));
+    button('Close ⌃', () => { unfolded.delete(m.id); picks.delete(m.id); hitAt.delete(m.id); wide.delete(m.id); render(); }, { class: 'shut' }));
 }
 // ---- the answers: one is picked, and it is yours
 function answerSheet(found) {

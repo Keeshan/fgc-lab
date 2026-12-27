@@ -26,31 +26,40 @@
     return [...out].sort((a, b) => a - b);
   }
 
-  // The lines a move gets, only where the data allows each could work. yours: your own result
+  // The lines a move gets, only where the data allows each could work. A duck or a sidestep can be on more
+  // than one hit: hits lists them and hit is the one shown. yours: your own result
   // ('yes', 'no', 'left', 'right', 'both'). data: what holds until you have one, and why says so.
   // about: { level, notes, tags, beatenBy (the marks in force), entry (yours: tried), me,
   //   duck and sidestep (the game has them), duckable (hits), jab (your jab's startup), punishable,
-  //   punishes (commands, best first), pick (the punish you are looking at) }
-  function checks({ level, notes, tags, beatenBy, entry = {}, me, duck, sidestep, duckable = [], jab, punishable, punishes = [], pick }) {
+  //   punishes (commands, best first), pick (the punish you are looking at), at (the hits you are looking at, by kind) }
+  function checks({ level, notes, tags, beatenBy, entry = {}, me, duck, sidestep, duckable = [], jab, punishable, punishes = [], pick, at = {} }) {
     const hit = levels(level), n = hit.length, tried = read(entry.tried);
     const out = [];
     const SIDE = { left: 'left', right: 'right', either: 'both' };
-    const add = (kind, at, key, data, why) => {
-      const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === at);
+    const line = (kind, n, data, why) => {
+      const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === n);
       const marked = mark && (kind === 'sidestep' ? SIDE[mark.side] : 'yes');
-      out.push({ kind, hit: at, key, yours: marked || tried.get(key), data, why });
+      const key = kind === 'jab' ? 'jab' : `${kind} ${n}`;
+      return { kind, hit: n, key, yours: marked || tried.get(key), data, why };
+    };
+    // The hit you are looking at, else the one you found to work, else one you tried, else the first of them.
+    const choose = (kind, lines) => {
+      const shown = lines.find((l) => l.hit === at[kind]) || lines.find((l) => l.yours && l.yours !== 'no') || lines.find((l) => l.yours) || lines[0];
+      if (shown) out.push({ ...shown, hits: lines.map((l) => l.hit).sort((a, b) => a - b) });
     };
     if (duck) {
-      const jailed = jails(notes, n);
-      for (let at = 2; at <= n; at++) {
-        if (!isHigh(hit[at - 1]) && !duckable.includes(at)) continue;
-        const said = duckable.includes(at) ? ['yes', 'Wavu says it works'] : jailed.includes(at) ? ['no', 'Wavu says it jails'] : [];
-        add('duck', at, `duck ${at}`, ...said);
+      const jailed = jails(notes, n), lines = [];
+      for (let h = 2; h <= n; h++) {
+        if (!isHigh(hit[h - 1]) && !duckable.includes(h)) continue;
+        const said = duckable.includes(h) ? ['yes', 'Wavu says it works'] : jailed.includes(h) ? ['no', 'Wavu says it jails'] : [];
+        lines.push(line('duck', h, ...said));
       }
+      choose('duck', lines);
     }
-    if (sidestep && n && !/(?:^| )hom/.test(tags || '')) add('sidestep', n, `sidestep ${n}`);
+    // The last hit comes first: it is the one a step is most often for.
+    if (sidestep && !/(?:^| )hom/.test(tags || '')) choose('sidestep', hit.map((_, i) => line('sidestep', n - i)));
     const gap = /interrupt with i(\d+)/i.exec(notes || '');
-    if (duck && n > 1 && jab && !(gap && +gap[1] < jab)) add('jab', 2, 'jab');
+    if (duck && n > 1 && jab && !(gap && +gap[1] < jab)) out.push(line('jab', 2));
     if (punishable && punishes.length) {
       const key = (c) => `punish ${me} ${c}`;
       // The one you are looking at, else the best you found to work, else the best there is.
