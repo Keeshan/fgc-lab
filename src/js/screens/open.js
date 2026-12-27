@@ -210,7 +210,8 @@ $('chosen').addEventListener('change', async (e) => {
 window.addEventListener('storage', async (e) => {
   const packs = e.key === Store.PACKS_CHANGED;
   if (e.key !== store.key && !packs) return;
-  if (draft) return say('Changed in another tab. Save here will overwrite it.');
+  // A move only opened in practice holds nothing: it is read again with the rest.
+  if (screen === 'edit' || edited()) return say('Changed in another tab. Save here will overwrite it.');
   if (packs) await shelf.refresh();
   // Another tab wrote the files, so they are read again.
   if (folder && folder.state === 'on') await connectGame(game.id);

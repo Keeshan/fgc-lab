@@ -111,6 +111,8 @@ const { chromium } = require('playwright');
   await nothing();
   assert.ok(await p.locator('#savebar').isVisible());
   assert.ok(await p.evaluate(() => document.querySelector('header').inert && document.getElementById('controls').inert));
+  // An Undo left from before can't be used over unsaved changes.
+  assert.ok(await p.locator('#note button').isHidden());
   await p.click('#cancel');
   assert.deepEqual(await counted(), [was, of]);
   await same().locator('button.try').click();

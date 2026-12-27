@@ -11,7 +11,7 @@ function render() {
   // A move open in practice with nothing changed yet follows your data, or is let go once it is off screen.
   if (draft && !editing && !edited()) {
     draft = draftPack = null;
-    if (view.tab === 'practice' && view.run && checking) startDraft();
+    if (!screen && view.tab === 'practice' && view.run && checking) startDraft();
   }
   $('more').hidden = document.querySelector('header nav').hidden = editing;
   $('editing').hidden = !editing;
@@ -19,7 +19,7 @@ function render() {
   const games = [...Object.keys(Games.built).map((id) => [id, gameName(id)]), ...loaded().map((p) => [p.id, p.name || p.id])];
   $('game').replaceChildren(...games.map(([id, name]) => h('option', { value: id }, name)));
   $('game').value = game.id;
-  $('game').disabled = !!draft;
+  $('game').disabled = editing;
   // Only a game you loaded, a copy included, can be removed.
   $('remove-game').hidden = Games.preloaded(game.id);
   $('problem').hidden = !store.problem;
@@ -50,9 +50,13 @@ function saveBar() {
   const editing = screen === 'edit', unsaved = !editing && edited();
   $('savebar').hidden = !editing && !unsaved;
   document.body.classList.toggle('saving', editing || unsaved);
+  // An Undo from before would drop, or be undone by, what is not saved yet.
+  if (unsaved && $('note').querySelector('button')) $('note').hidden = true;
   for (const el of [document.querySelector('header'), $('controls'), ...$('main').querySelectorAll('.bar')]) el.inert = unsaved;
 }
-for (const type of ['input', 'change']) $('main').addEventListener(type, () => { saveBar(); drawLegend(); });
+for (const type of ['input', 'change']) $('main').addEventListener(type, saveBar);
+// Searching and opening a move put icons on screen or take them off without a redraw.
+for (const type of ['input', 'change', 'click']) document.addEventListener(type, drawLegend);
 $('main').addEventListener('toggle', drawLegend, true);
 const SCREENS = { edit: editScreen, settings: settingsScreen, open: openScreen_, new: newScreen };
 const menu = (open) => {
