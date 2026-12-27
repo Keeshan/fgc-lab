@@ -381,7 +381,7 @@ test('R81 ducking and sidestepping are offered as far as the data says', () => {
   assert.deepEqual(evade({ level: 'h, h, m' }), []);
   const row = (input, dmg, hit) => [input, '', 'm', dmg, 'i14', '', hit, '', '', ''];
   const yours = [row('ws3', '20', '+10g'), row('ws2', '14', '+39a'), row('ws4,4', '28', '+4')];
-  assert.deepEqual(evade({ level: 'h, h, m, h', beatenBy: { duck: [{ hits: [4] }] } }, yours), [['Duck hit 4', '', 'ws2', true]]);
+  assert.deepEqual(evade({ level: 'h, h, m, h', beatenBy: { duck: [{ hits: [4] }] } }, yours), [['Duck hit 4', 'your mark', 'ws2', true]]);
   assert.deepEqual(evade({ level: 'h' }), [['Duck it', '', undefined, false]]);
   assert.deepEqual(evade({ level: 'm', tags: 'hom', notes: '* Has good left sidestep tracking\n* Sidesteps to the right' }), [['Homing', ''], ['Tracks left', '']]);
   assert.deepEqual(evade({ level: 'm, m', notes: '* Whiffs vs SSL, SWL and SWR from 1st block' }), [['Sidestep left hit 2', '']]);
@@ -1358,8 +1358,9 @@ test('R203 R204 a duck is the answer only where the last hit is known to be duck
   // A mid is never ducked, whatever is kept.
   assert.deepEqual(S.duckable({ ...their, beatenBy: { duck: [{ hits: [3, 9] }] } }), []);
   const said = (notes) => S.duckable({ level: 'h, h, h', notes });
-  assert.deepEqual([said('* Duckable'), said('* Duckable from 2nd block (by normal bodies)'), said('* Duckable on 1st block'), said('* Duckable on normal hit'), said('* -19 if entire string is ducked')],
-    [[3], [3], [2], [], []]);
+  assert.deepEqual([said('* Duckable'), said('* Duckable from 2nd block'), said('* Duckable on 1st block'), said('* Duckable on normal hit'), said('* Duckable from 2nd block (by normal bodies)'), said('* -19 if entire string is ducked')],
+    [[3], [3], [2], [], [], []]);
+  assert.equal(S.evade({ level: 'h, h', notes: '* Duckable' })[0][1], 'Wavu’s note, not confirmed');
   const all = [['1,1', '', 'h, h', '', '', '-8'], ['1,2', '', 'h, h', '', '', '-6']];
   assert.equal(S.followups(all, '1,1').duck, '');
 });
@@ -1402,4 +1403,17 @@ test('R206 R208 a frame data refresh keeps beatenBy, and converts what was saved
   assert.deepEqual(moves[0].beatenBy, { sidestep: [{ side: 'left', hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] });
   assert.deepEqual([moves[0].step, moves[0].intr, moves[0].intrHit], [undefined, undefined, undefined]);
   assert.deepEqual(moves[1].beatenBy, { duck: [{ hits: [1] }] });
+});
+
+test('STD-010 carrying over another copy adds its marks to yours, and lists what it replaced', () => {
+  const Split = require('../../src/js/core/split.js');
+  const held = { ...M.empty(), frames: { Law: { '1,2': { beatenBy: { duck: [{ hits: [2] }], sidestep: [{ side: 'left', hits: [2] }] } } } } };
+  const other = { ...M.empty(), frames: { Law: { '1,2': { beatenBy: { sidestep: [{ side: 'right', hits: [2] }] } } } } };
+  const out = Split.merge(held, other);
+  assert.deepEqual(out.frames.Law['1,2'].beatenBy, { duck: [{ hits: [2] }], sidestep: [{ side: 'right', hits: [2] }] });
+  assert.match(out.unplaced[0].text, /"side":"left"/);
+  const pack = (beatenBy) => ({ characters: [{ name: 'Law', moves: [{ input: '1,2', ...(beatenBy ? { beatenBy } : {}) }] }] });
+  const data = M.empty();
+  assert.deepEqual(Split.mergeMoves(pack({ duck: [{ hits: [2] }] }), pack({ interrupt: [{ frames: 10, hits: [2] }] }), data).characters[0].moves[0].beatenBy,
+    { duck: [{ hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] });
 });

@@ -12,11 +12,13 @@
 
   // The hits of a move that can be ducked, counted from 1: those you marked, and those Wavu's notes call duckable.
   // "Duckable" alone is read as the last hit, "from 2nd block" or "on 2nd block" as the one after. Only a high counts.
+  // Those readings are not confirmed, so what rests on a note alone says so.
+  const marks = (beatenBy) => (((beatenBy || {}).duck) || []).flatMap((g) => g.hits);
   function duckable({ level, notes, beatenBy }) {
     const hit = levels(level);
-    const found = new Set((((beatenBy || {}).duck) || []).flatMap((g) => g.hits));
+    const found = new Set(marks(beatenBy));
     for (const line of (notes || '').split('\n')) {
-      const said = /^[* ]*Duckable(?: (?:from|on) (\d+)\w\w block)?(?: \([^)]*\))?\s*$/i.exec(line);
+      const said = /^[* ]*Duckable(?: (?:from|on) (\d+)\w\w block)?\s*$/i.exec(line);
       if (said) found.add(said[1] ? +said[1] + 1 : hit.length);
     }
     return [...found].filter((n) => n >= 1 && n <= hit.length && isHigh(hit[n - 1])).sort((a, b) => a - b);
@@ -215,13 +217,13 @@
       .sort((a, b) => launches(b[6]) - launches(a[6]) || damage(b[3]) - damage(a[3]))[0];
     // What follows a duck belongs to the last hit: after an earlier one their string goes on.
     let last = null;
-    const duck = (what, follow) => {
-      const way = [what, '', follow ? after && after[0] : undefined, follow && !!after && launches(after[6])];
+    const duck = (what, follow, why = '') => {
+      const way = [what, why, follow ? after && after[0] : undefined, follow && !!after && launches(after[6])];
       if (follow) last = way;
       ways.push(way);
     };
     if (all.length === 1 && hit.length === 1 && isHigh(hit[0])) duck('Duck it', true);
-    else for (const n of duckable({ level, notes, beatenBy }).reverse()) duck(`Duck hit ${n}`, n === all.length);
+    else for (const n of duckable({ level, notes, beatenBy }).reverse()) duck(`Duck hit ${n}`, n === all.length, marks(beatenBy).includes(n) ? 'your mark' : 'Wavu’s note, not confirmed');
     if (homing(tags)) ways.push(['Homing', '']);
     ways.push(...tracking(notes).map((t) => [t, '']));
     // "Whiffs vs SSR, SW from 2nd block": once you block that hit, step and the next one misses.
@@ -278,6 +280,6 @@
     return group * 1000 + (frames === null ? 999 : frames);
   }
 
-  const api = { duckable, ducking, reason, evade, stop, punishable, stops, doThis, learnRank, REACT, suggest, damage, crush, homing, loose, followups, COMMON, refs, grounded };
+  const api = { marked: marks, duckable, ducking, reason, evade, stop, punishable, stops, doThis, learnRank, REACT, suggest, damage, crush, homing, loose, followups, COMMON, refs, grounded };
   if (typeof module !== 'undefined') module.exports = api; else root.Suggest = api;
 })(this);

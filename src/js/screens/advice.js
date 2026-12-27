@@ -164,13 +164,16 @@ function ideas(m) {
 // Ducking a hit is Tekken 8's advice only.
 const ducks = () => game.rules.rulebook === 'tekken8';
 const duckOf = (g, ways) => ducks() ? S.ducking(g, ways) : undefined;
-// The hit levels of a move, with those you can duck saying so.
-function chips(level, g) {
-  const can = g && ducks() ? S.duckable(g) : [];
-  return (level || '').split(',').map((l) => l.trim()).filter(Boolean).map((l, i) => can.includes(i + 1)
-    ? h('span', { class: 'level duckable', title: `Hit ${i + 1} can be ducked` }, l + ' duck')
-    : h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, l));
+// The hit levels of a move, each with what says it can be ducked: 'duck' for a mark, 'duck?' for Wavu's note alone.
+function duckLevels(level, g) {
+  const can = g && ducks() ? S.duckable(g) : [], mine = g && ducks() ? S.marked(g.beatenBy) : [];
+  return (level || '').split(',').map((l) => l.trim()).filter(Boolean)
+    .map((l, i) => [l, can.includes(i + 1) ? mine.includes(i + 1) ? 'duck' : 'duck?' : '']);
 }
+const levelText = (g) => duckLevels(g.level, g).map((x) => x.filter(Boolean).join(' ')).join(', ');
+const chips = (level, g) => duckLevels(level, g).map(([l, duck], i) => duck
+  ? h('span', { class: 'level duckable', title: duck === 'duck' ? `Hit ${i + 1} can be ducked` : `Wavu calls hit ${i + 1} duckable: not confirmed` }, `${l} ${duck}`)
+  : h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, l));
 // Their frames: on block unless you ask for more. The number turns red when you can punish it.
 function theirFrames(m) {
   const g = dataOf.get(m);
@@ -275,16 +278,19 @@ function yourSide(m, known) {
   const g = dataOf.get(m), advice = advise(m), { res, words } = advice;
   const best = res && (res.pick || res.punishes[0] || res.listed[0]);
   const [only, ...others] = m.responses;
-  const own = only && !(best && !others.length && !only.alt && M.command(only.text) === M.command(best.input));
+  const ducked = g && !(res && res.pick) && !advice.mine[0] ? duckOf(g, advice.ways) : undefined;
+  // An answer that only repeats the app's punish reads as the app's, unless a duck would take its place.
+  const own = only && !(!ducked && best && !others.length && !only.alt && M.command(only.text) === M.command(best.input));
   const rule = !own && !(res && res.pick) ? advice.mine[0] : null;
-  const duck = !own && !rule && g && !(res && res.pick) ? duckOf(g, advice.ways) : undefined;
+  const duck = own ? undefined : ducked;
   const then = duck && duck[2];
   const said = own ? linked(known, m.responses.map((r) => r.text).join(', ')) : null;
   const dmg = duck ? then && known.get(then) : best && known.get(M.command(best.input));
   // Shown with the answer once More is open, so it is clear which move the reason is for.
   const reason = !own && !rule && !duck && res && S.reason(g, res);
   const why = own ? { label: 'Your answer' } : rule ? { label: ruleTitle(rule), text: rule.because }
-    : duck ? { label: 'Duck', text: words(`Hit ${duck[0].replace(/\D/g, '')} can be ducked.`) }
+    : duck ? { label: 'Duck', text: words(duck[1] === 'your mark' ? `Hit ${duck[0].replace(/\D/g, '')} can be ducked.`
+      : `Wavu’s note calls hit ${duck[0].replace(/\D/g, '')} duckable. Not confirmed: try it in practice mode.`) }
     : reason && (words(reason.text) || !reason.text) ? { label: reason.label, text: words(reason.text) } : null;
   const reply = own ? h('div', { class: 'reply' }, said)
     : rule ? h('div', { class: 'reply app' }, rule.text ? h('b', {}, rule.text) : rule.items.map((x) => myMove(known, x)))

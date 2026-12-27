@@ -73,7 +73,7 @@ function matchupEditor() {
   }));
   const row = (m) => {
     const open = ui.open === m.id, data = dataOf.get(m);
-    const facts = [m.input, data && data.level, data && data.block && 'on block ' + data.block].filter(Boolean).join(' · ');
+    const facts = [m.input, data && levelText(data), data && data.block && 'on block ' + data.block].filter(Boolean).join(' · ');
     return h('div', { class: 'card editmove' + (open ? ' editing' : ''), 'data-command': m.input },
       button([h('b', {}, num(m), m.name || m.input || 'New move'), ' ', h('span', { class: 'small dim' }, facts), tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed')],
         openItem(m.id), { class: 'movehead', 'aria-expanded': String(open) }),

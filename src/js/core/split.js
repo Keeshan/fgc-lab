@@ -43,6 +43,21 @@
   }
   const isMarks = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((groups) => Array.isArray(groups)
     && groups.every((g) => !!g && Array.isArray(g.hits) && g.hits.every((n) => Number.isInteger(n) && n >= 1)));
+  // Two sets of marks together. Where both mark a hit for an action differently, over wins and lost() gets the other.
+  function joinMarks(base, over, lost) {
+    let out = base && clone(base);
+    for (const action of Object.keys(over || {})) {
+      for (const { hit, ...detail } of marked(over, action)) {
+        const was = marked(out, action).find((m) => m.hit === hit);
+        if (was) {
+          const { hit: at, ...held } = was;
+          if (!same(held, detail)) lost({ action, ...was });
+        }
+        out = setMark(out, action, hit, detail);
+      }
+    }
+    return out;
+  }
   const OLD = ['step', 'stepHit', 'intr', 'intrHit'];
   // Marks saved as step, stepHit, intr and intrHit ("interrupt after this hit"), put under beatenBy, in place.
   // level says how many hits the move has. What can't be read goes to lost() as it was.
@@ -354,7 +369,7 @@
         const mine = left[id] || {};
         delete left[id];
         const move = { id, ...(follows === undefined ? {} : { follows }), command: input, ...m };
-        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
+        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (k === 'beatenBy') move[k] = joinMarks(move[k], v, () => {}); else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
         return move;
       }) };
       if (pack.punishers && pack.punishers[c.name]) file.punishers = pack.punishers[c.name];
@@ -433,7 +448,9 @@
       if (notes) mine.notes = notes;
       c.moves = c.moves.map(({ command: cmd, ...m }) => {
         const move = cmd === undefined ? m : { ...m, input: cmd };
-        upgradeMarks(move, move.level, unread(lost, `${c.name} ${full(move)}`));
+        const bad = unread(lost, `${c.name} ${full(move)}`);
+        if (move.beatenBy !== undefined && !isMarks(move.beatenBy)) { bad({ beatenBy: move.beatenBy }); delete move.beatenBy; }
+        upgradeMarks(move, move.level, bad);
         const held = {};
         for (const k of MARKS) if (move[k] !== undefined) { held[k] = move[k]; delete move[k]; }
         if (!bare(held)) held_.push([c.name, move, held]);
@@ -577,6 +594,7 @@
     const fill = (into, from, label) => {
       for (const [k, v] of Object.entries(from)) {
         if (into[k] === undefined) into[k] = clone(v);
+        else if (k === 'beatenBy') into[k] = joinMarks(into[k], v, (was) => replaced(`${label}${k}`, was));
         else if (!same(into[k], v)) { replaced(`${label}${k}`, into[k]); into[k] = clone(v); }
       }
     };
@@ -616,6 +634,10 @@
         const { id, ...theirs } = m;
         if (at < 0) { now.moves.push(clone(m)); continue; }
         const { id: kept, ...here } = now.moves[at];
+        if (here.beatenBy || theirs.beatenBy) {
+          const both = joinMarks(here.beatenBy, theirs.beatenBy, (was) => differed(`${c.name} ${full(m)} beatenBy`, was));
+          theirs.beatenBy = both;
+        }
         if (!same(here, theirs)) {
           differed(`${c.name} move`, now.moves[at]);
           now.moves[at] = { ...(kept ? { id: kept } : {}), ...clone(theirs) };

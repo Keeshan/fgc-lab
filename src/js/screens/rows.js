@@ -41,7 +41,7 @@ function duel(m, tick, known) {
     more,
     open ? h('div', { class: 'more' },
       h('div', {}, m.mine && tag(true, 'Mine', 'mine')),
-      list([...LABELS.map(([k, label]) => [label, g[k]]), ...Object.entries(m.frames)]),
+      list([...LABELS.map(([k, label]) => [label, k === 'level' ? levelText(g) : g[k]]), ...Object.entries(m.frames)]),
       h('div', { class: 'answer' }, answers(m)), ideas(m), written(view.them, m.input),
       extras(g).length || g.notes ? h('details', { class: 'alldata' }, h('summary', {}, 'All move data'),
         list([['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Goes into', g.into], ...extras(g)]),
@@ -83,7 +83,7 @@ function detail(m, g, by) {
   const sentence = !g ? '' : [n === undefined ? '' : S.punishable(g) ? `You can punish it (${n}).` : n > 0 ? `It keeps the turn on block (+${n}).` : `Safe on block (${n}).`,
     g.into ? `Continues into ${g.into}.` : ''].filter(Boolean).join(' ');
   const tiles = g ? [['Startup', g.startup], ['On block', g.block], ['On hit', g.hit], [labelled('counter', 'Counter hit'), g.counter], ['Damage', g.damage],
-    ['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Hit level', g.level], ...(steps() ? [['Goes into', g.into]] : []), ...extras(g)] : [];
+    ['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Hit level', levelText(g)], ...(steps() ? [['Goes into', g.into]] : []), ...extras(g)] : [];
   return h('div', { class: 'more' },
     m.mine ? h('div', {}, tag(true, 'Mine', 'mine')) : null,
     sentence ? h('p', {}, sentence) : null,
