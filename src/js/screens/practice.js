@@ -101,14 +101,14 @@ const works = (found) => {
 };
 function answerCard(found) {
   const { m, g, said, checks, entry } = found, known = mineByCommand();
-  const tried = !!(entry.tried || entry.checked || entry.beatenBy);
+  const tried = window.Checks.started(entry.tried, view.me) || !!(entry.checked || entry.beatenBy);
   const next = pending(found)[0], ok = works(found);
   const done = checks.length - pending(found).length;
   const combo = said.input && comboOf(view.me, said.input);
   const picked_ = found.cards.find((c) => c.text === (said.input || said.text) || c.text === said.text);
   const rule = said.from === 'app' && picked_ && picked_.rule;
   const hits = levelsOf(g.level).length;
-  const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: levelsOf(g.level).map((l, i) => i + 1).filter((n) => hitMarks(g, n).some((x) => x.wavu)), card: said.from === 'check' ? null : picked_ });
+  const doubtful = window.Checks.doubt({ text: said.text, hits, wavu: ducks() ? S.duckable(g).filter((n) => !S.marked(g.beatenBy).includes(n)) : [], card: said.from === 'check' ? null : picked_ });
   const way = said.from === 'check' ? '' : window.Checks.how(g.level, said.input, (l) => S.stop(l), said.text, picked_);
   // The move your answer presses, if it presses one, is shown like any other; the words before it lead to it.
   const pressed = [said.input, said.text, said.text.split(', then ').pop()].find((c) => c && known.get(c));

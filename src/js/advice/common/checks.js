@@ -38,6 +38,8 @@
 
   // Test again: your punishes against this move and its other results are forgotten; other characters' punishes stay.
   const forget = (tried, me) => write(new Map([...read(tried)].filter(([k]) => k.startsWith('punish ') && !k.startsWith(`punish ${me} `))));
+  // Whether there is anything of yours for Test again to forget.
+  const started = (tried, me) => read(tried).size > read(forget(tried, me)).size;
   const record = (tried, key, result) => write(read(tried).set(key, result));
 
   // How to do the answer in plain words. stop: how the game says to stop one level. text: the answer shown.
@@ -98,6 +100,6 @@
     return card && card.unverified ? 'Unverified' : '';
   }
 
-  const api = { doubt, checks, answer, how, record, forget, read };
+  const api = { doubt, checks, answer, how, record, forget, read, started };
   if (typeof module !== 'undefined') module.exports = api; else root.Checks = api;
 })(this);

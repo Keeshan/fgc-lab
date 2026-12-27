@@ -273,6 +273,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const top = async (sel) => (await page.locator(sel).boundingBox()).y;
   for (const y of [0, 9999]) {
     await page.evaluate((to) => window.scrollTo(0, to), y);
+    for (const sel of ['.banner.progress', '#note', 'header .legend']) assert.ok(await top(sel) >= 0 && await top(sel) < 420, sel);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   // A card still shows below all that on a small phone.
@@ -317,6 +318,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await banner(), /Next: test[\s\S]*1 of 2 tested/);
   await low.locator('button.tested').click();
   assert.match(await banner(), /0 of 2 tested/);
+  assert.equal(await low.locator('button:text-is("Test again")').count(), 0, 'nothing left to forget');
+  assert.equal(await low.locator('button.try').innerText(), 'Test options ›');
   await tab('Moves');
   assert.equal(await block(move('df+1,2').locator('.facts')), facts, 'the same on Moves');
   await page.click('button.chip:has-text("Filter")');

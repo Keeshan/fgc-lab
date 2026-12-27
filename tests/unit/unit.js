@@ -1527,6 +1527,14 @@ test('R229 every answer of the app says how: the right button for an interrupt, 
   assert.equal(how('Wake-up kick', { when: 'When you expect this move' }), 'When you expect this move');
   assert.equal(how('wait and see'), '');
 });
+test('R244 results for another character do not make a move look started', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  assert.equal(C.started('punish Kazuya df+2=no', 'Jin'), false);
+  assert.equal(C.started('punish Kazuya df+2=no;punish Jin ws2=no', 'Jin'), true);
+  assert.equal(C.started('duck 2=no', 'Jin'), true);
+  assert.equal(C.started(undefined, 'Jin'), false);
+});
+
 test('R229 parry, backdash and sidewalk say what to press', () => {
   const C = require('../../src/js/advice/common/checks.js');
   const how = (text) => C.how('l', undefined, undefined, text);

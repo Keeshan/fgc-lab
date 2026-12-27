@@ -245,7 +245,7 @@ const SPEEDS = [10, 11, 12, 13, 14, 15];
 function hitRow(c, item) {
   const at = item.row[0], marks = entryOf(c, at).beatenBy;
   const levels = String(item.row[2]).split(',').map((l) => l.trim()).filter(Boolean);
-  const g = { level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8], beatenBy: marks };
+  const g = { level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8], beatenBy: marks, tried: entryOf(c, at).tried };
   const set = (action, hit, detail) => setEntry(c, at, 'beatenBy', Split.setMark(entryOf(c, at).beatenBy, action, hit, detail));
   // Picking anything, Nothing included, means you have tried it.
   const tried = () => { setEntry(c, at, 'checked', 'yes'); render(); };
