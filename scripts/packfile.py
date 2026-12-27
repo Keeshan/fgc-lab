@@ -16,7 +16,7 @@ import re
 WRAPPED = re.compile(r'\A(?://.*\r?\n)*PackFiles\.add\("(?:[^"\\]|\\.)*",\r?\n([\s\S]*)\);\s*\Z')
 # What you keep on a move, carried across when you overwrite a character (src/js/core/split.js has the same list).
 OLD_MARKS = ('step', 'stepHit', 'intr', 'intrHit')
-YOURS = ('beatenBy', 'fields', 'combo', 'key', 'title', 'number', 'advice', 'myNote')
+YOURS = ('beatenBy', 'checked', 'fields', 'combo', 'key', 'title', 'number', 'advice', 'myNote')
 # What you keep in a character's file beside its moves.
 BESIDE = ('added', 'tips', 'notes')
 VERSION = 2

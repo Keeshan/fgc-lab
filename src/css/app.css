@@ -139,8 +139,21 @@ button.x { padding: 9px 12px; color: var(--red); }
 .hitrow > small { display: block; font-size: 11px; color: var(--dim); }
 .hitrow > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .hitrow .hitmarks { min-width: 46px; }
-.unmark { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 36px; padding: 4px 8px; }
-.editmove select.addmark { width: 46px; min-height: 36px; padding: 2px 6px; }
+.hitrow button.hit { background: none; border: 1px solid transparent; padding: 4px; min-height: 36px; }
+.hitrow button.hit[aria-expanded="true"] { border-color: var(--blue); }
+.hitpick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hitpick .pickmark { min-width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; padding: 4px 8px; }
+.hitpick .pickmark[aria-pressed="true"] { border-color: var(--blue); background: var(--line); }
+.hitpick .speed { min-height: 40px; }
+.allfields { margin-top: 8px; }
+.checkmove { grid-column: 1 / -1; margin-top: 8px; min-width: 0; }
+.checkmove .try { width: 100%; text-align: left; border: 1px dashed var(--them); color: var(--them); background: none; }
+.checkmove .link { border: 0; background: none; color: var(--blue); padding-left: 0; }
+#savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; background: var(--card); border-top: 1px solid var(--line); }
+#savebar[hidden] { display: none; }
+body.saving { padding-bottom: 70px; }
+body.saving #note { bottom: 76px; }
+[inert] { opacity: .5; }
 .frameboxes .addfield { align-self: end; min-height: 36px; padding: 4px; border-style: dashed; }
 .newfield { grid-column: 1 / -1; display: flex; gap: 6px; align-items: end; }
 .newfield label { flex: 1; }

@@ -191,15 +191,20 @@ const moveOf = (c, input) => framesOf(c).find((r) => r[0] === input);
 const asGiven = (r) => ({ level: r[2], notes: r[8], ...(r[14] || {}) });
 const chipsOf = (c, input, level) => { const r = moveOf(c, input); return chips(level, r && asGiven(r)); };
 const lastIcons = (c, input) => { const r = moveOf(c, input); return r ? hitMarks(asGiven(r), levelsOf(r[2]).length).map(icon) : []; };
-// What the icons mean, said once on a screen.
-function legend() {
+// What the icons on screen mean, said once. Nothing to explain where there are none.
+function drawLegend() {
+  const main = $('main'), old = main.querySelector(':scope > .legend');
+  if (old) old.remove();
+  const shown = [...main.querySelectorAll('.mk')].filter((e) => e.checkVisibility());
+  if (!shown.length) return;
   const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
-  const side = (k) => ({ action: 'sidestep', icon: SIDES[k][1], name: `Sidesteppable: ${SIDES[k][0].toLowerCase()}` });
-  return h('div', { class: 'legend', 'aria-label': 'What the icons mean' },
-    ducks() ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
-    steps() && SIDES.left ? [line([side('left'), side('right')], 'Sidesteppable left or right'), line([side('either')], 'Either way')] : null,
-    line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)'),
-    ducks() ? line([{ action: 'duck', icon: 'D', name: 'Duckable, not confirmed', wavu: true }], 'Faded: from Wavu, not confirmed') : null);
+  const has = (action, text) => shown.some((e) => e.classList.contains(action) && !e.classList.contains('wavu') && (!text || e.textContent === text));
+  const sides = Object.entries(SIDES || {}).filter(([, [, short]]) => has('sidestep', short));
+  main.prepend(h('div', { class: 'legend', 'aria-label': 'What the icons mean' },
+    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
+    sides.map(([, [text, short]]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
+    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
+    shown.some((e) => e.classList.contains('wavu')) ? line([{ action: 'duck', icon: 'D', name: 'Duckable, not confirmed', wavu: true }], 'Faded: from Wavu, not confirmed') : null));
 }
 // Their frames: on block unless you ask for more. The number turns red when you can punish it.
 function theirFrames(m) {

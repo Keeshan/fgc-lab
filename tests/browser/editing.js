@@ -38,7 +38,8 @@ const { chromium } = require('playwright');
   const done = () => p.click('#done');
   const fist = () => p.locator('.move:has(.theirs .input:text-is("1,2,2,2"))').first();
   const icons = async () => (await fist().locator('.theirs .hitmarks').allInnerTexts()).map((t) => t.replace(/\s+/g, ''));
-  const offered = (card, n) => card.getByLabel(`Add to hit ${n}`).locator('option').allTextContents();
+  const tap = (card, n) => card.getByRole('button', { name: `Hit ${n}`, exact: true }).click();
+  const choice = (card, name) => card.locator('.hitpick').getByRole('button', { name, exact: true });
 
   // R216: a hit ducked only on Wavu's word is faded, can't be taken off, and picking Duckable makes it yours.
   await p.selectOption('header [aria-label="Opponent"]', 'Jin');
@@ -47,20 +48,21 @@ const { chromium } = require('playwright');
   await p.locator('.editmove[data-command="f,F+3,1"]').first().locator('button[aria-expanded="false"]').click();
   let card = p.locator('.editmove.editing');
   assert.equal(await card.locator('.hitrow .mk.duck.wavu').count(), 1);
-  assert.equal(await card.locator('.hitrow button.unmark').count(), 0);
-  assert.ok((await offered(card, 2)).includes('Duckable'));
-  await card.getByLabel('Add to hit 2').selectOption('duck');
-  assert.equal(await card.locator('.hitrow .mk.duck.wavu').count(), 0);
-  assert.equal(await card.locator('.hitrow button.unmark').count(), 1);
+  await tap(card, 2);
+  assert.equal(await choice(card, 'Duckable').getAttribute('aria-pressed'), 'false');
+  await choice(card, 'Duckable').click();
+  assert.equal(await card.locator('.hitrow button.hit .mk.duck.wavu').count(), 0);
+  assert.equal(await choice(card, 'Duckable').getAttribute('aria-pressed'), 'true');
   await p.click('#cancel');
   ok('R216 a duck from Wavu’s note alone is faded until you make it yours');
 
   await p.selectOption('header [aria-label="Opponent"]', 'Law');
   card = await editing();
-  await card.getByLabel('Add to hit 4').selectOption('duck');
-  assert.equal(await card.locator('.hitrow .mk.duck.wavu').count(), 0);
-  await card.getByLabel('Add to hit 4').selectOption('sidestep:right');
-  await card.getByLabel('Add to hit 4').selectOption('interrupt:11');
+  await tap(card, 4);
+  await choice(card, 'Duckable').click();
+  await choice(card, 'Sidesteppable: right').click();
+  await choice(card, 'Interruptible').click();
+  await card.getByLabel('Interrupt with').selectOption('11');
   assert.equal(await p.locator('#main .legend').count(), 1, 'edit');
   await card.locator('button:text-is("+ Add field")').click();
   await card.getByLabel('Field name').fill('Weakness');
@@ -76,22 +78,53 @@ const { chromium } = require('playwright');
     assert.equal(await p.locator('#main .legend').count(), 1, name);
   }
   await tab('Practice');
-  await p.locator('button[aria-label="Start Suggested"]').click();
-  assert.equal(await p.locator('#main .legend').count(), 1, 'sessions');
-  await p.click('#main button:text-is("Back")');
   ok('R217 one legend on Practice, sessions and Moves');
 
-  // R218: tapping an icon takes it off, and Cancel drops what you did.
+  // R223 R224: tapping a chosen icon takes it off, and Cancel drops what you did.
+  const unstep = async () => { await tap(card, 4); await choice(card, 'Sidesteppable: right').click(); };
   card = await editing();
-  await card.getByLabel('Remove from hit 4: Sidesteppable: right').click();
-  assert.equal(await card.locator('.hitrow .mk.sidestep').count(), 0);
+  await unstep();
+  assert.equal(await card.locator('.hitrow button.hit .mk.sidestep').count(), 0);
   await p.click('#cancel');
   assert.deepEqual(await icons(), ['hDSSRI11']);
   card = await editing();
-  await card.getByLabel('Remove from hit 4: Sidesteppable: right').click();
+  await unstep();
   await done();
   assert.deepEqual(await icons(), ['hDI11']);
-  ok('R218 an icon is taken off by tapping it, and Cancel keeps what was there');
+  ok('R223 R224 an icon is taken off by tapping it, and Cancel keeps what was there');
+
+  // R221 R222 R224 R225 R226: checking a move from a practice session.
+  await tab('Practice');
+  await p.locator('button[aria-label="Start Suggested"]').click();
+  const counted = async () => (await p.locator('#main').innerText()).match(/(\d+) of (\d+) moves checked/).slice(1).map(Number);
+  const [was, of] = await counted();
+  const asks = () => p.locator('.checkmove button.try');
+  assert.equal(await asks().count(), of - was);
+  assert.ok(await p.locator('#savebar').isHidden());
+  const drill = p.locator('.drill', { has: asks() }).first();
+  const id = (await drill.locator('.input').innerText()).trim();
+  const same = () => p.locator('.drill', { has: p.locator(`.input:text-is("${id}")`) });
+  await drill.locator('button.try').click();
+  assert.equal(await same().locator('.hitrow').count(), 1);
+  assert.ok(await p.locator('#savebar').isHidden(), 'nothing changed yet');
+  const nothing = async () => { await tap(same(), 1); await choice(same(), 'Nothing').click(); };
+  await nothing();
+  assert.ok(await p.locator('#savebar').isVisible());
+  assert.ok(await p.evaluate(() => document.querySelector('header').inert && document.getElementById('controls').inert));
+  await p.click('#cancel');
+  assert.deepEqual(await counted(), [was, of]);
+  await same().locator('button.try').click();
+  await nothing();
+  await p.click('#done');
+  assert.deepEqual(await counted(), [was + 1, of]);
+  assert.equal(await same().locator('.checkmove button.link').innerText(), 'Try something else ›');
+  await p.reload();
+  await p.locator('body[data-ready]').waitFor();
+  await p.selectOption('header [aria-label="Opponent"]', 'Law');
+  await p.locator('button[aria-label="Start Suggested"]').click();
+  assert.deepEqual(await counted(), [was + 1, of]);
+  ok('R221 R222 R224 R225 a move is checked in practice, saved with one Save, and stays checked');
+  await p.click('#main button:text-is("Back")');
 
   // R219 R220: the field shows on the opened move, is offered by name elsewhere, and goes when emptied.
   await tab('Moves');

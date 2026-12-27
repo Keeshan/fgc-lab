@@ -142,6 +142,34 @@ function sessionsEditor() {
     h('div', { class: 'row tools' }, chip),
     finder(`Search ${view.them}’s moves`, focusFirst(moves.filter((m) => !ui.punish || punishes(m))), (m) => `${m.number} ${m.name} ${searched(m)} ${m.input}`, row)];
 }
+// ---- checking a move while you practise: the editor's own component, opened in place
+let checking = '';
+// Their move as the game lists it, where it has hits to check.
+function checkRow(m) {
+  const row = M.byCommand(framesOf(view.them), (r) => r[0]).get(m.input);
+  return row && levelsOf(row[2]).length ? row : null;
+}
+const isChecked = (row) => { const e = (((current().frames || {})[view.them]) || {})[keyOf(view.them, row[0])] || {}; return !!(e.checked || e.beatenBy); };
+function checkedCount(moves) {
+  const rows = moves.map(checkRow).filter(Boolean);
+  return rows.length ? h('p', { class: 'dim small' }, `${rows.filter(isChecked).length} of ${rows.length} moves checked`) : null;
+}
+function checkBox(m) {
+  const row = checkRow(m);
+  if (!row) return null;
+  if (checking === m.id && draft) {
+    const item = charItems(view.them).find((x) => x.row && x.row[0] === row[0]);
+    if (item) return h('div', { class: 'checkmove editmove editing' }, moveFields(view.them, item),
+      button('▾ Close', () => { checking = ''; render(); }, { class: 'shorter', 'aria-expanded': 'true' }));
+  }
+  const done = isChecked(row);
+  return h('div', { class: 'checkmove' }, button(done ? 'Try something else ›' : 'Try it: what beats this move? ›', () => {
+    if (!draft && !startDraft()) return;
+    checking = m.id;
+    ui.hit = null;
+    render();
+  }, { class: done ? 'link' : 'try', 'aria-expanded': 'false' }));
+}
 // Said under a duck that rests on Wavu's note alone.
 function unsure(g, answers) {
   const hits = answers.map((t) => +((/^Duck hit (\d+)/.exec(t) || [])[1] || 0));
@@ -152,7 +180,8 @@ function sessionRun(s, moves) {
   if (s.kind === 'offence') return offenceRun(s);
   const known = mineByCommand();
   const heads = h('div', { class: 'versus heads' }, h('b', {}, `${view.them} does`), h('b', {}, 'You answer'));
-  return [heads, s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).sort((a, b) => focusRank(a) - focusRank(b)).map((m) => card('drill versus',
+  const list = s.ids.map((id) => moves.find((m) => m.id === id)).filter(Boolean).sort((a, b) => focusRank(a) - focusRank(b));
+  return [checkedCount(list), heads, list.map((m) => card('drill versus',
     h('div', {}, h('div', {}, num(m), m.name), h('div', { class: 'input' }, m.input), dataOf.get(m) ? chips(dataOf.get(m).level, dataOf.get(m)) : null, h('span', { class: 'frames' }, quick(m))),
-    h('div', {}, answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t))), unsure(dataOf.get(m), answersFor(s, m)))))];
+    h('div', {}, answersFor(s, m).map((t) => h('div', { class: 'answer' }, known.has(t) ? myMove(known, { input: t, name: (known.get(t) || [])[1] }) : linked(known, t))), unsure(dataOf.get(m), answersFor(s, m))), checkBox(m)))];
 }

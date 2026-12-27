@@ -139,13 +139,18 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // R203 R205: tick the last hit, and the duck is the answer, said on the hit too.
   await editing('Moves');
   let marked = await command('1,2,2,2');
-  const offered = (n) => marked.getByLabel(`Add to hit ${n}`).locator('option').allTextContents();
-  // R218: a hit offers only what it can take.
-  assert.ok(!(await offered(3)).includes('Duckable') && (await offered(4)).includes('Duckable'));
-  assert.ok(!(await offered(1)).some((o) => /Interruptible|Duckable/.test(o)));
-  await marked.getByLabel('Add to hit 4').selectOption('duck');
-  await marked.getByLabel('Add to hit 4').selectOption('interrupt:12');
-  await marked.getByLabel('Remove from hit 4: Interruptible with i12 or faster').click();
+  // R223: a hit offers only what it can take.
+  const tap = (n) => marked.getByRole('button', { name: `Hit ${n}`, exact: true }).click();
+  const choice = (name) => marked.locator('.hitpick').getByRole('button', { name, exact: true });
+  await tap(3);
+  assert.equal(await choice('Duckable').count(), 0);
+  await tap(1);
+  assert.equal(await choice('Duckable').count() + await choice('Interruptible').count(), 0);
+  await tap(4);
+  await choice('Duckable').click();
+  await choice('Interruptible').click();
+  await marked.getByLabel('Interrupt with').selectOption('12');
+  await choice('Interruptible').click();
   await done();
   // Your own answer still comes first. Without it, the duck is the answer.
   assert.match(await fist.locator('.yours').innerText(), /Crouch under the last punch/);
@@ -158,7 +163,9 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // R215 R217: the icon is under its hit, and the legend says what it is, once.
   assert.deepEqual(await fist.locator('.theirs .hitmarks').allInnerTexts().then((x) => x.map((t) => t.replace(/\s+/g, ''))), ['hD']);
   assert.equal(await page.locator('#main .legend').count(), 1);
-  assert.match(await page.locator('#main .legend').innerText(), /Duckable[\s\S]*Interruptible/);
+  assert.match(await page.locator('#main .legend').innerText(), /Duckable/);
+  // R226: only what is on screen is explained.
+  assert.doesNotMatch(await page.locator('#main .legend').innerText(), /Interruptible|Sidesteppable/);
   const storm = move('b+1,2,2');
   assert.match(await storm.locator('.yours').innerText(), /f\+1\+2\s+\d+ dmg/);
   assert.equal(await storm.locator('.chosen-why').isVisible(), false);
@@ -205,7 +212,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // Your own mark: advice shows it, labelled as yours.
   await editing('Moves');
   card = await command('3,3');
-  await card.getByLabel('Add to hit 2').selectOption('sidestep:left');
+  await card.getByRole('button', { name: 'Hit 2', exact: true }).click();
+  await card.getByRole('button', { name: 'Sidesteppable: left', exact: true }).click();
   // R219: a field of your own, with any name, on any move.
   await card.locator('button:text-is("+ Add field")').click();
   await card.getByLabel('Field name').fill('startup');

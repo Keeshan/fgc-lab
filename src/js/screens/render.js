@@ -8,6 +8,11 @@ function render() {
   $('more').classList.toggle('dot', backup && !folder);
   for (const tab in TABS) $('tab-' + tab).setAttribute('aria-selected', String(view.tab === tab));
   const editing = screen === 'edit';
+  // A move open in practice with nothing changed yet follows your data, or is let go once it is off screen.
+  if (draft && !editing && !edited()) {
+    draft = draftPack = null;
+    if (view.tab === 'practice' && view.run && checking) startDraft();
+  }
   $('more').hidden = document.querySelector('header nav').hidden = editing;
   $('editing').hidden = !editing;
   $('editing').textContent = editing ? `Edit ${game.name}` : '';
@@ -17,7 +22,6 @@ function render() {
   $('game').disabled = !!draft;
   // Only a game you loaded, a copy included, can be removed.
   $('remove-game').hidden = Games.preloaded(game.id);
-  $('cancel').hidden = $('done').hidden = !editing;
   $('problem').hidden = !store.problem;
   $('problem').textContent = store.problem;
   for (const tab in TABS) if (screen) $('tab-' + tab).setAttribute('aria-selected', 'false');
@@ -27,7 +31,6 @@ function render() {
   let { find, controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
   if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { screen = ''; ui = {}; render(); }, { class: 'end' }))];
   else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
-  else if (!screen) body = [legend(), ...body];
   $('finder').replaceChildren(...(find ? [find] : []));
   $('controls').replaceChildren(...controls.filter(Boolean));
   // The wiki gives no game version for its moves, so what is said is when they were read.
@@ -37,11 +40,20 @@ function render() {
     licence && 'Changed from the wiki: markup removed and values reshaped.', game.caution,
     `Unofficial fan tool${game.owner ? `, not affiliated with ${game.owner}` : ''}.`].filter(Boolean).join(' '));
   $('main').replaceChildren(...body.flat(Infinity).filter(Boolean), ...(screen ? [] : [credit]));
-  // The editor shows icons too, once a move is open.
-  if (editing && $('main').querySelector('.hitrow')) $('main').prepend(legend());
+  drawLegend();
+  saveBar();
   L.paint(current(), document.documentElement.style);
   if (!screen) { linkWords($('main')); linkWords($('controls')); }
 }
+// Save and Cancel, the same in Edit and in practice. With changes unsaved in practice, nothing else can be used.
+function saveBar() {
+  const editing = screen === 'edit', unsaved = !editing && edited();
+  $('savebar').hidden = !editing && !unsaved;
+  document.body.classList.toggle('saving', editing || unsaved);
+  for (const el of [document.querySelector('header'), $('controls'), ...$('main').querySelectorAll('.bar')]) el.inert = unsaved;
+}
+for (const type of ['input', 'change']) $('main').addEventListener(type, () => { saveBar(); drawLegend(); });
+$('main').addEventListener('toggle', drawLegend, true);
 const SCREENS = { edit: editScreen, settings: settingsScreen, open: openScreen_, new: newScreen };
 const menu = (open) => {
   $('menu').hidden = !open;
@@ -70,8 +82,10 @@ $('done').addEventListener('click', () => finishEditing());
 $('open').addEventListener('click', () => { if (hosted) $('chosen').click(); else openScreen('open'); });
 // Reads the game again after its pack changed, staying where you are.
 function reenter() {
-  const id = game.id;
+  const id = game.id, run = view.run;
   remember();
   enter(id);
+  // Saving or cancelling in practice leaves you in your session.
+  view.run = run;
   render();
 }

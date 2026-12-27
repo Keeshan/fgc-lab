@@ -11,7 +11,7 @@
   // The version of a game pack. 1 had no move IDs.
   const FORMAT = 2;
   // What you keep on a move in its character file, and the app calls yours: [in the app, on the move].
-  const KEPT = [['beatenBy', 'beatenBy'], ['fields', 'fields'], ['combo', 'combo'], ['key', 'key'],
+  const KEPT = [['beatenBy', 'beatenBy'], ['checked', 'checked'], ['fields', 'fields'], ['combo', 'combo'], ['key', 'key'],
     ['title', 'title'], ['num', 'number'], ['advice', 'advice'], ['mynote', 'myNote']];
   const MARKS = KEPT.map(([, k]) => k);
   const onMove = (k) => (KEPT.find(([a]) => a === k) || [k, k])[1];
