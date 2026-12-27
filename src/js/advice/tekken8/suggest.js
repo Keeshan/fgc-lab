@@ -161,15 +161,16 @@
     const throws = throwing(their, yours, block, crouching);
     if (block.safe) return { ...none, throws, note: pick ? '' : `${block.text} on block: safe, don’t punish` };
     const listed = listedFor(own.list, yours, block.minus, crouching);
-    const punishes = yours.map(([input, name, level, dmg, start, , onHit]) =>
+    const fit = yours.map(([input, name, level, dmg, start, , onHit]) =>
       ({ input, name, level: levels(level), damage: damage(dmg), frames: startup(start), launch: launches(onHit), down: knocksDown(onHit) }))
       .filter((m) => m.frames !== null && m.frames <= block.minus && m.damage > 0
         && (crouching ? /^ws\d/i.test(m.input) && m.input.split(',').length <= 2 : standing(m.input))
         && !m.level.some(isThrow) && !(block.crouch && m.level[0] && isHigh(m.level[0])))
-      .sort((a, b) => b.launch - a.launch || b.damage - a.damage || a.frames - b.frames)
-      .slice(0, 3)
+      .sort((a, b) => b.launch - a.launch || b.damage - a.damage || a.frames - b.frames);
+    // The best three are offered; every one that fits can be asked for.
+    const punishes = fit.slice(0, 3)
       .map((m) => ({ input: m.input, name: m.name, frames: m.frames, launch: m.launch, down: m.down, why: `${block.text} on block, yours is i${m.frames}` }));
-    return { ...none, throws, listed, punishes, note: pick || punishes.length || listed.length ? '' : `${block.text} on block: none of yours is fast enough` };
+    return { ...none, throws, listed, punishes, all: fit.map((m) => m.input), note: pick || punishes.length || listed.length ? '' : `${block.text} on block: none of yours is fast enough` };
   }
 
   // Why the app picked what it shows, from the same values that picked it. Null where the data gives no reason.

@@ -108,7 +108,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await hasNot(/Start here|Sample\n|Get away from him/);
   await tab('Moves');
   assert.equal(await page.locator('.headings, .move .cols').count(), 0);
-  assert.match(await move('Furious Rush').locator('.facts').innerText(), /high\s+high\s+mid[\s\S]*i10 · block -12 · hit \S+ · damage \d+, \d+, \d+/);
+  assert.match(await move('Furious Rush').locator('.facts').innerText(), /h\s+h\s+m[\s\S]*i10 · block -12 · hit \S+ · damage \d+, \d+, \d+/);
   await move('Furious Rush').locator('.what').click();
   await has(/Counter hit[\s\S]*Recovery[\s\S]*Hit level[\s\S]*Goes into/);
   await move('Furious Rush').locator('.what').click();
@@ -236,90 +236,101 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.locator('.sheet button:text-is("Use the app’s answer")').click();
   ok('R238 an answer is picked or written, saved at once with Undo, and can go back to the app’s');
 
-  // Checks: a homing low at -37 can only be punished.
+  // Alternatives: a homing low at -37 can only be punished.
   await change();
   await tick(page, 'db+4');
   await page.click('.go button');
-  const asks = () => low.locator('button.try');
-  assert.equal(await asks().innerText(), 'Test options ›');
-  await asks().click();
+  const alt = (card) => card.locator('button.alt'), lines = (card) => card.locator('.line-try');
+  const tapOn = (card, name) => card.getByRole('button', { name, exact: true }).click();
+  const pressed = async (card, name) => card.getByRole('button', { name, exact: true }).getAttribute('aria-pressed');
   const sheet = page.locator('.sheet');
-  assert.match(await sheet.innerText(), /step 1 of 1[\s\S]*Test options[\s\S]*set Law to repeat db\+4[\s\S]*Yes, it landed[\s\S]*No, it did not[\s\S]*Not sure, skip/);
-  await sheet.locator('button:text-is("Not sure, skip")').click();
-  assert.equal(await sheet.count(), 0);
-  ok('R233 a homing low at -37 offers the punish only');
+  assert.match(await page.locator('.intro').innerText(), /^Alternatives: /);
+  assert.equal(await alt(low).innerText(), 'Alternatives ⌄');
+  await alt(low).click();
+  assert.equal(await sheet.count(), 0, 'it opens in the card');
+  assert.deepEqual(await lines(low).locator('b').allInnerTexts(), ['Punish']);
+  assert.match(await low.locator('.alts').innerText(), /Set Law to repeat db\+4[\s\S]*frame data says it works, not tested[\s\S]*Close/);
+  await low.locator('button.shut').click();
+  assert.equal(await lines(low).count(), 0);
+  ok('R233 R251 a homing low at -37 offers the punish only, inside its card');
 
   await change();
   for (const c of ['db+4', 'df+1,2']) await tick(page, c);
   await page.click('.go button');
-  const claw = drill('df+1,2'), count = () => page.locator('.banner.progress').innerText();
-  assert.match(await count(), /0 of 2 tested/);
-  assert.equal(await page.locator('.legend:visible').count(), 0);
-  await claw.locator('button.try').click();
-  await sheet.locator('button:text-is("Yes, it missed")').click();
-  assert.match(await sheet.innerText(), /step 2 of[\s\S]*Tap up or down once to step[\s\S]*Left worked[\s\S]*Right worked[\s\S]*Both[\s\S]*Neither/);
-  ok('R234 a check shows the steps and the results to tap');
-  await sheet.locator('button:text-is("Left worked")').click();
-  assert.equal(await sheet.count(), 0);
-  assert.match(await claw.innerText(), /duck 2nd[\s\S]*you checked[\s\S]*Test again/i);
-  assert.match(await page.locator('#note').innerText(), /Saved: stepping left works\s+Undo/);
-  assert.match(await claw.locator('.theirs .facts').innerText(), /damage \d+, \d+/);
-  assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^mid high D L i1/);
-  assert.match(await count(), /1 of 2 tested/);
+  const claw = drill('df+1,2');
+  assert.equal(await page.locator('.banner').count(), 0);
+  assert.match(await page.locator('header .legend').innerText(), /h high · m mid|m mid/);
+  assert.equal(await page.locator('header .legend .mk').count(), 0);
+  await alt(claw).click();
+  assert.deepEqual(await lines(claw).locator('b').allInnerTexts(), ['Duck 2nd hit', 'Sidestep 2nd hit']);
+  assert.equal(await pressed(claw, 'Duck 2nd hit: not known'), 'true');
+  const y = async () => (await claw.boundingBox()).y;
+  await claw.getByRole('button', { name: 'Duck 2nd hit: works' }).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  const was = await y();
+  await tapOn(claw, 'Duck 2nd hit: works');
+  await tapOn(claw, 'Sidestep 2nd hit: left');
+  assert.ok(Math.abs(await y() - was) < 2, 'the card stays where it is');
+  assert.ok(await page.locator('#note').isHidden(), 'no message for a result');
+  assert.match(await claw.innerText(), /duck 2nd[\s\S]*you checked/i);
+  assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^m h D L i1/);
   const legend = page.locator('header .legend');
-  assert.match(await legend.innerText(), /Duckable[\s\S]*left/);
-  assert.doesNotMatch(await legend.innerText(), /Interruptible/);
+  assert.match(await legend.innerText(), /Duckable[\s\S]*left[\s\S]*h high · m mid/);
+  await tapOn(claw, 'Sidestep 2nd hit: right');
+  assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^m h D B /);
+  await tapOn(claw, 'Sidestep 2nd hit: left');
+  assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^m h D R /);
+  await tapOn(claw, 'Sidestep 2nd hit: does not work');
+  assert.equal(await pressed(claw, 'Sidestep 2nd hit: right'), 'false');
+  assert.equal(await claw.locator('.theirs .facts .mk.sidestep').count(), 0);
+  await tapOn(claw, 'Duck 2nd hit: not known');
+  assert.equal(await claw.locator('.theirs .facts .mk').count(), 0);
+  assert.equal(await pressed(claw, 'Duck 2nd hit: not known'), 'true');
+  assert.equal(await claw.locator('button.alt').count(), 0, 'open, the button makes way for Close');
+  await claw.locator('button.shut').click();
+  assert.equal(await alt(claw).innerText(), 'Alternatives ⌄', 'one line still unknown');
+  await alt(claw).click();
+  await tapOn(claw, 'Duck 2nd hit: works');
+  await claw.locator('button.shut').click();
+  assert.equal(await alt(claw).innerText(), 'Tested ✓ · Change results');
   await page.setViewportSize({ width: 320, height: 640 });
-  const top = async (sel) => (await page.locator(sel).boundingBox()).y;
-  for (const y of [0, 9999]) {
-    await page.evaluate((to) => window.scrollTo(0, to), y);
-    for (const sel of ['.banner.progress', '#note', 'header .legend']) assert.ok(await top(sel) >= 0 && await top(sel) < 420, sel);
-  }
-  await page.evaluate(() => window.scrollTo(0, 0));
-  // A card still shows below all that on a small phone.
-  assert.ok(await top('.drill >> nth=0') < 520);
+  await alt(claw).click();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await claw.locator('button.shut').click();
   await page.setViewportSize({ width: 1280, height: 720 });
-  ok('R236 R240 the icons sit under the hit, with the progress, message and legend at the top');
-  await page.click('#note >> text=Undo');
-  assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^mid high D i1/);
+  ok('R249 R252 R255 R256 R258 a tap saves at once without moving the card, ? takes it back, and Tested needs every line');
   await page.reload();
   await ready();
-  await practise('df+1,2');
-  assert.match(await claw.innerText(), /duck 2nd/i);
-  assert.equal(await claw.locator('button.try').innerText(), 'Test options › 1 left');
-  await claw.locator('button:text-is("Test again")').click();
-  assert.equal(await claw.locator('button.try').innerText(), 'Test options ›');
-  assert.equal(await claw.locator('.theirs .facts .mk').count(), 0);
-  await page.click('#note >> text=Undo');
-  assert.match(await claw.innerText(), /duck 2nd/i);
-  await claw.locator('button:text-is("Test again")').click();
-  ok('R235 each tap is saved with Undo, a tried check is not asked again, and Test again asks all over');
-
-  // ---- move-format: one look for a move, and one button to test it.
   await practise('df+1,2', 'db+4');
+  assert.match(await claw.innerText(), /duck 2nd/i);
+  assert.equal(await alt(claw).innerText(), 'Tested ✓ · Change results');
+
+  // ---- move-format: one look for a move.
   const block = async (where) => (await where.innerText()).replace(/\s+/g, ' ').trim();
   const facts = await block(claw.locator('.theirs .facts'));
   assert.match(facts, /damage 10, 24/);
-  assert.equal(await claw.locator('.yours .mv').count(), 0, 'an answer that presses nothing has no frame data');
+  assert.match(await claw.locator('.yours').innerText(), /Block 1st, duck 2nd/);
   assert.match(await block(low.locator('.yours .facts')), /i\d+\S* · block \S+ · hit \S+ · damage \d+/);
-  const banner = () => page.locator('.banner.progress').innerText();
-  assert.match(await banner(), /test your answer[\s\S]*0 of 2 tested/);
-  await low.locator('button.try').click();
-  await sheet.locator('button:text-is("No, it did not")').click();
-  while (await sheet.count()) await sheet.locator('.close').click();
-  assert.equal(await low.locator('button:text-is("Test again")').count(), 1, 'a wrong tap on a punish can be asked again');
-  while (await sheet.count()) await sheet.locator('.choices button').last().click();
-  while (await low.locator('button.try').count()) {
-    await low.locator('button.try').click();
-    while (await sheet.count()) await sheet.locator('.choices button').last().click();
-  }
-  assert.equal(await low.locator('button.tested').innerText(), 'Tested ✓ · Test again');
-  assert.match(await banner(), /Next: test[\s\S]*1 of 2 tested/);
-  await low.locator('button.tested').click();
-  assert.match(await banner(), /0 of 2 tested/);
-  assert.equal(await low.locator('button:text-is("Test again")').count(), 0, 'nothing left to forget');
-  assert.equal(await low.locator('button.try').innerText(), 'Test options ›');
+  const size = (sel) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  assert.equal(await size('.drill .theirs .input'), 18);
+  assert.equal(await size('.drill .theirs .move-name'), 13);
+  await alt(low).click();
+  const offered = await low.locator('.punishers label').count();
+  assert.ok(offered > 1, 'more than one punish to pick from');
+  await low.locator('button:has-text("Show all")').click();
+  const listed = await low.locator('.punishers label').count();
+  assert.ok(listed > offered, 'every punish that fits can be listed');
+  const damages = await low.locator('.punishers label').evaluateAll((all) => all.map((l) => [/launches/.test(l.innerText), +(/(\d+) damage/.exec(l.innerText) || [])[1]]));
+  assert.deepEqual(damages, [...damages].sort((a, b) => b[0] - a[0] || b[1] - a[1]), 'launchers first, then most damage');
+  await low.locator('button:text-is("Show fewer")').click();
+  assert.equal(await low.locator('.punishers label').count(), offered);
+  const other = await low.locator('.punishers .input').nth(1).innerText();
+  await low.locator('.punishers input').nth(1).check();
+  await tapOn(low, 'Punish: works');
+  assert.equal(await low.locator('.yours .input').innerText(), other, 'the punish you found to work is the answer');
+  await tapOn(low, 'Punish: not known');
+  assert.notEqual(await low.locator('.yours .input').innerText(), other);
+  await low.locator('button.shut').click();
+  ok('R254 R257 your punishes are listed to pick from, and the one that works is the answer');
   await tab('Moves');
   assert.equal(await block(move('df+1,2').locator('.facts')), facts, 'the same on Moves');
   await page.click('button.chip:has-text("Filter")');
@@ -330,7 +341,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.click('button.chip:has-text("Filter")');
   await page.click('.filters button:text-is("Clear")');
   await practise('df+1,2');
-  ok('R241 R242 R244 R245 R246 a move reads the same everywhere, Test options and Tested, progress at the top, sorting in Filter');
+  ok('R241 R242 R247 R248 a move reads the same everywhere, as the game’s letters, command bigger than name, sorting in Filter');
   await change();
 
   // Offence: four moves, and nothing to start.

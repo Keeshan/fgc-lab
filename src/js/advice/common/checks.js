@@ -13,34 +13,59 @@
     .map((t) => [t.slice(0, t.lastIndexOf('=')), t.slice(t.lastIndexOf('=') + 1)]));
   const write = (map) => [...map].map(([k, v]) => `${k}=${v}`).join(';');
 
-  // The checks a move gets, only where the data allows each could work.
-  // about: { level, notes, tags, beatenBy (the marks in force), entry (yours: tried, checked, beatenBy), me,
-  //   duck and sidestep (the game has them), duckable (hits), jab (your jab's startup), punishable, punishes (commands) }
-  function checks({ level, notes, tags, beatenBy, entry = {}, me, duck, sidestep, duckable = [], jab, punishable, punishes = [] }) {
+  // The hits Wavu's notes say jail: block the hit before and you can't duck them. n: the move's hits.
+  // "Jail from 1st block" covers the hits after the 1st, "Jails" alone every later one. What is about a
+  // hit landing, or about the buttons you press while blocking, says nothing about ducking.
+  const JAILS = /^[* ]*Jails?(?:\s*$| if any hit is blocked| (?:from|on) (?:(\d+)\w\w(?: (?:or|to) \d+\w\w)? |first |any )?(?:block|attack)(?! inputs))/i;
+  function jails(notes, n) {
+    const out = new Set();
+    for (const line of String(notes || '').split('\n')) {
+      const said = JAILS.exec(line) || (/^[* ]*Both hits jail on block/i.test(line) ? [] : null);
+      if (said) for (let at = (+said[1] || 1) + 1; at <= n; at++) out.add(at);
+    }
+    return [...out].sort((a, b) => a - b);
+  }
+
+  // The lines a move gets, only where the data allows each could work. yours: your own result
+  // ('yes', 'no', 'left', 'right', 'both'). data: what holds until you have one, and why says so.
+  // about: { level, notes, tags, beatenBy (the marks in force), entry (yours: tried), me,
+  //   duck and sidestep (the game has them), duckable (hits), jab (your jab's startup), punishable,
+  //   punishes (commands, best first), pick (the punish you are looking at) }
+  function checks({ level, notes, tags, beatenBy, entry = {}, me, duck, sidestep, duckable = [], jab, punishable, punishes = [], pick }) {
     const hit = levels(level), n = hit.length, tried = read(entry.tried);
-    // Checked before results were kept one by one: all of it counts.
-    const old = !entry.tried && !!(entry.checked || entry.beatenBy);
     const out = [];
-    const add = (kind, at, key) => out.push({ kind, hit: at, key,
-      done: old || tried.has(key) || Split.marked(beatenBy, ACTION[kind]).some((m) => m.hit === at) });
-    if (duck) for (let at = 2; at <= n; at++) if (isHigh(hit[at - 1]) || duckable.includes(at)) add('duck', at, `duck ${at}`);
+    const SIDE = { left: 'left', right: 'right', either: 'both' };
+    const add = (kind, at, key, data, why) => {
+      const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === at);
+      const marked = mark && (kind === 'sidestep' ? SIDE[mark.side] : 'yes');
+      out.push({ kind, hit: at, key, yours: marked || tried.get(key), data, why });
+    };
+    if (duck) {
+      const jailed = jails(notes, n);
+      for (let at = 2; at <= n; at++) {
+        if (!isHigh(hit[at - 1]) && !duckable.includes(at)) continue;
+        const said = duckable.includes(at) ? ['yes', 'Wavu says it works'] : jailed.includes(at) ? ['no', 'Wavu says it jails'] : [];
+        add('duck', at, `duck ${at}`, ...said);
+      }
+    }
     if (sidestep && n && !/(?:^| )hom/.test(tags || '')) add('sidestep', n, `sidestep ${n}`);
     const gap = /interrupt with i(\d+)/i.exec(notes || '');
     if (duck && n > 1 && jab && !(gap && +gap[1] < jab)) add('jab', 2, 'jab');
     if (punishable && punishes.length) {
       const key = (c) => `punish ${me} ${c}`;
-      const landed = punishes.find((c) => tried.get(key(c)) === 'yes'), next = punishes.find((c) => !tried.has(key(c)));
-      const command = landed || next;
-      out.push({ kind: 'punish', command, key: command ? key(command) : `punish ${me}`, done: old || !!landed || !next });
+      // The one you are looking at, else the best you found to work, else the best there is.
+      const command = punishes.includes(pick) ? pick : punishes.find((c) => tried.get(key(c)) === 'yes') || punishes[0];
+      out.push({ kind: 'punish', command, commands: punishes, key: key(command), yours: tried.get(key(command)), data: 'yes', why: 'frame data says it works' });
     }
     return out;
   }
 
-  // Test again: your punishes against this move and its other results are forgotten; other characters' punishes stay.
-  const forget = (tried, me) => write(new Map([...read(tried)].filter(([k]) => k.startsWith('punish ') && !k.startsWith(`punish ${me} `))));
-  // Whether there is anything of yours for Test again to forget.
-  const started = (tried, me) => read(tried).size > read(forget(tried, me)).size;
-  const record = (tried, key, result) => write(read(tried).set(key, result));
+  // A result under its key; none takes it back.
+  const record = (tried, key, result) => {
+    const map = read(tried);
+    if (result) map.set(key, result); else map.delete(key);
+    return write(map);
+  };
 
   // How to do the answer in plain words. stop: how the game says to stop one level. text: the answer shown.
   function how(level, input, stop = (l) => isThrow(l) ? 'Break the throw' : isLow(l) ? 'Block low' : 'Block it', text = '', card) {
@@ -84,6 +109,8 @@
     if (step) return way(step.hit, step.side === 'either' ? 'sidestep either way' : `sidestep ${step.side}`);
     const cut = marks('interrupt')[0];
     if (cut) return way(cut.hit, `jab before the ${nth(cut.hit)}`);
+    const landed = punishes.find((c) => found.get(`punish ${me} ${c}`) === 'yes');
+    if (landed) return { from: 'check', text: after(landed), input: landed, punish: true };
     const failed = (text) => found.get(`punish ${me} ${text}`) === 'no'
       || [...found].some(([k, v]) => v === 'no' && ((k.startsWith('duck ') && text.startsWith(`Duck hit ${k.slice(5)}`))
         || (k.startsWith('sidestep ') && text.startsWith('Sidestep'))));
@@ -100,6 +127,6 @@
     return card && card.unverified ? 'Unverified' : '';
   }
 
-  const api = { doubt, checks, answer, how, record, forget, read, started };
+  const api = { doubt, checks, jails, answer, how, record, read };
   if (typeof module !== 'undefined') module.exports = api; else root.Checks = api;
 })(this);

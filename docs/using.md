@@ -7,15 +7,17 @@
 
 **Defence** starts with nothing ticked every time you arrive. The first screen shows only their moves, with a search box. **Change moves** takes you back with your ticks still there.
 
-**Start practice** shows what they do beside what you answer, with how to do it in plain words. Every move reads the same on every screen: name, command, then hit levels, startup, on block, on hit and damage hit by hit. What to do next, saved messages and the icon legend stay at the top. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
+**Start practice** shows what they do beside what you answer, with how to do it in plain words. Every move reads the same on every screen: name, command, then hit levels, startup, on block, on hit and damage hit by hit. Messages show over the top of the screen and the legend stays there. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
 
 **Change answer** lists the app's answers with why, or lets you write your own. **Use the app's answer** takes you back. Your own answer comes first, then what you found by checking, then the app's answer. The app's answers come from the move data and common fighting-game principles, not from any player or coach. Reach isn't judged, and **Unverified** marks what the data doesn't say.
 
 **Offence** (Tekken 8) lists four of your moves suggested from frame data, and how to attack.
 
-## Test options
+## Alternatives
 
-**Test options** on a card walks you through what could work, where the data allows it could work: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. A finished card says **Tested ✓**. Set the game's practice mode to repeat their move, follow the steps and tap what happened, or **Not sure, skip**. Each tap is saved at once, with **Undo**. A tried check isn't asked again. **Test again** clears this move's marks and your results and asks them all again.
+**Alternatives** on a card opens a list of what could work, inside the card: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. Set the game's practice mode to repeat their move, try each one and tap what happened: **✓** works, **✗** doesn't, **?** not known. A sidestep has **Left** and **Right**. Each tap is saved at once, and **?** takes it back.
+
+A line with nothing from you starts at what the data says, and says so until you test it. Under **Punish**, pick one of the best three, or **Show all** to list every punish that fits, launchers first and then by damage. Once every line has your own result the button reads **Tested ✓ · Change results**.
 
 ## The menu
 
@@ -47,11 +49,11 @@ Their rules can be changed (**Rules**); only what differs is kept, in `game.js` 
 
 | Icon | Means |
 |---|---|
-| **D** | duckable. Faded: only Wavu’s note says so |
+| **D** | duckable |
 | **SSL**, **SSR**, **SS** | sidesteppable left, right or either way |
 | **I** | interruptible. The number is the slowest move that works: 10 is i10 or faster |
 
-Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). A faded **D** is what Wavu says and you haven't tested. The legend stays at the top of the screen.
+Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). A **D** you haven't tested is Wavu's word, and the legend says so. Hit levels show as the game's letters (h, m, l, t, sm, sp). The legend stays at the top of the screen.
 
 ## Reset
 
