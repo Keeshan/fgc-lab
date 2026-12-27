@@ -38,12 +38,12 @@ function result(found, check, value) {
   window.scrollBy(0, at() - before);
 }
 // ---- what to try in the game, one line each, and what happened
-const before = (n) => n === 2 ? 'block 1st' : `block the first ${n - 1}`;
+const before = (n) => n === 1 ? 'as it starts' : n === 2 ? 'block 1st' : `block the first ${n - 1}`;
 // The name of a line and how to try it. With more than one hit to choose from, the buttons under it say which.
 const LINES = {
   duck: (c) => [c.hits.length > 1 ? 'Duck' : `Duck ${nth(c.hit)} hit`, `${before(c.hit)}, then hold down`],
   sidestep: (c) => [c.hits.length > 1 ? 'Sidestep' : 'Sidestep it', c.hit > 1 ? `${before(c.hit)}, then step` : 'tap up or down'],
-  jab: (c) => [`Jab ${nth(c.hit)} hit`, 'block, then press 1'],
+  jab: (c) => [c.hits.length > 1 ? 'Jab' : `Jab ${nth(c.hit)} hit`, `${before(c.hit)}, then press 1`],
   punish: () => ['Punish', 'after blocking it all'],
 };
 function alternatives(found) {
@@ -55,8 +55,9 @@ function alternatives(found) {
     const buttons = check.kind === 'sidestep'
       ? ['left', 'right'].map((side) => {
         const on = state === side || state === 'both', other = side === 'left' ? 'right' : 'left';
-        // Each side goes on and off on its own.
-        const next = on ? (state === 'both' ? other : '') : state === other ? 'both' : side;
+        // Each side goes on and off on its own. A tap on what only the data says makes it yours.
+        const mine = check.yours === side || check.yours === 'both';
+        const next = mine ? (check.yours === 'both' ? other : '') : check.yours === other ? 'both' : side;
         return tap(check, side === 'left' ? 'Left' : 'Right', on, next, `${title}: ${side}`);
       })
       : [tap(check, '✓', state === 'yes', 'yes', `${title}: works`)];
@@ -111,7 +112,7 @@ function answerSheet(found) {
   const own = written.filter((t) => !cards.some((c) => c.text === t));
   const write = h('input', { type: 'text', 'aria-label': 'Write my own', placeholder: '+ Write my own', autocapitalize: 'off',
     onchange: (e) => { const text = e.target.value.trim(); if (text) set([text]); } });
-  return [h('small', { class: 'dim' }, `${m.name || ''} ${m.input}`), h('h3', {}, 'Change answer'),
+  return [h('span', { class: 'mv' }, m.name ? h('b', {}, m.name) : null, h('span', { class: 'input' }, m.input)), h('h3', {}, 'Change answer'),
     own.length ? h('label', { class: 'option' }, h('input', { type: 'radio', name: 'answer', checked: true }), h('div', {}, own.map((t) => h('div', {}, said_(t))), h('div', { class: 'small dim' }, 'You wrote this'))) : null,
     cards.map(option), write,
     written.length ? button('Use the app’s answer', () => set([]), { class: 'link' }) : null];

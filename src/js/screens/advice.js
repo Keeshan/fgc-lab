@@ -143,8 +143,14 @@ function hitMarks(g, n) {
     else if (S.duckable(g).includes(n) && window.Checks.read(g.tried).get(`duck ${n}`) !== 'no') out.push({ action: 'duck', icon: 'D', name: 'Duckable, from Wavu, not confirmed', wavu: true });
   }
   const side = g && steps() && mine('sidestep'), cut = g && mine('interrupt');
-  if (side && SIDES[side.side]) out.push({ action: 'sidestep', icon: SIDES[side.side][1], name: `Sidesteppable: ${SIDES[side.side][0].toLowerCase()}` });
+  // What only the data says shows too, unless you tried it and it failed.
+  const said = g && ducks() && /Whiffs vs|interrupt with|stp:/i.test(`${g.notes} ${g.tags}`) ? window.Checks.says(g.notes, g.tags, levelsOf(g.level).length, jabStartup()) : { sides: {}, jabs: {} };
+  const failed = (key) => window.Checks.read(g.tried).get(key) === 'no';
+  const fromData = !side && steps() && said.sides[n] && !failed(`sidestep ${n}`) ? { left: 'SSL', right: 'SSR', both: 'SS' }[said.sides[n]] : '';
+  const step = side && SIDES[side.side] ? SIDES[side.side] : fromData && SIDES[{ SSL: 'left', SSR: 'right', SS: 'either' }[fromData]];
+  if (step) out.push({ action: 'sidestep', icon: step[1], name: `Sidesteppable: ${step[0].toLowerCase()}`, wavu: !!fromData });
   if (cut) out.push({ action: 'interrupt', icon: 'I', name: speeds(cut.frames), speed: String(cut.frames) });
+  else if (said.jabs[n] && !failed(n === 2 ? 'jab' : `jab ${n}`)) out.push({ action: 'interrupt', icon: 'I', name: speeds(said.jabs[n]), speed: String(said.jabs[n]), wavu: true });
   return out;
 }
 const icon = (m) => h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name }, m.icon);
@@ -174,11 +180,11 @@ function drawLegend() {
   legend.hidden = !shown.length && !letters;
   legend.replaceChildren();
   const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
-  const has = (action, text) => shown.some((e) => e.classList.contains(action) && !e.classList.contains('wavu') && (!text || e.textContent === text));
+  const has = (action, text) => shown.some((e) => e.classList.contains(action) && (!text || e.textContent === text));
   const sides = Object.values(SIDES || {}).flatMap(([text, short]) => [short, LETTERS[short]].filter((s) => s && has('sidestep', s)).map((s) => [text, s]));
-  const wavu = shown.some((e) => e.classList.contains('wavu'));
+  const wavu = shown.some((e) => e.classList.contains('duck') && e.classList.contains('wavu'));
   legend.append(...[
-    has('duck') || wavu ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], wavu ? 'Duckable (Wavu’s word until you test it)' : 'Duckable') : null,
+    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], wavu ? 'Duckable (Wavu’s word until you test it)' : 'Duckable') : null,
     sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
     has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
     letters ? h('span', {}, letters) : null].flat().filter(Boolean));

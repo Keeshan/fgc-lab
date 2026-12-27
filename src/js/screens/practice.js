@@ -77,10 +77,11 @@ function checkRow(m) {
   return row && levelsOf(row[2]).length ? row : null;
 }
 const myEntry = (m) => (((current().frames || {})[view.them]) || {})[keyOf(view.them, m.input)] || {};
-const jabStartup = () => { const r = mineByCommand().get('1'); return r ? +((/\d+/.exec(r[4] || '') || [])[0] || 0) : 0; };
+// Looked up without building the whole list of your moves: every icon asks.
+const jabStartup = () => { const r = gameRows(view.me).find((x) => x[0] === '1'); return r ? +((/\d+/.exec((corrections(view.me, '1').startup) || r[4] || '') || [])[0] || 0) : 0; };
 // One of your punishes, as its line shows it.
-function punisher(input) {
-  const r = mineByCommand().get(input) || [];
+function punisher(input, known = mineByCommand()) {
+  const r = known.get(input) || [];
   return { input, name: r[1] || '', frames: +((/\d+/.exec(r[4] || '') || [])[0] || 0), damage: S.damage(r[3] || ''), launch: /\d\s*[ad](?![a-z])/i.test(r[6] || '') };
 }
 // Everything about one of their moves: its checks, the answer in force and how to do it.
@@ -88,9 +89,10 @@ function study(m) {
   const data = dataOf.get(m), row = checkRow(m), g = data || {}, entry = row ? myEntry(m) : {};
   const advice = data ? advise(m) : null, res = advice && advice.res;
   const found = res ? [...new Set([res.pick, ...res.punishes, ...res.listed, ...(res.groups ? res.groups.safe : [])].filter(Boolean).map((p) => p.input))] : [];
-  // Launchers first, then what does the most damage. short: those listed until you ask for all.
-  const short = new Set(found);
-  const punishes = [...new Set([...found, ...((res && res.all) || [])])].sort((a, b) => { const x = punisher(a), y = punisher(b); return y.launch - x.launch || y.damage - x.damage || x.frames - y.frames; });
+  // Launchers first, then what does the most damage. short: the best three, listed until you ask for all.
+  const known = mineByCommand(), every = [...new Set([...found, ...((res && res.all) || [])])].map((input) => punisher(input, known));
+  const punishes = every.sort((a, b) => b.launch - a.launch || b.damage - a.damage || a.frames - b.frames).map((p) => p.input);
+  const short = new Set(punishes.slice(0, 3));
   const marks = g.beatenBy;
   const list = row ? window.Checks.checks({ level: row[2], notes: g.notes, tags: g.tags, beatenBy: marks, entry, me: view.me, duck: ducks(), sidestep: steps(),
     duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes, pick: picks.get(m.id), at: hitAt.get(m.id) }) : [];

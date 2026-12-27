@@ -1491,6 +1491,17 @@ test('R260 a duck or a sidestep can be tried on any of its hits, one picked for 
   assert.deepEqual(shown({ beatenBy: Split.setMark(undefined, 'sidestep', 2, { side: 'left' }), entry: { tried: 'duck 3=yes' } }).map((c) => c[1]), [3, 2]);
   assert.deepEqual(shown({ entry: { tried: 'duck 2=no;duck 3=yes;sidestep 1=no' } }).map((c) => c[1]), [3, 1]);
 });
+test('R252 R258 a sidestep and a jab start from what the data says, and every mark has a line', () => {
+  const C = require('../../src/js/advice/common/checks.js'), Split = require('../../src/js/core/split.js');
+  assert.deepEqual(C.says('* Whiffs vs SSR, SWR from 1st block', '', 3, 10), { sides: { 2: 'right' }, jabs: {} });
+  assert.deepEqual(C.says('* Interrupt with i13 from 2nd block', 'stp:SS', 3, 10), { sides: { 3: 'both' }, jabs: { 3: 13 } });
+  assert.deepEqual(C.says('* Yours: Interrupt with i13 from 1st block\n* Interrupt with i2', '', 3, 10).jabs, {});
+  const about = { level: 'm, m, m', me: 'Jin', duck: true, sidestep: true, jab: 10 };
+  const lines = (more) => C.checks({ ...about, ...more }).map((c) => [c.kind, c.hit, c.data]);
+  assert.deepEqual(lines({ notes: '* Whiffs vs SSL from 1st block' }), [['sidestep', 2, 'left'], ['jab', 2, undefined]]);
+  const marks = Split.setMark(Split.setMark(undefined, 'interrupt', 3, { frames: 10 }), 'sidestep', 2, { side: 'left' });
+  assert.deepEqual(C.checks({ ...about, tags: 'hom', beatenBy: marks }).map((c) => [c.kind, c.hit, c.yours]), [['sidestep', 2, 'left'], ['jab', 3, 'yes']]);
+});
 test('R253 a duck starts from what the notes say: duckable, jails or unknown', () => {
   const C = require('../../src/js/advice/common/checks.js');
   const jails = (note, n = 4) => C.jails(note, n);

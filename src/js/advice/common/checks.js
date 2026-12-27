@@ -26,7 +26,26 @@
     return [...out].sort((a, b) => a - b);
   }
 
-  // The lines a move gets, only where the data allows each could work. A duck or a sidestep can be on more
+  // What the data says gets past a hit, besides ducking: sides { hit: 'left' | 'right' | 'both' } and
+  // jabs { hit: the speed Wavu names }. n: the move's hits. jab: your jab's startup.
+  function says(notes, tags, n, jab) {
+    const found = {}, sides = {}, jabs = {};
+    const side = (hit, code) => {
+      if (hit >= 1 && hit <= n) (found[hit] || (found[hit] = new Set())).add(/L$/.test(code) ? 'left' : /R$/.test(code) ? 'right' : 'both');
+    };
+    for (const line of String(notes || '').split('\n')) {
+      const whiff = /^[* ]*Whiffs vs ([SWLR, /]+(?:(?:and|or) [SWLR, /]+)*)(?:hit )?(?:from|after) (\d+)\w\w (?:block|hit)/i.exec(line);
+      if (whiff) for (const code of whiff[1].toUpperCase().match(/S[SW][LR]?/g) || []) side(+whiff[2] + 1, code);
+      const gap = !/^[* ]*Yours:/.test(line) && /interrupt with i(\d+)(?: from (\d+)\w\w (?:block|hit))?/i.exec(line);
+      const hit = gap && (+gap[2] || 1) + 1;
+      if (gap && jab && +gap[1] >= jab && hit <= n) jabs[hit] = +gap[1];
+    }
+    if (!Object.keys(found).length) for (const [, code] of String(tags || '').matchAll(/stp:(\w+)/g)) side(n, code.toUpperCase());
+    for (const [hit, set] of Object.entries(found)) sides[hit] = set.has('both') || set.size > 1 ? 'both' : [...set][0];
+    return { sides, jabs };
+  }
+
+  // The lines a move gets, only where the data allows each could work. A duck, a sidestep or a jab can be on more
   // than one hit: hits lists them and hit is the one shown. yours: your own result
   // ('yes', 'no', 'left', 'right', 'both'). data: what holds until you have one, and why says so.
   // about: { level, notes, tags, beatenBy (the marks in force), entry (yours: tried), me,
@@ -36,30 +55,41 @@
     const hit = levels(level), n = hit.length, tried = read(entry.tried);
     const out = [];
     const SIDE = { left: 'left', right: 'right', either: 'both' };
-    const line = (kind, n, data, why) => {
-      const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === n);
+    const line = (kind, h, data, why) => {
+      const mark = Split.marked(beatenBy, ACTION[kind]).find((m) => m.hit === h);
       const marked = mark && (kind === 'sidestep' ? SIDE[mark.side] : 'yes');
-      const key = kind === 'jab' ? 'jab' : `${kind} ${n}`;
-      return { kind, hit: n, key, yours: marked || tried.get(key), data, why };
+      const key = kind === 'jab' && h === 2 ? 'jab' : `${kind} ${h}`;
+      return { kind, hit: h, key, yours: marked || tried.get(key), data, why };
     };
-    // The hit you are looking at, else the one you found to work, else one you tried, else the first of them.
+    // The hit you are looking at, else the one you found to work, else one you tried, else one the data
+    // speaks for, else the first of them.
     const choose = (kind, lines) => {
-      const shown = lines.find((l) => l.hit === at[kind]) || lines.find((l) => l.yours && l.yours !== 'no') || lines.find((l) => l.yours) || lines[0];
+      const shown = lines.find((l) => l.hit === at[kind]) || lines.find((l) => l.yours && l.yours !== 'no') || lines.find((l) => l.yours)
+        || lines.find((l) => l.data === 'yes' || (kind === 'sidestep' && l.data)) || lines[0];
       if (shown) out.push({ ...shown, hits: lines.map((l) => l.hit).sort((a, b) => a - b) });
     };
+    const data = says(notes, tags, n, jab);
+    // A hit you marked, in Edit or before, has its line whatever the data allows.
+    const mine = (l) => !!l.yours;
     if (duck) {
       const jailed = jails(notes, n), lines = [];
-      for (let h = 2; h <= n; h++) {
-        if (!isHigh(hit[h - 1]) && !duckable.includes(h)) continue;
+      for (let h = 1; h <= n; h++) {
         const said = duckable.includes(h) ? ['yes', 'Wavu says it works'] : jailed.includes(h) ? ['no', 'Wavu says it jails'] : [];
-        lines.push(line('duck', h, ...said));
+        const l = line('duck', h, ...said);
+        if ((h > 1 && (isHigh(hit[h - 1]) || duckable.includes(h))) || mine(l)) lines.push(l);
       }
       choose('duck', lines);
     }
     // The last hit comes first: it is the one a step is most often for.
-    if (sidestep && !/(?:^| )hom/.test(tags || '')) choose('sidestep', hit.map((_, i) => line('sidestep', n - i)));
+    if (sidestep) {
+      const homing = /(?:^| )hom/.test(tags || '');
+      choose('sidestep', hit.map((_, i) => n - i).map((h) => line('sidestep', h, ...(data.sides[h] ? [data.sides[h], 'Wavu says it works'] : [])))
+        .filter((l) => !homing || mine(l)));
+    }
     const gap = /interrupt with i(\d+)/i.exec(notes || '');
-    if (duck && n > 1 && jab && !(gap && +gap[1] < jab)) out.push(line('jab', 2));
+    const open = !!jab && !(gap && +gap[1] < jab);
+    if (duck) choose('jab', hit.map((_, i) => i + 1).map((h) => line('jab', h, ...(data.jabs[h] ? ['yes', 'Wavu says it works'] : [])))
+      .filter((l) => (l.hit > 1 && (data.jabs[l.hit] || (l.hit === 2 && open))) || mine(l)));
     if (punishable && punishes.length) {
       const key = (c) => `punish ${me} ${c}`;
       // The one you are looking at, else the best you found to work, else the best there is.
@@ -136,6 +166,6 @@
     return card && card.unverified ? 'Unverified' : '';
   }
 
-  const api = { doubt, checks, jails, answer, how, record, read };
+  const api = { doubt, checks, jails, says, answer, how, record, read };
   if (typeof module !== 'undefined') module.exports = api; else root.Checks = api;
 })(this);
