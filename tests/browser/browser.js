@@ -327,6 +327,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.deepEqual(damages, [...damages].sort((a, b) => b[0] - a[0] || b[1] - a[1]), 'launchers first, then most damage');
   await low.locator('button:text-is("Show fewer")').click();
   assert.equal(await low.locator('.punishers label').count(), offered);
+  const first = await low.locator('.punishers .input').first().innerText();
+  await tapOn(low, 'Punish: whiffs');
+  assert.ok(!(await low.locator('.punishers .input').allInnerTexts()).includes(first), 'one that whiffs is off the list');
+  assert.notEqual(await low.locator('.yours .input').innerText(), first);
+  assert.match(await low.locator('.hidden-punish').innerText(), /whiffs here, hidden/);
+  await tapOn(low, `Bring back ${first}`);
+  assert.equal(await low.locator('.punishers .input').first().innerText(), first);
   const other = await low.locator('.punishers .input').nth(1).innerText();
   await low.locator('.punishers input').nth(1).check();
   await tapOn(low, 'Punish: works');

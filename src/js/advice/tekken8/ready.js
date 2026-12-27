@@ -35,7 +35,7 @@
     if (res.hints.some((h) => cue.test(h))) used.add('react');
     const punishes = on(low ? 'ws' : 'punish', res.punishes.length + res.listed.length > 0);
     const plus = /^\+.*don’t punish/.test(res.note);
-    const out = { ...res, hints: off.has('react') ? hints.map((h) => h.replace(cue, '')) : hints, punishes: punishes ? res.punishes : [], listed: punishes ? res.listed : [], all: punishes ? res.all : [],
+    const out = { ...res, hints: off.has('react') ? hints.map((h) => h.replace(cue, '')) : hints, punishes: punishes ? res.punishes : [], listed: punishes ? res.listed : [], ...(!punishes && res.all && { all: [] }),
       crushes: on('crush', res.crushes.length > 0) ? res.crushes : [], throws: on('throw', res.throws.length > 0) ? res.throws : [],
       note: (plus && !on('plus', true)) || (!punishes && res.minus !== null) ? '' : res.note };
     const kind = (w) => w[0].startsWith('Sidestep') ? 'step' : w[0].startsWith('Duck') ? 'duck' : w[0].startsWith('Interrupt') ? 'interrupt' : '';

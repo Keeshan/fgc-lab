@@ -869,6 +869,7 @@ test('R122 R125 with every ready rule on, Tekken 8 advice is as it was; each one
       assert.equal(all.words(S.doThis(g, all.res)), S.doThis(g, res));
       const gone = R.tekken(everything, g, res, ways);
       assert.deepEqual([gone.res.punishes, gone.res.listed, gone.res.crushes, gone.res.throws], [[], [], [], []], `${them} ${m.input}`);
+      assert.ok(!(gone.res.all || []).length, 'nor are the rest of your punishes offered');
       assert.ok(!gone.ways.some(([w]) => /^(Sidestep|Duck|Interrupt)/.test(w)));
       assert.doesNotMatch(gone.res.hints.join(' '), /Duck the high|parry the low|Break the throw|power crushes|ducks highs/);
       all.used.forEach((id) => hit.add(id));
@@ -1501,6 +1502,17 @@ test('R252 R258 a sidestep and a jab start from what the data says, and every ma
   assert.deepEqual(lines({ notes: '* Whiffs vs SSL from 1st block' }), [['sidestep', 2, 'left'], ['jab', 2, undefined]]);
   const marks = Split.setMark(Split.setMark(undefined, 'interrupt', 3, { frames: 10 }), 'sidestep', 2, { side: 'left' });
   assert.deepEqual(C.checks({ ...about, tags: 'hom', beatenBy: marks }).map((c) => [c.kind, c.hit, c.yours]), [['sidestep', 2, 'left'], ['jab', 3, 'yes']]);
+});
+test('R261 a punish that whiffs is off this move’s list until brought back, and the next takes its place', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const line = (tried) => C.checks({ level: 'l', tags: 'hom', me: 'Jin', entry: { tried }, punishable: true, punishes: ['a', 'b'] })[0];
+  assert.deepEqual([line('punish Jin a=whiffs').commands, line('punish Jin a=whiffs').hidden, line('punish Jin a=whiffs').command], [['b'], ['a'], 'b']);
+  assert.equal(line('punish Jin a=whiffs;punish Jin b=whiffs').yours, 'no');
+  assert.deepEqual(line('punish Kazuya a=whiffs').hidden, []);
+  const said = (tried) => C.answer({ level: 'm', me: 'Jin', stop: 'Block it', cards: ['a'], punishes: ['a', 'b'], tried }).text;
+  assert.equal(said(''), 'Block it, then a');
+  assert.equal(said('punish Jin a=whiffs'), 'Block it, then b');
+  assert.equal(said('punish Jin a=whiffs;punish Jin b=whiffs'), 'Block it');
 });
 test('R253 a duck starts from what the notes say: duckable, jails or unknown', () => {
   const C = require('../../src/js/advice/common/checks.js');

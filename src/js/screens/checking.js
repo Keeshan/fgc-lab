@@ -44,7 +44,7 @@ const LINES = {
   duck: (c) => [c.hits.length > 1 ? 'Duck' : `Duck ${nth(c.hit)} hit`, `${before(c.hit)}, then hold down`],
   sidestep: (c) => [c.hits.length > 1 ? 'Sidestep' : 'Sidestep it', c.hit > 1 ? `${before(c.hit)}, then step` : 'tap up or down'],
   jab: (c) => [c.hits.length > 1 ? 'Jab' : `Jab ${nth(c.hit)} hit`, `${before(c.hit)}, then press 1`],
-  punish: () => ['Punish', 'after blocking it all'],
+  punish: (c) => ['Punish', c.command ? 'after blocking it all' : 'none of yours reaches'],
 };
 function alternatives(found) {
   const { m, checks } = found;
@@ -62,6 +62,9 @@ function alternatives(found) {
       })
       : [tap(check, '✓', state === 'yes', 'yes', `${title}: works`)];
     buttons.push(tap(check, '✗', state === 'no', 'no', `${title}: does not work`), tap(check, '?', !state, '', `${title}: not known`));
+    // Out of reach is not the same as not working: it takes the punish off this move’s list.
+    if (check.kind === 'punish') buttons.splice(-1, 0, button('Whiffs', () => result(found, check, 'whiffs'), { class: 'whiffs', 'aria-label': `${title}: whiffs` }));
+    if (check.kind === 'punish' && !check.command) buttons.length = 0;
     return h('div', { class: 'line-try', role: 'group', 'aria-label': title },
       h('div', {}, h('b', {}, title), h('small', {}, how), !check.yours && check.why ? h('small', {}, `${check.why}, not tested`) : null),
       h('div', { class: 'taps' }, buttons),
@@ -71,14 +74,17 @@ function alternatives(found) {
       }, { 'aria-pressed': String(n === check.hit) }))) : null);
   };
   const punishes = (check) => {
-    const all = wide.has(m.id), more = check.commands.some((c) => !found.short.has(c));
-    const shown = check.commands.filter((c) => all || found.short.has(c) || c === check.command);
+    // The best three, and the one you are looking at, until you ask for all.
+    const all = wide.has(m.id), more = check.commands.length > 3;
+    const shown = check.commands.filter((c, i) => all || i < 3 || c === check.command);
     return h('div', { class: 'punishers', role: 'radiogroup', 'aria-label': 'Your punishes' }, shown.map((input) => {
     const p = punisher(input);
     return h('label', {}, h('input', { type: 'radio', name: `punish-${m.id}`, checked: input === check.command, onchange: () => { picks.set(m.id, input); render(); } }),
       h('span', { class: 'mv' }, h('span', { class: 'input' }, input), p.name ? h('b', {}, p.name) : null,
         h('span', { class: 'facts' }, [p.frames && `i${p.frames}`, p.damage && `${p.damage} damage`, p.launch && 'launches'].filter(Boolean).join(' · '))));
-    }), more ? button(all ? 'Show fewer' : `Show all (${check.commands.length})`, () => { if (all) wide.delete(m.id); else wide.add(m.id); render(); }, { class: 'link', 'aria-expanded': String(all) }) : null);
+    }), more ? button(all ? 'Show fewer' : `Show all (${check.commands.length})`, () => { if (all) wide.delete(m.id); else wide.add(m.id); render(); }, { class: 'link', 'aria-expanded': String(all) }) : null,
+    check.hidden.map((input) => h('div', { class: 'hidden-punish' }, h('span', {}, `${[input, punisher(input).name].filter(Boolean).join(' ')} whiffs here, hidden`),
+      button('Bring back', () => result(found, { kind: 'punish', key: `punish ${view.me} ${input}` }, ''), { class: 'link', 'aria-label': `Bring back ${input}` }))));
   };
   return h('div', { class: 'alts' },
     h('p', {}, `Set ${view.them} to repeat `, h('span', { class: 'input' }, m.input), ', then try:'),

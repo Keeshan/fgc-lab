@@ -92,9 +92,12 @@
       .filter((l) => (l.hit > 1 && (data.jabs[l.hit] || (l.hit === 2 && open))) || mine(l)));
     if (punishable && punishes.length) {
       const key = (c) => `punish ${me} ${c}`;
+      // One that whiffs can't reach after this move: it is not offered again until you bring it back.
+      const commands = punishes.filter((c) => tried.get(key(c)) !== 'whiffs'), hidden = punishes.filter((c) => !commands.includes(c));
       // The one you are looking at, else the best you found to work, else the best there is.
-      const command = punishes.includes(pick) ? pick : punishes.find((c) => tried.get(key(c)) === 'yes') || punishes[0];
-      out.push({ kind: 'punish', command, commands: punishes, key: key(command), yours: tried.get(key(command)), data: 'yes', why: 'frame data says it works' });
+      const command = commands.includes(pick) ? pick : commands.find((c) => tried.get(key(c)) === 'yes') || commands[0];
+      // With none left that reaches, the line is answered: none does.
+      out.push({ kind: 'punish', command, commands, hidden, key: command && key(command), yours: command ? tried.get(key(command)) : 'no', data: 'yes', why: 'frame data says it works' });
     }
     return out;
   }
@@ -150,10 +153,13 @@
     if (cut) return way(cut.hit, `jab before the ${nth(cut.hit)}`);
     const landed = punishes.find((c) => found.get(`punish ${me} ${c}`) === 'yes');
     if (landed) return { from: 'check', text: after(landed), input: landed, punish: true };
-    const failed = (text) => found.get(`punish ${me} ${text}`) === 'no'
+    const whiffs = (text) => found.get(`punish ${me} ${text}`) === 'whiffs';
+    const failed = (text) => found.get(`punish ${me} ${text}`) === 'no' || whiffs(text)
       || [...found].some(([k, v]) => v === 'no' && ((k.startsWith('duck ') && text.startsWith(`Duck hit ${k.slice(5)}`))
         || (k.startsWith('sidestep ') && text.startsWith('Sidestep'))));
-    const text = cards.find((c) => !failed(c));
+    // Where the app's answer was a punish that whiffs, the next that may reach takes its place.
+    const next = cards.length && whiffs(cards[0]) && punishes.find((c) => !failed(c));
+    const text = next || cards.find((c) => !failed(c));
     if (!text) return { from: 'app', text: stop, input: '' };
     const input = punishOf(text);
     return { from: 'app', input, text: after(input) || text };

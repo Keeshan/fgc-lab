@@ -327,6 +327,9 @@ body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
 .punishers input { flex: none; width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--blue); }
 .punishers .mv > .input { color: var(--them); }
 .punishers > button.link { display: block; min-height: 40px; margin-top: 4px; }
+.taps button.whiffs { border-color: var(--them); color: var(--them); }
+.hidden-punish { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 13px; color: var(--dim); }
+.hidden-punish button.link { flex: none; min-height: 36px; }
 .alts button.shut { width: 100%; margin-top: 10px; }
 .sheet h3.mv .input { display: block; }
 .quad .mv > .input { text-align: center; }

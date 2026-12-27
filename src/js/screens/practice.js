@@ -89,10 +89,9 @@ function study(m) {
   const data = dataOf.get(m), row = checkRow(m), g = data || {}, entry = row ? myEntry(m) : {};
   const advice = data ? advise(m) : null, res = advice && advice.res;
   const found = res ? [...new Set([res.pick, ...res.punishes, ...res.listed, ...(res.groups ? res.groups.safe : [])].filter(Boolean).map((p) => p.input))] : [];
-  // Launchers first, then what does the most damage. short: the best three, listed until you ask for all.
+  // Launchers first, then what does the most damage.
   const known = mineByCommand(), every = [...new Set([...found, ...((res && res.all) || [])])].map((input) => punisher(input, known));
   const punishes = every.sort((a, b) => b.launch - a.launch || b.damage - a.damage || a.frames - b.frames).map((p) => p.input);
-  const short = new Set(punishes.slice(0, 3));
   const marks = g.beatenBy;
   const list = row ? window.Checks.checks({ level: row[2], notes: g.notes, tags: g.tags, beatenBy: marks, entry, me: view.me, duck: ducks(), sidestep: steps(),
     duckable: ducks() ? S.duckable(g) : [], jab: ducks() ? jabStartup() : 0, punishable: S.punishable(g), punishes, pick: picks.get(m.id), at: hitAt.get(m.id) }) : [];
@@ -102,7 +101,7 @@ function study(m) {
   const stop = (res && res.first) || (data ? S.stop(g.level) : 'Block it');
   const said = window.Checks.answer({ level: g.level, written: m.responses.map((r) => r.text), beatenBy: marks, follow: way && way[2], cards: cards.map((c) => c.text),
     punishes, tried: entry.tried, me: view.me, stop: advice ? advice.words(stop) : stop });
-  return { m, g, entry, row, checks: list, short, cards, said };
+  return { m, g, entry, row, checks: list, cards, said };
 }
 // Every line has a result of your own.
 const isTested = (found) => found.checks.length > 0 && found.checks.every((c) => c.yours);
