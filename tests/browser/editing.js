@@ -36,8 +36,16 @@ const { chromium } = require('playwright');
     return p.locator('.editmove.editing');
   };
   const done = () => p.click('#done');
-  const fist = () => p.locator('.move:has(.theirs .input:text-is("1,2,2,2"))').first();
-  const icons = async () => (await fist().locator('.theirs .hitmarks').allInnerTexts()).map((t) => t.replace(/\s+/g, ''));
+  const practise = async () => {
+    await tab('Practice');
+    await p.locator('.move.choose', { has: p.locator('.input:text-is("1,2,2,2")') }).first().locator('input').check();
+    await p.click('.go button');
+  };
+  // The icons under the hits, as the card of a practised move shows them.
+  const icons = async () => {
+    await practise();
+    return (await p.locator('.drill:has(.theirs .input:text-is("1,2,2,2")) .theirs .hitmarks').allInnerTexts()).map((t) => t.replace(/\s+/g, ''));
+  };
   const tap = (card, n) => card.getByRole('button', { name: `Hit ${n}`, exact: true }).click();
   const choice = (card, name) => card.locator('.hitpick').getByRole('button', { name, exact: true });
 
@@ -69,16 +77,16 @@ const { chromium } = require('playwright');
   await card.getByLabel('Field value').fill('low parry');
   await card.locator('.newfield button:text-is("Add")').click();
   await done();
-  assert.deepEqual(await icons(), ['hDSSRI11']);
+  assert.deepEqual(await icons(), ['highDRI11']);
   ok('R215 R216 R218 icons under the hit, several at once, and a faded D made yours');
 
   // R217: one legend wherever icons can appear.
   for (const name of ['Practice', 'Moves']) {
-    await tab(name);
+    if (name === 'Practice') await practise(); else await tab(name);
     assert.equal(await p.locator('#main .legend').count(), 1, name);
   }
   await tab('Practice');
-  ok('R217 one legend on Practice, sessions and Moves');
+  ok('R217 one legend on Practice and Moves');
 
   // R223 R224: tapping a chosen icon takes it off, and Cancel drops what you did.
   const unstep = async () => { await tap(card, 4); await choice(card, 'Sidesteppable: right').click(); };
@@ -86,47 +94,12 @@ const { chromium } = require('playwright');
   await unstep();
   assert.equal(await card.locator('.hitrow button.hit .mk.sidestep').count(), 0);
   await p.click('#cancel');
-  assert.deepEqual(await icons(), ['hDSSRI11']);
+  assert.deepEqual(await icons(), ['highDRI11']);
   card = await editing();
   await unstep();
   await done();
-  assert.deepEqual(await icons(), ['hDI11']);
+  assert.deepEqual(await icons(), ['highDI11']);
   ok('R223 R224 an icon is taken off by tapping it, and Cancel keeps what was there');
-
-  // R221 R222 R224 R225 R226: checking a move from a practice session.
-  await tab('Practice');
-  await p.locator('button[aria-label="Start Suggested"]').click();
-  const counted = async () => (await p.locator('#main').innerText()).match(/(\d+) of (\d+) moves checked/).slice(1).map(Number);
-  const [was, of] = await counted();
-  const asks = () => p.locator('.checkmove button.try');
-  assert.equal(await asks().count(), of - was);
-  assert.ok(await p.locator('#savebar').isHidden());
-  const drill = p.locator('.drill', { has: asks() }).first();
-  const id = (await drill.locator('.input').innerText()).trim();
-  const same = () => p.locator('.drill', { has: p.locator(`.input:text-is("${id}")`) });
-  await drill.locator('button.try').click();
-  assert.equal(await same().locator('.hitrow').count(), 1);
-  assert.ok(await p.locator('#savebar').isHidden(), 'nothing changed yet');
-  const nothing = async () => { await tap(same(), 1); await choice(same(), 'Nothing').click(); };
-  await nothing();
-  assert.ok(await p.locator('#savebar').isVisible());
-  assert.ok(await p.evaluate(() => document.querySelector('header').inert && document.getElementById('controls').inert));
-  // An Undo left from before can't be used over unsaved changes.
-  assert.ok(await p.locator('#note button').isHidden());
-  await p.click('#cancel');
-  assert.deepEqual(await counted(), [was, of]);
-  await same().locator('button.try').click();
-  await nothing();
-  await p.click('#done');
-  assert.deepEqual(await counted(), [was + 1, of]);
-  assert.equal(await same().locator('.checkmove button.link').innerText(), 'Try something else ›');
-  await p.reload();
-  await p.locator('body[data-ready]').waitFor();
-  await p.selectOption('header [aria-label="Opponent"]', 'Law');
-  await p.locator('button[aria-label="Start Suggested"]').click();
-  assert.deepEqual(await counted(), [was + 1, of]);
-  ok('R221 R222 R224 R225 a move is checked in practice, saved with one Save, and stays checked');
-  await p.click('#main button:text-is("Back")');
 
   // R219 R220: the field shows on the opened move, is offered by name elsewhere, and goes when emptied.
   await tab('Moves');

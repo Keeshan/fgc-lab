@@ -35,7 +35,7 @@
     if (res && res.pick) add({ text: res.pick.input, name: res.pick.name, reward: worth(res.pick.input), risk: 'Your pick: check it fits the window',
       when: 'After you block it', level: '', why: with_('Your punish pick', res.pick.input) });
     for (const r of yours) {
-      add({ text: r.text || r.items.map((x) => x.input).join(' or '), reward: 'As your rule says', risk: 'Not judged by the app', when: r.name, level: '', why: r.because });
+      add({ text: r.text || r.items.map((x) => x.input).join(' or '), reward: 'As your rule says', risk: 'Not judged by the app', when: r.name, level: '', why: r.because, rule: r });
     }
     // The card for a way past the move: a step, a duck or an interrupt.
     const homing = /(?:^| )hom/.test(data.tags || '');

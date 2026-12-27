@@ -74,6 +74,16 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await ready();
   };
   const done = () => page.click('#done');
+  // Practice, from nothing ticked, with the moves of these commands. Strings are opened to reach the shorter ones.
+  const tick = (p, command) => p.locator('.move.choose', { has: p.locator(`.input:text-is("${command}")`) }).first().locator('input').check();
+  const practise = async (...commands) => {
+    await tab('Practice');
+    for (const c of commands) await tick(page, c);
+    await page.click('.go button');
+  };
+  const drill = (command, p = page) => p.locator(`.drill:has(.theirs .input:text-is("${command}"))`);
+  const change = () => page.click('#main button:text-is("‹ Change moves")');
+  const shut = () => page.click('.sheet .close');
   const open = async (summary) => { const d = page.locator(`#main details:has(> summary:has-text("${summary}"))`); if (!(await d.getAttribute('open') !== null)) await d.locator('> summary').click(); };
   const save = async () => {
     await menu();
@@ -96,21 +106,12 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   }
   console.log('ok   R150 R153 R156 the menu in order, Practice and Moves only show, Edit opens where you are');
   await hasNot(/Start here|Sample\n|Get away from him/);
-  await has(/Furious Rush[\s\S]*How to practice[\s\S]*Beating Law[\s\S]*Notes[\s\S]*More/);
-  await move('Furious Rush').locator('.what').click();
-  await has(/Guard it, grab with 1\+3[\s\S]*To try: Block it, then punish with[\s\S]*Why, and more ideas/);
-  await hasNot(/On block|Ducking|Players punish/);
-  await move('Furious Rush').locator('summary', { hasText: 'Why' }).click();
-  await has(/Ducking is a gamble[\s\S]*Wavu Wiki punishes with/);
-  assert.ok(await page.locator('.why a.word').count() > 0);
-  await move('Furious Rush').locator('summary', { hasText: 'Why' }).click();
-  await move('Furious Rush').locator('.what').click();
   await tab('Moves');
   assert.match(await page.locator('.headings').innerText(), /Startup\s+On block\s+On hit\s+Counter\s+Damage/);
   await move('Furious Rush').locator('.what').click();
   await has(/Counter hit[\s\S]*Recovery[\s\S]*Hit level[\s\S]*Goes into/);
   await move('Furious Rush').locator('.what').click();
-  await tab('Practice');
+  await practise('1,1,1');
   ok('R62 to R64 minimal by default, the rest one tap down');
   await has(/Frame data: Wavu Wiki \(wavu\.wiki\), fetched \d{4}-\d\d-\d\d\. Newest game patch the wiki listed then: \d+\.\d+/);
   await hasNot(/tekkendocs|Video/i);
@@ -119,141 +120,191 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await page.locator('.brand').innerText(), /FGC Lab\s+Matchup practice for fighting games/);
   await has(/Unofficial fan tool, not affiliated with Bandai Namco\./);
   ok('R110 named FGC Lab, marked unofficial');
-  const rush = move('Furious Rush');
-  assert.match(await page.locator('.names').innerText(), /Opponent[\s\S]*You/);
-  assert.deepEqual(await rush.locator('.theirs .level').allInnerTexts(), ['h', 'h', 'm']);
-  assert.equal(await rush.locator('.theirs .frames').innerText(), 'OB -12');
-  assert.equal(await rush.locator('.frames b.punish').evaluate((e) => getComputedStyle(e).color), 'rgb(255, 123, 114)');
-  assert.equal(await move('Heat Burst').locator('.theirs b.punish').count(), 0);
-  assert.equal(await rush.locator('.alternatives summary').innerText(), 'More');
-  await rush.locator('.alternatives summary').click();
-  assert.match(await rush.locator('.chosen').innerText(), /^Your answer\n/);
-  assert.doesNotMatch(await rush.locator('.chosen').innerText(), /You have|Best punish/);
-  assert.match(await rush.locator('.alternatives').innerText(), /Safe\s+Block first[\s\S]*Shun Maten\s+\d+ dmg/);
-  assert.doesNotMatch(await rush.locator('.alternatives').innerText(), /Don’t|Homing|Tracks/);
-  await rush.locator('.alternatives .link').first().click();
-  assert.match(await rush.locator('.alternatives .peek').first().innerText(), /OB [-+]?\d+/);
-  const fist = page.locator('.move:has(.theirs .input:text-is("1,2,2,2"))').first();
-  await fist.locator('.alternatives summary').click();
-  assert.doesNotMatch(await fist.locator('.yours').innerText(), /Duck/);
-  // R203 R205: tick the last hit, and the duck is the answer, said on the hit too.
-  await editing('Moves');
-  let marked = await command('1,2,2,2');
-  // R223: a hit offers only what it can take.
-  const tap = (n) => marked.getByRole('button', { name: `Hit ${n}`, exact: true }).click();
-  const choice = (name) => marked.locator('.hitpick').getByRole('button', { name, exact: true });
-  await tap(3);
-  assert.equal(await choice('Duckable').count(), 0);
-  await tap(1);
-  assert.equal(await choice('Duckable').count() + await choice('Interruptible').count(), 0);
-  await tap(4);
-  await choice('Duckable').click();
-  await choice('Interruptible').click();
-  await marked.getByLabel('Interrupt with').selectOption('12');
-  await choice('Interruptible').click();
-  await done();
-  // Your own answer still comes first. Without it, the duck is the answer.
-  assert.match(await fist.locator('.yours').innerText(), /Crouch under the last punch/);
-  await editing('Matchup');
-  await page.locator('.editmove[data-command="1,2,2,2"] .movehead').click();
-  await openCard().locator('button:text-is("Use app’s answer")').click();
-  await done();
-  assert.match(await fist.locator('.yours').textContent(), /Duck\s*Duck hit 4[\s\S]*ws2/i);
-  assert.deepEqual(await fist.locator('.theirs .level').allInnerTexts(), ['h', 'h', 'm', 'h']);
-  // R215 R217: the icon is under its hit, and the legend says what it is, once.
-  assert.deepEqual(await fist.locator('.theirs .hitmarks').allInnerTexts().then((x) => x.map((t) => t.replace(/\s+/g, ''))), ['hD']);
-  assert.equal(await page.locator('#main .legend').count(), 1);
-  assert.match(await page.locator('#main .legend').innerText(), /Duckable/);
-  // R226: only what is on screen is explained.
-  assert.doesNotMatch(await page.locator('#main .legend').innerText(), /Interruptible|Sidesteppable/);
-  const storm = move('b+1,2,2');
-  assert.match(await storm.locator('.yours').innerText(), /f\+1\+2\s+\d+ dmg/);
-  assert.equal(await storm.locator('.chosen-why').isVisible(), false);
-  assert.equal(await storm.locator('.chosen-label').isVisible(), false);
-  await storm.locator('.alternatives summary').click();
-  assert.match(await storm.locator('.chosen').innerText(), /^Best punish\n[\s\S]*f\+1\+2[\s\S]*You have \d+ frames after blocking/);
-  await storm.locator('.alternatives summary').click();
-  await storm.locator('.alternatives summary').click();
-  assert.match(await storm.locator('.tier.gamble').innerText(), /Gamble[\s\S]*Throw, i\d+[\s\S]*Can be broken/);
-  await storm.locator('.alternatives summary').click();
-  await storm.locator('.yours .link').first().click();
-  assert.ok(await storm.locator('.yours .peek').first().isVisible());
-  await editing();
-  let card = await match('Furious Rush');
-  assert.match(await card.innerText(), /Your answer[\s\S]*Suggested moves/);
-  await card.locator('summary', { hasText: 'Suggested moves' }).click();
-  assert.match(await card.innerText(), /Punish[\s\S]*b\+1,2 Shun Maten[\s\S]*Defence[\s\S]*Movement/);
-  await card.getByLabel('Your answer').fill('wait');
-  await card.locator('button.chip', { hasText: 'Shun Maten' }).first().click();
-  await done();
-  assert.match(await rush.locator('.reply').innerText(), /wait, b\+1,2/);
-  await page.click('#note >> text=Undo');
-  assert.match(await rush.locator('.reply').innerText(), /Guard it, grab with 1\+3/);
-  await editing();
-  card = await match('Furious Rush');
-  await card.locator('button:text-is("Use app’s answer")').click();
-  await done();
-  assert.match(await rush.locator('.reply').innerText(), /Shun Maten/);
-  await page.click('#note >> text=Undo');
-  warned = 0;
-  await page.evaluate(() => window.scrollTo(0, 0));
-  // Correct the opponent's frame data: the answer follows it, and it is marked as yours.
-  const feint = page.locator('.move:has(.theirs .input:text-is("3,3"))').first();
-  await editing('Moves');
-  card = await command('3,3');
-  await card.getByLabel('On block').fill('+1');
-  await done();
-  assert.match(await feint.locator('.theirs').innerText(), /OB \+1\s+edited/);
-  assert.doesNotMatch(await feint.locator('.yours').innerText(), /dmg/);
-  await page.click('#note >> text=Undo');
-  assert.match(await feint.locator('.theirs').innerText(), /OB -14/);
-  assert.match(await feint.locator('.yours').innerText(), /f\+1\+2/);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  // Your own mark: advice shows it, labelled as yours.
-  await editing('Moves');
-  card = await command('3,3');
-  await card.getByRole('button', { name: 'Hit 2', exact: true }).click();
-  await card.getByRole('button', { name: 'Sidesteppable: left', exact: true }).click();
-  // R219: a field of your own, with any name, on any move.
-  await card.locator('button:text-is("+ Add field")').click();
-  await card.getByLabel('Field name').fill('startup');
-  await card.locator('.newfield button:text-is("Add")').click();
-  assert.match(await page.locator('#note').innerText(), /another name/);
-  await card.getByLabel('Field name').fill('Weakness');
-  await card.getByLabel('Field value').fill('low parry');
-  await card.locator('.newfield button:text-is("Add")').click();
-  assert.equal(await card.getByLabel('Weakness').inputValue(), 'low parry');
-  await onTab('Matchup');
-  await page.locator('.editmove[data-command="3,3"] .movehead').click();
-  await pickMove(openCard(), 'Follow-up', 'd+3+4');
-  await done();
-  await feint.locator('.alternatives summary').click();
-  assert.match(await feint.locator('.alternatives').innerText(), /Sidestep left hit 2, d\+3\+4[\s\S]*your mark/);
-  await page.click('#note >> text=Undo');
-  assert.doesNotMatch(await feint.locator('.yours').textContent(), /your mark/);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // ---- practice-flow: choose their moves, then answer them.
+  await change();
+  await tick(page, '1,1,1');
+  await tab('Moves');
+  await tab('Practice');
+  const ticked = () => page.locator('.choose input:checked').count();
+  assert.equal(await ticked(), 0);
+  assert.ok(await page.locator('.go button').isDisabled());
+  await tick(page, '1,1,1');
+  await tick(page, '4,3>4');
+  await pick('Opponent', 'King');
+  await pick('Opponent', 'Law');
+  assert.equal(await ticked(), 0);
+  await tick(page, '1,1,1');
+  await page.reload();
+  await ready();
+  assert.equal(await ticked(), 0);
+  await tick(page, '1,1,1');
+  await tick(page, '4,3>4');
+  await page.click('.go button');
+  await change();
+  assert.equal(await ticked(), 2);
+  ok('R227 nothing is ticked on arrival, and Change moves keeps your ticks');
+
+  assert.ok(await page.locator('input[type=search]').isVisible());
+  assert.equal(await page.locator('#main .answer, #main details, #main .session, #main input.all, #main .legend, .icon-btn, button.chip:text-is("Punishable")').count(), 0);
+  await hasNot(/How to practice|Glossary|Matchup rules|Lessons|Guard it|Beating|Select all|Suggested|session/i);
+  assert.match(await page.locator('.choose', { has: page.locator('.input:text-is("1,1,1")') }).innerText(), /Furious Rush[\s\S]*high, high, mid[\s\S]*1,1,1/);
   const every = await rows();
-  assert.equal(await page.locator('.move.cut').count(), 0);
+  await page.fill('input[type=search]', 'furious');
+  assert.equal(await rows(), 1);
+  await page.fill('input[type=search]', '');
+  const rush = page.locator('.choose', { has: page.locator('.input:text-is("1,1,1")') });
   await rush.locator('button.shorter').click();
-  const listed = await page.locator('.list .theirs .input').allInnerTexts();
-  const at = listed.indexOf('1,1,1');
-  assert.deepEqual(listed.slice(at + 1, at + 2), ['1,1']);
-  assert.match(await page.locator('.move.cut', { hasText: 'First 2 hits' }).innerText(), /OB -8/);
-  // Nothing is starred yet, so there is nothing to put first.
-  assert.equal(await page.locator('button.chip:text-is("Key first")').count(), 0);
-  await page.click('button.chip:text-is("Punishable")');
-  assert.ok(await rows() < every);
-  assert.equal(await page.locator('.move:not(:has(b.punish))').count(), 0);
-  await page.click('button.chip:text-is("Punishable")');
+  assert.match(await page.locator('.choose.cut', { hasText: 'First 2 hits' }).innerText(), /↳ First 2 hits/);
   await rush.locator('button.shorter').click();
   assert.equal(await rows(), every);
-  ok('R71 to R76 two sides: levels, on block, your answer, alternatives, links, punishable only, key first, strings cut short');
+  ok('R228 the first screen: matchup, switch, search showing, their moves and Start practice');
+
+  await page.click('.go button');
+  assert.equal(await page.locator('.drill').count(), 2);
+  assert.match(await page.locator('.versus.heads').innerText(), /Law does\s+You answer/);
+  assert.match(await drill('1,1,1').innerText(), /Furious Rush[\s\S]*Guard it, grab with 1\+3[\s\S]*Change answer/);
+  await hasNot(/Got it|Caught me/);
+  await page.setViewportSize({ width: 375, height: 740 });
+  const [left, right] = [await drill('1,1,1').locator('.theirs').boundingBox(), await drill('1,1,1').locator('.yours').boundingBox()];
+  assert.ok(right.x > left.x + 60);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await page.setViewportSize({ width: 1280, height: 720 });
+  ok('R229 the ticked moves only, what they do beside what you answer');
+
+  await drill('1,1,1').locator('.move-name').click();
+  assert.match(await page.locator('.sheet').innerText(), /Startup[\s\S]*On block[\s\S]*On hit[\s\S]*Damage/);
+  await shut();
+  assert.equal(await page.locator('.sheet').count(), 0);
+  ok('R230 tapping their move shows all its data');
+
+  const more = page.locator('#main > details');
+  assert.equal(await more.count(), 1);
+  assert.equal(await more.getAttribute('open'), null);
+  assert.equal(await more.locator('> summary').innerText(), 'More');
+  await more.locator('> summary').click();
+  await has(/How to practice[\s\S]*Beating Law/);
+  await has(/Frame data: Wavu Wiki/);
+  ok('R231 everything else is under one More, shut until tapped');
+
+  // Your own answer: written over by picking one, saved at once, with Undo.
+  await practise('db+4');
+  const low = drill('db+4');
+  assert.match(await low.innerText(), /Crouch and hold back, then press \S+ as you stand up/);
+  await low.locator('button:text-is("Change answer ›")').click();
+  const options = page.locator('.sheet .option');
+  assert.match(await options.first().innerText(), /Recommended/);
+  const second = (await options.nth(1).locator('b').innerText()).split(' ')[0];
+  await options.nth(1).locator('input').click();
+  assert.match(await low.locator('.answer').innerText(), new RegExp(second.replace(/[+*]/g, '\\$&')));
+  assert.match(await low.innerText(), /Your choice/);
+  await page.reload();
+  await ready();
+  await practise('db+4');
+  assert.match(await low.innerText(), /Your choice/);
+  await editing('Matchup');
+  await page.locator('.editmove[data-command="db+4"] .movehead').click();
+  assert.equal(await openCard().getByLabel('Your answer').inputValue(), second);
+  await page.click('#cancel');
+  await practise('db+4');
+  await low.locator('button:text-is("Change answer ›")').click();
+  await page.locator('.sheet button:text-is("Use the app’s answer")').click();
+  assert.doesNotMatch(await low.innerText(), /Your choice/);
+  await low.locator('button:text-is("Change answer ›")').click();
+  await page.locator('.sheet input[aria-label="Write my own"]').fill('wait and see');
+  await page.locator('.sheet input[aria-label="Write my own"]').press('Enter');
+  assert.match(await low.locator('.answer').innerText(), /wait and see/);
+  await page.click('#note >> text=Undo');
+  assert.doesNotMatch(await low.innerText(), /wait and see/);
+  ok('R238 an answer is picked or written, saved at once with Undo, and can go back to the app’s');
+
+  // Checks: a homing low at -37 can only be punished.
+  await change();
+  await tick(page, 'db+4');
+  await page.click('.go button');
+  const asks = () => low.locator('button.try');
+  assert.equal(await asks().innerText(), 'Check: can you punish it? ›');
+  await asks().click();
+  const sheet = page.locator('.sheet');
+  assert.match(await sheet.innerText(), /Check 1 of 1[\s\S]*set Law to repeat db\+4[\s\S]*Yes, it landed[\s\S]*No, it did not[\s\S]*Not sure, skip/);
+  await sheet.locator('button:text-is("Not sure, skip")').click();
+  assert.equal(await sheet.count(), 0);
+  ok('R233 a homing low at -37 offers the punish only');
+
+  await change();
+  for (const c of ['db+4', 'df+1,2']) await tick(page, c);
+  await page.click('.go button');
+  const claw = drill('df+1,2'), count = () => page.locator('#main .bar').innerText();
+  assert.match(await count(), /0 of 2 checked/);
+  assert.equal(await page.locator('#main .legend').count(), 0);
+  await claw.locator('button.try').click();
+  await sheet.locator('button:text-is("Yes, it missed")').click();
+  assert.match(await sheet.innerText(), /Sidestep the 2nd hit[\s\S]*Left worked[\s\S]*Right worked[\s\S]*Both[\s\S]*Neither/);
+  ok('R234 a check shows the steps and the results to tap');
+  await sheet.locator('button:text-is("Left worked")').click();
+  assert.equal(await sheet.count(), 0);
+  assert.match(await claw.innerText(), /duck 2nd[\s\S]*you checked[\s\S]*Test again/i);
+  assert.match((await claw.locator('.levels').innerText()).replace(/\s+/g, ' '), /mid high D L/);
+  assert.match(await count(), /1 of 2 checked/);
+  const legend = page.locator('#main .legend');
+  assert.match(await legend.innerText(), /Duckable[\s\S]*left/);
+  assert.doesNotMatch(await legend.innerText(), /Interruptible/);
+  const low_ = async () => { const b = await legend.boundingBox(); return b.y + b.height; };
+  await page.setViewportSize({ width: 375, height: 500 });
+  assert.ok(Math.abs(await low_() - 500) < 2);
+  await page.evaluate(() => window.scrollTo(0, 9999));
+  assert.ok(Math.abs(await low_() - 500) < 2);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  ok('R236 the icons sit under the hit, with one legend fixed at the bottom');
+  await page.click('#note >> text=Undo');
+  assert.match((await claw.locator('.levels').innerText()).replace(/\s+/g, ' '), /mid high D$/);
+  await page.reload();
+  await ready();
+  await practise('df+1,2');
+  assert.match(await claw.innerText(), /duck 2nd/i);
+  assert.equal(await claw.locator('button.try').innerText(), 'Check: can you sidestep it? ›');
+  await claw.locator('button:text-is("Test again")').click();
+  assert.equal(await claw.locator('button.try').innerText(), 'Check: can you duck the 2nd hit? ›');
+  assert.equal(await claw.locator('.levels .mk').count(), 0);
+  await page.click('#note >> text=Undo');
+  assert.match(await claw.innerText(), /duck 2nd/i);
+  await claw.locator('button:text-is("Test again")').click();
+  ok('R235 each tap is saved with Undo, a tried check is not asked again, and Test again asks all over');
+  await change();
+
+  // Offence: four moves, and nothing to start.
+  const type = (name) => page.click(`.kinds button:text-is("${name}")`);
+  await type('Offence');
+  assert.equal(await page.locator('.quad .card').count(), 4);
+  await has(/Fast poke[\s\S]*Counter hit move[\s\S]*How to attack/);
+  assert.equal(await page.locator('#main button, #main .move').count(), 0);
+  await type('Defence');
+  ok('R232 offence lists four suggested moves and How to attack, with nothing to start');
+
+  // Sessions are gone, and what was saved is left alone.
+  await hasNot(/session|Suggested\b/i);
+  await editing();
+  assert.deepEqual(await page.locator('.edittabs button').allInnerTexts(), ['Moves', 'Matchup', 'Characters', 'Rules']);
+  await page.click('#cancel');
+  const before_ = await save(), old = JSON.parse(before_.text);
+  const sets = [{ name: 'Old one', me: 'Jin', them: 'Law', ids: ['s24'], answers: {} }];
+  const Split = require('../../src/js/core/split.js'), pack = require('../../src/js/core/games.js').built.tekken8.moves;
+  const data = Split.read(old, pack);
+  data.sets = sets;
+  await load('old.json', JSON.stringify(Split.write(data, pack)));
+  await tab('Practice');
+  await hasNot(/Old one/);
+  assert.deepEqual(opened((await save()).text).sets.map((x) => x.name), ['Old one']);
+  await load('back.json', before_.text);
+  ok('R237 no sessions on screen or in Edit, and saved session data is kept');
+
   const look = async () => { await settings(); await open('Look'); };
   await look();
   for (const box of await page.locator('.look label').filter({ hasNotText: /How to practice|Beating|Combos/ }).locator('input[type=checkbox]').all()) await box.check();
   await page.reload();
   await page.locator('body[data-ready]').waitFor();
-  assert.equal(await page.locator('header select[aria-label="Show"]').count(), 1);
+  await look();
+  assert.ok(await page.locator('.look label', { hasText: 'Underline glossary words' }).locator('input').isChecked());
+  await leave();
   warned = 0;
   ok('R65 your layout is saved with your data');
   const paint = () => page.evaluate(() => getComputedStyle(document.body).color);
@@ -289,10 +340,6 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   warned = 0;
   ok('R70 save, pick and delete a theme');
   assert.ok(await rows() > 140);
-  await has(/Guard it, grab with 1\+3/);
-  await pick('Show', '*');
-  assert.equal(await rows(), 17);
-  await pick('Show', '');
   assert.equal(await page.locator('#menu').isVisible(), false);
   ok('two tabs, Practice first, file buttons tucked away');
   assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(14, 20, 33)');
@@ -302,28 +349,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const box = (sel) => page.locator(sel).boundingBox();
   const [theirs, yours] = [await box('[aria-label="Opponent"]'), await box('[aria-label="Your character"]')];
   assert.ok(theirs.y === yours.y && theirs.x < yours.x && theirs.width >= 100);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  const [everyBox, tick] = [await box('input.all'), await box('.list input[type=checkbox] >> nth=0')];
-  assert.ok(Math.abs(everyBox.x - tick.x) < 1 && everyBox.y > theirs.y && everyBox.y < tick.y);
-  const lefts = await page.locator('.list .theirs').evaluateAll((els) => new Set(els.map((e) => e.getBoundingClientRect().x)).size);
+  const lefts = await page.locator('.list .what-theirs').evaluateAll((els) => new Set(els.map((e) => e.getBoundingClientRect().x)).size);
   assert.equal(lefts, 1);
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.click('[aria-label="Search"]');
-  await page.fill('[aria-label="Search moves or responses"]', 'furious');
+  await page.fill('input[type=search]', 'furious');
   assert.equal(await rows(), 1);
-  await move('Furious Rush').locator('.what').click();
-  await has(/Level[\s\S]*Block[\s\S]*To try[\s\S]*Read \(i10\): Duck the high hit[\s\S]*After 1,1 they can end with[\s\S]*gamble[\s\S]*on block, yours is i1[0-2]/);
-  await hasNot(/Heat Engager/);
-  const idea = await page.locator('.idea').first().innerText();
-  assert.ok(idea && await page.locator('#main button.idea').count() === 0);
-  await move('Furious Rush').locator('.what').click();
-  await page.fill('[aria-label="Search moves or responses"]', '');
-  await page.click('[aria-label="Search"]');
-  assert.equal(await page.locator('input[type=search]').count(), 0);
-  await pick('Show', 'Duck');
-  assert.equal(await rows(), 3);
-  await pick('Show', '');
-  ok('column headings; R21 R23 search and group filters');
+  await page.fill('input[type=search]', '');
+  ok('R23 search, showing from the start');
 
   const edits = () => page.locator('#main button', { hasText: /^(Edit|Delete|Add)(?! tip)/ }).count();
   assert.equal(await edits(), 0);
@@ -336,105 +368,77 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await done();
   await page.reload();
   await page.locator('body[data-ready]').waitFor();
-  await has(/d\+4[\s\S]*low parry, punish with ws4/);
-  assert.match(await move('Furious Rush').innerText(), /Furious Rush[\s\S]*1,1,1/);
-  await has(/<img src=x onerror=alert\(1\)>/);
+  const answerTo = (c) => drill(c).locator('.answer').innerText();
+  await practise('d+4');
+  assert.match(await answerTo('d+4'), /low parry, punish with ws4/);
+  assert.match(await drill('d+4').innerText(), /<img src=x onerror=alert\(1\)>/);
   assert.equal(await page.locator('#main img').count(), 0);
   assert.equal(warned, 1);
   ok('R6 R8 one Edit adds a move; it survives a reload, markup stays text, leaving unsaved warns');
 
-  await editing();
+  const mineNow = async () => opened((await save()).text);
+  const kept = (await mineNow()).moves.length;
+  await editing('Matchup');
   await (await match('Furious Rush')).locator('button:text-is("Delete my answer and notes")').click();
   await page.click('#cancel');
-  await pick('Show', '*');
-  assert.equal(await rows(), 18);
-  await pick('Show', '');
-  await editing();
+  assert.equal((await mineNow()).moves.length, kept);
+  await editing('Matchup');
   await (await match('<img src=x')).locator('button:text-is("Delete my answer and notes")').click();
   await onTab('Moves');
   await page.locator('.editmove [aria-label="Name"]').first().fill('Renamed');
   await onTab('Matchup');
   await done();
-  await hasNot(/low parry/);
-  await has(/Renamed/);
+  assert.doesNotMatch(JSON.stringify(await mineNow()), /low parry/);
+  assert.match(JSON.stringify(await mineNow()), /Renamed/);
   await page.click('#note >> text=Undo');
-  await has(/low parry/);
-  await hasNot(/Renamed/);
+  assert.match(JSON.stringify(await mineNow()), /low parry/);
+  assert.doesNotMatch(JSON.stringify(await mineNow()), /Renamed/);
   ok('Cancel drops edits; one Done keeps both tabs’ edits, and can be undone');
 
-  await hasNot(/Practice \d/);
-  for (const name of ['1,1,1', '4,3>4']) await move(name).locator('input[type=checkbox]').check();
-  await page.click('text=Practice 2 moves');
-  assert.equal(await page.locator('.drill').count(), 2);
-  await has(/1,1,1[\s\S]*Guard it, grab with 1\+3/);
-  await hasNot(/Got it|Caught me|low parry/);
-  await page.reload();
-  await page.locator('body[data-ready]').waitFor();
-  assert.equal(await page.locator('.drill').count(), 0);
-  assert.equal(await page.locator('#main input[type=checkbox]:checked').count(), 2);
-  assert.ok(await page.locator('input.all').evaluate((e) => e.indeterminate));
-  await page.click('input.all');
-  assert.equal(await page.locator('#main input[type=checkbox]:checked').count(), 0);
-  await page.click('input.all');
-  assert.ok(await page.locator('#main input[type=checkbox]:checked').count() > 100);
-  await page.click('#note >> text=Undo');
-  assert.equal(await page.locator('#main input[type=checkbox]:checked').count(), 0);
-  for (const name of ['1,1,1', '4,3>4']) await move(name).locator('input[type=checkbox]').check();
-  ok('R9 R11 tick moves and practice just those, remembered after a reload');
-
-  // A move only the game data knows: tick it, then add your own response.
-  const plain = page.locator('.move', { has: page.locator('.input', { hasText: /^df\+1$/ }) }).first();
-  await plain.locator('input[type=checkbox]').check();
-  await editing();
+  // A move only the game data knows: add your own response, and practise it.
+  await tab('Practice');
+  await editing('Matchup');
   await page.locator('.editmove[data-command="df+1"] .movehead').click();
   await openCard().getByLabel('Your answer').fill('sidestep left');
   await done();
-  await has(/sidestep left/);
-  assert.ok(await plain.locator('input[type=checkbox]').isChecked());
-  await pick('Show', '*');
-  assert.equal(await rows(), 19);
-  await pick('Show', '');
+  await practise('df+1');
+  assert.match(await answerTo('df+1'), /sidestep left/);
   ok('game data moves can be ticked and annotated');
 
-  await editing();
+  await editing('Matchup');
   await page.fill('[aria-label="New group name"]', 'Lab this');
   await page.click('text=+ Add group');
   await done();
-  await pick('Show', 'Lab this');
-  await pick('Show', '');
+  await editing('Matchup');
+  assert.equal(await page.locator('[aria-label="Show"] option', { hasText: 'Lab this' }).count(), 1);
+  await page.click('#cancel');
   ok('R39 your own group');
 
   // The data as it stands, put back when these checks are done.
   const keep = await save();
-  // Your own content: nothing until you type it, then it shows where it belongs, and can be undone.
-  await open('Beating Law');
+  // Your own content: nothing until you type it, then it shows under More, and can be undone.
+  const openMore = async () => { await practise('1,1,1'); await open('More'); };
+  await openMore();
   await hasNot(/Their key moves|Move by move|Tips\n/);
-  await editing();
+  await editing('Matchup');
   await open('Matchup tips');
   await page.click('text=+ Add to tips against law');
   await page.locator('[aria-label="Tips against Law"]').last().fill('Wait him out <b>here</b>');
   await done();
+  await openMore();
   await has(/Tips\n[\s\S]*Wait him out <b>here<\/b>/);
   assert.equal(await page.locator('#main b', { hasText: /^here$/ }).count(), 0);
-  const df1 = () => page.locator('.move:has(.theirs .input:text-is("df+2"))').first();
-  await editing();
+  await editing('Matchup');
   await page.locator('.editmove[data-command="df+2"] .movehead').click();
   await openCard().getByLabel('How to beat this move').fill('Step it');
-  await pickMove(openCard(), 'Punish pick', 'df+1');
   await onTab('Moves');
   await (await command('df+2')).getByLabel('Key move').check();
   await done();
-  await df1().locator('.what').click();
-  assert.match(await df1().locator('.yours').textContent(), /Your punish pick[\s\S]*df\+1/);
-  assert.match(await df1().locator('.theirs').innerText(), /★/);
-  await has(/Your advice: Step it[\s\S]*Their key moves[\s\S]*df\+2[\s\S]*Move by move[\s\S]*Step it/);
-  await df1().locator('.what').click();
-  await page.click('text=Key first');
-  assert.equal((await page.locator('.list .theirs .input').allInnerTexts())[0], 'df+2');
-  await page.click('text=Key first');
-  ok('R104 to R106 key star, advice, punish pick and tips, typed by you');
+  await openMore();
+  await has(/Their key moves[\s\S]*df\+2[\s\S]*Move by move[\s\S]*Step it/);
+  ok('R104 to R106 key star, advice and tips, typed by you');
 
-  // Your combo, saved on your move, shows in Moves and after a duck that uses it.
+  // Your combo, saved on your move, shows in Moves and under an answer that uses it.
   await tab('Moves');
   await hasNot(/Combos\n|Your picks/);
   await pick('Character', 'Jin');
@@ -445,42 +449,36 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.fill('[aria-label="Search Jin’s moves"]', '');
   await open('Combos');
   await has(/Combos[\s\S]*ws2[\s\S]*df\+1, 1\+2/);
-  await open('Punishes');
-  await has(/Your picks[\s\S]*Law df\+2[\s\S]*Wavu Wiki: standing/);
-  await tab('Practice');
-  const fist2 = page.locator('.move:has(.theirs .input:text-is("1,2,2,2"))').first();
-  await fist2.locator('.alternatives summary').click();
-  assert.match(await fist2.locator('.yours').innerText(), /Duck hit 4[\s\S]*WS2[\s\S]*Your combo: df\+1, 1\+2/i);
-  await fist2.locator('.alternatives summary').click();
-  await tab('Moves');
   await pick('Character', 'Law');
-  await tab('Practice');
-  ok('R103 your combo shows in Moves and after the duck');
+  await practise('db+4');
+  assert.match(await drill('db+4').innerText(), /ws2[\s\S]*Your combo: df\+1, 1\+2/);
+  ok('R103 your combo shows in Moves and under the answer');
 
   const typed = await save();
   assert.match(typed.text, /Wait him out[\s\S]*/);
   await reset();
+  await openMore();
   await hasNot(/Wait him out|Step it/);
   await load('typed.json', typed.text);
-  // A fresh app has its folds shut.
-  await page.locator('#main details:has(.tip)').first().locator('> summary').click();
+  await openMore();
   await has(/Wait him out/);
-  await editing();
+  await editing('Matchup');
   await open('Matchup tips');
   await page.locator('.noterow').filter({ has: page.locator('[aria-label="Tips against Law"]') }).last().locator('button').click();
   await done();
-  await hasNot(/Wait him out/);
   await page.click('#note >> text=Undo');
+  await openMore();
   await has(/Wait him out/);
   ok('R107 what you type is in the backup, and can be undone');
 
-  // A backup made by the old app.
+  // A backup made by the old app: its ticks are kept, though no longer shown.
   await load('old.json', fs.readFileSync(__dirname + '/../fixtures/old-backup.json', 'utf8'));
-  await has(/hop, then jab[\s\S]*/);
-  await has(/My own note/);
-  assert.equal(await page.locator('#main .list input[type=checkbox]:checked').count(), 3);
-  const moved = opened((await save()).text);
+  await tab('Practice');
+  assert.equal(await page.locator('.choose input:checked').count(), 0);
+  const moved = await mineNow();
   assert.ok(moved.focus.includes('f:Claudio:Jin:4,STB.2'));
+  assert.match(JSON.stringify(moved), /hop, then jab/);
+  assert.match(JSON.stringify(moved), /My own note/);
   await load('keep.json', keep.text);
   ok('R101 an old backup loads with its ticks and notes matched');
 
@@ -489,8 +487,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const odd = opened(keep.text);
   odd.frames = { ...odd.frames, Law: { ...(odd.frames || {}).Law, '1,1,1': held } };
   await load('odd.json', JSON.stringify(odd));
-  const stored = async () => opened((await save()).text).frames.Law['1,1,1'];
-  await editing();
+  const stored = async () => (await mineNow()).frames.Law['1,1,1'];
+  await editing('Matchup');
   await (await match('Furious Rush')).getByLabel('Your answer').fill('hold');
   await done();
   assert.deepEqual(await stored(), held);
@@ -520,88 +518,32 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.fill('[aria-label="React from frames"]', '10');
   await page.fill('[aria-label="Reaction guide"]', 'My own guide');
   await leave();
-  await open('How to practice');
-  await has(/React from 10 frames[\s\S]*My own guide/);
-  await page.locator('summary', { hasText: 'How to practice' }).click();
-  await move('Furious Rush').locator('input[type=checkbox]').check();
-  await page.click('.go button.primary');
+  await openMore();
   await has(/How to practice[\s\S]*My own guide/);
-  await page.click('button:has-text("Change")');
-  await move('Furious Rush').locator('input[type=checkbox]').uncheck();
+  await change();
   ok('R50 and R51 reaction line and guide');
 
-  // A session: made in the editor from Practice, its answers chosen there, then practised.
-  await page.click('button:has-text("+ New session")');
-  assert.equal(await page.inputValue('[aria-label="Session name"]'), 'Against Law 1');
-  const picking = page.locator('.pickmove', { hasText: 'Furious Rush' }).first();
-  await picking.locator('input[aria-label^="Answer"]').check();
-  assert.equal(await picking.locator('.option input:checked').count(), 1);
-  assert.match(await picking.locator('.option').first().innerText(), /Recommended[\s\S]*Reward:[\s\S]*Risk:[\s\S]*Use it when:/);
-  await picking.locator('[aria-label="Write my own answer"]').fill('Backdash and wait');
-  await picking.locator('[aria-label="Write my own answer"]').press('Enter');
-  await page.click('#done');
-  await page.click('[aria-label="Start Against Law 1"]');
-  await has(/Furious Rush[\s\S]*Backdash and wait[\s\S]*How to practice/);
-  await page.click('#main button:text-is("Back")');
-  await has(/Against Law 1\s*1 move/);
-  ok('R183 to R187 practice sessions');
-
-  // The switch: a ready session of either type starts in one click, and offence has its own.
-  const type = (name) => page.click(`.kinds button:text-is("${name}")`);
-  await page.click('[aria-label="Start Suggested"]');
-  assert.ok(await page.locator('#main .drill').count() > 0);
-  await page.click('#main button:text-is("Back")');
-  await page.click('[aria-label="Change Suggested"]');
-  await done();
-  assert.equal(await page.locator('[aria-label^="Start Against Law"]').count(), 1, 'an unchanged suggestion is not saved');
-  await type('Offence');
-  assert.equal(await page.locator('.pickmove, .move').count(), 0);
-  await page.click('[aria-label="Start Suggested"]');
-  assert.equal(await page.locator('.quad .card').count(), 4);
-  await has(/Fast poke[\s\S]*Counter hit move[\s\S]*How to attack/);
-  await page.click('#main button:text-is("Back")');
-  await page.click('#main button:has-text("+ New session")');
-  assert.equal(await page.locator('[data-slot]').count(), 4);
-  await pickMove(page.locator('[data-slot="poke"]'), 'Fast poke', '2');
-  await done();
-  await page.locator('[aria-label^="Start Offence with"]').click();
-  await has(/Your choice/);
-  await page.click('#main button:text-is("Back")');
-  await page.locator('[aria-label^="Change Offence with"]').click();
-  await page.locator('[aria-label^="Delete session Offence"]').click();
-  await done();
-  await type('Defence');
-  ok('R192 to R196 offence sessions');
-
-  await editing();
-  await page.locator('.editmove .movehead').first().click();
-  await openCard().locator('summary', { hasText: 'Suggested moves' }).click();
+  await editing('Matchup');
+  await (await match('Furious Rush')).locator('summary', { hasText: 'Suggested moves' }).click();
+  await openCard().getByLabel('Your answer').fill('');
   await pickMove(openCard(), 'Choose a move', 'Sidestep left');
   await pickMove(openCard(), '+ Then', '1');
   assert.match(await openCard().getByLabel('Your answer').inputValue(), /Sidestep left then 1$/);
   await done();
-  const first = page.locator('.move').first();
-  await first.locator('.what').click();
-  assert.match(await first.locator('.answer').innerText(), /Sidestep left then 1[\s\S]*i10/);
-  await first.locator('.what').click();
-  await page.click('#note >> text=Undo');
+  await practise('1,1,1');
+  assert.match(await answerTo('1,1,1'), /Sidestep left then 1/);
   ok('R53 to R55 responses built from moves');
 
   // Key moves are the ones you star.
-  const all = await page.locator('.move').count();
-  assert.equal(await page.locator('header select[aria-label="Show"] option[value="!"]').count(), 0);
-  const starred = move('Furious Rush');
+  await tab('Moves');
   await editing('Moves');
   await (await command('1,1,1')).getByLabel('Key move').check();
   await done();
-  await pick('Show', '!');
-  assert.ok(await page.locator('.move').count() < all);
-  await pick('Show', '');
+  await has(/★/);
+  await openMore();
   await page.locator('a.word >> visible=true').first().click();
   await has(/Glossary[\s\S]*Back to where you were/);
   ok('R56 to R58 glossary links and key moves');
-  await pick('Show', '*');
-  await pick('Show', '');
 
 
   await tab('Moves');
@@ -632,7 +574,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.ok(await rows() >= 8);
   await page.fill('[aria-label="Search Law’s moves"]', '');
   await move('Furious Rush').locator('.what').click();
-  await has(/You can punish it \(-12\)[\s\S]*Practise this/);
+  await has(/You can punish it \(-12\)/);
+  await hasNot(/Practise this|In practice/);
   await move('Furious Rush').locator('.what').click();
   await pick('Character', 'Jin');
   assert.ok(await rows() > 60);
@@ -657,6 +600,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.fill('[aria-label="Paste a table"]', 'Move | Input | Startup\nZzjab | 1 | i10');
   await page.click('text=Add table');
   await done();
+  await tab('Moves');
   await has(/Zzjab[\s\S]*i10/);
   ok('R13 R22 notes and table paste');
 
@@ -699,8 +643,9 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
 
   await page.setViewportSize({ width: 1200, height: 800 });
   await tab('Practice');
-  const top = async (sel) => (await page.locator('.list .move').first().locator(sel).boundingBox()).y;
-  assert.ok(Math.abs(await top('.name') - await top('.reply')) < 4);
+  const side = async (sel) => page.locator('.list .move').first().locator(sel).boundingBox();
+  const [named, input] = [await side('.what-theirs'), await side('.input')];
+  assert.ok(input.x > named.x + named.width - 4 && input.y < named.y + named.height);
   ok('wide screens: one line per move');
   for (const width of [320, 375, 430]) {
     await page.setViewportSize({ width, height: 700 });
@@ -729,15 +674,16 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.equal(await page.locator('header select[aria-label="Your character"]').inputValue(), 'Ryu');
   const tekkenish = /side ?step|side ?walk|Jin\b|Heat engager|Wavu|Tekken|while standing|Observe = |WS2/i;
   assert.doesNotMatch(await screen(), tekkenish);
-  const sweep = () => page.locator('.move:has(.theirs .input:text-is("2HK"))').first();
-  assert.match(await sweep().locator('.yours').innerText(), /\((?:\d*)(LP|MP|HP|LK|MK|HK)\)|\b\d*(LP|MP|HP|LK|MK|HK)\b/);
-  await sweep().locator('.alternatives > summary').click();
-  assert.match(await sweep().locator('.alternatives').innerText(), /Safe[\s\S]*on block, yours starts in \d+/);
-  assert.match(await sweep().locator('.alternatives .chosen-why, .chosen-why').first().innerText(), /You have \d+ frames after blocking.*may not reach/);
-  await sweep().locator('.what').click();
-  assert.match(await sweep().innerText(), /To try: Block low, then punish with/);
+  await practise('2HK');
+  const sweep = () => drill('2HK');
+  // The answers you hold for the game on screen, read without leaving it.
+  const data_ = () => page.evaluate(() => localStorage.getItem('matchup-data:' + document.getElementById('game').value) || '');
+  assert.match(await sweep().locator('.yours').innerText(), /\b\d*(LP|MP|HP|LK|MK|HK)\b/);
+  await sweep().locator('button:text-is("Change answer ›")').click();
+  assert.match(await page.locator('.sheet').innerText(), /on block, yours starts in \d+/);
   assert.doesNotMatch(await screen(), tekkenish);
-  await sweep().locator('.what').click();
+  await shut();
+  assert.match(await sweep().innerText(), /Crouch and hold back, then press/);
   ok('R117 R120 R123 Street Fighter shows a punish with a reason, and no sidestep');
 
   await tab('Moves');
@@ -763,31 +709,31 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await pick('Game', 'tekken8');
   // The Street Fighter Undo can't be used on Tekken's data.
   assert.equal(await page.locator('#note button').count(), 0);
-  await hasNot(/zz sweep answer/);
+  assert.doesNotMatch(await data_(), /zz sweep answer/);
   await has(/Furious Rush/);
   await pick('Game', 'sf6');
-  await has(/zz sweep answer/);
+  assert.match(await data_(), /zz sweep answer/);
   await page.reload();
   await page.locator('body[data-ready]').waitFor();
   await shownGame('sf6');
-  await has(/zz sweep answer/);
+  assert.match(await data_(), /zz sweep answer/);
   ok('R112 R113 games are picked at the top and keep their own notes');
 
   // Another game's backup switches to it, and Undo goes back.
   const sfBackup = await save();
   assert.match(sfBackup.name, /^fgc-lab-sf6-ryu-vs-ken-\d{4}-\d\d-\d\d\.json$/);
   await reset();
-  await hasNot(/zz sweep answer/);
+  assert.doesNotMatch(await data_(), /zz sweep answer/);
   await pick('Game', 'tekken8');
   await load('sf.json', sfBackup.text);
   await shownGame('sf6');
-  await has(/zz sweep answer/);
+  assert.match(await data_(), /zz sweep answer/);
   await page.click('#note >> text=Undo');
   await shownGame('tekken8');
   await pick('Game', 'sf6');
-  await hasNot(/zz sweep answer/);
+  assert.doesNotMatch(await data_(), /zz sweep answer/);
   await load('sf.json', sfBackup.text);
-  await has(/zz sweep answer/);
+  assert.match(await data_(), /zz sweep answer/);
   ok('R114 R115 a backup opens its own game, with Undo');
 
   // A pack, with notes: added and picked; loaded again it asks first.
@@ -804,13 +750,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const packed = { text: JSON.stringify({ ...JSON.parse(plain_.text), data: sfData }) };
   await load('pack.json', packed.text);
   await shownGame('sf6-copy');
-  await has(/zz sweep answer/);
+  assert.match(await data_(), /zz sweep answer/);
   await load('pack.json', packed.text);
   await page.locator('#note', { hasText: 'Update it?' }).waitFor();
   await page.click('#note button:text-is("Update")');
   await page.locator('#note', { hasText: 'Replace your notes' }).waitFor();
   await page.click('#note button:text-is("Keep mine")');
-  await has(/zz sweep answer/);
+  assert.match(await data_(), /zz sweep answer/);
   await page.click('#note >> text=Undo');
   await shownGame('sf6-copy');
   await load('pre.json', JSON.stringify({ ...JSON.parse(packed.text), id: 'tekken8' }));
@@ -943,22 +889,30 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await noted('Saved');
     await p.selectOption('header [aria-label="Your character"]', 'Ann');
     await p.selectOption('header [aria-label="Opponent"]', 'Bo');
-    const rowOf = (input) => p.locator(`.move:has(.theirs .input:text-is("${input}"))`);
-    assert.match(await rowOf('d+4').locator('.yours').innerText(), /Hook\s*f\+2/);
+    // The card for one move, practising both of theirs.
+    const rowOf = (input) => drill(input, p);
+    const practising = async () => {
+      await p.click('nav >> button:text-is("Practice")');
+      for (const c of ['d+4', '2']) await tick(p, c);
+      await p.click('.go button');
+    };
+    await practising();
+    assert.match(await rowOf('d+4').locator('.yours').innerText(), /f\+2/);
     // A move with no frame data gets no punish.
-    assert.doesNotMatch(await rowOf('2').locator('.yours').innerText(), /Hook|Jab/);
+    assert.doesNotMatch(await rowOf('2').locator('.yours').innerText(), /f\+2|press 1\b/);
     await fits();
     ok('R118 R121 a small game is built on a phone screen and practised');
 
     // Game rules change the advice.
-    assert.match(await rowOf('d+4').locator('.yours .chosen-why').innerText(), /14 frames/);
+    await rowOf('d+4').locator('button:text-is("Change answer ›")').click();
+    assert.match(await p.locator('.sheet').innerText(), /-14 on block, yours starts in 12/);
+    await p.click('.sheet .close');
     await editor('Rules');
     await p.locator('#main .level-row').nth(2).locator('[aria-label="How it is blocked"]').selectOption('stand');
     await done();
     await noted('Saved');
-    await rowOf('d+4').locator('.what').click();
-    assert.match(await rowOf('d+4').innerText(), /To try: Block standing/);
-    await rowOf('d+4').locator('.what').click();
+    await practising();
+    assert.match(await rowOf('d+4').innerText(), /Stand and hold back/);
     ok('R119 changing how a level is blocked changes the advice');
 
     // A rule made only by picking moves.
@@ -982,14 +936,16 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await noted('Rule saved');
     await fits();
     await press('Done', '#controls');
-    assert.match(await rowOf('2').locator('.yours').innerText(), /Jab\s*1[\s\S]*Your rule: Jab the shove/);
+    await practising();
+    assert.match(await rowOf('2').locator('.yours').innerText(), /\b1\b[\s\S]*Your rule: Jab the shove/);
     assert.match(await rowOf('d+4').locator('.yours').innerText(), /Watch and duck[\s\S]*Your rule: Wait for slow ones/);
     // Your own answer comes first.
     await editor('Matchup');
     await p.locator('.editmove[data-command="2"] .movehead').click();
     await card().locator('[aria-label="Your answer"]').fill('just block');
     await done();
-    assert.match(await rowOf('2').locator('.reply').innerText(), /just block/);
+    await practising();
+    assert.match(await rowOf('2').locator('.answer').innerText(), /just block/);
     ok('R124 R126 rules by picked moves and by conditions, named, under your own answer');
 
     // Off for one move changes only that move.
@@ -1000,8 +956,10 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
       await done();
     };
     await rulesOfMove('Off for this move');
+    await practising();
     assert.doesNotMatch(await rowOf('d+4').locator('.yours').innerText(), /Watch and duck/);
     await rulesOfMove('Turn on');
+    await practising();
     assert.match(await rowOf('d+4').locator('.yours').innerText(), /Watch and duck/);
     // Off for the whole game, and on again.
     await open('#settings');
@@ -1009,12 +967,14 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await rule('Wait for slow ones').locator('label:text-is("On") input').uncheck();
     await noted('Rule off');
     await press('Done', '#controls');
+    await practising();
     assert.doesNotMatch(await rowOf('d+4').locator('.yours').innerText(), /Watch and duck/);
     // Ready-made: listed, switched off for one matchup, edited and copied.
     await open('#settings');
     await rule('Punish when minus').locator('label:has-text("On for Ann against Bo") input').uncheck();
     await press('Done', '#controls');
-    assert.doesNotMatch(await rowOf('d+4').locator('.yours').innerText(), /Hook/);
+    await practising();
+    assert.doesNotMatch(await rowOf('d+4').locator('.yours').innerText(), /f\+2/);
     await open('#settings');
     await rule('Punish when minus').locator('label:has-text("On for Ann against Bo") input').check();
     await rule('Break the throw').locator('button:text-is("Copy")').click();
@@ -1027,7 +987,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     assert.ok(!(await rule('How to block').first().locator('label:text-is("On") input').isChecked()) || await rule('How to block').count() === 2);
     await fits();
     await press('Done', '#controls');
-    assert.match(await rowOf('d+4').locator('.yours').innerText(), /Hook/);
+    await practising();
+    assert.match(await rowOf('d+4').locator('.yours').innerText(), /f\+2/);
     ok('R125 R126 ready rules are listed, switched off and on, copied and edited');
 
     // Renaming carries your answer; removing can be undone; it all survives a reload.
@@ -1046,7 +1007,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await p.click('#cancel');
     await p.reload();
     await p.locator('body[data-ready]').waitFor();
-    assert.match(await rowOf('2').locator('.reply').innerText(), /just block/);
+    await practising();
+    assert.match(await rowOf('2').locator('.answer').innerText(), /just block/);
     // The pack carries the rules, with or without notes.
     await p.click('#more');
     await p.click('#save');
@@ -1218,7 +1180,11 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await said('Saved in the files.');
     assert.equal(await (await notesOfFirst()).inputValue(), 'typed in an editor');
     await p.click('#cancel');
-    assert.match(await p.locator('#main').innerText(), /private answer/);
+    await open('#edit');
+    await p.click('.edittabs button:text-is("Matchup")');
+    await p.locator('.editmove .movehead').first().click();
+    assert.equal(await card().locator('[aria-label="Your answer"]').inputValue(), 'private answer');
+    await p.click('#cancel');
     ok('R128 the app loads the edited files when opened');
     await disk.close();
     fs.rmSync(clone, { recursive: true });
@@ -1331,7 +1297,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
         assert.ok(shown.length > 200, `${game} ${tab}`);
         assert.doesNotMatch(shown, /Sample|samples|undefined|NaN/);
       }
-      assert.ok(await p.locator('.list .theirs').count() > 10, game);
+      assert.ok(await p.locator('.list .what-theirs').count() > 10, game);
     }
     // What an earlier version left in this browser. An entry that says only the app's own punish, f+1+2, is one of
     // its starter notes word for word and goes. The same entry once you have changed it stays.
@@ -1343,6 +1309,9 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     const kept = JSON.parse(await p.evaluate((key) => localStorage.getItem(key), Store.KEY)).data;
     const left = opened(JSON.stringify(kept)).moves.map((m) => m.id);
     assert.deepEqual(mine.moves.map((m) => m.id).filter((id) => !left.includes(id)), ['s8', 's49', 's83']);
+    await p.click('#tab-practice');
+    await tick(p, mine.moves.find((m) => m.id === 's24').input);
+    await p.click('.go button');
     assert.match(await p.locator('#main').innerText(), /my own words/);
     await context.close();
     ok('R177 R178 no notes ship, practice still answers, and an unchanged starter note goes');
@@ -1354,4 +1323,4 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.deepEqual(outside, []);
   ok('R2 STD-001 offline, no requests, no errors');
   await browser.close();
-})().catch((e) => { console.error('FAIL ' + e.message); process.exit(1); });
+})().catch((e) => { console.error("FAIL " + e.message + "\n" + (e.stack.match(/[a-z]+\.js:\d+:\d+/g) || []).join(" ")); process.exit(1); });

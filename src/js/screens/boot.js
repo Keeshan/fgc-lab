@@ -1,6 +1,6 @@
 // Start. Loaded last.
 // One name from each screen file: where one didn't load, the start stops here, and a broken update is rolled back.
-void [showMatchup, movePick, yourSide, moveCard, movesTab, practiceTab, sessionsEditor, charItems, matchupEditor, settingsScreen, render, keepPack, drawDisk, openText, update];
+void [showMatchup, movePick, advise, moveCard, movesTab, practiceTab, sheetFor, charItems, matchupEditor, settingsScreen, render, keepPack, drawDisk, openText, update];
 // The games that come with the app show at once. One of yours waits for its pack.
 if (Games.preloaded(Store.chosen(storage))) { enter(Store.chosen(storage)); render(); }
 const ready = (async () => {

@@ -29,7 +29,7 @@ function movesTab() {
     count.textContent = `${found.length} of ${moves.length} moves`;
     const empty = [h('p', { class: 'dim' }, moves.length ? 'No move matches.' : `No ${who} moves yet. Add them under ••• then Edit.`)];
     // A sort is one long list; otherwise the list is in sections, as in the game.
-    let out = sorted.map((m) => row(m, {}));
+    let out = sorted.map((m) => moveCard(m));
     if (by === 'number') {
       const groups = new Map();
       for (const m of sorted) {
@@ -40,7 +40,7 @@ function movesTab() {
       out = [...groups].sort((a, b) => C.order(a[0]) - C.order(b[0])).map(([name, inside]) => {
         const open = !!search.moves || !!active || (view.sections[name] ?? (name === C.STANDING || name === C.OWN || groups.size === 1));
         return h('section', {}, button(`${open ? '▾' : '▸'} ${name}`, () => { view.sections[name] = !open; remember(); fill(); }, { class: 'section', 'aria-expanded': String(open), 'data-count': String(inside.length) }),
-          open ? inside.map((m) => row(m, {})) : null);
+          open ? inside.map((m) => moveCard(m)) : null);
       });
     }
     list.replaceChildren(...(out.length ? out : empty));

@@ -39,8 +39,8 @@ function newScreen() {
     h('div', { class: 'row' }, button('Create', () => newGame(name.value.trim(), from.value), { class: 'primary' })))] };
 }
 // ---- Reset: the app as it came. Nothing of yours is kept.
-const WINDOWS_RESET = 'Reset the whole app? Deleted for good: notes, answers, marks, added fields, sessions, settings, game packs and files you added, including what you haven’t sent to GitHub. No backup is kept. Needs a connection.';
-const BROWSER_RESET = 'Clear your data? This clears what this browser holds: notes, answers, marks, added fields, sessions, settings and game packs. No backup is kept. Files on disk are not changed.';
+const WINDOWS_RESET = 'Reset the whole app? Deleted for good: notes, answers, marks, added fields, settings, game packs and files you added, including what you haven’t sent to GitHub. No backup is kept. Needs a connection.';
+const BROWSER_RESET = 'Clear your data? This clears what this browser holds: notes, answers, marks, added fields, settings and game packs. No backup is kept. Files on disk are not changed.';
 // Set once the data is gone, so that leaving the page neither asks nor writes it back.
 let resetting = false;
 async function startOver() {

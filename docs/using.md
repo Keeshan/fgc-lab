@@ -1,21 +1,21 @@
 # Using FGC Lab
 
-- **Practice:** pick you and your opponent, tick the moves you want to work on, then tap **Practice** to see only those.
+- **Practice:** pick you and your opponent, tick the moves that hit you, then tap **Start practice**.
 - **Moves:** one character's full move list with frame data.
 
-Every matchup lists the opponent's moves on the left, with hit levels and on block (red when you can punish), and your answer on the right: your own note, or your punish pick, or the best punish the frame data gives, with **More** under it: why that move was picked, then your other options, including throws as a gamble. Practice and Moves only show; you change things under **Edit**. Tap your move to see its frames, tap theirs for more, or show **Punishable** ones only. **Show shorter** lists the places they can cut a string short. The screen starts minimal: tap for more, or choose what always shows under ••• then **Settings**, **Look**. Your choices are saved with your data. Ticked moves can be saved as a named set.
+## Practice
 
-## Practice sessions
+**Defence** starts with nothing ticked every time you arrive. The first screen shows only their moves, with a search box. **Change moves** takes you back with your ticks still there.
 
-A session is a set of their moves and your answers to them.
+**Start practice** shows what they do beside what you answer, with how to do it in plain words. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
 
-1. On **Practice**, tap **+ New session**. It opens in **Edit**, on the **Sessions** tab, with a name filled in.
-2. Tick their moves. The answers for each appear beneath it, the recommended one already chosen. Choose others, or type your own.
-3. Tap **Save**.
+**Change answer** lists the app's answers with why, or lets you write your own. **Use the app's answer** takes you back. Your own answer comes first, then what you found by checking, then the app's answer. The app's answers come from the move data and common fighting-game principles, not from any player or coach. Reach isn't judged, and **Unverified** marks what the data doesn't say.
 
-**Start** shows every move of the session with your answers on one screen. Changing and deleting sessions is in **•••**, **Edit**, **Sessions**.
+**Offence** (Tekken 8) lists four of your moves suggested from frame data, and how to attack.
 
-The answers come from the move data and common fighting-game principles, not from any player or coach. Reach isn't judged, **level** is a rough guide, and **Unverified** marks what the data doesn't say.
+## Checks
+
+A card asks you to try something where the data allows it could work: duck a later high hit, sidestep a move that isn't homing, jab between hits, or punish a move -10 or worse. Set the game's practice mode to repeat their move, follow the steps and tap what happened, or **Not sure, skip**. Each tap is saved at once, with **Undo**. A tried check isn't asked again. **Test again** clears this move's marks and your results and asks them all again.
 
 ## The menu
 
@@ -43,9 +43,6 @@ Tekken 8 and Street Fighter 6 come with the app. Without the app folder their nu
 
 Their rules can be changed (**Rules**); only what differs is kept, in `game.js` with the folder, and **Back to the original rules** removes it. A level's name is how moves are marked, so renaming or removing one leaves their advice reading the old mark, and the tab says so. How a level is blocked sets the "Block" line. Unticking a mechanic stops the ready-made advice that needs it, after asking.
 
-## Checking moves while you practise
-In a session or a drill, a move you haven't checked asks **Try it: what beats this move?** Try it in the game's practice mode, tap the ask, tap a hit and pick what beats it, or **Nothing**. It opens the same move editor as **Edit**. **Save** keeps everything you changed, **Cancel** drops it, and nothing else can be used until you pick one. A checked move keeps a **Try something else** link.
-
 ## Hit icons
 
 | Icon | Means |
@@ -54,13 +51,15 @@ In a session or a drill, a move you haven't checked asks **Try it: what beats th
 | **SSL**, **SSR**, **SS** | sidesteppable left, right or either way |
 | **I** | interruptible. The number is the slowest move that works: 10 is i10 or faster |
 
+In Practice the sidestep icons are **L**, **R** and **B** (either way), only marks you know for yourself show, and the legend stays at the bottom of the screen.
+
 ## Reset
 
-**•••**, **Reset** deletes your notes, answers, marks, added fields, sessions, settings and game packs, with no backup. In the Windows app it downloads a fresh copy first (latest release, files from `main`), and files you added go too, sent to GitHub or not. Nothing is deleted unless the download is complete and the new app opens. In a browser it clears only what the browser holds: files on disk are not changed.
+**•••**, **Reset** deletes your notes, answers, marks, added fields, settings and game packs, with no backup. In the Windows app it downloads a fresh copy first (latest release, files from `main`), and files you added go too, sent to GitHub or not. Nothing is deleted unless the download is complete and the new app opens. In a browser it clears only what the browser holds: files on disk are not changed.
 
 ## Games and packs
 
-Pick the game at the top; Tekken 8 is picked on first use. Each game keeps its own notes, ticks, edits, settings and backup.
+Pick the game at the top; Tekken 8 is picked on first use. Each game keeps its own notes, edits, settings and backup.
 
 - Opening a saved file of another game switches to it. Where the file's moves differ from yours it asks which to use. A pack with the id of a game you loaded asks before updating it, and before replacing your notes. Opening can be undone.
 - Tekken 8 and Street Fighter 6 can't be replaced or deleted, so a pack of one is saved as a copy.
@@ -74,9 +73,9 @@ Your own answer always comes first. Under **Settings**, **Advice**, write rules 
 
 No guide comes with the app. You add what you know, where it shows:
 
-- **Edit**: star a key move and save the combo that follows it (**Moves**), write how to beat a move and pick your punish against it (**Matchup**). **Key first** puts starred moves at the top.
+- **Edit**: star a key move and save the combo that follows it (**Moves**), write how to beat a move and pick your punish against it (**Matchup**).
 - A saved combo shows under **Moves**, and after a duck or sidestep that uses that move.
-- **Beating your opponent** (under the move list): your tips, their starred moves and your advice move by move.
+- **Beating your opponent** (under **More** in Practice): your tips, their starred moves and your advice move by move.
 
 All of it is saved with your data and is in your backups.
 

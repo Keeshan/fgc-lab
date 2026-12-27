@@ -124,7 +124,7 @@ function enter(id) {
   $('note').hidden = true;
   showMatchup();
 }
-const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; enter(id); };
+const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); };
 const { h, button, bar, card, tag, select, textarea, field, remove } = window.UI;
 const shows = (key) => L.shows(current(), key);
 const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine')];
