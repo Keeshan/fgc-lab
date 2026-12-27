@@ -131,7 +131,22 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await rush.locator('.alternatives .peek').first().innerText(), /OB [-+]?\d+/);
   const fist = page.locator('.move:has(.theirs .input:text-is("1,2,2,2"))').first();
   await fist.locator('.alternatives summary').click();
-  assert.match(await fist.locator('.alternatives').innerText(), /Duck hit 4, WS2/);
+  assert.doesNotMatch(await fist.locator('.yours').innerText(), /Duck/);
+  // R203 R205: tick the last hit, and the duck is the answer, said on the hit too.
+  await editing('Moves');
+  let marked = await command('1,2,2,2');
+  await marked.locator('summary', { hasText: 'Marks and notes' }).click();
+  assert.equal(await marked.getByLabel('Can duck hit 3').count(), 0);
+  await marked.getByLabel('Can duck hit 4').check();
+  await done();
+  // Your own answer still comes first. Without it, the duck is the answer.
+  assert.match(await fist.locator('.yours').innerText(), /Crouch under the last punch/);
+  await editing('Matchup');
+  await page.locator('.editmove[data-command="1,2,2,2"] .movehead').click();
+  await openCard().locator('button:text-is("Use app’s answer")').click();
+  await done();
+  assert.match(await fist.locator('.yours').textContent(), /Duck\s*Duck hit 4[\s\S]*ws2/i);
+  assert.deepEqual(await fist.locator('.theirs .level').allInnerTexts(), ['h', 'h', 'm', 'h duck']);
   const storm = move('b+1,2,2');
   assert.match(await storm.locator('.yours').innerText(), /f\+1\+2\s+\d+ dmg/);
   assert.equal(await storm.locator('.chosen-why').isVisible(), false);
@@ -179,7 +194,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await editing('Moves');
   card = await command('3,3');
   await card.locator('summary', { hasText: 'Marks and notes' }).click();
-  await card.getByLabel('Sidestep').selectOption('left');
+  await card.getByLabel('Sidestep hit 2').selectOption('left');
   await onTab('Matchup');
   await page.locator('.editmove[data-command="3,3"] .movehead').click();
   await pickMove(openCard(), 'Follow-up', 'd+3+4');
@@ -403,7 +418,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await tab('Practice');
   const fist2 = page.locator('.move:has(.theirs .input:text-is("1,2,2,2"))').first();
   await fist2.locator('.alternatives summary').click();
-  assert.match(await fist2.locator('.alternatives').innerText(), /Duck hit 4, WS2\nYour combo: df\+1, 1\+2/);
+  assert.match(await fist2.locator('.yours').innerText(), /Duck hit 4[\s\S]*WS2[\s\S]*Your combo: df\+1, 1\+2/i);
   await fist2.locator('.alternatives summary').click();
   await tab('Moves');
   await pick('Character', 'Law');
@@ -436,7 +451,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   ok('R101 an old backup loads with its ticks and notes matched');
 
   // Saving a move keeps what you stored, even where the game data no longer offers it.
-  const held = { step: 'left', stepHit: '5', intr: '8', intrHit: '4', after_Jin: 'zz+9', punish_Jin: 'zz+8' };
+  const held = { beatenBy: { sidestep: [{ side: 'left', hits: [5] }], interrupt: [{ frames: 8, hits: [5] }] }, after_Jin: 'zz+9', punish_Jin: 'zz+8' };
   const odd = opened(keep.text);
   odd.frames = { ...odd.frames, Law: { ...(odd.frames || {}).Law, '1,1,1': held } };
   await load('odd.json', JSON.stringify(odd));
@@ -693,13 +708,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await tab('Moves');
   await has(/Normals[\s\S]*Specials/);
   await page.click('button.chip:has-text("Filter")');
-  assert.equal(await page.locator('[aria-label="Sidestep"]').count(), 0);
+  assert.equal(await page.locator('[aria-label^="Sidestep"]').count(), 0);
   await page.selectOption('[aria-label="Property"]', 'driveimpact');
   assert.equal(await rows(), 1);
   await page.click('.filters >> text=Clear');
   await move('Standing Heavy Punch').locator('.what').click();
   await has(/Punish counter[\s\S]*Drive damage on block/);
-  assert.equal(await move('Standing Heavy Punch').locator('[aria-label="Sidestep"]').count(), 0);
+  assert.equal(await move('Standing Heavy Punch').locator('[aria-label^="Sidestep"]').count(), 0);
   assert.doesNotMatch(await screen(), tekkenish);
   await move('Standing Heavy Punch').locator('.what').click();
   await tab('Practice');

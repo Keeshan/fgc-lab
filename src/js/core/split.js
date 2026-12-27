@@ -11,7 +11,7 @@
   // The version of a game pack. 1 had no move IDs.
   const FORMAT = 2;
   // What you keep on a move in its character file, and the app calls yours: [in the app, on the move].
-  const KEPT = [['step', 'step'], ['stepHit', 'stepHit'], ['intr', 'intr'], ['intrHit', 'intrHit'], ['combo', 'combo'], ['key', 'key'],
+  const KEPT = [['beatenBy', 'beatenBy'], ['combo', 'combo'], ['key', 'key'],
     ['title', 'title'], ['num', 'number'], ['advice', 'advice'], ['mynote', 'myNote']];
   const MARKS = KEPT.map(([, k]) => k);
   const onMove = (k) => (KEPT.find(([a]) => a === k) || [k, k])[1];
@@ -22,6 +22,76 @@
     : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v;
   const full = (m) => command((m.follows || '') + m.input);
   const bare = (o) => Object.keys(o).length === 0;
+
+  // ---- what a move is beaten by: { duck: [{ hits }], sidestep: [{ side, hits }], interrupt: [{ frames, hits }] }.
+  // Hits count from 1 and name the hit you beat. Anything empty is left out.
+  // What is marked, one entry to a hit: [{ hit, side? frames? }].
+  const marked = (beatenBy, action) => (((beatenBy || {})[action]) || []).flatMap(({ hits, ...detail }) => (hits || []).map((hit) => ({ ...detail, hit })))
+    .sort((a, b) => a.hit - b.hit);
+  // beatenBy with one hit of an action set to detail, or cleared where detail is null. undefined once nothing is left.
+  function setMark(beatenBy, action, hit, detail) {
+    const out = clone(beatenBy || {});
+    const groups = (out[action] || []).map((g) => ({ ...g, hits: g.hits.filter((n) => n !== hit) }));
+    if (detail) {
+      const found = groups.find(({ hits, ...d }) => same(d, detail));
+      if (found) found.hits = [...found.hits, hit].sort((a, b) => a - b);
+      else groups.push({ ...detail, hits: [hit] });
+    }
+    const left = groups.filter((g) => g.hits.length);
+    if (left.length) out[action] = left; else delete out[action];
+    return bare(out) ? undefined : out;
+  }
+  const isMarks = (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((groups) => Array.isArray(groups)
+    && groups.every((g) => !!g && Array.isArray(g.hits) && g.hits.every((n) => Number.isInteger(n) && n >= 1)));
+  // Two sets of marks together. Where both mark a hit for an action differently, over wins and lost() gets the other.
+  function joinMarks(base, over, lost) {
+    let out = base && clone(base);
+    for (const action of Object.keys(over || {})) {
+      for (const { hit, ...detail } of marked(over, action)) {
+        const was = marked(out, action).find((m) => m.hit === hit);
+        if (was) {
+          const { hit: at, ...held } = was;
+          if (!same(held, detail)) lost({ action, ...was });
+        }
+        out = setMark(out, action, hit, detail);
+      }
+    }
+    return out;
+  }
+  const OLD = ['step', 'stepHit', 'intr', 'intrHit'];
+  // Marks saved as step, stepHit, intr and intrHit ("interrupt after this hit"), put under beatenBy, in place.
+  // level says how many hits the move has. What can't be read goes to lost() as it was.
+  function upgradeMarks(o, level, lost) {
+    if (!OLD.some((k) => o[k] !== undefined)) return o;
+    const { step, stepHit, intr, intrHit } = o;
+    for (const k of OLD) delete o[k];
+    const number = (v) => /^\d+$/.test(v) && +v >= 1 ? +v : 0;
+    const add = (action, hit, detail) => { o.beatenBy = setMark(o.beatenBy, action, hit, detail); };
+    if (step !== undefined || stepHit !== undefined) {
+      const hit = stepHit === undefined ? String(level || '').split(',').filter((l) => l.trim()).length : number(stepHit);
+      if (step && hit) add('sidestep', hit, { side: step }); else lost({ step, stepHit });
+    }
+    if (intr !== undefined || intrHit !== undefined) {
+      const after = intrHit === undefined ? 1 : number(intrHit);
+      if (number(intr) && after) add('interrupt', after + 1, { frames: number(intr) }); else lost({ intr, intrHit });
+    }
+    return o;
+  }
+  const unread = (list, what) => (was) => {
+    const text = `${what}: ${JSON.stringify(was)}`;
+    if (!list.some((u) => u.text === text)) list.push({ id: Model.uid(), text, why: 'A mark that could not be read' });
+  };
+  // Every entry of your data that still has a mark under an old name.
+  function upgradeData(data, pack) {
+    for (const [c, entries] of Object.entries(data.frames || {})) {
+      const moves = (((pack || {}).characters || []).find((x) => x.name === c) || {}).moves || [];
+      for (const [cmd, entry] of Object.entries(entries)) {
+        const move = moves.find((m) => full(m) === command(cmd));
+        upgradeMarks(entry, entry.level || (move && move.level), unread(data.unplaced || (data.unplaced = []), `${c} ${cmd}`));
+      }
+    }
+    return data;
+  }
 
   // A name as a file name. The real name is kept inside the file.
   function slug(name) {
@@ -210,7 +280,7 @@
     if (!isDoc(doc)) {
       const old = clone(doc);
       if (old.version === 1) old.version = Model.VERSION;
-      return old;
+      return upgradeData(old, pack);
     }
     const at = lookup(pack, other);
     const data = Model.empty();
@@ -270,7 +340,7 @@
     for (const [id, v] of Object.entries(results || {})) data.progress[refId(id)] = v;
     data.unplaced = clone(doc.unplaced || []);
     if (doc.kept) (data.kept || (data.kept = {})).unplaced = clone(doc.kept);
-    return data;
+    return upgradeData(data, pack);
   }
 
   // ---- a game as files.
@@ -299,7 +369,7 @@
         const mine = left[id] || {};
         delete left[id];
         const move = { id, ...(follows === undefined ? {} : { follows }), command: input, ...m };
-        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
+        for (const [k, v] of Object.entries(mine)) if (VALUES.includes(k) && v === '') delete move[k]; else if (k === 'beatenBy') move[k] = joinMarks(move[k], v, (was) => doc.unplaced.push({ id: Model.uid(), text: `${c.name} ${(follows || '') + input} beatenBy: ${JSON.stringify(was)}`, why: 'Differed when your data was carried into the files' })); else if (VALUES.includes(k) || MARKS.includes(k)) move[k] = v; else ((orphans[c.name] || (orphans[c.name] = { moves: {} })).moves[id] || (orphans[c.name].moves[id] = {}))[k] = v;
         return move;
       }) };
       if (pack.punishers && pack.punishers[c.name]) file.punishers = pack.punishers[c.name];
@@ -365,7 +435,7 @@
       const entries = all[c] || (all[c] = {});
       (entries[cmd] || (entries[cmd] = {}))[k] = v;
     };
-    const marked = [];
+    const held_ = [], lost = [];
     for (const path of paths.filter((p) => p.startsWith('characters/'))) {
       const { added, tips, notes, punishers: theirs, ...c } = clone(files[path]);
       if (theirs) punishers[c.name] = theirs;
@@ -378,9 +448,12 @@
       if (notes) mine.notes = notes;
       c.moves = c.moves.map(({ command: cmd, ...m }) => {
         const move = cmd === undefined ? m : { ...m, input: cmd };
+        const bad = unread(lost, `${c.name} ${full(move)}`);
+        if (move.beatenBy !== undefined && !isMarks(move.beatenBy)) { bad({ beatenBy: move.beatenBy }); delete move.beatenBy; }
+        upgradeMarks(move, move.level, bad);
         const held = {};
         for (const k of MARKS) if (move[k] !== undefined) { held[k] = move[k]; delete move[k]; }
-        if (!bare(held)) marked.push([c.name, move, held]);
+        if (!bare(held)) held_.push([c.name, move, held]);
         return move;
       });
       found.set(c.name, c);
@@ -389,7 +462,7 @@
     const order = game.order || [];
     const characters = [...order.filter((n) => found.has(n)), ...[...found.keys()].filter((n) => !order.includes(n))].map((n) => found.get(n));
     const pack = ids({ ...header, pack: FORMAT, characters });
-    for (const [c, move, held] of marked) (doc.characters[c].moves || (doc.characters[c].moves = {}))[move.id] = held;
+    for (const [c, move, held] of held_) (doc.characters[c].moves || (doc.characters[c].moves = {}))[move.id] = held;
 
     const take = (f) => {
       old.moves.push(...(f.answers || []), ...(f.moves || []));
@@ -439,6 +512,8 @@
     }
     const data = read(doc, pack);
     gather(data, old);
+    upgradeData(data, pack);
+    data.unplaced.push(...lost);
     if (!bare(punishers)) pack.punishers = punishers;
     return { pack, data, screen, ...(before && game.pack ? { old: true } : {}) };
   }
@@ -519,6 +594,7 @@
     const fill = (into, from, label) => {
       for (const [k, v] of Object.entries(from)) {
         if (into[k] === undefined) into[k] = clone(v);
+        else if (k === 'beatenBy') into[k] = joinMarks(into[k], v, (was) => replaced(`${label}${k}`, was));
         else if (!same(into[k], v)) { replaced(`${label}${k}`, into[k]); into[k] = clone(v); }
       }
     };
@@ -551,12 +627,17 @@
       const now = out.characters.find((x) => x.name === c.name);
       if (!now) { out.characters.push(clone(c)); continue; }
       take(now, c, ['name', 'moves'], (k) => `${c.name} ${k}`);
-      for (const m of c.moves) {
+      for (const each of c.moves) {
+        const m = upgradeMarks(clone(each), each.level, unread(data.unplaced, `${c.name} ${full(each)}`));
         const at = now.moves.findIndex((x) => full(x) === full(m));
         // The move keeps the ID it has here.
         const { id, ...theirs } = m;
         if (at < 0) { now.moves.push(clone(m)); continue; }
         const { id: kept, ...here } = now.moves[at];
+        if (here.beatenBy || theirs.beatenBy) {
+          const both = joinMarks(here.beatenBy, theirs.beatenBy, (was) => differed(`${c.name} ${full(m)} beatenBy`, was));
+          theirs.beatenBy = both;
+        }
         if (!same(here, theirs)) {
           differed(`${c.name} move`, now.moves[at]);
           now.moves[at] = { ...(kept ? { id: kept } : {}), ...clone(theirs) };
@@ -616,6 +697,6 @@
     return moves.length === data.moves.length && notes.length === data.notes.length ? data : { ...data, moves, notes };
   }
 
-  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS };
+  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS, marked, setMark, isMarks };
   if (typeof module !== 'undefined') module.exports = api; else root.Split = api;
 })(this);

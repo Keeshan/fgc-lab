@@ -235,7 +235,9 @@ test('R48 React or Read by the first hit; R49 the other ways a string can end', 
   assert.match(hint('l', 'i20'), /^Read/);
   assert.match(suggest({ level: 'h', startup: 'i20' }, [], {}, 20).hints[0], /^React/);
   assert.equal(hint('l', 'i12~13'), 'Read (i12): Block or parry the low hit');
-  assert.equal(hint('m, h', 'i25, i30'), 'Hit 2: Duck the high hit');
+  // Past the first hit a high is called duckable only where it is known to be.
+  assert.equal(hint('m, h', 'i25, i30'), undefined);
+  assert.equal(suggest({ level: 'm, h', startup: 'i25', beatenBy: { duck: [{ hits: [2] }] } }, []).hints[0], 'Hit 2: Duck the high hit');
   const rows = [['1,1,1', '', 'h, h, m', '', '', '-12'], ['1,1,2', '', 'h, h, h', '', '', '-6'], ['1,1', '', 'h, h', '', '', '-8']];
   const f = followups(rows, '1,1,1');
   assert.deepEqual([f.after, f.ends.map((e) => e.input + ' ' + e.level)], ['1,1', ['1 mid', '2 high']]);
@@ -379,7 +381,7 @@ test('R81 ducking and sidestepping are offered as far as the data says', () => {
   assert.deepEqual(evade({ level: 'h, h, m' }), []);
   const row = (input, dmg, hit) => [input, '', 'm', dmg, 'i14', '', hit, '', '', ''];
   const yours = [row('ws3', '20', '+10g'), row('ws2', '14', '+39a'), row('ws4,4', '28', '+4')];
-  assert.deepEqual(evade({ level: 'h, h, m, h' }, yours), [['Duck hit 4', '', 'ws2', true]]);
+  assert.deepEqual(evade({ level: 'h, h, m, h', beatenBy: { duck: [{ hits: [4] }] } }, yours), [['Duck hit 4', 'your mark', 'ws2', true]]);
   assert.deepEqual(evade({ level: 'h' }), [['Duck it', '', undefined, false]]);
   assert.deepEqual(evade({ level: 'm', tags: 'hom', notes: '* Has good left sidestep tracking\n* Sidesteps to the right' }), [['Homing', ''], ['Tracks left', '']]);
   assert.deepEqual(evade({ level: 'm, m', notes: '* Whiffs vs SSL, SWL and SWR from 1st block' }), [['Sidestep left hit 2', '']]);
@@ -1326,4 +1328,101 @@ test('R192 R193 offence suggests a poke, a mid, a low and a counter hit move fro
     assert.ok(got.slice(0, 3).every((x) => x.input), name + ' has a poke, mid and low');
   }
   assert.equal(O.suggest(all.Law)[0].input, '1');
+});
+
+test('R202 R209 several hits of a move can be marked, each sidestep with its side and interrupt with its speed', () => {
+  const Split = require('../../src/js/core/split.js');
+  let m;
+  for (const [action, hit, detail] of [['duck', 4, {}], ['duck', 2, {}], ['sidestep', 2, { side: 'left' }], ['sidestep', 4, { side: 'right' }], ['interrupt', 3, { frames: 10 }]]) {
+    m = Split.setMark(m, action, hit, detail);
+  }
+  assert.deepEqual(m, { duck: [{ hits: [2, 4] }], sidestep: [{ side: 'left', hits: [2] }, { side: 'right', hits: [4] }], interrupt: [{ frames: 10, hits: [3] }] });
+  assert.ok(Split.isMarks(m));
+  assert.deepEqual(Split.marked(m, 'sidestep'), [{ side: 'left', hit: 2 }, { side: 'right', hit: 4 }]);
+  assert.deepEqual(Split.setMark(m, 'sidestep', 2, { side: 'right' }).sidestep, [{ side: 'right', hits: [2, 4] }]);
+  assert.equal(Split.setMark({ duck: [{ hits: [4] }] }, 'duck', 4, null), undefined);
+});
+
+test('R203 R204 a duck is the answer only where the last hit is known to be duckable', () => {
+  const S = require('../../src/js/advice/tekken8/suggest.js');
+  const row = (input, hit) => [input, '', 'm', '14', 'i14', '', hit, '', '', ''];
+  const yours = [row('ws2', '+39a')];
+  const their = { level: 'h, h, m, h', block: '-9', notes: '* Delay-able' };
+  const answer = (g) => { const way = S.ducking(g, S.evade(g, yours)); return S.doThis(g, S.suggest(g, yours), way); };
+  assert.equal(answer(their), 'Block it. None of your moves is fast enough to punish');
+  assert.equal(answer({ ...their, beatenBy: { duck: [{ hits: [4] }] } }), 'Duck hit 4, then punish with ws2');
+  // An earlier hit is offered, but is not the answer.
+  const early = { ...their, beatenBy: { duck: [{ hits: [2] }] } };
+  assert.equal(answer(early), 'Block it. None of your moves is fast enough to punish');
+  assert.deepEqual(S.evade(early, yours).map((w) => [w[0], w[2]]), [['Duck hit 2', undefined]]);
+  // A mid is never ducked, whatever is kept.
+  assert.deepEqual(S.duckable({ ...their, beatenBy: { duck: [{ hits: [3, 9] }] } }), []);
+  const said = (notes) => S.duckable({ level: 'h, h, h', notes });
+  assert.deepEqual([said('* Duckable'), said('* Duckable from 2nd block'), said('* Duckable on 1st block'), said('* Duckable on normal hit'), said('* Duckable from 2nd block (by normal bodies)'), said('* -19 if entire string is ducked')],
+    [[3], [3], [2], [], [], []]);
+  assert.equal(S.evade({ level: 'h, h', notes: '* Duckable' })[0][1], 'Wavu’s note, not confirmed');
+  const all = [['1,1', '', 'h, h', '', '', '-8'], ['1,2', '', 'h, h', '', '', '-6']];
+  assert.equal(S.followups(all, '1,1').duck, '');
+});
+
+test('R207 R208 marks saved the old way are read the new way, and what cannot be read is listed', () => {
+  const Split = require('../../src/js/core/split.js');
+  const old = M.clone(sample);
+  old.frames = { Law: { '1,2,2,2': { step: 'left', stepHit: '4', intr: '8', intrHit: '2' }, '1,1': { intr: '10' }, df1: { step: 'right' }, '2,2': { intr: 'soon', intrHit: '1' } } };
+  const read = Split.read(old);
+  assert.deepEqual(read.frames.Law['1,2,2,2'], { beatenBy: { sidestep: [{ side: 'left', hits: [4] }], interrupt: [{ frames: 8, hits: [3] }] } });
+  assert.deepEqual(read.frames.Law['1,1'], { beatenBy: { interrupt: [{ frames: 10, hits: [2] }] } });
+  // No hit and no move to count: listed, not dropped.
+  assert.deepEqual(read.unplaced.map((u) => u.text).filter((t) => /^Law/.test(t)), ['Law df1: {"step":"right"}', 'Law 2,2: {"intr":"soon","intrHit":"1"}']);
+  assert.deepEqual(Split.read(M.clone(read)).frames, read.frames);
+  const b = Store.create(mem(), sample);
+  assert.equal(b.openFile(JSON.stringify(old), 'old.json') || '', '');
+  assert.deepEqual(b.data.frames.Law['1,1'], read.frames.Law['1,1']);
+});
+
+test('R206 R208 marks live on the move in its character file, old ones converted on the way in', () => {
+  const Split = require('../../src/js/core/split.js');
+  const pack = { pack: 2, id: 'tekken8', characters: [{ name: 'Law', moves: [{ input: '1,2', level: 'h, h' }] }] };
+  const files = Split.split(pack, M.empty());
+  const file = files['characters/law.js'];
+  Object.assign(file.moves[0], { step: 'left', intr: '10', intrHit: '1' });
+  const joined = Split.join(M.clone(files));
+  const marks = { sidestep: [{ side: 'left', hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] };
+  assert.deepEqual(joined.data.frames.Law['1,2'], { beatenBy: marks });
+  const written = Split.split(joined.pack, joined.data)['characters/law.js'].moves[0];
+  assert.deepEqual([written.beatenBy, written.step, written.intr, written.intrHit], [marks, undefined, undefined, undefined]);
+});
+
+test('R206 R208 a frame data refresh keeps beatenBy, and converts what was saved the old way', () => {
+  const { execFileSync } = require('node:child_process');
+  const py = 'import sys,json; sys.path.insert(0, sys.argv[1]); import packfile; '
+    + 'new={"name":"Law","moves":[{"command":"1,2","level":"h, h"},{"command":"2","level":"h"}]}; '
+    + 'mine={"name":"Law","moves":[{"id":"a","command":"1,2","level":"h, h","step":"left","intr":"10","intrHit":"1"},{"id":"b","command":"2","beatenBy":{"duck":[{"hits":[1]}]}}]}; '
+    + 'print(json.dumps(packfile.carried(new, mine)["moves"]))';
+  const moves = JSON.parse(execFileSync('python3', ['-B', '-c', py, __dirname + '/../../scripts'], { encoding: 'utf8' }));
+  assert.deepEqual(moves[0].beatenBy, { sidestep: [{ side: 'left', hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] });
+  assert.deepEqual([moves[0].step, moves[0].intr, moves[0].intrHit], [undefined, undefined, undefined]);
+  assert.deepEqual(moves[1].beatenBy, { duck: [{ hits: [1] }] });
+});
+
+test('STD-010 carrying over another copy adds its marks to yours, and lists what it replaced', () => {
+  const Split = require('../../src/js/core/split.js');
+  const held = { ...M.empty(), frames: { Law: { '1,2': { beatenBy: { duck: [{ hits: [2] }], sidestep: [{ side: 'left', hits: [2] }] } } } } };
+  const other = { ...M.empty(), frames: { Law: { '1,2': { beatenBy: { sidestep: [{ side: 'right', hits: [2] }] } } } } };
+  const out = Split.merge(held, other);
+  assert.deepEqual(out.frames.Law['1,2'].beatenBy, { duck: [{ hits: [2] }], sidestep: [{ side: 'right', hits: [2] }] });
+  assert.match(out.unplaced[0].text, /"side":"left"/);
+  const pack = (beatenBy) => ({ characters: [{ name: 'Law', moves: [{ input: '1,2', ...(beatenBy ? { beatenBy } : {}) }] }] });
+  const data = M.empty();
+  assert.deepEqual(Split.mergeMoves(pack({ duck: [{ hits: [2] }] }), pack({ interrupt: [{ frames: 10, hits: [2] }] }), data).characters[0].moves[0].beatenBy,
+    { duck: [{ hits: [2] }], interrupt: [{ frames: 10, hits: [2] }] });
+});
+
+test('STD-010 a mark a write replaces is listed', () => {
+  const Split = require('../../src/js/core/split.js');
+  const pack = { pack: 2, id: 'tekken8', characters: [{ name: 'Law', moves: [{ input: '1,2', level: 'h, h', beatenBy: { sidestep: [{ side: 'left', hits: [2] }] } }] }] };
+  const data = { ...M.empty(), frames: { Law: { '1,2': { beatenBy: { sidestep: [{ side: 'right', hits: [2] }] } } } } };
+  const files = Split.split(pack, data);
+  assert.match(JSON.stringify(files['unplaced.js']), /left/);
+  assert.equal(files['characters/law.js'].moves[0].beatenBy.sidestep[0].side, 'right');
 });

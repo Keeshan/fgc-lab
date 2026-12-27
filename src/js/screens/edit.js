@@ -248,21 +248,29 @@ function rangeBox(c, item) {
   });
 }
 const STEP_TAGS = [['', 'No, or not known'], ['stp:SSL', 'To the left'], ['stp:SSR', 'To the right'], ['stp:SS', 'Either way']];
-// What you have learned can be done to it: which side to step which hit, and where to interrupt.
+// What you have learned beats it: the hits you can duck, step or interrupt. Kept as the move's beatenBy.
 function markBoxes(c, item) {
-  const at = item.row[0], own = entryOf(c, at);
-  const hits = String(item.row[2]).split(',').filter((l) => l.trim()).length || 1;
-  const upTo = (n) => Array.from({ length: n }, (_, i) => [String(i + 1), 'hit ' + (i + 1)]);
-  const both = (side, hit, value) => {
-    setEntry(c, at, side, value);
-    setEntry(c, at, hit, value ? entryOf(c, at)[hit] || (hit === 'stepHit' ? String(hits) : '1') : undefined);
+  const at = item.row[0];
+  const marks = entryOf(c, at).beatenBy;
+  const levels = String(item.row[2]).split(',').map((l) => l.trim().toLowerCase()).filter(Boolean);
+  const hits = levels.length || 1;
+  const set = (action, hit, detail) => {
+    setEntry(c, at, 'beatenBy', Split.setMark(entryOf(c, at).beatenBy, action, hit, detail));
     render();
   };
-  return h('div', { class: 'markboxes' },
-    choice('Sidestep', [['', 'Not marked'], ...Object.entries(SIDES).map(([k, [text]]) => [k, text])], own.step || '', (v) => both('step', 'stepHit', v)),
-    choice('Which hit', upTo(hits), own.stepHit || String(hits), (v) => { if (own.step) setEntry(c, at, 'stepHit', v); }),
-    choice('Interrupt with', [['', 'Not marked'], ...[10, 11, 12, 13, 14, 15].map((n) => [String(n), `i${n} or faster`])], own.intr || '', (v) => both('intr', 'intrHit', v)),
-    choice('After', upTo(Math.max(1, hits - 1)), own.intrHit || '1', (v) => { if (own.intr) setEntry(c, at, 'intrHit', v); }));
+  const of = (action, hit) => Split.marked(marks, action).find((m) => m.hit === hit) || {};
+  const upTo = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
+  // A high after the first: a single high can always be ducked.
+  const high = ducks() ? upTo(2, hits).filter((n) => levels[n - 1].startsWith('h')) : [];
+  const wavu = !ducks() ? [] : S.duckable({ level: item.row[2], notes: (gameRows(c).find((r) => r[0] === at) || [])[8] });
+  const SPEEDS = [10, 11, 12, 13, 14, 15];
+  return h('div', {}, high.map((n) => tickbox(`Can duck hit ${n}${wavu.includes(n) ? ' (Wavu says so)' : ''}`, !!of('duck', n).hit, (on) => set('duck', n, on ? {} : null))),
+    steps() ? h('div', { class: 'markboxes' },
+      upTo(1, hits).map((n) => choice(`Sidestep hit ${n}`, [['', 'Not marked'], ...Object.entries(SIDES).map(([k, [text]]) => [k, text])],
+        of('sidestep', n).side || '', (v) => set('sidestep', n, v ? { side: v } : null))),
+      upTo(2, Math.max(2, hits)).map((n) => choice(`Interrupt hit ${n}`,
+        keeping([['', 'Not marked'], ...SPEEDS.map((f) => [String(f), `i${f} or faster`])], String(of('interrupt', n).frames || ''), (f) => `i${f} or faster`),
+        String(of('interrupt', n).frames || ''), (v) => set('interrupt', n, v ? { frames: +v } : null)))) : null);
 }
 function moveFields(c, item) {
   const at = item.row && item.row[0], pack = item.at !== null ? packMove(c, item) : null;
@@ -283,7 +291,7 @@ function moveFields(c, item) {
       area('Combo from this move', entry.combo, (v) => setEntry(c, at, 'combo', v.trim()), 'What follows when it lands'),
       tickbox('Key move ★', entry.key, (on) => setEntry(c, at, 'key', on ? '1' : undefined))] : null,
     open('marks', 'Marks and notes',
-      item.row && steps() ? markBoxes(c, item) : null,
+      item.row && (steps() || ducks()) ? markBoxes(c, item) : null,
       pack && steps() ? choice('Can it be stepped?', STEP_TAGS, String(pack.tags || '').split(/\s+/).filter((t) => t.startsWith('stp:')).join(' '), (v) => {
         pack.tags = [...String(pack.tags || '').split(/\s+/).filter((t) => t && !t.startsWith('stp:')), v].filter(Boolean).join(' ');
         readMoves(draftPack);

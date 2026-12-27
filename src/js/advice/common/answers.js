@@ -37,6 +37,20 @@
     for (const r of yours) {
       add({ text: r.text || r.items.map((x) => x.input).join(' or '), reward: 'As your rule says', risk: 'Not judged by the app', when: r.name, level: '', why: r.because });
     }
+    // The card for a way past the move: a step, a duck or an interrupt.
+    const homing = /(?:^| )hom/.test(data.tags || '');
+    const wayCard = ([what, why, then, launches]) => {
+      const step = what.startsWith('Sidestep'), duck = what.startsWith('Duck'), gap = what.startsWith('Interrupt');
+      if (!(step || duck || gap) || (step && homing) || (gap && !then)) return;
+      add({ text: then ? `${what}, then ${then}` : what,
+        reward: then ? worth(then) + (launches ? ', launches' : '') : 'It misses and you get the turn',
+        risk: gap ? 'Late and you are counter hit' : step ? 'Too early, late or the wrong way and you are hit' : 'If the hit is not high you are caught crouching',
+        when: / hit \d|after hit/i.test(what) ? `Once you block the hit before it` : 'When you expect this move',
+        level: gap ? 'hard' : 'medium', why: with_(why || 'The move data points to it', then) });
+    };
+    // A duck under the last hit of their string comes before any punish on block. Your pick and rules come first.
+    const last = hit.length > 1 && !(res && res.pick) && !yours.length && ways.find(([what]) => what === `Duck hit ${hit.length}`);
+    if (last) wayCard(last);
     if (res && !res.groups) {
       for (const p of res.punishes) punishCard(p, p.why);
       for (const p of res.listed) punishCard(p, `Wavu Wiki lists it for -${minus} on block`);
@@ -62,16 +76,7 @@
     const extra = GAMES[rulebook] || {};
     const stuck = !!extra.stuck && extra.stuck(block);
     if (extra.more) extra.more({ add, data, hit, grab, block, mine, worth, crushes, off });
-    const homing = /(?:^| )hom/.test(data.tags || '');
-    for (const w of ways) {
-      const [what, why, then, launches] = w, step = what.startsWith('Sidestep'), duck = what.startsWith('Duck'), gap = what.startsWith('Interrupt');
-      if (!(step || duck || gap) || (step && homing) || (gap && !then)) continue;
-      add({ text: then ? `${what}, then ${then}` : what,
-        reward: then ? worth(then) + (launches ? ', launches' : '') : 'It misses and you get the turn',
-        risk: gap ? 'Late and you are counter hit' : step ? 'Too early, late or the wrong way and you are hit' : 'If the hit is not high you are caught crouching',
-        when: / hit \d|after hit/i.test(what) ? `Once you block the hit before it` : 'When you expect this move',
-        level: gap ? 'hard' : 'medium', why: with_(why || 'The move data points to it', then) });
-    }
+    for (const w of ways) wayCard(w);
     for (const x of (res && res.groups ? [...res.groups.reward.map((i) => [i, false]), ...res.groups.gamble.map((i) => [i, true])] : [])) {
       const [i, gamble] = x;
       add({ text: i.input, name: i.name, reward: worth(i.input), risk: gamble ? 'They can get out of it or catch you' : 'Needs timing or gauge. Reach is not judged',

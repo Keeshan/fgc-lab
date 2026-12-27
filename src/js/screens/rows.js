@@ -34,14 +34,14 @@ function duel(m, tick, known) {
       tick ? tickBox(m) : h('span', { class: 'tick' }),
       h('button', { type: 'button', class: 'what theirs', 'aria-expanded': String(open), onclick: toggleOpen(m) },
         h('span', { class: 'name' }, num(m), cutName.has(m) ? '↳ ' + cutName.get(m) : m.name || '—', h('span', { class: 'chevron' }, open ? ' ▾' : ' ›'), starred(view.them, m.input) ? h('span', { class: 'key', title: 'Key move' }, ' ★') : null),
-        h('span', { class: 'command' }, h('span', { class: 'input' }, m.input || '—'), chips(g.level)),
+        h('span', { class: 'command' }, h('span', { class: 'input' }, m.input || '—'), chips(g.level, g)),
         theirFrames(m),
         dataOf.get(m) ? S.evade(dataOf.get(m), framesOf(view.me)).filter(fact).map(([what]) => h('span', { class: 'fact' }, what)) : null),
       yourSide(m, known)),
     more,
     open ? h('div', { class: 'more' },
       h('div', {}, m.mine && tag(true, 'Mine', 'mine')),
-      list([...LABELS.map(([k, label]) => [label, g[k]]), ...Object.entries(m.frames)]),
+      list([...LABELS.map(([k, label]) => [label, k === 'level' ? levelText(g) : g[k]]), ...Object.entries(m.frames)]),
       h('div', { class: 'answer' }, answers(m)), ideas(m), written(view.them, m.input),
       extras(g).length || g.notes ? h('details', { class: 'alldata' }, h('summary', {}, 'All move data'),
         list([['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Goes into', g.into], ...extras(g)]),
@@ -70,7 +70,7 @@ function moveCard(m) {
     h('button', { type: 'button', class: 'what', 'aria-expanded': String(open), onclick: toggleOpen(m) },
       h('span', { class: 'title' }, num(m), h('b', { class: 'name' }, m.name || m.input || '—'), starred(by, m.input) ? h('span', { class: 'key', title: 'Key move' }, '★') : null, tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed'),
         g ? C.properties(g.tags).filter(([c]) => ['he', 'hs', 'hb', 'ra', 'hom', 'pc', 'armor', 'invuln'].includes(c)).map(([, label]) => h('em', {}, label)) : null),
-      h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g ? chips(g.level) : null,
+      h('span', { class: 'command' }, h('code', { class: 'input' }, m.input || '—'), g ? chips(g.level, g) : null,
         g && corrected(by, m.input) ? h('span', { class: 'dim small' }, 'edited') : null),
       g ? h('span', { class: 'cols' }, COLUMNS.map(([k]) => h('span', { class: k }, five[k] || '–')))
         : h('span', { class: 'own dim small' }, frames(m))),
@@ -83,7 +83,7 @@ function detail(m, g, by) {
   const sentence = !g ? '' : [n === undefined ? '' : S.punishable(g) ? `You can punish it (${n}).` : n > 0 ? `It keeps the turn on block (+${n}).` : `Safe on block (${n}).`,
     g.into ? `Continues into ${g.into}.` : ''].filter(Boolean).join(' ');
   const tiles = g ? [['Startup', g.startup], ['On block', g.block], ['On hit', g.hit], [labelled('counter', 'Counter hit'), g.counter], ['Damage', g.damage],
-    ['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Hit level', g.level], ...(steps() ? [['Goes into', g.into]] : []), ...extras(g)] : [];
+    ['Recovery', [g.recovery, g.state].filter(Boolean).join(' ')], ['Hit level', levelText(g)], ...(steps() ? [['Goes into', g.into]] : []), ...extras(g)] : [];
   return h('div', { class: 'more' },
     m.mine ? h('div', {}, tag(true, 'Mine', 'mine')) : null,
     sentence ? h('p', {}, sentence) : null,

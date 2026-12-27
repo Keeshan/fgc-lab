@@ -15,7 +15,8 @@ import re
 
 WRAPPED = re.compile(r'\A(?://.*\r?\n)*PackFiles\.add\("(?:[^"\\]|\\.)*",\r?\n([\s\S]*)\);\s*\Z')
 # What you keep on a move, carried across when you overwrite a character (src/js/core/split.js has the same list).
-YOURS = ('step', 'stepHit', 'intr', 'intrHit', 'combo', 'key', 'title', 'number', 'advice', 'myNote')
+OLD_MARKS = ('step', 'stepHit', 'intr', 'intrHit')
+YOURS = ('beatenBy', 'combo', 'key', 'title', 'number', 'advice', 'myNote')
 # What you keep in a character's file beside its moves.
 BESIDE = ('added', 'tips', 'notes')
 VERSION = 2
@@ -164,10 +165,40 @@ def matched(new, mine):
                 taken.add(left[key][0])
     return found, [m for i, m in enumerate(old) if i not in taken]
 
+def set_mark(move, action, hit, detail):
+    """One hit of an action in a move's beatenBy, as split.js setMark() does it."""
+    groups = move.setdefault('beatenBy', {}).setdefault(action, [])
+    for g in groups:
+        g['hits'] = [n for n in g['hits'] if n != hit]
+    found = next((g for g in groups if {k: v for k, v in g.items() if k != 'hits'} == detail), None)
+    if found:
+        found['hits'] = sorted(found['hits'] + [hit])
+    else:
+        groups.append({**detail, 'hits': [hit]})
+    groups[:] = [g for g in groups if g['hits']]
+
+def upgraded(move):
+    """Marks under their old names put under beatenBy. What can't be read is left as it is, for the app to list."""
+    out = json.loads(json.dumps(move))
+    number = lambda v: int(v) if str(v).isdigit() and int(v) >= 1 else 0
+    if out.get('step') is not None:
+        hits = len([l for l in str(out.get('level') or '').split(',') if l.strip()])
+        hit = number(out['stepHit']) if 'stepHit' in out else hits
+        if out['step'] and hit:
+            set_mark(out, 'sidestep', hit, {'side': out.pop('step')})
+            out.pop('stepHit', None)
+    if out.get('intr') is not None:
+        after = number(out['intrHit']) if 'intrHit' in out else 1
+        if number(out['intr']) and after:
+            set_mark(out, 'interrupt', after + 1, {'frames': number(out.pop('intr'))})
+            out.pop('intrHit', None)
+    return out
+
 def carried(new, mine):
     """A character as imported, with the IDs its moves had and what you keep on them."""
     mine = mine or {'moves': []}
     was, gone = matched(new, mine)
+    was = [upgraded(m) if m else m for m in was]
     retired = dict(mine.get('retired', {}))
     used = set(retired) | {m['id'] for m in mine['moves'] if 'id' in m}
     moves = []
@@ -176,7 +207,7 @@ def carried(new, mine):
         if not key:
             key = new_id(m, used)
             used.add(key)
-        moves.append(as_written({**m, **{k: old_move[k] for k in YOURS if old_move and k in old_move}}, key))
+        moves.append(as_written({**m, **{k: old_move[k] for k in YOURS + OLD_MARKS if old_move and k in old_move}}, key))
     retired.update({m['id']: command(m) for m in gone if 'id' in m})
     out = {**new, 'moves': moves}
     for k in BESIDE:
@@ -214,7 +245,7 @@ def save(game, pack, overwrite=False):
         path = present[name][0] if name in present else game / 'characters' / f'{slug(name)}.js'
         value = carried(value, present[name][1] if name in present else None)
         # The marks are of what the source gave, without what you keep.
-        bare = {**value, 'moves': [{k: v for k, v in m.items() if k not in YOURS} for m in value['moves']]}
+        bare = {**value, 'moves': [{k: v for k, v in m.items() if k not in YOURS + OLD_MARKS} for m in value['moves']]}
         new_marks.update(marks({k: v for k, v in bare.items() if k not in BESIDE}))
         put(path, value)
     # A character the source no longer has goes only if the import wrote it and you left it alone.
