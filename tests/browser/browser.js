@@ -386,6 +386,19 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.ok(await page.locator('#main .mk').evaluateAll((all) => all.every((e) => e.dataset.title && e.dataset.text && (e.classList.contains('tipper') || e.closest('button, a, summary, label')))), 'no unexplained icon');
   // R306: an icon inside a button leaves the tap to the button.
   assert.ok(await page.locator('#main .mk').evaluateAll((all) => all.every((e) => !e.closest('button, a, summary, label') || !e.classList.contains('tipper'))));
+  // R305: hovering explains an icon inside a button too, without pressing it. A glossary word's pop-up stays.
+  await page.evaluate(() => { const b = h('button', { id: 'holds' }, icon({ action: 'duck', icon: 'D', name: 'Duckable' })); $('main').prepend(b); });
+  await page.locator('#holds .mk').hover();
+  assert.match(await page.locator('.wordtip').innerText(), /Duckable/);
+  await page.mouse.move(0, 0);
+  await page.locator('.wordtip').waitFor({ state: 'detached' });
+  await page.locator('#holds').evaluate((el) => el.remove());
+  await page.locator('#main a.word').first().click();
+  await page.locator('.wordtip').hover();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator('.wordtip').count(), 1, 'a word stays open');
+  await page.keyboard.press('Escape');
   ok('R250 R304 R305 a message shifts nothing, there is no legend, and every icon explains itself');
   // A question outlives a tap on a result and a short message.
   await page.evaluate(() => ask('An update?', [['Later', () => {}]]));

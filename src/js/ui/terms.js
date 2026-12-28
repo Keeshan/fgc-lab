@@ -92,6 +92,7 @@
     open = h('div', { class: 'wordtip', role: 'tooltip' }, h('b', {}, title), h('span', {}, meaning),
       // Not where leaving would lose what you are changing.
       api.canOpen() ? button('Open the glossary', () => { close(); api.page(i); }, { class: 'link' }) : null);
+    open.from = word;
     document.body.append(open);
     const at = word.getBoundingClientRect(), wide = document.documentElement.clientWidth;
     open.style.top = `${at.bottom + window.scrollY + 6}px`;
@@ -105,21 +106,21 @@
       pop(mk, mk.dataset.title, mk.dataset.text, i < 0 ? undefined : i);
     };
     let leaving = 0;
-    document.addEventListener('click', (e) => { const mk = e.target.closest('.mk.tipper'); if (mk) { show(mk); open.pinned = true; } });
+    document.addEventListener('click', (e) => { const mk = e.target.closest('.mk.tipper'); if (mk) show(mk); });
     document.addEventListener('keydown', (e) => {
       const mk = (e.key === 'Enter' || e.key === ' ') && e.target.closest('.mk.tipper');
-      if (mk) { e.preventDefault(); show(mk); open.pinned = true; }
+      if (mk) { e.preventDefault(); show(mk); }
     });
     document.addEventListener('pointerover', (e) => {
       if (e.pointerType !== 'mouse') return;
-      const mk = e.target.closest('.mk.tipper');
+      const mk = e.target.closest('.mk[data-title]');
       if (mk || e.target.closest('.wordtip')) clearTimeout(leaving);
-      if (mk && !(open && open.pinned)) show(mk);
+      if (mk && !(open && open.from === mk)) { show(mk); open.hovered = true; }
     });
     document.addEventListener('pointerout', (e) => {
-      if (e.pointerType !== 'mouse' || !e.target.closest('.mk.tipper, .wordtip')) return;
+      if (e.pointerType !== 'mouse' || !e.target.closest('.mk[data-title], .wordtip')) return;
       clearTimeout(leaving);
-      leaving = setTimeout(() => { if (open && !open.pinned) close(); }, 300);
+      leaving = setTimeout(() => { if (open && open.hovered) close(); }, 300);
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
