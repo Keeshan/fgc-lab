@@ -3,9 +3,9 @@ const TABS = { practice: practiceTab, moves: movesTab };
 function render() {
   dress();
   const backup = store.dirty();
-  $('status').textContent = folder ? 'Kept in the app’s files' : backup ? 'Not backed up since your last change' : store.file ? 'Backed up to ' + store.file : 'Changes are kept on this device';
-  $('status').classList.toggle('unsaved', backup && !folder);
-  $('more').classList.toggle('dot', backup && !folder);
+  $('status').textContent = backup ? 'Your changes are only in this browser. Save a copy.' : store.file ? 'Backed up to ' + store.file : 'Changes are kept on this device';
+  $('status').classList.toggle('unsaved', backup);
+  $('more').classList.toggle('dot', backup);
   for (const tab in TABS) $('tab-' + tab).setAttribute('aria-selected', String(view.tab === tab));
   const editing = screen === 'edit';
   $('more').hidden = document.querySelector('header nav').hidden = editing;
@@ -21,7 +21,6 @@ function render() {
   $('problem').textContent = store.problem;
   for (const tab in TABS) if (screen) $('tab-' + tab).setAttribute('aria-selected', 'false');
   // Where the notes about larger storage matter: once there is a game of your own.
-  drawDisk();
   $('shelf').textContent = !shelf.database && loaded().length ? NO_DATABASE : '';
   let { controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
   if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { screen = ''; ui = {}; render(); }, { class: 'end' }))];
@@ -52,7 +51,7 @@ for (const type of ['input', 'change']) $('main').addEventListener(type, saveBar
 for (const type of ['input', 'change', 'click']) document.addEventListener(type, drawLegend);
 $('main').addEventListener('toggle', drawLegend, true);
 window.addEventListener('resize', drawLegend);
-const SCREENS = { edit: editScreen, settings: settingsScreen, open: openScreen_, new: newScreen };
+const SCREENS = { edit: editScreen, settings: settingsScreen, new: newScreen };
 const menu = (open) => {
   $('menu').hidden = !open;
   $('more').setAttribute('aria-expanded', String(open));
@@ -77,8 +76,7 @@ $('edit').addEventListener('click', () => startEditing());
 $('settings').addEventListener('click', () => openScreen('settings'));
 $('cancel').addEventListener('click', stopEditing);
 $('done').addEventListener('click', () => finishEditing());
-// The Windows app has its folder already, so Open goes straight to the file.
-$('open').addEventListener('click', () => { if (hosted) $('chosen').click(); else openScreen('open'); });
+$('open').addEventListener('click', () => $('chosen').click());
 // Reads the game again after its pack changed, staying where you are.
 function reenter() {
   const id = game.id, run = view.run;

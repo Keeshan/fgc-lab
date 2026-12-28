@@ -217,9 +217,6 @@ button.section::after { content: attr(data-count); color: var(--dim); font-weigh
 .actions .end { margin-left: auto; }
 .ruleline { align-items: center; justify-content: space-between; gap: 6px; }
 .ruletoggle { min-height: 32px; padding: 2px 8px; font-size: 12px; flex: none; }
-#disk { padding: 4px 12px; font-size: 12px; }
-.diskline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--dim); }
-.diskline.off, .diskline.ask, .diskline.unreadable, .diskline.failed, .diskline.gone { color: var(--text, inherit); border-left: 4px solid #ffb454; padding: 4px 8px; margin: 4px 0; }
 
 /* ---- Edit */
 header nav[hidden] { display: none; }
@@ -341,3 +338,8 @@ body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
 .mk.wavu::after, .legend .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text); border: 1px solid var(--on); }
 .mk.wavu::after { content: ""; position: absolute; top: -3px; right: -3px; }
 .legend .dot { display: inline-block; }
+/* The small i, and what it opens. */
+#info { position: absolute; top: 6px; right: 8px; width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; font: italic 15px/1 Georgia, serif; }
+.sheet.about { max-height: 90vh; overflow: auto; }
+.sheet.about p, .sheet.about li { font-size: 14px; line-height: 1.4; }
+.sheet.about ol { padding-left: 20px; }

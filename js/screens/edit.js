@@ -2,11 +2,11 @@
 // ---- Edit: one editor for everything, kept until Done
 const EDIT_TABS = [['moves', 'Moves'], ['matchup', 'Matchup'], ['characters', 'Characters'], ['rules', 'Rules']];
 // The game's pack as it is kept now, or null where the game can't be changed here.
-const packNow = () => (disk.get(game.id) || {}).pack || (Games.preloaded(game.id) ? null : shelf.get(game.id) || null);
+const packNow = () => Games.preloaded(game.id) ? null : shelf.get(game.id) || null;
 const edited = () => !!draft && JSON.stringify([draftPack, draft]) !== opened;
 // A copy of your data to change: nothing is kept until Save.
 function startDraft() {
-  if (store.locked || held()) { say(store.problem || held()); return false; }
+  if (store.locked) { say(store.problem); return false; }
   const pack = packNow();
   draft = M.clone(store.data);
   draftPack = pack && M.clone(pack);
@@ -34,8 +34,6 @@ function stopEditing() {
 // Puts a pack where the game is kept. store.change() then writes it to the files with your data.
 async function setPack(pack) {
   if (!Games.preloaded(pack.id)) await shelf.put(pack);
-  const d = disk.get(pack.id);
-  if (d) d.pack = pack;
 }
 // The ready-made advice your rule changes would stop.
 const stopped = (data) => {
@@ -46,7 +44,6 @@ const stopped = (data) => {
 async function finishEditing(sure) {
   if (!edited()) return stopEditing();
   // What you typed stays on screen until it can be kept.
-  if (held()) return say(held());
   const lost = stopped(draft).filter((name) => !stopped(store.data).includes(name));
   if (lost.length && !sure) return ask(`This stops advice: ${lost.join(', ')}. Save anyway?`, [['Save anyway', () => finishEditing(true)], ['Keep editing', () => {}]]);
   const [packWas] = JSON.parse(opened);
