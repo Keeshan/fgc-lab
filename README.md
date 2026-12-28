@@ -10,20 +10,19 @@ Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
 
 ## Get it
 
-**Windows:** download [fgc-lab.zip](https://github.com/Keeshan/fgc-lab/releases/latest/download/fgc-lab.zip), unzip it anywhere and run `fgc-lab.exe`. It isn't signed, so Windows may warn the first time: **More info**, **Run anyway**. Later versions: **•••**, **Update**. No account is needed.
+Open **[keeshan.github.io/fgc-lab](https://keeshan.github.io/fgc-lab/)** on a computer or phone. There is nothing to install, and after the first visit it works with no internet. What you change stays in that browser: **•••**, **Save** keeps a copy.
 
-**Anywhere else:** download the source and open `src/index.html` in a browser. It runs offline, with no server.
+Or download the source and open `src/index.html`.
 
 ## Use it
 
 - **Practice:** pick you and your opponent, then **Defence** or **Offence** (Tekken 8). In Defence, tick the moves that hit you and tap **Start practice**.
 - **Moves:** one character's full move list with frame data.
-- **•••:** edit your notes, save a copy, open one, or update.
+- **•••:** edit your notes, save a copy, or open one.
 
 ## More
 
 - [Using the app](docs/using.md)
-- [Windows app: update and send to GitHub](docs/windows-app.md)
 - [Your games as files](docs/files.md)
 - [Game data and its licences](docs/game-data.md)
 - [Development](docs/development.md) and [releases](docs/releases.md)

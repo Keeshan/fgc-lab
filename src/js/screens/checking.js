@@ -24,7 +24,6 @@ function onEntry(d, m, fn) {
 const markFor = (check, value) => value === 'yes' ? {} : null;
 // Saves a result, or takes it back where value is empty. No message, and the card stays where it is on screen.
 function result(found, check, value) {
-  if (held()) return say(held());
   const at = () => { const el = $('main').querySelector(`.drill[data-id="${CSS.escape(found.m.id)}"]`); return el ? el.getBoundingClientRect().top : 0; };
   const before = at();
   const refused = store.change((d) => onEntry(d, found.m, (e) => {

@@ -13,11 +13,11 @@ Plain JavaScript, HTML and CSS. No build step: open `src/index.html`.
 | `src/js/screens/` | what you see |
 | `src/js/ui/` | small pieces the screens are made of |
 | `src/js/packs/` | the games |
-| `src-tauri/` | the Windows exe |
-| `scripts/` | the release zip, data imports, a one-page build |
-| `tests/` | `unit/`, `browser/`, `e2e/` (the built exe, in the workflow), `fixtures/` |
+| `src/sw.js` | keeps the page for use with no internet |
+| `scripts/` | the web page build, data imports, a one-page build |
+| `tests/` | `unit/`, `browser/`, `fixtures/` |
 
-The scripts are classic ones, so the page works from disk. Those in `screens/` share one scope and load in the order `index.html` names them, `boot.js` last. A new one needs a name added to the check at the top of `boot.js`, so that a broken update is rolled back.
+The scripts are classic ones, so the page works from disk. Those in `screens/` share one scope and load in the order `index.html` names them, `boot.js` last. A new one needs a name added to the check at the top of `boot.js`, so that a missing file stops the start.
 
 ## Test
 

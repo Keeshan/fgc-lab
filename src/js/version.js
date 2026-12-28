@@ -1,2 +1,2 @@
-// Which version this is. scripts/release.py writes the number into the release.
+// Which version this is. scripts/site.py writes the number into the page it builds.
 window.APP_VERSION = 'dev';

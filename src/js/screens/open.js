@@ -26,9 +26,7 @@ $('save-mine').addEventListener('click', async () => {
   const raw = store.locked && store.raw;
   const name = raw ? `${fileStem}-raw.json` : fileName();
   const rev = store.rev;
-  // A game that comes with the app holds its pack only where its files are yours to change.
-  const pack = Games.preloaded(game.id) && packNow();
-  try { await saveFile(name, raw || (pack ? JSON.stringify({ ...JSON.parse(store.exportText()), pack }, null, 1) : store.exportText())); }
+  try { await saveFile(name, raw || store.exportText()); }
   catch (e) { return say('Not saved.'); }
   if (!raw) store.markExported(name, rev);
   menu(false);
@@ -57,23 +55,14 @@ async function across(id, message, act) {
   const from = game.id;
   let kept;
   try { kept = Store.capture(shelf, storage, id); } catch (e) { return say('This browser won’t give the app storage.'); }
-  const was = disk.has(id) && disk.get(id).data && { pack: disk.get(id).pack, data: M.clone(disk.get(id).data) };
   const back = async () => {
     try { await Store.putBack(shelf, storage, kept); } catch (e) { return say('Could not undo: storage is full or blocked.'); }
-    const d = disk.get(id);
-    if (d && was) { Object.assign(d, was); await flush(d); }
-    // A game that goes again stays out of the list, though its files stay in the folder.
-    if (folder && !exists(id)) {
-      disk.delete(id);
-      await keepRemoved([...removed, id]);
-    }
     await switchTo(exists(from) ? from : Games.FIRST);
     render();
   };
   const refused = await act();
   if (refused) { await back(); return say(refused); }
   render();
-  if (typeof message === 'function') message = message();
   say(shelf.database || !loaded().length ? message : `${message} ${NO_DATABASE}`, () => { unsay(); back(); });
 }
 function openText(textIn, name) {
@@ -95,10 +84,8 @@ function openBackup({ game: id, pack }, textIn, name) {
   // A backup of a game you don't have brings it along, if it holds the pack.
   const brings = !exists(id) && pack && !window.Pack.check(pack) && pack.id === id;
   if (!exists(id) && !brings) return say('That backup is for a game you don’t have. Open its pack first.');
-  if (folder && folder.state !== 'on') return say(held());
-  let replaced = '';
-  across(id, () => `Loaded ${name}.${replaced}`, async () => {
-    try { if (brings) { replaced = await keepReplaced(pack); await keepPack(pack); } } catch (e) { return 'Not loaded: storage is full or blocked.' + Store.freeUp(storage); }
+  across(id, `Loaded ${name}.`, async () => {
+    try { if (brings) await keepPack(pack); } catch (e) { return 'Not loaded: storage is full or blocked.' + Store.freeUp(storage); }
     await switchTo(id);
     return store.openFile(textIn, name) || store.problem;
   });
@@ -115,14 +102,12 @@ function loadNotes(textIn, name) {
 function openWithMoves(id, pack, textIn, name) {
   const here = packNow() || Games.built[id].moves;
   if (Split.same(here.characters, pack.characters)) return loadNotes(textIn, name);
-  if (held()) return say(held());
-  // A game you can change takes the file's moves; one that comes with the app keeps their values as corrections.
-  const whole = !Games.preloaded(id) || !!packNow();
+  // A game you made takes the file's moves; one that comes with the app keeps their values as corrections.
+  const whole = !Games.preloaded(id);
   const use = () => {
     if (whole) {
-      let replaced = '';
-      return across(id, () => `Loaded ${name}.${replaced}`, async () => {
-        try { replaced = await keepReplaced(pack); await keepPack(pack); } catch (e) { return 'Not loaded: storage is full or blocked.' + Store.freeUp(storage); }
+      return across(id, `Loaded ${name}.`, async () => {
+        try { await keepPack(pack); } catch (e) { return 'Not loaded: storage is full or blocked.' + Store.freeUp(storage); }
         await switchTo(id);
         return store.openFile(textIn, name) || store.problem;
       });
@@ -135,7 +120,7 @@ function openWithMoves(id, pack, textIn, name) {
       (all[c] || (all[c] = {}))[cmd] = { ...((all[c] || {})[cmd]), ...entry };
     }
     loadNotes(JSON.stringify({ game: whose, ...Split.write(file, here) }), name);
-    if (left) say(`Loaded ${name}. ${left} changes to the moves themselves need the app folder, and were left out.`);
+    if (left) say(`Loaded ${name}. ${left} changes to the moves themselves were left out.`);
   };
   ask('The file holds the game’s moves too, and they differ from yours. Use its moves?', [['Use its moves', use], ['Keep mine', () => loadNotes(textIn, name)]]);
 }
@@ -143,20 +128,14 @@ function openPack({ pack, data }, name) {
   if (Games.preloaded(pack.id)) return say(`A pack can’t replace ${Games.built[pack.id].game.name}, which comes with the app.`);
   const notes = data === undefined ? '' : JSON.stringify(data);
   if (notes && Store.check(notes)) return say('The notes in that pack are damaged.');
-  if (folder && folder.state !== 'on') return say(held());
-  const d = disk.get(pack.id);
-  if (d && !ready_(d)) return say(`Not loaded: ${d.path} isn’t ready. Pick the game and see the message at the top.`);
-  let replaced = '';
-  const put = (withNotes) => across(pack.id, () => `Loaded the pack ${name}.${replaced}`, async () => {
-    // Into the files too, where the folder is connected.
-    try { replaced = await keepReplaced(pack); await keepPack(pack); } catch (e) { return 'Not loaded: the pack doesn’t fit in storage.' + Store.freeUp(storage); }
+  const put = (withNotes) => across(pack.id, `Loaded the pack ${name}.`, async () => {
+    try { await keepPack(pack); } catch (e) { return 'Not loaded: the pack doesn’t fit in storage.' + Store.freeUp(storage); }
     await switchTo(pack.id);
     return withNotes ? store.openFile(notes, name) || store.problem : '';
   });
   const then = async () => {
     if (!notes) return put(false);
-    const mine = d && d.data && (d.data.moves.length || d.data.notes.length || d.data.focus.length);
-    if (!Store.hasData(storage, pack.id) && !mine) return put(true);
+    if (!Store.hasData(storage, pack.id)) return put(true);
     ask('The file holds notes too. Replace your notes for this game with them?', [['Replace my notes', () => put(true)], ['Keep mine', () => put(false)]]);
   };
   if (!exists(pack.id)) return then();
@@ -165,14 +144,10 @@ function openPack({ pack, data }, name) {
 // Done at once. The way back and a backup of what went are both offered, and stay until something else is said.
 $('remove-game').addEventListener('click', async () => {
   if (Games.preloaded(game.id)) return;
-  if (folder && folder.state !== 'on') return say(held());
   const { id } = game, name = game.name, backup = store.exportText(), file = fileName();
   let held;
   try { held = await Store.remove(shelf, storage, id); } catch (e) { return say('This browser won’t give the app storage.'); }
   if (!held) return;
-  // The files stay on your disk; the app just stops using them.
-  disk.delete(id);
-  await keepRemoved([...removed, id]);
   menu(false);
   switchTo(Games.FIRST);
   render();
@@ -181,7 +156,6 @@ $('remove-game').addEventListener('click', async () => {
       button('Undo', async () => {
         try { await Store.putBack(shelf, storage, held); } catch (e) { return offer('Could not undo: storage is full or blocked.'); }
         answered();
-        await keepRemoved(removed.filter((x) => x !== id));
         await switchTo(id);
         render();
       }),
@@ -199,7 +173,6 @@ $('chosen').addEventListener('change', async (e) => {
   const textIn = chosen.size > Games.MAX_FILE ? null : await chosen.text();
   e.target.value = '';
   menu(false);
-  if (screen === 'open') { screen = ''; render(); }
   if (textIn === null) return say('That file is too large to load.');
   await ready;
   openText(textIn, chosen.name);
@@ -212,12 +185,9 @@ window.addEventListener('storage', async (e) => {
   // A move only opened in practice holds nothing: it is read again with the rest.
   if (screen === 'edit' || edited()) return say('Changed in another tab. Save here will overwrite it.');
   if (packs) await shelf.refresh();
-  // Another tab wrote the files, so they are read again.
-  if (folder && folder.state === 'on') await connectGame(game.id);
   enter(game.id);
   render();
 });
 window.addEventListener('beforeunload', (e) => {
-  const unwritten = [...disk.values()].some((d) => d.state === 'saving' || d.state === 'failed' || d.state === 'ask');
-  if (!resetting && ((store.dirty() && !folder) || unwritten || edited())) { e.preventDefault(); e.returnValue = ''; }
+  if (!resetting && (store.dirty() || edited())) { e.preventDefault(); e.returnValue = ''; }
 });

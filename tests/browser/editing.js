@@ -5,19 +5,9 @@ const { chromium } = require('playwright');
 
 (async () => {
   const browser = await chromium.launch();
-  const open = async (windows) => {
+  const open = async () => {
     const context = await browser.newContext({ offline: true });
     await context.addInitScript((data) => { window.Sample = data; }, require('../fixtures/fixture.js'));
-    // A stand-in for the Windows app, for what it says and asks for. The swap itself is tested in update.rs.
-    if (windows) await context.addInitScript(() => {
-      window.asked = [];
-      window.__TAURI__ = { core: { invoke: async (command) => {
-        window.asked.push(command);
-        if (command === 'list') return [];
-        if (command === 'reset_get' && window.offline) throw 'GitHub couldn’t be reached. Check you are online.';
-        return null;
-      } } };
-    });
     const p = await context.newPage(), errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     p.on('dialog', (d) => d.accept());
@@ -147,22 +137,6 @@ const { chromium } = require('playwright');
   await context.close();
   ok('R214 Settings has no reset of its own');
 
-  const windows = await open(true);
-  const w = windows.p;
-  const ask = async () => { await w.click('#more'); await w.click('#start-over'); return w.locator('#note'); };
-  let note = await ask();
-  assert.match(await note.innerText(), /Reset the whole app\?[\s\S]*files you added[\s\S]*haven’t sent to GitHub\. No backup is kept\. Needs a connection\./);
-  await note.locator('button:text-is("Cancel")').click();
-  assert.ok(!(await w.evaluate(() => window.asked)).includes('reset_get'));
-  await w.evaluate(() => { window.offline = true; });
-  await (await ask()).locator('button:has-text("Delete everything and reset")').click();
-  await w.locator('#note', { hasText: 'GitHub couldn’t be reached' }).waitFor();
-  assert.ok(!(await w.evaluate(() => window.asked)).includes('update_restart'));
-  await w.evaluate(() => { window.offline = false; });
-  await (await ask()).locator('button:has-text("Delete everything and reset")').click();
-  await w.waitForFunction(() => window.asked.includes('update_restart'));
-  assert.deepEqual(windows.errors, []);
-  ok('R210 R212 the Windows app asks first, and a download that fails changes nothing');
 
   await browser.close();
 })().catch((e) => { console.error('FAIL ' + e.stack); process.exit(1); });
