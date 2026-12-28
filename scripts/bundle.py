@@ -6,7 +6,7 @@ page = (root / 'index.html').read_text()
 page = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n', '', page)
 page = page.replace('<link rel="stylesheet" href="css/app.css">', '<style>\n' + (root / 'css/app.css').read_text() + '</style>')
 # The one page holds every game file, after the list of them, so nothing is ever fetched.
-names = json.loads(re.search(r'PackFiles\.load\((\[[\s\S]*\])\);', (root / 'js/packs/files.js').read_text()).group(1))
+names = json.loads(re.search(r'PackFiles\.load\((\[[\s\S]*?\])\);', (root / 'js/packs/files.js').read_text()).group(1))
 page = page.replace('<script src="js/packs/files.js"></script>', '<script src="js/packs/files.js"></script>' + ''.join(f'<script src="js/packs/{n}"></script>' for n in names))
 page = re.sub(r'<script src="(js/[^"]+)"></script>', lambda m: '<script>\n' + (root / m.group(1)).read_text() + '</script>', page)
 # A hosted Claude page can't download by itself: Save goes through its downloads feature.

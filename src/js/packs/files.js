@@ -157,3 +157,4 @@ PackFiles.named({
 "sf6":"Street Fighter 6",
 "tekken8":"Tekken 8"
 });
+PackFiles.yours([]);

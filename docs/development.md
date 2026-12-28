@@ -17,7 +17,7 @@ Plain JavaScript, HTML and CSS. No build step: open `src/index.html`.
 | `scripts/` | the web page build, data imports, a one-page build |
 | `tests/` | `unit/`, `browser/`, `fixtures/` |
 
-`js/packs/files.js` lists every game file and whose moves each character file holds. `scripts/packfile.py` writes it, and a test fails if it is out of date. The browser fetches a file when it is first needed.
+`js/packs/files.js` lists every game file, whose moves each character file holds, and which character files hold entries of yours. `scripts/packfile.py` writes it, and a test fails if it is out of date. The browser fetches a file when it is first needed.
 
 The scripts are classic ones, so the page works from disk. Those in `screens/` share one scope and load in the order `index.html` names them, `boot.js` last. A new one needs a name added to the check at the top of `boot.js`, so that a missing file stops the start.
 

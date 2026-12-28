@@ -6,7 +6,7 @@ const packNow = () => Games.preloaded(game.id) ? null : shelf.get(game.id) || nu
 const edited = () => !!draft && JSON.stringify([draftPack, draft]) !== opened;
 // A copy of your data to change: nothing is kept until Save.
 function startDraft() {
-  if (store.locked) { say(store.problem); return false; }
+  if (store.locked || waiting()) { say(store.locked ? store.problem : READING); return false; }
   const pack = packNow();
   draft = M.clone(store.data);
   draftPack = pack && M.clone(pack);
@@ -43,6 +43,7 @@ const stopped = (data) => {
 };
 async function finishEditing(sure) {
   if (!edited()) return stopEditing();
+  if (waiting()) return say(`${READING} Press Save again in a moment.`);
   // What you typed stays on screen until it can be kept.
   const lost = stopped(draft).filter((name) => !stopped(store.data).includes(name));
   if (lost.length && !sure) return ask(`This stops advice: ${lost.join(', ')}. Save anyway?`, [['Save anyway', () => finishEditing(true)], ['Keep editing', () => {}]]);
@@ -74,7 +75,8 @@ async function finishEditing(sure) {
   });
   reenter();
   if (refused) return say(refused);
-  say('Saved.', async () => {
+  say('Saved.', async function back() {
+    if (waiting()) return say(READING, back);
     // A corrected value went into the game itself, so the game goes back as well.
     if (beforePack) try { await setPack(beforePack); } catch (e) { return say(refusedPack()); }
     store.restore(before);

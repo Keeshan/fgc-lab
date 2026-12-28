@@ -21,9 +21,12 @@
   const isCharacter = (path) => path.includes('/characters/');
   const names = (id) => paths(id).filter(isCharacter).map((p) => PackFiles.names[p]);
   // The files of these characters, and everything of the game that isn't a character's.
-  const wanted = (id, who) => paths(id).filter((p) => !isCharacter(p) || who.includes(PackFiles.names[p]));
-  const has = (id, who) => !!built[id] && wanted(id, who).every((p) => PackFiles.files[p]);
-  const whole = (id) => !!built[id] && paths(id).every((p) => PackFiles.files[p]);
+  // Character files that hold entries of yours are read whoever is on screen.
+  const wanted = (id, who) => paths(id).filter((p) => !isCharacter(p) || PackFiles.holds.includes(p) || who.includes(PackFiles.names[p]));
+  // Fetched, and joined into the game: a file can arrive after the game was last put together.
+  const joined = (id, who) => { const there = new Set(built[id].moves.characters.map((c) => c.name)); return who.every((n) => there.has(n)); };
+  const has = (id, who) => !!built[id] && wanted(id, who).every((p) => PackFiles.files[p]) && joined(id, who);
+  const whole = (id) => !!built[id] && paths(id).every((p) => PackFiles.files[p]) && joined(id, names(id));
   // Every character some text names. Too many is harmless; one left out could be misread.
   const mentioned = (id, text) => names(id).filter((n) => new RegExp(`(?<![A-Za-z])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`).test(text));
   function refresh(id) {

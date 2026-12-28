@@ -8,6 +8,7 @@ async function keepPack(pack) {
 }
 // Saves a change to the game on screen, with Undo. also(data) carries your notes along.
 async function savePack(change_, message, also) {
+  if (waiting()) return say(READING);
   const before = shelf.get(game.id), next = M.clone(before), notes = store.snapshot();
   change_(next);
   const problem = window.Pack.check(next) || (JSON.stringify(next).length > Games.MAX_PACK ? 'That makes the game too large to keep.' : '');
@@ -15,7 +16,8 @@ async function savePack(change_, message, also) {
   try { await keepPack(next); } catch (e) { return say(refusedPack()); }
   if (also) store.change(also);
   reenter();
-  say(message, async () => {
+  say(message, async function back() {
+    if (waiting()) return say(READING, back);
     try { await keepPack(before); } catch (e) { return say(refusedPack()); }
     store.restore(notes);
     reenter();

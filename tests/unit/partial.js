@@ -13,7 +13,7 @@ function part(id, text, extra = []) {
   const own = Object.entries(PackFiles.files).filter(([p]) => p.startsWith(id + '/') && !p.includes('/characters/') && !p.endsWith('/game.js')).map(([, v]) => v);
   const names = Object.keys(PackFiles.names).filter((p) => p.startsWith(id + '/')).map((p) => PackFiles.names[p]);
   const who = new Set([...Games.mentioned(id, text + JSON.stringify([own, game.settings || ''])), ...extra]);
-  const files = Object.fromEntries(Object.entries(PackFiles.files).filter(([p]) => p.startsWith(id + '/') && (!p.includes('/characters/') || who.has(PackFiles.names[p])))
+  const files = Object.fromEntries(Object.entries(PackFiles.files).filter(([p]) => p.startsWith(id + '/') && (!p.includes('/characters/') || PackFiles.holds.includes(p) || who.has(PackFiles.names[p])))
     .map(([p, v]) => [p.slice(id.length + 1), v]));
   return { pack: Split.join(JSON.parse(JSON.stringify(files))).pack, who, names };
 }
@@ -78,4 +78,9 @@ test('R311 the comparison can fail: a character left out changes what is read', 
   const doc = Split.write(data, whole);
   const short = { ...whole, characters: whole.characters.filter((c) => c.name !== 'Paul') };
   assert.notDeepStrictEqual(Split.read(doc, short), Split.read(doc, whole));
+});
+
+test('R311 the index lists every character file that holds entries of yours', () => {
+  const holds = Object.keys(PackFiles.names).filter((p) => Split.yours({ 'characters/x.js': PackFiles.files[p] }));
+  assert.deepStrictEqual(PackFiles.holds.slice().sort(), holds.sort());
 });

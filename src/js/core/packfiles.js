@@ -7,14 +7,16 @@
     const fs = require('fs'), path = require('path'), Split = require('./split.js');
     const at = path.join(__dirname, '..', 'packs');
     for (const name of Split.listed(fs.readFileSync(path.join(at, 'files.js'), 'utf8'))) add(name, Split.parse(fs.readFileSync(path.join(at, name), 'utf8')));
-    const { names, titles } = Split.named(fs.readFileSync(path.join(at, 'files.js'), 'utf8'));
-    module.exports = { files, names, titles, paths: Object.keys(files) };
+    const { names, titles, holds } = Split.named(fs.readFileSync(path.join(at, 'files.js'), 'utf8'));
+    module.exports = { files, names, titles, holds, paths: Object.keys(files) };
     return;
   }
   // The index: every file there is, whose moves a character file holds, and what each game is called.
-  const api = { files, add, paths: [], names: {}, titles: {} };
+  const api = { files, add, paths: [], names: {}, titles: {}, holds: [] };
   api.load = (list) => { api.paths = list.filter((n) => /^[a-z0-9-]+\/[a-z0-9\/-]+\.js$/.test(n)); };
   api.named = (names, titles) => { api.names = names; api.titles = titles; };
+  // The character files that hold entries of yours.
+  api.yours = (list) => { api.holds = list; };
   // A released file says which release it is from, so one from a newer release is never mixed in.
   const stamps = {}, pending = {};
   api.stamp = (path, version) => { stamps[path] = version; };

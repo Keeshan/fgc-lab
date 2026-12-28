@@ -34,6 +34,10 @@ const root = path.resolve(__dirname, '../..');
     await p.locator('body[data-ready]').waitFor();
     return { p, context, asked };
   };
+  const failed = [];
+  const check = async (name, run) => {
+    try { await run(); ok(name); } catch (e) { failed.push(name); console.log(`FAIL ${name}: ${e.message.split('\n').slice(0, 4).join(' | ')}`); }
+  };
   const settled = (p) => p.locator('body:not([data-loading])').waitFor();
   const opponent = (p) => p.locator('header select[aria-label="Opponent"]');
   const note = (p) => p.locator('#note');
@@ -148,6 +152,129 @@ const root = path.resolve(__dirname, '../..');
   ok('R314 a file from a newer release is refused, and you are asked to reload');
   await t.context.close();
 
+
+  // ---- code review F1 to F6
+  const stored = (p, key = 'matchup-data') => p.evaluate((k) => localStorage.getItem(k), key);
+  const named = (c) => saved.replace(/Paul/g, c);
+  const say = async (p, re) => p.waitForFunction((source) => new RegExp(source).test(document.getElementById('note').textContent), re.source);
+  const elsewhere = async (context) => { const p = await context.newPage(); await p.goto(url); await p.locator('body[data-ready]').waitFor(); return p; };
+  const loadFile = async (p, body) => p.setInputFiles('#chosen', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+  release('v9.1.0');
+
+  await check('F1 nothing is written over another tab’s save while it is being fetched', async () => {
+    t = await open(saved);
+    // Something with an Undo, that needs nothing more fetched.
+    await t.p.locator('#main .move.choose input').first().check();
+    await t.p.click('button:text-is("Clear all")');
+    const tab2 = await elsewhere(t.context);
+    const held = [];
+    await t.context.route(/characters\/nina\.js/, (route) => held.push(route));
+    await tab2.evaluate((text) => localStorage.setItem('matchup-data', text), named('Nina'));
+    await t.p.waitForTimeout(300);
+    await t.p.click('#note button:text-is("Undo")');
+    assert.equal(await stored(t.p), named('Nina'), 'Undo');
+    await download(t.p, '#save-mine');
+    assert.equal(await stored(t.p), named('Nina'), 'Save with my notes');
+    // The fetch fails: it can be tried again, and until then nothing is written.
+    await held.shift().abort();
+    await t.p.locator('#note button', { hasText: 'Try again' }).waitFor();
+    await download(t.p, '#save-mine');
+    assert.equal(await stored(t.p), named('Nina'), 'after a failure');
+    // Asking to write started the fetch again. Let that one fail as well.
+    await t.p.waitForTimeout(300);
+    assert.equal(held.length, 1);
+    await held.shift().abort();
+    await t.context.unroute(/characters\/nina\.js/);
+    await t.p.locator('#note button', { hasText: 'Try again' }).click();
+    await t.p.waitForTimeout(800);
+    await download(t.p, '#save-mine');
+    const after = JSON.parse(await stored(t.p));
+    assert.ok(after.file, 'written again once read');
+    const Split = require('../../src/js/core/split.js'), moves = Games.built.tekken8.moves;
+    assert.deepStrictEqual(Split.read(after.data, moves).focus, Split.read(JSON.parse(named('Nina')).data, moves).focus);
+    await t.context.close();
+  });
+
+  await check('F2 a character whose files arrived late is shown with its moves', async () => {
+    t = await open();
+    const held = [];
+    await t.context.route(/characters\/(king|nina)\.js/, (route) => held.push(route));
+    await opponent(t.p).selectOption('King');
+    await opponent(t.p).selectOption('Nina');
+    await t.p.waitForTimeout(300);
+    await held[1].continue();
+    await settled(t.p);
+    await held[0].continue();
+    await t.p.waitForTimeout(300);
+    await opponent(t.p).selectOption('King');
+    await settled(t.p);
+    assert.ok(await t.p.locator('#main .move').count() > 20, 'King has moves');
+    await t.context.close();
+  });
+
+  const mine = JSON.stringify({ pack: 1, id: 'mine', name: 'Mine', characters: [{ name: 'A', moves: [{ input: '1' }] }, { name: 'B', moves: [] }] });
+  const gameIs = (p, id) => p.waitForFunction((v) => document.getElementById('game').value === v && !document.body.dataset.loading, id);
+
+  await check('F3 F4 a game of yours is removed only once Tekken 8 is here, and its Undo stays', async () => {
+    t = await open();
+    await loadFile(t.p, mine);
+    await gameIs(t.p, 'mine');
+    await t.p.reload();
+    await t.p.locator('body[data-ready]').waitFor();
+    await t.context.route(/characters\/(jin|law)\.js/, (route) => route.abort());
+    await t.p.click('#more'); await t.p.click('#remove-game');
+    await t.p.locator('#note button', { hasText: 'Try again' }).waitFor();
+    assert.equal(await t.p.locator('#game').inputValue(), 'mine');
+    assert.equal(await t.p.locator('#game option[value="mine"]').count(), 1);
+    await t.context.unroute(/characters\/(jin|law)\.js/);
+    await t.p.click('#note button:text-is("Try again")');
+    await gameIs(t.p, 'tekken8');
+    await say(t.p, /Removed Mine/);
+    await opponent(t.p).selectOption('Paul');
+    await settled(t.p);
+    assert.equal(await opponent(t.p).inputValue(), 'Paul');
+    assert.match(await note(t.p).innerText(), /Removed Mine/);
+    await t.p.click('#note button:text-is("Undo")');
+    await gameIs(t.p, 'mine');
+    await t.context.close();
+  });
+
+  await check('F5 a game of your own can be copied before the game it follows is fetched', async () => {
+    t = await open();
+    await loadFile(t.p, JSON.stringify({ ...JSON.parse(mine), rules: { rulebook: 'sf6' } }));
+    await gameIs(t.p, 'mine');
+    await t.p.selectOption('#game', 'tekken8');
+    await gameIs(t.p, 'tekken8');
+    await t.p.reload();
+    await t.p.locator('body[data-ready]').waitFor();
+    await t.p.click('#more'); await t.p.click('#new');
+    await t.p.locator('#main input').fill('Again');
+    await t.p.locator('#main select').selectOption('mine');
+    await t.p.click('#main button:text-is("Create")');
+    await t.p.waitForFunction(() => document.getElementById('game').selectedOptions[0].textContent === 'Again', null, { timeout: 5000 });
+    await t.context.close();
+  });
+
+  await check('F6 what you keep in a character’s file is read though that character is not on screen', async () => {
+    const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'kept-'));
+    fs.cpSync(path.join(root, 'src'), path.join(copy, 'src'), { recursive: true });
+    const at = path.join(copy, 'src/js/packs/tekken8/characters/paul.js');
+    const Split = require('../../src/js/core/split.js');
+    const paulFile = Split.parse(fs.readFileSync(at, 'utf8'));
+    paulFile.added = [{ id: 'zz1', command: 'Zzadd', answer: [{ text: 'mine' }] }];
+    fs.writeFileSync(at, Split.text('tekken8/characters/paul.js', paulFile, 'Wavu Wiki'));
+    execFileSync('python3', ['-B', '-c', 'import sys,pathlib; sys.path.insert(0, sys.argv[1]); import packfile; packfile.manifest(pathlib.Path(sys.argv[2]))',
+      path.join(root, 'scripts'), path.join(copy, 'src/js/packs')]);
+    const context = await browser.newContext({ acceptDownloads: true });
+    const p = await context.newPage();
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto('file://' + path.join(copy, 'src/index.html'));
+    await p.locator('body[data-ready]').waitFor();
+    assert.match(await download(p, '#save-mine'), /Zzadd/);
+    await context.close();
+    fs.rmSync(copy, { recursive: true, force: true });
+  });
+
   const one = path.join(dir, 'one.html');
   execFileSync('python3', ['-B', path.join(root, 'scripts/bundle.py'), one]);
   const page = await browser.newPage(), requests = [];
@@ -160,6 +287,7 @@ const root = path.resolve(__dirname, '../..');
   assert.equal(requests.length, 1);
   ok('R310 the one-file page holds every file and fetches nothing');
 
+  assert.deepStrictEqual(failed, []);
   assert.deepStrictEqual(errors, []);
   await browser.close();
   server.close();

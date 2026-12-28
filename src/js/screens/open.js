@@ -140,13 +140,18 @@ function openPack({ pack, data }, name) {
   ask(`You already have ${pack.name || pack.id}. Update it? Your notes stay.`, [['Update', then], ['Cancel', () => {}]]);
 }
 // Done at once. The way back and a backup of what went are both offered, and stay until something else is said.
-$('remove-game').addEventListener('click', async () => {
+$('remove-game').addEventListener('click', () => {
   if (Games.preloaded(game.id)) return;
-  const { id } = game, name = game.name, backup = store.exportText(), file = fileName();
+  const { id } = game;
+  menu(false);
+  // Tekken 8 takes its place, so it has to be here before anything goes.
+  withFiles(false, window.PackFiles.titles[Games.FIRST], () => fetchFor(Games.FIRST), () => game.id === id && removeGame(id));
+});
+async function removeGame(id) {
+  const name = game.name, backup = store.exportText(), file = fileName();
   let held;
   try { held = await Store.remove(shelf, storage, id); } catch (e) { return say('This browser won’t give the app storage.'); }
   if (!held) return;
-  menu(false);
   await switchTo(Games.FIRST);
   const offer = (message) => {
     hold([h('span', {}, message),
@@ -161,7 +166,7 @@ $('remove-game').addEventListener('click', async () => {
       button('✕', answered, { 'aria-label': 'Close' })]);
   };
   offer(`Removed ${name}.`);
-});
+}
 $('chosen').addEventListener('change', async (e) => {
   const chosen = e.target.files[0];
   if (!chosen) return;
@@ -180,16 +185,10 @@ window.addEventListener('storage', async (e) => {
   if (e.key !== store.key && !packs) return;
   // A move only opened in practice holds nothing: it is read again with the rest.
   if (screen === 'edit' || edited()) return say('Changed in another tab. Save here will overwrite it.');
-  if (packs) await shelf.refresh();
-  const id = game.id;
   // What it saved may name a character not here yet. Nothing is written until it is.
   reading = true;
-  withFiles(false, 'the change from another tab', () => fetchFor(exists(id) ? id : Games.FIRST), () => {
-    reading = false;
-    if (game.id !== id) return;
-    enter(id);
-    render();
-  });
+  if (packs) await shelf.refresh();
+  reread();
 });
 window.addEventListener('beforeunload', (e) => {
   if (!resetting && (store.dirty() || edited())) { e.preventDefault(); e.returnValue = ''; }

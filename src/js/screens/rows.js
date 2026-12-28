@@ -90,7 +90,7 @@ const chooser = (id, label, value, pick) => select({ id, 'aria-label': label }, 
 // A character not fetched yet is fetched first. The screen stays as it is meanwhile, and the last pick wins.
 function withCharacter(c, then) {
   const id = game.id;
-  const here = !!game.file || !Games.preloaded(id) || !Games.names(id).includes(c) || Games.has(id, [c]);
+  const here = !!game.file || !Games.preloaded(id) || !Games.names(id).includes(c) || (Games.has(id, [c]) && !!rows[c]);
   return withFiles(here, c, () => Games.get(id, Games.wanted(id, [c])), () => {
     if (game.id !== id) return false;
     if (!here) readMoves();
