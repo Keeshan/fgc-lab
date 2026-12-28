@@ -339,6 +339,7 @@ body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
 .mk.wavu::after { content: ""; position: absolute; top: -3px; right: -3px; }
 .legend .dot { display: inline-block; }
 /* The small i, and what it opens. */
+#poc { position: absolute; top: 14px; left: 12px; padding: 0 3px; border: 1px solid var(--dim); border-radius: 4px; color: var(--dim); font-size: 7px; font-weight: 500; line-height: 1.3; }
 #info { position: absolute; top: 6px; right: 8px; width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; font: italic 15px/1 Georgia, serif; }
 .sheet.about { max-height: 90vh; overflow: auto; }
 .sheet.about p, .sheet.about li { font-size: 14px; line-height: 1.4; }
