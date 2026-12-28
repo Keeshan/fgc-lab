@@ -24,7 +24,13 @@ function render() {
   // Where the notes about larger storage matter: once there is a game of your own.
   $('shelf').textContent = !shelf.database && loaded().length ? NO_DATABASE : '';
   let { controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
-  if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { const back = screen === 'glossary' && glossaryScreen.from; screen = ''; ui = {}; render(); if (back !== false) window.scrollTo(0, back); }, { class: 'end' }))];
+  if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => {
+    const back = screen === 'glossary' && glossaryScreen.from;
+    screen = back ? back.screen : '';
+    ui = back ? back.ui : {};
+    render();
+    if (back) window.scrollTo(0, back.scroll);
+  }, { class: 'end' }))];
   else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
   document.body.classList.toggle('running', !screen && view.tab === 'practice' && !!view.run);
   document.body.classList.toggle('sheeting', !!sheet);
@@ -39,7 +45,8 @@ function render() {
   drawLegend();
   saveBar();
   L.paint(current(), document.documentElement.style);
-  if (!screen) { linkWords($('main')); linkWords($('controls')); }
+  linkWords($('main'));
+  linkWords($('controls'));
 }
 // Save and Cancel, in Edit.
 function saveBar() {
@@ -59,7 +66,7 @@ function glossaryScreen() {
 }
 function openGlossary(term) {
   menu(false);
-  if (screen !== 'glossary') glossaryScreen.from = window.scrollY;
+  if (screen !== 'glossary') glossaryScreen.from = { screen, ui, scroll: window.scrollY };
   screen = 'glossary';
   ui = { term };
   render();

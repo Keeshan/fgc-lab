@@ -1451,6 +1451,7 @@ test('R290 R291 your turn: a safe quick mid a little ahead, a harder mid and a l
   for (const none of ['-12~-7', '-3~+2', '+1', '-10', '']) assert.equal(at(none), null, none);
   assert.equal(at('-7', 'm, l'), null);
   assert.equal(at('-7', 't'), null);
+  assert.equal(of(at('-7c')), 'f+4 d+4', 'no throw on a crouching opponent');
   assert.equal(at('-1'), null, 'nothing beats their jab');
 });
 test('R294 every letter after a frame figure and every move property has a glossary entry', () => {
@@ -1464,7 +1465,7 @@ test('R294 every letter after a frame figure and every move property has a gloss
   said.delete('f'); // one move reads -8f, which is not a notation letter
   for (const c of said) assert.ok(Terms.split('+2' + c).some(Array.isArray), c);
   for (const label of ['Heat engager', 'Heat smash', 'Heat burst', 'Rage art', 'Homing', 'Power crush', 'High crush', 'Low crush', 'Tornado', 'Balcony break',
-    'Floor break', 'Wall crush', 'Chip damage', 'on block -3', 'hit +2', 'damage', 'i13']) assert.ok(Terms.split(label).some(Array.isArray), label);
+    'Floor break', 'Wall crush', 'Chip damage', 'on block -3', 'hit +2', 'damage', 'i13', 'Recovery']) assert.ok(Terms.split(label).some(Array.isArray), label);
 });
 test('R284 R286 R287 punishes marked no or whiffs are ruled out, and ones that worked come first', () => {
   const C = require('../../src/js/advice/common/checks.js');

@@ -298,7 +298,8 @@
     const safe = mine.filter((m) => m.level === 'm' && m.block !== null && m.block >= -9);
     const mid = safe.sort(far ? (a, b) => b.damage - a.damage || a.frames - b.frames : (a, b) => b.block - a.block || a.frames - b.frames)[0];
     const low = far && mine.filter((m) => m.level === 'l' && m.block !== null).sort((a, b) => b.damage - a.damage || a.frames - b.frames)[0];
-    const toss = mine.find((m) => m.input === '1+3' && m.level.startsWith('t'));
+    // A c after their figure: they are left crouching, where a throw misses.
+    const toss = !/\dc/.test((block || '').split(',').pop()) && mine.find((m) => m.input === '1+3' && m.level.startsWith('t'));
     const moves = [mid && { ...mid, why: far ? 'hardest safe mid' : 'safe poke' },
       low && { ...low, why: low.block <= -10 ? 'low, but punishable if blocked' : 'low' },
       toss && { ...toss, why: 'if they keep blocking' }].filter(Boolean);

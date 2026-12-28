@@ -7,6 +7,8 @@
     ['On block', 'Who moves first after you block it. -12 means they are stuck 12 frames longer than you. + means they move first.', 'on block|block(?=\\s[+-]?\\d)'],
     ['On hit', 'Who moves first after it lands. + means the one who hit moves first.', 'on hit|hit(?=\\s[+-]?\\d)'],
     ['Damage', 'How much health the move takes.', 'damage'],
+    ['Recovery', 'The frames a move still takes after it could hit, before you can act again.', 'recovery'],
+    ['Total frames', 'How long the whole move lasts.', 'total frames'],
     ['Level', 'h high (duck it), m mid (block standing), l low (block crouching), t throw. sm special mid, sl special low, sp special.', 'level|highs?|mids?|lows?'],
     ['Punish', 'Hitting them while they are stuck after their move. Yours must start in no more frames than they are minus.', 'punish(?:es|ed|able|ing)?|punishers?'],
     ['React', 'The move is slow enough to see coming and answer.', 'react(?:able)?'],
