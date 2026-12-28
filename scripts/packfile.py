@@ -220,7 +220,12 @@ def carried(new, mine):
 def manifest(packs):
     """js/packs/files.js names the files of the preloaded games."""
     names = sorted(p.relative_to(packs).as_posix() for game in ('sf6', 'tekken8') for p in (packs / game).rglob('*.js'))
-    (packs / 'files.js').write_text('PackFiles.load([\n' + ',\n'.join(dump(n) for n in names) + '\n]);\n', encoding='utf-8', newline='\n')
+    who = {n: read(packs / n)['name'] for n in names if '/characters/' in n}
+    heads = {game: read(packs / game / 'game.js') for game in ('sf6', 'tekken8') if (packs / game / 'game.js').exists()}
+    titles = {game: (head.get('screen') or {}).get('name') or game for game, head in heads.items()}
+    lines = lambda m: '{\n' + ',\n'.join(dump(k) + ':' + dump(v) for k, v in m.items()) + '\n}'
+    (packs / 'files.js').write_text('PackFiles.load([\n' + ',\n'.join(dump(n) for n in names) + '\n]);\nPackFiles.named(' + lines(who) + ',' + lines(titles) + ');\n',
+                                    encoding='utf-8', newline='\n')
 
 def save(game, pack, overwrite=False):
     """Writes an imported pack into its folder. Returns the characters it left alone."""

@@ -54,8 +54,59 @@ function dress() {
 function gameName(id) {
   if (id === game.id) return game.name;
   const { data } = Store.create(storage, M.empty(), undefined, { id });
-  return (Games.changes(id, data.gameRules) || {}).name || Games.built[id].game.name;
+  const own = (data.gameRules || {}).name;
+  return (typeof own === 'string' && own.trim() && own.length <= 100 && own) || window.PackFiles.titles[id];
 }
+// ---- fetching what isn't here yet. One message at a time, and only the latest request is acted on.
+let fetching = 0;
+const busy = (on) => { if (on) document.body.dataset.loading = '1'; else delete document.body.dataset.loading; };
+// Runs then() once get() has what it needs. here says it is already there, and then() runs at once.
+function withFiles(here, what, get, then, cancel = () => {}) {
+  const mine = ++fetching;
+  if (here) { busy(false); if (say.loading) { say.loading = false; answered(); } return then(); }
+  busy(true);
+  say.loading = true;
+  hold([h('span', {}, `Loading ${what}\u2026`)]);
+  return get().then(() => {
+    if (mine !== fetching) return false;
+    busy(false);
+    say.loading = false;
+    answered();
+    return then();
+  }, (error) => {
+    if (mine !== fetching) return false;
+    busy(false);
+    say.loading = false;
+    const again = () => { answered(); withFiles(false, what, get, then, cancel); };
+    hold(error.reload
+      ? [h('span', {}, 'A new version of the app is out. Reload to carry on.'), button('Reload', () => location.reload())]
+      : [h('span', {}, `Couldn\u2019t load ${what}. Check your connection.`), button('Try again', again), button('\u2715', answered, { 'aria-label': 'Close' })]);
+    cancel();
+    return false;
+  });
+}
+// The whole of a game that comes with the app, for what works across it.
+const withGame = (id, then) => withFiles(!Games.preloaded(id) || Games.whole(id), window.PackFiles.titles[id], () => Games.all(id), () => {
+  if (game && game.id === id && !game.file) readMoves();
+  return then();
+});
+// What entering a game needs: its rules, the characters on screen and those your saved data names.
+async function fetchFor(id) {
+  // A game of your own follows the rules of one that comes with the app, or takes its sidesteps.
+  if (!Games.preloaded(id)) return Promise.all(Object.keys(Games.built).map((other) => Games.get(other, Games.wanted(other, []))));
+  if (id === Games.FIRST) { try { Store.adopt(storage); } catch (e) { /* no storage */ } }
+  let raw = '', seen = '', data = {};
+  try { raw = storage.getItem(Store.keyOf(id)) || ''; seen = storage.getItem(Store.prefOf(id)) || ''; } catch (e) { /* no storage */ }
+  try { data = JSON.parse(raw).data || {}; } catch (e) { /* none, or it can't be read */ }
+  // Data in an older layout may point at any of them.
+  if (data.version !== undefined && !Split.isDoc(data)) return Games.all(id);
+  let who = '';
+  try { who = JSON.parse(seen).who || ''; } catch (e) { /* no view yet */ }
+  const settings = data.settings || {};
+  return Games.need(id, raw + seen + JSON.stringify(example), (defaults) => [settings.me || defaults.me, settings.them || defaults.them, who]);
+}
+// Set while what another tab saved names a character not fetched yet: nothing is written over it.
+let reading = false;
 // Everything that belongs to one game is set here, so nothing of one shows in another.
 function enter(id) {
   // One of yours is the copy the browser holds.
@@ -75,7 +126,8 @@ function enter(id) {
   const repo = Games.preloaded(own) && Games.built[own];
   const kept = repo && repo.yours ? repo.data : M.empty();
   const sample = !first ? kept : repo.yours ? Split.withExample(kept, example) : example;
-  store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own) });
+  store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own),
+    hold: () => reading ? 'Loading a change saved in another tab.' : '' });
   if (first && !window.Sample) {
     const left = Split.withoutStarter(store.data);
     if (left !== store.data) store.use(left);
@@ -96,7 +148,13 @@ function enter(id) {
   $('note').replaceChildren();
   showMatchup();
 }
-const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); };
+// Fetches what the game needs first. Resolves to false where it can't be had, and nothing is changed.
+const switchTo = async (id) => {
+  const here = exists(id) ? id : Games.FIRST;
+  const get = () => fetchFor(here);
+  const go = () => { Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); render(); return true; };
+  return withFiles(false, window.PackFiles.titles[here] || 'the game', get, go, () => { if (game) render(); });
+};
 const { h, button, bar, card, tag, select, textarea, field, remove } = window.UI;
 const shows = (key) => L.shows(current(), key);
 const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine')];

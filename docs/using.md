@@ -87,6 +87,12 @@ Every move shows its hit levels, startup, on block, on hit and damage in small t
 
 After a duck the app names a follow-up. Set your own follow-up per move in **Edit**, **Matchup**. Whether it reaches is for you to test.
 
+## Loading
+
+The app fetches only the characters on screen and those your notes name. Picking another one shows **Loading** for a moment and keeps the screen until it arrives. **Try again** appears if the connection drops. If a new version came out while the app was open, it asks you to reload.
+
+**Save** with your notes works offline. Save without your notes, **Open**, **Edit** and copying a game first fetch the rest of that game.
+
 ## Saving a copy
 
 Changes are kept in the browser, which can delete them. **Save** names the file by matchup and date. In Safari, set **Settings, General, File download location** to **Ask for each download** to choose the folder.

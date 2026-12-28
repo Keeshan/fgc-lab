@@ -84,9 +84,19 @@ const moveList = (by, mine, vs) => M.movelist(framesOf(by), mine, by, vs).map(([
 const opponent = () => moveList(view.them, M.matchup(current(), view.me, view.them), view.me);
 const movesOf = (c) => moveList(c, current().moves.filter((m) => m.by === c), '');
 const noted = (m) => current().moves.includes(m);
-const known = () => [...new Set([...Object.keys(rows), view.me, view.them, ...current().moves.flatMap((m) => [m.by, m.vs])])].filter(Boolean).sort();
+const known = () => [...new Set([...(game.file ? [] : Games.names(game.id)), ...Object.keys(rows), view.me, view.them, ...current().moves.flatMap((m) => [m.by, m.vs])])].filter(Boolean).sort();
 const chooser = (id, label, value, pick) => select({ id, 'aria-label': label }, known().map((c) => [c]), value,
-  (c) => { view.open = ''; pick(c); });
+  (c) => withCharacter(c, () => { view.open = ''; pick(c); }));
+// A character not fetched yet is fetched first. The screen stays as it is meanwhile, and the last pick wins.
+function withCharacter(c, then) {
+  const id = game.id;
+  const here = !!game.file || !Games.preloaded(id) || !Games.names(id).includes(c) || Games.has(id, [c]);
+  return withFiles(here, c, () => Games.get(id, Games.wanted(id, [c])), () => {
+    if (game.id !== id) return false;
+    if (!here) readMoves();
+    return then();
+  }, () => render());
+}
 const redraw = () => { remember(); render(); };
 const fold = (key, title, ...kids) => foldAs('', key, title, ...kids);
 const foldAs = (open, key, title, ...kids) => h('details', { open: view[key] ?? shows(open), ontoggle: (e) => { view[key] = e.target.open; remember(); } }, h('summary', {}, title), ...kids);

@@ -92,8 +92,8 @@ function openScreen(name) {
   window.scrollTo(0, 0);
 }
 $('new').addEventListener('click', () => openScreen('new'));
-$('edit').addEventListener('click', () => startEditing());
-$('settings').addEventListener('click', () => openScreen('settings'));
+$('edit').addEventListener('click', () => { menu(false); withGame(game.id, () => startEditing()); });
+$('settings').addEventListener('click', () => { menu(false); withGame(game.id, () => openScreen('settings')); });
 $('cancel').addEventListener('click', stopEditing);
 $('done').addEventListener('click', () => finishEditing());
 $('open').addEventListener('click', () => $('chosen').click());

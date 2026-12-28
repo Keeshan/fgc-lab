@@ -716,6 +716,8 @@
   }
   // js/packs/files.js: a page opened from disk can't list a folder, so this names the files to load.
   const list = (paths) => `PackFiles.load([\n${[...paths].sort().map(dump).join(',\n')}\n]);\n`;
+  // The same file says whose moves each character file holds, and what each game is called.
+  const named = (content) => { const found = /PackFiles\.named\((\{[\s\S]*?\}),\s*(\{[\s\S]*?\})\);/.exec(content || ''); return found ? { names: JSON.parse(found[1]), titles: JSON.parse(found[2]) } : { names: {}, titles: {} }; };
   const listed = (content) => { const found = /PackFiles\.load\((\[[\s\S]*\])\);/.exec(content || ''); return found ? JSON.parse(found[1]) : []; };
 
   // ---- the example matchup that comes with the app. It is shown while you have nothing of your own there, and
@@ -753,6 +755,6 @@
     return moves.length === data.moves.length && notes.length === data.notes.length ? data : { ...data, moves, notes };
   }
 
-  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, VALUES, MARKS, marked, setMark, isMarks, isFields };
+  const api = { withoutStarter, FORMAT, ids, retire, write, read, isDoc, withExample, withoutExample, split, join, yours, slug, text, parse, merge, mergeMoves, same, sorted, unfolded, mark, list, listed, named, VALUES, MARKS, marked, setMark, isMarks, isFields };
   if (typeof module !== 'undefined') module.exports = api; else root.Split = api;
 })(this);

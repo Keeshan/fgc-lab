@@ -26,8 +26,7 @@ async function savePack(change_, message, also) {
 async function addGame(pack, message) {
   try { await shelf.put(pack); } catch (e) { return say(refusedPack()); }
   await keepPack(pack);
-  await switchTo(pack.id);
-  render();
+  if (!(await switchTo(pack.id))) return;
   startEditing('characters');
   say(shelf.database ? message : `${message} ${NO_DATABASE}`);
 }
@@ -40,6 +39,9 @@ function freeId(base) {
 function newGame(name, from) {
   if (!name) return say('Give the game a name.');
   if (!from) return addGame(Games.blank(freeId('my-' + M.uid()), name), `Made ${name}.`);
+  return withGame(from, () => copyFrom(name, from));
+}
+function copyFrom(name, from) {
   let source = from === game.id ? game : Games.of(from, loaded().find((p) => p.id === from));
   if (from !== game.id && Games.preloaded(from)) source = Games.dressed(source, Store.create(storage, M.empty(), undefined, { id: from }).data.gameRules);
   const pack = Games.toPack(source, null, from === game.id ? store.data.rules : []);
@@ -48,6 +50,9 @@ function newGame(name, from) {
   return addGame(pack, `Made ${name}. Your notes stay with ${source.name}.`);
 }
 function copyGame() {
+  return withGame(game.id, copyWhole);
+}
+function copyWhole() {
   const pack = Games.toPack(game, null, store.data.rules);
   pack.id = freeId(pack.id);
   return addGame(pack, `Made ${pack.name}. Your notes stay with ${game.name}.`);

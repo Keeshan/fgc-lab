@@ -33,16 +33,15 @@ $('save-mine').addEventListener('click', async () => {
   render();
 });
 // Without them: moves and rules only, safe to share.
-$('save-plain').addEventListener('click', async () => {
+$('save-plain').addEventListener('click', () => withGame(game.id, async () => {
   const out = Games.toPack(game, null, store.data.rules);
   try { await saveFile(`${fileStem}-pack-${out.id}.json`, JSON.stringify(out)); }
   catch (e) { return say('Not saved.'); }
   menu(false);
-});
+}));
 $('game').addEventListener('change', (e) => {
   menu(false);
   switchTo(e.target.value);
-  render();
 });
 // A question on the page itself, with its answers beside it.
 function ask(question, answers) {
@@ -58,7 +57,6 @@ async function across(id, message, act) {
   const back = async () => {
     try { await Store.putBack(shelf, storage, kept); } catch (e) { return say('Could not undo: storage is full or blocked.'); }
     await switchTo(exists(from) ? from : Games.FIRST);
-    render();
   };
   const refused = await act();
   if (refused) { await back(); return say(refused); }
@@ -68,16 +66,16 @@ async function across(id, message, act) {
 function openText(textIn, name) {
   const found = Games.read(textIn);
   if (found.error) return say(found.error);
-  if (found.kind === 'backup') return openBackup(found, textIn, name);
-  return openPack(found, name);
+  // A file may name anyone: the game on screen and the file's game are read whole.
+  const then = () => found.kind === 'backup' ? openBackup(found, textIn, name) : openPack(found, name);
+  return withGame(game.id, () => withGame(found.kind === 'backup' ? found.game : game.id, then));
 }
-function openBackup({ game: id, pack }, textIn, name) {
+async function openBackup({ game: id, pack }, textIn, name) {
   const problem = Store.check(textIn);
   if (problem) return say(problem);
   if (exists(id) && pack && !window.Pack.check(pack) && pack.id === id) {
     if (id === game.id) return openWithMoves(id, pack, textIn, name);
-    switchTo(id);
-    render();
+    if (!(await switchTo(id))) return;
     return openWithMoves(id, pack, textIn, name);
   }
   if (id === game.id) return loadNotes(textIn, name);
@@ -86,7 +84,7 @@ function openBackup({ game: id, pack }, textIn, name) {
   if (!exists(id) && !brings) return say('That backup is for a game you don’t have. Open its pack first.');
   across(id, `Loaded ${name}.`, async () => {
     try { if (brings) await keepPack(pack); } catch (e) { return 'Not loaded: storage is full or blocked.' + Store.freeUp(storage); }
-    await switchTo(id);
+    if (!(await switchTo(id))) return 'Not loaded: the game couldn’t be fetched.';
     return store.openFile(textIn, name) || store.problem;
   });
 }
@@ -108,7 +106,7 @@ function openWithMoves(id, pack, textIn, name) {
     if (whole) {
       return across(id, `Loaded ${name}.`, async () => {
         try { await keepPack(pack); } catch (e) { return 'Not loaded: storage is full or blocked.' + Store.freeUp(storage); }
-        await switchTo(id);
+        if (!(await switchTo(id))) return 'Not loaded: the game couldn’t be fetched.';
         return store.openFile(textIn, name) || store.problem;
       });
     }
@@ -125,12 +123,12 @@ function openWithMoves(id, pack, textIn, name) {
   ask('The file holds the game’s moves too, and they differ from yours. Use its moves?', [['Use its moves', use], ['Keep mine', () => loadNotes(textIn, name)]]);
 }
 function openPack({ pack, data }, name) {
-  if (Games.preloaded(pack.id)) return say(`A pack can’t replace ${Games.built[pack.id].game.name}, which comes with the app.`);
+  if (Games.preloaded(pack.id)) return say(`A pack can’t replace ${window.PackFiles.titles[pack.id]}, which comes with the app.`);
   const notes = data === undefined ? '' : JSON.stringify(data);
   if (notes && Store.check(notes)) return say('The notes in that pack are damaged.');
   const put = (withNotes) => across(pack.id, `Loaded the pack ${name}.`, async () => {
     try { await keepPack(pack); } catch (e) { return 'Not loaded: the pack doesn’t fit in storage.' + Store.freeUp(storage); }
-    await switchTo(pack.id);
+    if (!(await switchTo(pack.id))) return 'Not loaded: the game couldn’t be fetched.';
     return withNotes ? store.openFile(notes, name) || store.problem : '';
   });
   const then = async () => {
@@ -149,15 +147,13 @@ $('remove-game').addEventListener('click', async () => {
   try { held = await Store.remove(shelf, storage, id); } catch (e) { return say('This browser won’t give the app storage.'); }
   if (!held) return;
   menu(false);
-  switchTo(Games.FIRST);
-  render();
+  await switchTo(Games.FIRST);
   const offer = (message) => {
     hold([h('span', {}, message),
       button('Undo', async () => {
         try { await Store.putBack(shelf, storage, held); } catch (e) { return offer('Could not undo: storage is full or blocked.'); }
         answered();
         await switchTo(id);
-        render();
       }),
       button('Download its backup', async () => {
         try { await saveFile(file, backup); } catch (e) { offer('Not saved.'); }
@@ -185,8 +181,15 @@ window.addEventListener('storage', async (e) => {
   // A move only opened in practice holds nothing: it is read again with the rest.
   if (screen === 'edit' || edited()) return say('Changed in another tab. Save here will overwrite it.');
   if (packs) await shelf.refresh();
-  enter(game.id);
-  render();
+  const id = game.id;
+  // What it saved may name a character not here yet. Nothing is written until it is.
+  reading = true;
+  withFiles(false, 'the change from another tab', () => fetchFor(exists(id) ? id : Games.FIRST), () => {
+    reading = false;
+    if (game.id !== id) return;
+    enter(id);
+    render();
+  });
 });
 window.addEventListener('beforeunload', (e) => {
   if (!resetting && (store.dirty() || edited())) { e.preventDefault(); e.returnValue = ''; }
