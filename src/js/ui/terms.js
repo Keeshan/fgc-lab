@@ -89,7 +89,8 @@
     const { h, button } = root.UI;
     close();
     open = h('div', { class: 'wordtip', role: 'tooltip' }, h('b', {}, shown[i][0]), h('span', {}, shown[i][1]),
-      button('Open the glossary', () => { close(); api.page(i); }, { class: 'link' }));
+      // Not where leaving would lose what you are changing.
+      api.canOpen() ? button('Open the glossary', () => { close(); api.page(i); }, { class: 'link' }) : null);
     document.body.append(open);
     const at = word.getBoundingClientRect(), wide = document.documentElement.clientWidth;
     open.style.top = `${at.bottom + window.scrollY + 6}px`;
@@ -127,6 +128,6 @@
     return shown.map(([name, meaning], i) => h('div', { class: 'term tip' + (i === here ? ' here' : '') }, h('b', {}, name), h('span', {}, meaning)));
   }
 
-  const api = { terms, split, link, panel, entries, close, use, page: () => {} };
+  const api = { terms, split, link, panel, entries, close, use, page: () => {}, canOpen: () => true };
   if (typeof module !== 'undefined') module.exports = api; else root.Terms = api;
 })(this);

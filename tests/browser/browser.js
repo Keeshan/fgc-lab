@@ -1307,6 +1307,17 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await p.keyboard.press('Escape');
     assert.equal(await p.locator('.wordtip').count(), 0);
     const ahead = p.locator('.drill:has(.turn)').first(), id = await ahead.getAttribute('data-id');
+    await p.click('#more');
+    await p.click('#edit');
+    if (await p.locator('a.word >> visible=true').count()) {
+      await p.locator('a.word >> visible=true').first().click();
+      assert.equal(await p.locator('.wordtip button').count(), 0, 'Edit is not left from a tooltip');
+      await p.keyboard.press('Escape');
+    }
+    await p.click('#cancel');
+    await p.click('#tab-practice');
+    for (let i = 0; i < 60; i++) await p.locator('.move.choose input').nth(i).check();
+    await p.click('.go button');
     await ahead.locator('button.alt').click();
     assert.equal(await p.locator(`.drill[data-id="${id}"] .turn`).count(), 0, 'it makes way for the alternatives');
     await fresh.close();

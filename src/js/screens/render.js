@@ -75,6 +75,7 @@ function openGlossary(term) {
   if (here) here.scrollIntoView({ block: 'center' });
 }
 window.Terms.page = openGlossary;
+window.Terms.canOpen = () => screen !== 'edit';
 $('glossary').addEventListener('click', () => openGlossary());
 const menu = (open) => {
   $('menu').hidden = !open;
