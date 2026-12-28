@@ -327,17 +327,24 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.deepEqual(damages, [...damages].sort((a, b) => b[0] - a[0] || b[1] - a[1]), 'launchers first, then most damage');
   await low.locator('button:text-is("Show fewer")').click();
   assert.equal(await low.locator('.punishers label').count(), offered);
-  const first = await low.locator('.punishers .input').first().innerText();
+  const first = await low.locator('.punishers label .input').first().innerText();
   await tapOn(low, 'Punish: whiffs');
-  assert.ok(!(await low.locator('.punishers .input').allInnerTexts()).includes(first), 'one that whiffs is off the list');
+  assert.ok(!(await low.locator('.punishers label .input').allInnerTexts()).includes(first), 'one that whiffs is off the list');
   assert.notEqual(await low.locator('.yours .input').innerText(), first);
-  assert.match(await low.locator('.hidden-punish').innerText(), /whiffs here, hidden/);
+  assert.equal(await low.locator('.ruled-out').count(), 0, 'closed to start');
+  await low.locator('button:has-text("Ruled out (1)")').click();
+  assert.match(await low.locator('.ruled-out').innerText(), /Whiffs[\s\S]*Restore/);
   await low.locator('button:text-is("Change answer ›")').click();
   assert.ok(!(await page.locator('.sheet .option .input').allInnerTexts()).includes(first), 'nor is it offered in Change answer');
   await page.locator('.sheet .close').click();
-  await tapOn(low, `Bring back ${first}`);
-  assert.equal(await low.locator('.punishers .input').first().innerText(), first);
-  const other = await low.locator('.punishers .input').nth(1).innerText();
+  await tapOn(low, `Restore ${first}`);
+  assert.equal(await low.locator('.punishers label .input').first().innerText(), first);
+  assert.match(await low.locator('.punishers label').first().innerText(), /\?/, 'back as not tested');
+  await tapOn(low, 'Punish: does not work');
+  assert.ok(!(await low.locator('.punishers label .input').allInnerTexts()).includes(first), 'one that does not work is ruled out too');
+  assert.match(await low.locator('.ruled-out').innerText(), /✗/);
+  await tapOn(low, `Restore ${first}`);
+  const other = await low.locator('.punishers label .input').nth(1).innerText();
   await low.locator('.punishers input').nth(1).check();
   await tapOn(low, 'Punish: works');
   assert.equal(await low.locator('.yours .input').innerText(), other, 'the punish you found to work is the answer');
@@ -365,6 +372,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // A question outlives a tap on a result and a short message.
   await page.evaluate(() => ask('An update?', [['Later', () => {}]]));
   if (!(await low.locator('button.shut').count())) await alt(low).click();
+  const ruled = await low.locator('.punishers label:has(input:checked) .input').innerText();
   await tapOn(low, 'Punish: does not work');
   assert.match(await page.locator('#note').innerText(), /An update\?/, 'a result leaves the question up');
   await low.locator('button:text-is("Change answer ›")').click();
@@ -374,7 +382,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await page.locator('#note').innerText(), /An update\?/, 'and it comes back after a short message');
   await page.click('#note >> text=Later');
   assert.ok(await page.locator('#note').isHidden());
-  await tapOn(low, 'Punish: not known');
+  await low.locator('button:has-text("Ruled out")').click();
+  await tapOn(low, `Restore ${ruled}`);
   ok('R262 a message waiting for you stays through a result and comes back after a short one');
   // The legend never gets shorter while you practise, so nothing under it moves.
   await page.setViewportSize({ width: 320, height: 640 });

@@ -1,7 +1,7 @@
 // The Practice screen: choose their moves, then answer them.
 // ---- ticks, and the cards you have open, last only as long as the practice you are in
 let ticks = new Set(), sheet = null;
-const unfolded = new Set(), picks = new Map(), hitAt = new Map(), wide = new Set();
+const unfolded = new Set(), picks = new Map(), hitAt = new Map(), wide = new Set(), outOpen = new Set();
 // Called on the way to any other screen, tab, character or game.
 function leavePractice() {
   ticks = new Set();
@@ -10,6 +10,7 @@ function leavePractice() {
   picks.clear();
   hitAt.clear();
   wide.clear();
+  outOpen.clear();
   search.practice = '';
   if (view) Object.assign(view, { run: false, more: false });
 }
