@@ -44,7 +44,7 @@ const LINES = {
   duck: (c) => [c.hits.length > 1 ? 'Duck' : `Duck ${nth(c.hit)} hit`, `${before(c.hit)}, then hold down`],
   sidestep: (c) => [c.hits.length > 1 ? 'Sidestep' : 'Sidestep it', c.hit > 1 ? `${before(c.hit)}, then step` : 'tap up or down'],
   jab: (c) => [c.hits.length > 1 ? 'Jab' : `Jab ${nth(c.hit)} hit`, `${before(c.hit)}, then press 1`],
-  punish: (c) => ['Punish', c.command ? 'after blocking it all' : 'none of yours reaches'],
+  punish: (c) => ['Punish', c.command ? 'after blocking it all' : 'none left to try'],
 };
 function alternatives(found) {
   const { m, checks } = found;
@@ -75,21 +75,26 @@ function alternatives(found) {
   };
   const punishes = (check) => {
     // The best three, and the one you are looking at, until you ask for all.
-    const all = wide.has(m.id), more = check.commands.length > 3;
+    const all = wide.has(m.id), more = check.commands.length > 3, open = outOpen.has(m.id);
     const shown = check.commands.filter((c, i) => all || i < 3 || c === check.command);
-    return h('div', { class: 'punishers', role: 'radiogroup', 'aria-label': 'Your punishes' }, shown.map((input) => {
-    const p = punisher(input);
-    return h('label', {}, h('input', { type: 'radio', name: `punish-${m.id}`, checked: input === check.command, onchange: () => { picks.set(m.id, input); render(); } }),
-      h('span', { class: 'mv' }, h('span', { class: 'input' }, input), p.name ? h('b', {}, p.name) : null,
-        h('span', { class: 'facts' }, [p.frames && `i${p.frames}`, p.damage && `${p.damage} damage`, p.launch && 'launches'].filter(Boolean).join(' · '))));
-    }), more ? button(all ? 'Show fewer' : `Show all (${check.commands.length})`, () => { if (all) wide.delete(m.id); else wide.add(m.id); render(); }, { class: 'link', 'aria-expanded': String(all) }) : null,
-    check.hidden.map((input) => h('div', { class: 'hidden-punish' }, h('span', {}, `${[input, punisher(input).name].filter(Boolean).join(' ')} whiffs here, hidden`),
-      button('Bring back', () => result(found, { kind: 'punish', key: `punish ${view.me} ${input}` }, ''), { class: 'link', 'aria-label': `Bring back ${input}` }))));
+    const tried = window.Checks.read(found.entry.tried), mark = (input) => tried.get(`punish ${view.me} ${input}`);
+    const move = (input) => {
+      const p = punisher(input);
+      return h('span', { class: 'mv' }, h('span', { class: 'input' }, input), p.name ? h('b', {}, p.name) : null,
+        h('span', { class: 'facts' }, [p.frames && `i${p.frames}`, p.damage && `${p.damage} damage`, p.launch && 'launches'].filter(Boolean).join(' · ')));
+    };
+    return h('div', { class: 'punishers', role: 'radiogroup', 'aria-label': 'Your punishes' }, shown.map((input) =>
+      h('label', {}, h('input', { type: 'radio', name: `punish-${m.id}`, checked: input === check.command, onchange: () => { picks.set(m.id, input); render(); } }),
+        move(input), h('span', { class: mark(input) === 'yes' ? 'mark works' : 'mark' }, mark(input) === 'yes' ? '✓' : '?'))),
+    more ? button(all ? 'Show fewer' : `Show all (${check.commands.length})`, () => { if (all) wide.delete(m.id); else wide.add(m.id); render(); }, { class: 'link', 'aria-expanded': String(all) }) : null,
+    check.hidden.length ? button(`Ruled out (${check.hidden.length}) ${open ? '⌃' : '⌄'}`, () => { if (open) outOpen.delete(m.id); else outOpen.add(m.id); render(); }, { class: 'link', 'aria-expanded': String(open) }) : null,
+    open ? check.hidden.map((input) => h('div', { class: 'ruled-out' }, move(input), h('span', { class: 'mark' }, mark(input) === 'whiffs' ? 'Whiffs' : '✗'),
+      button('Restore', () => result(found, { kind: 'punish', key: `punish ${view.me} ${input}` }, ''), { class: 'link', 'aria-label': `Restore ${input}` }))) : null);
   };
   return h('div', { class: 'alts' },
     h('p', {}, `Set ${view.them} to repeat `, h('span', { class: 'input' }, m.input), ', then try:'),
     checks.map((c) => [line(c), c.kind === 'punish' ? punishes(c) : null]),
-    button('Close ⌃', () => { unfolded.delete(m.id); picks.delete(m.id); hitAt.delete(m.id); wide.delete(m.id); render(); }, { class: 'shut' }));
+    button('Close ⌃', () => { unfolded.delete(m.id); picks.delete(m.id); hitAt.delete(m.id); wide.delete(m.id); outOpen.delete(m.id); render(); }, { class: 'shut' }));
 }
 // ---- the answers: one is picked, and it is yours
 function answerSheet(found) {

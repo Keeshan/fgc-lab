@@ -1,10 +1,10 @@
 // Keeps one version of the app for use with no internet. scripts/site.py fills in the version and the files.
-const VERSION = "v2.0.1";
+const VERSION = "v2.1.0";
 const FILES = {
- "css/app.css": "b01c880d2fc5e4b2b5d30a154707c190b831d32004289234bbdf9ac12eacbce7",
+ "css/app.css": "f0cefe7e81a8d293a5b79ca80c9bb7f716517d89594cd6df3dfe0b78bcc3907a",
  "index.html": "5238e355086db5206d57ced8945d071db3aa27755b4b2ee2b1803ca849106084",
  "js/advice/common/answers.js": "cf5227d16f6f6d3ecd27c2fc4b8de75147438691a513c77cda4c11cd02219eba",
- "js/advice/common/checks.js": "04e1ba6c6fc12fe7529536bc8e10395e6dd46140aee215b33cedd77b1fbc3d6a",
+ "js/advice/common/checks.js": "a53329c164642d3685be8a1a389a33685b62f823adf2be496a1face6019b45c6",
  "js/advice/common/rules.js": "b2bc65595fbd59e9a35bb71d8eca44055954b7c0b79c1a6d3063cd6e9d03f476",
  "js/advice/common/shared.js": "7291590dd17f1f3c3f18c68c0a3fc5a8640e0bf9a41a25dc445af5d87a38d276",
  "js/advice/sf6/ready.js": "03513d89f11be5e7a53638b1c791ec86b0394560fa286e65d408efce9412b9a2",
@@ -102,7 +102,7 @@ const FILES = {
  "js/screens/about.js": "1dc04feba9f3d1d4d67726e30800ea412e6204c42996bb5e56e2bd0d8508064d",
  "js/screens/advice.js": "a4ad18817eb00381510bd1db1f5fa71cb5e932c4bacc36ba6b0a782f823abcaa",
  "js/screens/boot.js": "41c1af34a8386876cf476274c4c676841a100f99804abac6dea431ae046af658",
- "js/screens/checking.js": "a902b5a8648098f0b0750e226de220e5672c4b2735a984ef4ec70cb1ec3e8ddb",
+ "js/screens/checking.js": "b0d5d50b8353ba786781dad4236264fea50a9e4298e14515cd3ce4c3e1af0792",
  "js/screens/edit.js": "073fc81c31435f0c811e996e84808b03cbab94be6aa9c7a77cb179db8c901c30",
  "js/screens/editor.js": "64fb35224376119c688771a707dcf74110ce9017c10699b8f217da3eb80bcc57",
  "js/screens/matchup.js": "409143f973ab8dfac501aeb158793b2f7dd46290e19456cfcb5bd7d5e046ba3d",
@@ -110,7 +110,7 @@ const FILES = {
  "js/screens/open.js": "29841d968224b7daaf75429f336483fcd4003c639b9e1290f361b6a1132d1c85",
  "js/screens/packs.js": "07943751ed97ffcf17dd35ebbc697a0753849b3ce4e826ebecf947dc4eabaafe",
  "js/screens/pick.js": "b7d0ba9b0760013745398303eecbdb62723454f4ff24698c956c291f3c6a5e22",
- "js/screens/practice.js": "3dabdffceae2cc9eafdd862ff4c2875cd483b7c427ad29df902db385e038c683",
+ "js/screens/practice.js": "e388e9f8a99b1dfd353fa3db92da9015e1f642b8be028c692462f2d49ba3525f",
  "js/screens/render.js": "92a887a519e08741f2687b1d8954382b4a090ca788c5c0274bbd6f77f34475ff",
  "js/screens/rows.js": "51dbecbdd23558d2ac6b14ebac70f9fec47c9a4b48f830d40487dde05a2e36e2",
  "js/screens/settings.js": "eed0c8a395c28efeacd412b3db885b241b43162c209393b7a5883a648293044d",
@@ -118,7 +118,7 @@ const FILES = {
  "js/ui/layout.js": "4cd8423a4ff9f41b50173ca98730018735bbf316f40dc0f5b4f4acec9e386c1c",
  "js/ui/terms.js": "45165df542432c6ede9e75ffbb01435ee5e36ed8a9fc9b42e115e3e228ffe5ab",
  "js/ui/ui.js": "a449f665d4e79f99f4c2a9db05ba1823dbe333e422f2a864e19d68bb663c4233",
- "js/version.js": "6120b4a06811cbd8652788451715ccf284ecf2842baffe1d920e7b0fe351c60b"
+ "js/version.js": "3973b1ddb9ad0b996ef1a43b09f0ae3eaff5d6522ac31a58cbd0714bc825292c"
 };
 const CACHE = 'fgc-lab-' + VERSION;
 const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
