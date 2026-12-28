@@ -204,3 +204,4 @@ PackFiles.add("tekken8/characters/jack-8.js",
 {"id":"mhf1cra","command":"(During Enemy wall stun) 1+3","name":"Twin Drivers","level":"t","damage":"33","startup":"i12","block":"!","hit":"+0d","notes":"* Wall throw (Unbreakable)\n* Alternate input 2+4 or uf+1+2"}
 ]
 });
+PackFiles.stamp("tekken8/characters/jack-8.js", "v2.4.0");

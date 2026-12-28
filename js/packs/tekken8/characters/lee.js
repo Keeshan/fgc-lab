@@ -199,3 +199,4 @@ PackFiles.add("tekken8/characters/lee.js",
 ["groundedOpponent",11,"qcf+4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/lee.js", "v2.4.0");

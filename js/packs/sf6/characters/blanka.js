@@ -91,3 +91,4 @@ PackFiles.add("sf6/characters/blanka.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"188","notes":"*Starts juggling*; startup refers to time until 1 Blanka-chan is replenished","tags":"taunt","recovery":"45","extra":{"modern":"4LMHS+DP+A","total":"233"}}
 ]
 });
+PackFiles.stamp("sf6/characters/blanka.js", "v2.4.0");

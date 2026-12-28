@@ -317,3 +317,4 @@ PackFiles.add("tekken8/characters/yoshimitsu.js",
 {"id":"m14w2yel","command":"(back to wall).b,b,UB","name":"Wall Jump Backflip","level":"m","damage":"21","startup":"i35~38","block":"+1","hit":"+34d","tags":"fs5~7 is8~24 fs25~33 js34~37 fs38~40","recovery":"17","state":"BT","into":"BT","extra":{"total":"55","crush":"fs5~7 is8~24 fs25~33 js34~37 fs38~40"}}
 ]
 });
+PackFiles.stamp("tekken8/characters/yoshimitsu.js", "v2.4.0");

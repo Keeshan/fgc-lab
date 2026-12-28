@@ -143,3 +143,4 @@ PackFiles.add("tekken8/characters/clive.js",
 ["crouching",15,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/clive.js", "v2.4.0");

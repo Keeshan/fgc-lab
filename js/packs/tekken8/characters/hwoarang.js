@@ -214,3 +214,4 @@ PackFiles.add("tekken8/characters/hwoarang.js",
 {"id":"m3l7d8t","command":"(Back to wall).b,b,UB","name":"Wall Jump Attack","level":"m","damage":"21","startup":"i36~38","block":"+0c","hit":"+8a","tags":"js14?~32?","recovery":"30?","extra":{"total":"68?","crush":"js14?~32?"}}
 ]
 });
+PackFiles.stamp("tekken8/characters/hwoarang.js", "v2.4.0");

@@ -71,3 +71,4 @@ PackFiles.add("sf6/characters/ed.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"370 (total)","notes":"\"Hahaha, I'd be scared too.\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"370"}}
 ]
 });
+PackFiles.stamp("sf6/characters/ed.js", "v2.4.0");

@@ -177,3 +177,4 @@ PackFiles.add("tekken8/characters/fahkumram.js",
 ["backTurnedOpponent",15,"df+2,3"]
 ]
 });
+PackFiles.stamp("tekken8/characters/fahkumram.js", "v2.4.0");

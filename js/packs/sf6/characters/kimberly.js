@@ -90,3 +90,4 @@ PackFiles.add("sf6/characters/kimberly.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"328 (total)","notes":"\"Rin Pyo To Sha Kai Jin Retsu Zai Zen!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"328"}}
 ]
 });
+PackFiles.stamp("sf6/characters/kimberly.js", "v2.4.0");

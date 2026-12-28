@@ -75,3 +75,4 @@ PackFiles.add("sf6/characters/e-honda.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"205 (total)","notes":"\"You know what? I'm all fired up!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"205"}}
 ]
 });
+PackFiles.stamp("sf6/characters/e-honda.js", "v2.4.0");

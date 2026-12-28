@@ -68,3 +68,4 @@ PackFiles.add("sf6/characters/arjun.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","level":"m","damage":"200","startup":"257","counter":"KD -413","notes":"\"Hmmm. This will not end well for you.\"; tosses a rock into the air, creating a large projectile hitbox when his breath collides with it; hitbox whiffs on crouching opponents unless they extend a vertical hurtbox; deals 200 recoverable damage on block","tags":"taunt","recovery":"479","block":"-461","hit":"KD -413","extra":{"modern":"4LMHS+DP+A","active":"10","total":"745","perfParryAdv":"-478","blockstun":"28","hitstop":"7(8)","driveDmgBlk":"5000","driveDmgHit":"[5000]","jugStart":"1","jugIncrease":"1","jugLimit":"99"}}
 ]
 });
+PackFiles.stamp("sf6/characters/arjun.js", "v2.4.0");

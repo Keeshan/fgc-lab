@@ -117,3 +117,4 @@ PackFiles.add("tekken8/characters/claudio.js",
 ["crouching",15,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/claudio.js", "v2.4.0");

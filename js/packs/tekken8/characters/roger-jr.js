@@ -136,3 +136,4 @@ PackFiles.add("tekken8/characters/roger-jr.js",
 {"id":"m14w2yel","command":"(back to wall).b,b,UB","name":"Wall Jump Backflip","level":"m","damage":"21","startup":"i35~38","block":"+1~+4","hit":"+34d~+37d","notes":"* Typically +1~+3 on block","tags":"fs5~7 is8~24 fs25~33 js34~37 fs38~40","recovery":"17","state":"BT","into":"BT","extra":{"total":"55","crush":"fs5~7 is8~24 fs25~33 js34~37 fs38~40"}}
 ]
 });
+PackFiles.stamp("tekken8/characters/roger-jr.js", "v2.4.0");

@@ -85,3 +85,4 @@ PackFiles.add("sf6/characters/rashid.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"220 (total)","notes":"\"Check this out! Now you try.\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"220"}}
 ]
 });
+PackFiles.stamp("sf6/characters/rashid.js", "v2.4.0");

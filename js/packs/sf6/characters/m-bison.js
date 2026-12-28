@@ -81,3 +81,4 @@ PackFiles.add("sf6/characters/m-bison.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","damage":"0","startup":"400+42 (792 total)","counter":"KD -92","notes":"\"My power howls. Face me!\"; if opponent steps within range, Bison unleashes an unblockable strike that knocks down for no damage (\"Not yet.\"); attack still comes out even if opponent stands behind Bison; if opponent does not approach: \"Hmm. Coward.\"","tags":"taunt","recovery":"202","hit":"KD -96","extra":{"modern":"4LMHS+DP+A","active":"4","total":"442(792)"}}
 ]
 });
+PackFiles.stamp("sf6/characters/m-bison.js", "v2.4.0");

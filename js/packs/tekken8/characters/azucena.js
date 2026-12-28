@@ -176,3 +176,4 @@ PackFiles.add("tekken8/characters/azucena.js",
 ["groundedOpponent",18,"FC.df+3"]
 ]
 });
+PackFiles.stamp("tekken8/characters/azucena.js", "v2.4.0");

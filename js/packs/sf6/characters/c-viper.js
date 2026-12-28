@@ -70,3 +70,4 @@ PackFiles.add("sf6/characters/c-viper.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"965 (total)","notes":"Begins with \"You're a stubborn one —\" / \"You're becoming a pain in —\" / \"I have a few new tricks up —\" / \"Decouple power limiters —\" / \"This is going on far too —\" / \"I think it's about time I —\"; after being interrupted, plays out one of 6 potential phone conversations.","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"965"}}
 ]
 });
+PackFiles.stamp("sf6/characters/c-viper.js", "v2.4.0");

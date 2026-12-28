@@ -2,7 +2,8 @@
 (function (root) {
   const S = typeof module !== 'undefined' ? require('../advice/tekken8/suggest.js') : root.Suggest;
   const has = (tags, code) => new RegExp('(^| )' + code).test(tags || '');
-  const STANCES = (typeof module !== 'undefined' ? require('./games.js').built.tekken8.game : root.Packs.tekken8).stances;
+  // Tekken 8's stance names, where its rules have been fetched.
+  const stances = () => (typeof module !== 'undefined' ? require('./games.js').built.tekken8.game : root.Packs.tekken8 || {}).stances || {};
   const HEAT = 'Heat and Rage', STANDING = 'Standing', RISING = 'While standing up (ws)', THROWS = 'Throws', OWN = 'Your own moves';
 
   // The part of the list a move belongs to, worked out from its command and tags.
@@ -11,7 +12,7 @@
     if (/^[HR]\./.test(input) || ['hb', 'hs', 'ra'].some((c) => has(g.tags, c + '( |$)'))) return HEAT;
     if (/^t/.test(g.level) || /throw|^(1\+3|2\+4)$/i.test(input)) return THROWS;
     const stance = input.match(/^([A-Za-z]{2,})\./);
-    if (stance) return STANCES[stance[1]] || `${stance[1]} moves`;
+    if (stance) return stances()[stance[1]] || `${stance[1]} moves`;
     return /^ws/i.test(input) ? RISING : STANDING;
   }
   // Game order: Heat first, then standing, rising, each stance, throws, and your own.

@@ -75,3 +75,4 @@ PackFiles.add("sf6/characters/sagat.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"435 (total)","notes":"\"If you're on a path to attain strength, show me your worth!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"435"}}
 ]
 });
+PackFiles.stamp("sf6/characters/sagat.js", "v2.4.0");

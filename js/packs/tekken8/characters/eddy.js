@@ -170,3 +170,4 @@ PackFiles.add("tekken8/characters/eddy.js",
 ["crouching",15,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/eddy.js", "v2.4.0");

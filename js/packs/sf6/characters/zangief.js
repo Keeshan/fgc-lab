@@ -74,3 +74,4 @@ PackFiles.add("sf6/characters/zangief.js",
 {"id":"msttoeq","command":"2PPPKKK","name":"Down Taunt","startup":"210 (total)","notes":"\"The power of Zangief is limitless!\"","tags":"taunt","extra":{"modern":"2LMHS+DP+A","total":"210"}}
 ]
 });
+PackFiles.stamp("sf6/characters/zangief.js", "v2.4.0");

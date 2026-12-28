@@ -141,3 +141,4 @@ PackFiles.add("tekken8/characters/victor.js",
 ["crouching",15,"ws1"]
 ]
 });
+PackFiles.stamp("tekken8/characters/victor.js", "v2.4.0");

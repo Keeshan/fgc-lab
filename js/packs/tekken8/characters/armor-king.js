@@ -203,3 +203,4 @@ PackFiles.add("tekken8/characters/armor-king.js",
 ["crouching",24,"FC.df+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/armor-king.js", "v2.4.0");

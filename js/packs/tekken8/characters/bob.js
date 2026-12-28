@@ -179,3 +179,4 @@ PackFiles.add("tekken8/characters/bob.js",
 ["crouching",14,"ws2,1"]
 ]
 });
+PackFiles.stamp("tekken8/characters/bob.js", "v2.4.0");

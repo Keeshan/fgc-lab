@@ -77,3 +77,4 @@ PackFiles.add("sf6/characters/yasmine.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"796 (total)","notes":"\"Hoy! You're not taking this seriously! Underestimate me and I'll make a big meanie face like this, then I'll walk all over you! Don't sandbag me!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"796"}}
 ]
 });
+PackFiles.stamp("sf6/characters/yasmine.js", "v2.4.0");

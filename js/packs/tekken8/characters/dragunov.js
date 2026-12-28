@@ -166,3 +166,4 @@ PackFiles.add("tekken8/characters/dragunov.js",
 ["crouching",23,"uf,n,4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/dragunov.js", "v2.4.0");

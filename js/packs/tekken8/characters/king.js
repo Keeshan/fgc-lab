@@ -238,3 +238,4 @@ PackFiles.add("tekken8/characters/king.js",
 ["groundedOpponent",33,"d+2+3"]
 ]
 });
+PackFiles.stamp("tekken8/characters/king.js", "v2.4.0");

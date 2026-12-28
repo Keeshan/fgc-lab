@@ -193,3 +193,4 @@ PackFiles.add("tekken8/characters/steve.js",
 ["crouching",22,"uf+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/steve.js", "v2.4.0");

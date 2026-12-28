@@ -104,3 +104,4 @@ PackFiles.add("sf6/characters/dee-jay.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"429 (total)","notes":"\"Ey, wah gwan? Ya feelin' down?\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"429"}}
 ]
 });
+PackFiles.stamp("sf6/characters/dee-jay.js", "v2.4.0");

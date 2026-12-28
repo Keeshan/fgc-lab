@@ -97,3 +97,4 @@ PackFiles.add("sf6/characters/akuma.js",
 {"id":"msttoeq","command":"2PPPKKK","name":"Down Taunt","startup":"123 (total)","notes":"\"滅 (Metsu!)\"","tags":"taunt","extra":{"modern":"2LMHS+DP+A","total":"123"}}
 ]
 });
+PackFiles.stamp("sf6/characters/akuma.js", "v2.4.0");

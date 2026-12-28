@@ -121,3 +121,4 @@ PackFiles.add("sf6/characters/jamie.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"608 (total)","notes":"\"Listen! Da na, da na da na, da da da... right!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"608"}}
 ]
 });
+PackFiles.stamp("sf6/characters/jamie.js", "v2.4.0");

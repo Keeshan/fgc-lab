@@ -218,3 +218,4 @@ PackFiles.add("tekken8/characters/nina.js",
 ["crouching",18,"uf+2,1"]
 ]
 });
+PackFiles.stamp("tekken8/characters/nina.js", "v2.4.0");

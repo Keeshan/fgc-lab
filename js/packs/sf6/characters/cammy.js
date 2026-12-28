@@ -80,3 +80,4 @@ PackFiles.add("sf6/characters/cammy.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"340 (total)","notes":"\"(Biiiig stretch)\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"340"}}
 ]
 });
+PackFiles.stamp("sf6/characters/cammy.js", "v2.4.0");

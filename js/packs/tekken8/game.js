@@ -68,3 +68,4 @@ PackFiles.add("tekken8/game.js",
 "Zafina"
 ]
 });
+PackFiles.stamp("tekken8/game.js", "v2.4.0");

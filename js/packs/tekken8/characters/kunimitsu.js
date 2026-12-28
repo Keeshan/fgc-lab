@@ -185,3 +185,4 @@ PackFiles.add("tekken8/characters/kunimitsu.js",
 ["crouching",15,"ws3"]
 ]
 });
+PackFiles.stamp("tekken8/characters/kunimitsu.js", "v2.4.0");

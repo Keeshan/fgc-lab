@@ -185,3 +185,4 @@ PackFiles.add("tekken8/characters/anna.js",
 ["crouching",18,"uf+4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/anna.js", "v2.4.0");

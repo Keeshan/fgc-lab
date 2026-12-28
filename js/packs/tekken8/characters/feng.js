@@ -168,3 +168,4 @@ PackFiles.add("tekken8/characters/feng.js",
 ["crouching",18,"FC.df+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/feng.js", "v2.4.0");

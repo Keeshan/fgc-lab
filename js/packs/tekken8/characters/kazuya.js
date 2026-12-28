@@ -155,3 +155,4 @@ PackFiles.add("tekken8/characters/kazuya.js",
 ["backTurnedOpponent",14,"b+2,2,1+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/kazuya.js", "v2.4.0");

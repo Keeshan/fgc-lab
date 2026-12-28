@@ -70,3 +70,4 @@ PackFiles.add("sf6/characters/a-k-i.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","level":"m","damage":"600","startup":"175","counter":"KD -197","notes":"\"Isn't he wonderful? Ahhh~\"; \"Ugh, you're a trifling little pest.\" bubbles have a large projectile hitbox behind A.K.I.; if popped, A.K.I. says a second line and enters a different recovery animation; puts opponent into limited juggle state","tags":"taunt","recovery":"258(264)","block":"-239","hit":"KD -197","extra":{"modern":"4LMHS+DP+A","chip":"150","active":"32","total":"464","perfParryAdv":"-254","blockstun":"26","hitstop":"8","driveDmgBlk":"2500","driveDmgHit":"[2000]","driveGain":"1000","superGainHit":"600 (420)","superGainBlk":"300 (150)","jugStart":"2","jugIncrease":"1","jugLimit":"2"}}
 ]
 });
+PackFiles.stamp("sf6/characters/a-k-i.js", "v2.4.0");

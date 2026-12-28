@@ -171,3 +171,4 @@ PackFiles.add("tekken8/characters/lili.js",
 ["backTurnedOpponent",15,"uf+3+4,3+4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/lili.js", "v2.4.0");

@@ -111,3 +111,4 @@ PackFiles.add("tekken8/characters/shaheen.js",
 ["groundedOpponent",17,"b+4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/shaheen.js", "v2.4.0");

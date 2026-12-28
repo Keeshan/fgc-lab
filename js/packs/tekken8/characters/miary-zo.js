@@ -144,3 +144,4 @@ PackFiles.add("tekken8/characters/miary-zo.js",
 ["crouching",15,"uf+4,4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/miary-zo.js", "v2.4.0");

@@ -172,3 +172,4 @@ PackFiles.add("tekken8/characters/heihachi.js",
 ["groundedOpponent",19,"f,F+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/heihachi.js", "v2.4.0");

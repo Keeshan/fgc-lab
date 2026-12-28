@@ -96,3 +96,4 @@ PackFiles.add("sf6/characters/marisa.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"184 (total)","notes":"\"This will be fun! *crack*\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"184"}}
 ]
 });
+PackFiles.stamp("sf6/characters/marisa.js", "v2.4.0");

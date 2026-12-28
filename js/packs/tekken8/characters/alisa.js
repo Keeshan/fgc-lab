@@ -215,3 +215,4 @@ PackFiles.add("tekken8/characters/alisa.js",
 ["crouching",17,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/alisa.js", "v2.4.0");

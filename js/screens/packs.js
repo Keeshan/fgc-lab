@@ -8,6 +8,7 @@ async function keepPack(pack) {
 }
 // Saves a change to the game on screen, with Undo. also(data) carries your notes along.
 async function savePack(change_, message, also) {
+  if (waiting()) return say(READING);
   const before = shelf.get(game.id), next = M.clone(before), notes = store.snapshot();
   change_(next);
   const problem = window.Pack.check(next) || (JSON.stringify(next).length > Games.MAX_PACK ? 'That makes the game too large to keep.' : '');
@@ -15,7 +16,8 @@ async function savePack(change_, message, also) {
   try { await keepPack(next); } catch (e) { return say(refusedPack()); }
   if (also) store.change(also);
   reenter();
-  say(message, async () => {
+  say(message, async function back() {
+    if (waiting()) return say(READING, back);
     try { await keepPack(before); } catch (e) { return say(refusedPack()); }
     store.restore(notes);
     reenter();
@@ -26,8 +28,7 @@ async function savePack(change_, message, also) {
 async function addGame(pack, message) {
   try { await shelf.put(pack); } catch (e) { return say(refusedPack()); }
   await keepPack(pack);
-  await switchTo(pack.id);
-  render();
+  if (!(await switchTo(pack.id))) return;
   startEditing('characters');
   say(shelf.database ? message : `${message} ${NO_DATABASE}`);
 }
@@ -40,6 +41,9 @@ function freeId(base) {
 function newGame(name, from) {
   if (!name) return say('Give the game a name.');
   if (!from) return addGame(Games.blank(freeId('my-' + M.uid()), name), `Made ${name}.`);
+  return withGame(from, () => copyFrom(name, from));
+}
+function copyFrom(name, from) {
   let source = from === game.id ? game : Games.of(from, loaded().find((p) => p.id === from));
   if (from !== game.id && Games.preloaded(from)) source = Games.dressed(source, Store.create(storage, M.empty(), undefined, { id: from }).data.gameRules);
   const pack = Games.toPack(source, null, from === game.id ? store.data.rules : []);
@@ -48,6 +52,9 @@ function newGame(name, from) {
   return addGame(pack, `Made ${name}. Your notes stay with ${source.name}.`);
 }
 function copyGame() {
+  return withGame(game.id, copyWhole);
+}
+function copyWhole() {
   const pack = Games.toPack(game, null, store.data.rules);
   pack.id = freeId(pack.id);
   return addGame(pack, `Made ${pack.name}. Your notes stay with ${game.name}.`);

@@ -68,3 +68,4 @@ PackFiles.add("sf6/game.js",
 "Zangief"
 ]
 });
+PackFiles.stamp("sf6/game.js", "v2.4.0");

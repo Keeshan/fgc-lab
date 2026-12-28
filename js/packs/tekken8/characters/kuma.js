@@ -157,3 +157,4 @@ PackFiles.add("tekken8/characters/kuma.js",
 ["crouching",15,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/kuma.js", "v2.4.0");

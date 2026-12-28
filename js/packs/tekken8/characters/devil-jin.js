@@ -163,3 +163,4 @@ PackFiles.add("tekken8/characters/devil-jin.js",
 ["crouching",26,"SS.2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/devil-jin.js", "v2.4.0");

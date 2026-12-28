@@ -191,3 +191,4 @@ PackFiles.add("tekken8/characters/bryan.js",
 ["crouching",25,"uf,n,4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/bryan.js", "v2.4.0");

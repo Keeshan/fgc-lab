@@ -75,3 +75,4 @@ PackFiles.add("sf6/characters/dhalsim.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"430 (total)","notes":"\"I am in no hurry. Everything flows as one.\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"430"}}
 ]
 });
+PackFiles.stamp("sf6/characters/dhalsim.js", "v2.4.0");

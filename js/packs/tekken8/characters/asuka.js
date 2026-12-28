@@ -168,3 +168,4 @@ PackFiles.add("tekken8/characters/asuka.js",
 ["crouching",20,"uf+4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/asuka.js", "v2.4.0");

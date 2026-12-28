@@ -72,3 +72,4 @@ PackFiles.add("sf6/characters/terry.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"499 (total)","notes":"\"We gonna fight or what? I don't have all day. *whistle* Jeez.\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"499"}}
 ]
 });
+PackFiles.stamp("sf6/characters/terry.js", "v2.4.0");

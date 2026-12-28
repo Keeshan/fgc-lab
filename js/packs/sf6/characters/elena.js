@@ -88,3 +88,4 @@ PackFiles.add("sf6/characters/elena.js",
 {"id":"msttoeq","command":"2PPPKKK","name":"Down Taunt","level":"m","damage":"300","startup":"22","counter":"KD -46","notes":"\"What's up?\"","tags":"taunt","recovery":"120","block":"-106","hit":"KD -50","extra":{"modern":"2LMHS+DP+A","active":"3","total":"144","perfParryAdv":"-121","blockstun":"17","hitstop":"11(20)","driveDmgBlk":"1000","driveDmgHit":"[5000]","driveGain":"250","superGainHit":"300 (210)","superGainBlk":"150 (75)"}}
 ]
 });
+PackFiles.stamp("sf6/characters/elena.js", "v2.4.0");

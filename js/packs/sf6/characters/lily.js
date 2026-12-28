@@ -82,3 +82,4 @@ PackFiles.add("sf6/characters/lily.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"144 (total)","notes":"\"Come on! I'm ready to fight!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"144"}}
 ]
 });
+PackFiles.stamp("sf6/characters/lily.js", "v2.4.0");

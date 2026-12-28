@@ -73,3 +73,4 @@ PackFiles.add("sf6/characters/guile.js",
 {"id":"msttoeq","command":"2PPPKKK","name":"Down Taunt","startup":"73 (total)","notes":"\"Come on!\"","tags":"taunt","extra":{"modern":"2LMHS+DP+A","total":"73"}}
 ]
 });
+PackFiles.stamp("sf6/characters/guile.js", "v2.4.0");

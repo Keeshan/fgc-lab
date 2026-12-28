@@ -89,3 +89,4 @@ PackFiles.add("sf6/characters/ingrid.js",
 {"id":"msttoeq","command":"2PPPKKK","name":"Down Taunt","startup":"123 (total)","notes":"\"You're done!\"","tags":"taunt","extra":{"modern":"2LMHS+DP+A","total":"123"}}
 ]
 });
+PackFiles.stamp("sf6/characters/ingrid.js", "v2.4.0");

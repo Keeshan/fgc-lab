@@ -175,3 +175,4 @@ PackFiles.add("tekken8/characters/reina.js",
 ["backTurnedOpponent",15,"df+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/reina.js", "v2.4.0");

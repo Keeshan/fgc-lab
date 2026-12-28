@@ -155,3 +155,4 @@ PackFiles.add("tekken8/characters/paul.js",
 ["backTurnedOpponent",15,"SWA.1+2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/paul.js", "v2.4.0");

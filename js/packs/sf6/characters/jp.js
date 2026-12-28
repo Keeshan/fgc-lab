@@ -70,3 +70,4 @@ PackFiles.add("sf6/characters/jp.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"202 (total)","notes":"\"Is this fight not what you wanted?\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"202"}}
 ]
 });
+PackFiles.stamp("sf6/characters/jp.js", "v2.4.0");

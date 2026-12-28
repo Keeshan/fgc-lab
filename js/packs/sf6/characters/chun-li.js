@@ -85,3 +85,4 @@ PackFiles.add("sf6/characters/chun-li.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"401 (total)","notes":"\"Yawn... are you ready yet?\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"401"}}
 ]
 });
+PackFiles.stamp("sf6/characters/chun-li.js", "v2.4.0");

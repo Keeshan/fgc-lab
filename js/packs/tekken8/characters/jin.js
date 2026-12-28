@@ -145,3 +145,4 @@ PackFiles.add("tekken8/characters/jin.js",
 ["crouching",14,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/jin.js", "v2.4.0");

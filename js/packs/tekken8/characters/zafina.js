@@ -167,3 +167,4 @@ PackFiles.add("tekken8/characters/zafina.js",
 ["crouching",18,"ws2"]
 ]
 });
+PackFiles.stamp("tekken8/characters/zafina.js", "v2.4.0");

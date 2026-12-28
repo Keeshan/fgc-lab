@@ -80,3 +80,4 @@ PackFiles.add("sf6/characters/luke.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"109 (total)","notes":"\"Hadooken!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"109"}}
 ]
 });
+PackFiles.stamp("sf6/characters/luke.js", "v2.4.0");

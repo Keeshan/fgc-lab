@@ -83,3 +83,4 @@ PackFiles.add("sf6/characters/ryu.js",
 {"id":"msttoeq","command":"2PPPKKK","name":"Down Taunt","startup":"154 (total)","notes":"\"Come!\"","tags":"taunt","extra":{"modern":"2LMHS+DP+A","total":"154"}}
 ]
 });
+PackFiles.stamp("sf6/characters/ryu.js", "v2.4.0");

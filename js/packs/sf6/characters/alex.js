@@ -82,3 +82,4 @@ PackFiles.add("sf6/characters/alex.js",
 {"id":"m1cdird","command":"4PPPKKK (2)","name":"Back Taunt (Omega Wing Buster)","startup":"460 (total)","notes":"\"Aaalex. Aaaalex! AAAALEX!!! AAHHHH!!\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"460"}}
 ]
 });
+PackFiles.stamp("sf6/characters/alex.js", "v2.4.0");

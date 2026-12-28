@@ -204,3 +204,4 @@ PackFiles.add("tekken8/characters/xiaoyu.js",
 ["backTurnedOpponent",18,"f,F+1,4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/xiaoyu.js", "v2.4.0");

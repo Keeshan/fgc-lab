@@ -171,3 +171,4 @@ PackFiles.add("tekken8/characters/jun.js",
 ["crouching",18,"ws3+4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/jun.js", "v2.4.0");

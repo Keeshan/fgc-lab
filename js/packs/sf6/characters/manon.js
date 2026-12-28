@@ -66,3 +66,4 @@ PackFiles.add("sf6/characters/manon.js",
 {"id":"m1053ifw","command":"4PPPKKK","name":"Back Taunt","startup":"582 (total)","notes":"\"Hmm, how boring. I could be at my favorite salon right now.\"","tags":"taunt","extra":{"modern":"4LMHS+DP+A","total":"582"}}
 ]
 });
+PackFiles.stamp("sf6/characters/manon.js", "v2.4.0");

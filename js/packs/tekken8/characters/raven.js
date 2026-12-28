@@ -196,3 +196,4 @@ PackFiles.add("tekken8/characters/raven.js",
 ["crouching",25,"uf,n,4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/raven.js", "v2.4.0");

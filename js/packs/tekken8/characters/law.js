@@ -185,3 +185,4 @@ PackFiles.add("tekken8/characters/law.js",
 ["crouching",19,"uf,n,4"]
 ]
 });
+PackFiles.stamp("tekken8/characters/law.js", "v2.4.0");
