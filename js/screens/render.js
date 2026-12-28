@@ -42,7 +42,6 @@ function render() {
     licence && 'Changed from the wiki: markup removed and values reshaped.', game.caution,
     `Unofficial fan tool${game.owner ? `, not affiliated with ${game.owner}` : ''}.`].filter(Boolean).join(' '));
   $('main').replaceChildren(...body.flat(Infinity).filter(Boolean), ...(screen ? [] : [credit]));
-  drawLegend();
   saveBar();
   L.paint(current(), document.documentElement.style);
   linkWords($('main'));
@@ -55,10 +54,6 @@ function saveBar() {
   document.body.classList.toggle('saving', editing);
 }
 for (const type of ['input', 'change']) $('main').addEventListener(type, saveBar);
-// Searching and opening a move put icons on screen or take them off without a redraw.
-for (const type of ['input', 'change', 'click']) document.addEventListener(type, drawLegend);
-$('main').addEventListener('toggle', drawLegend, true);
-window.addEventListener('resize', drawLegend);
 const SCREENS = { edit: editScreen, settings: settingsScreen, new: newScreen, glossary: glossaryScreen };
 // The glossary page. It leaves practice as it is, and Done puts you back where you were.
 function glossaryScreen() {

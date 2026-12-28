@@ -252,7 +252,7 @@ function hitRow(c, item) {
     const n = open, on = hitMarks(g, n).filter((m) => !m.wavu), level = hits[n - 1] || '';
     const has = (action, key) => on.find((m) => m.action === action && (!key || m.icon === key));
     const pick = (mark, name, held, value) => h('button', { type: 'button', class: 'pickmark', 'aria-label': name, 'aria-pressed': String(!!held),
-      onclick: () => { set(mark.action, n, held ? null : value); tried(); } }, icon(mark));
+      onclick: () => { set(mark.action, n, held ? null : value); tried(); } }, icon(mark), h('span', {}, name));
     const cut = has('interrupt');
     const duck = ducks() && n > 1 && level.toLowerCase().startsWith('h');
     return h('div', { class: 'hitpick', role: 'group', 'aria-label': `Hit ${n}` },
