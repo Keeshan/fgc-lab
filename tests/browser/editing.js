@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
   };
   const ok = (name) => console.log('ok   ' + name);
   const { context, p, errors } = await open();
-  const menu = async (id) => { await p.click('#more'); await p.click(id); };
+  const menu = async (id) => { await p.click('#more'); await p.click(id); await p.locator('body:not([data-loading])').waitFor(); };
   const tab = (name) => p.click(`nav >> button:text-is("${name}")`);
   const editing = async () => {
     await menu('#edit');

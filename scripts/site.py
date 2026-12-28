@@ -34,6 +34,9 @@ def main():
             if '/matchups/' in name or name.endswith('/unplaced.js') or found:
                 sys.exit(f'{name} holds someone’s own practice{f" ({found[1] or found[2]})" if found else ""}: not published.')
     files['js/version.js'] = f'window.APP_VERSION = {json.dumps(a.version)};\n'.encode()
+    # Each game file says its release, so an open page never mixes in a file of a newer one.
+    for name in [n for n in files if n.startswith('js/packs/') and n != 'js/packs/files.js']:
+        files[name] += f'PackFiles.stamp({json.dumps(name[len("js/packs/"):])}, {json.dumps(a.version)});\n'.encode()
     # A newer page asks for its files by another address, so the browser can't answer with an older stored one.
     page = files['index.html'].decode('utf-8')
     page, found = re.subn(r'((?:src|href)="(?:js|css)/[^"?]+)"', rf'\1?v={a.version}"', page)

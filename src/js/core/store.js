@@ -226,7 +226,7 @@
     if (!store.data) store.data = Model.clone(sample);
 
     function persist(quiet) {
-      if (store.locked) return false;
+      if (store.locked || hold()) return false;
       try {
         storage.setItem(key, JSON.stringify({ data: stored(store.data), rev: store.rev, exportedRev: store.exportedRev, file: store.file }));
         store.problem = '';
@@ -286,7 +286,7 @@
     // What Undo goes back to.
     store.snapshot = () => ({ data: Model.clone(store.data), file: store.file, rev: store.rev, exportedRev: store.exportedRev });
     store.restore = (s) => {
-      if (store.locked) return;
+      if (refusal()) return refusal();
       Object.assign(store, s, { data: Model.clone(s.data) });
       if (!persist()) saved();
     };
@@ -295,7 +295,7 @@
     return store;
   }
 
-  const api = { create, KEY, PACKS_CHANGED, check, chosen, choose, openDb, shelf, hasData, capture, putBack, remove, freeUp, wipe };
+  const api = { create, adopt, keyOf, prefOf, KEY, PACKS_CHANGED, check, chosen, choose, openDb, shelf, hasData, capture, putBack, remove, freeUp, wipe };
   if (typeof module !== 'undefined') module.exports = api; else root.Store = api;
 })(this);
   const isColors = (o) => !!o && typeof o === 'object' && Object.values(o).every((c) => /^#[0-9a-f]{6}$/i.test(c));

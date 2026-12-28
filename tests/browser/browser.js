@@ -46,12 +46,14 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await picker.locator('.pickrow', { hasText: new RegExp('^' + command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( ·|$)') }).first().click();
   };
   const tab = (name) => page.click(`nav >> button:text-is("${name}")`);
-  const pick = (label, value) => page.selectOption(`header select[aria-label="${label}"]`, value);
-  const menu = async (item) => { if (await page.locator('#menu').isHidden()) await page.click('#more'); if (item) await page.click(item); };
+  // Some things fetch a game's files first: wait until nothing is still coming.
+  const settled = (on = page) => on.locator('body:not([data-loading])').waitFor();
+  const pick = async (label, value) => { await page.selectOption(`header select[aria-label="${label}"]`, value); await settled(); };
+  const menu = async (item) => { if (await page.locator('#menu').isHidden()) await page.click('#more'); if (item) await page.click(item); await settled(); };
   const load = async (name, body) => {
     await page.evaluate(() => { document.getElementById('note').textContent = ''; });
     await page.setInputFiles('#chosen', { name, mimeType: 'application/json', buffer: Buffer.from(body) });
-    await page.waitForFunction(() => document.getElementById('note').textContent);
+    await page.waitForFunction(() => !document.body.dataset.loading && /^(?!Loading )./.test(document.getElementById('note').textContent));
   };
   // Edit opens on Matchup from Practice and on Moves from Moves.
   const editing = async (which) => { await menu('#edit'); if (which) await onTab(which); };
@@ -101,6 +103,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     assert.equal(await page.locator('#main textarea, #main .pencil').count(), 0, name + ' only shows');
     await page.click('#more');
     await page.click('#edit');
+    await settled(page);
     assert.equal(await page.locator('.edittabs [aria-selected="true"]').innerText(), selected);
     await page.click('#cancel');
   }
@@ -831,6 +834,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
       assert.ok(await fits(), `${name} scrolls sideways at ${width}`);
       await page.click('#edit');
+      await settled(page);
       assert.ok(await fits(), `editing ${name} scrolls sideways at ${width}`);
       await page.click('#cancel');
     }
@@ -1024,7 +1028,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await p.goto('file://' + path.resolve(__dirname, '../../src/index.html'));
     await p.locator('body[data-ready]').waitFor();
     const fits = async () => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 375);
-    const open = async (id) => { await p.click('#more'); await p.click(id); };
+    const open = async (id) => { await p.click('#more'); await p.click(id); await settled(p); };
     const press = (name, within = '#main') => p.click(`${within} button:text-is("${name}")`);
     const fill = (label, v) => p.fill(`#main [aria-label="${label}"]`, v);
     const noted = (text) => p.locator('#note', { hasText: text }).waitFor();
@@ -1196,6 +1200,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
 
     // A preloaded game: a rule of your own, and a copy to change.
     await p.selectOption('#game', 'sf6');
+    await settled(p);
     await open('#settings');
     assert.ok(await p.locator('#main .card.rule').count() === 7);
     await fits();
@@ -1238,7 +1243,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto('file://' + path.resolve(__dirname, '../../src/index.html'));
     await p.locator('body[data-ready]').waitFor();
-    const rulesTab = async () => { await p.click('#more'); await p.click('#edit'); await p.click('.edittabs button:text-is("Rules")'); };
+    const rulesTab = async () => { await p.click('#more'); await p.click('#edit'); await settled(p); await p.click('.edittabs button:text-is("Rules")'); };
     const gameName = () => p.locator('#game option').first().innerText();
     await rulesTab();
     await p.fill('[aria-label="Game name"]', 'My Tekken');
@@ -1257,10 +1262,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await p.locator('body[data-ready]').waitFor();
     assert.equal(await gameName(), 'My Tekken');
     await p.selectOption('#game', 'sf6');
+    await settled(p);
     assert.equal(await gameName(), 'My Tekken');
     await p.selectOption('#game', 'tekken8');
+    await settled(p);
     await p.click('#more');
     await p.click('#settings');
+    await settled(p);
     assert.match(await p.locator('#main').innerText(), /Stopped by what is unticked under Edit, Rules: Duck highs/);
     await p.click('#more');
     await p.click('#save');
@@ -1285,6 +1293,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     await p.locator('body[data-ready]').waitFor();
     for (const game of ['sf6', 'tekken8']) {
       await p.selectOption('#game', game);
+      await settled(p);
       for (const tab of ['moves', 'practice']) {
         await p.click('#tab-' + tab);
         const shown = await p.locator('#main').innerText();
@@ -1328,6 +1337,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     const ahead = p.locator('.drill:has(.turn)').first(), id = await ahead.getAttribute('data-id');
     await p.click('#more');
     await p.click('#edit');
+    await settled(p);
     if (await p.locator('a.word >> visible=true').count()) {
       await p.locator('a.word >> visible=true').first().click();
       assert.equal(await p.locator('.wordtip button').count(), 0, 'Edit is not left from a tooltip');

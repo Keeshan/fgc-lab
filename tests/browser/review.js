@@ -16,7 +16,9 @@ const app = 'file://' + path.resolve(__dirname, '../../src/index.html');
     p.on('dialog', (d) => d.accept());
     const t = { p,
       ready: () => p.locator('body[data-ready]').waitFor(),
-      async open(id) { await p.click('#more'); await p.click(id); },
+      // Some things fetch a game's files first: wait until nothing is still coming.
+      settled: () => p.locator('body:not([data-loading])').waitFor(),
+      async open(id) { await p.click('#more'); await p.click(id); await t.settled(); },
       async press(text, within = '#main') { await p.click(`${within} button:text-is("${text}")`); await p.waitForTimeout(300); },
       said: async () => await p.locator('#note').innerText().catch(() => ''),
       // Edit, on one tab. Nothing happens where the app won't let you change anything.
@@ -46,7 +48,7 @@ const app = 'file://' + path.resolve(__dirname, '../../src/index.html');
         return t.card().locator('[aria-label="Move notes"]');
       },
       notes: () => p.evaluate(() => localStorage.getItem('matchup-data') || ''),
-      async load(obj) { await p.setInputFiles('#chosen', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) }); await p.waitForTimeout(300); },
+      async load(obj) { await p.setInputFiles('#chosen', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(typeof obj === 'string' ? obj : JSON.stringify(obj)) }); await p.waitForTimeout(300); await t.settled(); },
       async reload() { await p.reload(); await t.ready(); } };
     try {
       await p.goto(app);
@@ -158,6 +160,7 @@ const app = 'file://' + path.resolve(__dirname, '../../src/index.html');
     await t.answer('round trip answer');
     await t.edit('Moves');
     await p.selectOption('#main [aria-label="Character"]', 'Law');
+    await t.settled();
     const first = p.locator('#main .editmove').first();
     await first.locator('[aria-label="No."]').fill('99');
     await first.locator('[aria-label="Name"]').fill('My jab');
@@ -179,6 +182,7 @@ const app = 'file://' + path.resolve(__dirname, '../../src/index.html');
     assert.deepStrictEqual(withoutStamps(again), withoutStamps(saved));
     await p.click('#tab-moves');
     await p.selectOption('[aria-label="Character"]', 'Law');
+    await t.settled();
     await p.fill('[aria-label="Search Law’s moves"]', 'My jab');
     assert.match(await p.locator('#main').innerText(), /99\.\s*My jab[\s\S]*-31/);
   });

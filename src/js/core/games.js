@@ -7,13 +7,45 @@
   const PackFiles = node ? require('./packfiles.js') : root.PackFiles;
   // A preloaded game, joined from its files. moves is the pack; data is what the files hold of yours.
   function preload(id) {
+    if (!PackFiles.files[id + '/game.js']) return null;
     const files = Object.fromEntries(Object.entries(PackFiles.files).filter(([p]) => p.startsWith(id + '/')).map(([p, v]) => [p.slice(id.length + 1), v]));
     const { pack, data, screen } = Split.join(files);
     return { game: screen, moves: pack, data, yours: Split.yours(files) };
   }
-  const built = { tekken8: preload('tekken8'), sf6: preload('sf6') };
+  // In the browser each is built from the files that have arrived, and again when more do.
+  const built = { tekken8: node ? preload('tekken8') : null, sf6: node ? preload('sf6') : null };
   // The screens ask for these by name.
-  if (!node) root.Packs = { tekken8: built.tekken8.game, sf6: built.sf6.game };
+  if (!node) root.Packs = {};
+  // ---- fetching a game that comes with the app, a part at a time.
+  const paths = (id) => PackFiles.paths.filter((p) => p.startsWith(id + '/'));
+  const isCharacter = (path) => path.includes('/characters/');
+  const names = (id) => paths(id).filter(isCharacter).map((p) => PackFiles.names[p]);
+  // The files of these characters, and everything of the game that isn't a character's.
+  // Character files that hold entries of yours are read whoever is on screen.
+  const wanted = (id, who) => paths(id).filter((p) => !isCharacter(p) || PackFiles.holds.includes(p) || who.includes(PackFiles.names[p]));
+  // Fetched, and joined into the game: a file can arrive after the game was last put together.
+  const joined = (id, who) => { const there = new Set(built[id].moves.characters.map((c) => c.name)); return who.every((n) => there.has(n)); };
+  const has = (id, who) => !!built[id] && wanted(id, who).every((p) => PackFiles.files[p]) && joined(id, who);
+  const whole = (id) => !!built[id] && paths(id).every((p) => PackFiles.files[p]) && joined(id, names(id));
+  // Every character some text names. Too many is harmless; one left out could be misread.
+  const mentioned = (id, text) => names(id).filter((n) => new RegExp(`(?<![A-Za-z])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`).test(text));
+  function refresh(id) {
+    built[id] = preload(id);
+    if (built[id]) root.Packs[id] = built[id].game;
+  }
+  async function get(id, list) {
+    await PackFiles.need(list);
+    refresh(id);
+  }
+  // The characters named in the text or in your own files in the folder, and those on screen.
+  async function need(id, text, onScreen) {
+    await PackFiles.need(wanted(id, []));
+    const game = PackFiles.files[id + '/game.js'];
+    const own = wanted(id, []).filter((p) => !p.endsWith('/game.js')).map((p) => PackFiles.files[p]);
+    const who = [...mentioned(id, text + JSON.stringify([own, game.settings || ''])), ...onScreen((game.screen || {}).defaults || {})];
+    await get(id, wanted(id, who));
+  }
+  const all = (id) => get(id, paths(id));
   const FIRST = 'tekken8';
   // A pack may be a few times the size of a preloaded game. A file may be far bigger: the app's own backup of a
   // loaded game holds the pack, indented, and your notes.
@@ -130,6 +162,6 @@
     return { kind: 'backup', game: typeof game === 'string' ? game : FIRST, pack, data };
   }
 
-  const api = { built, FIRST, MAX_PACK, MAX_FILE, MECHANICS, MECHANIC_NAMES, BUILT_RULES, original, changes, missing, dressed, preloaded, of, toPack, read, blank };
+  const api = { built, names, mentioned, has, whole, need, all, get, wanted, FIRST, MAX_PACK, MAX_FILE, MECHANICS, MECHANIC_NAMES, BUILT_RULES, original, changes, missing, dressed, preloaded, of, toPack, read, blank };
   if (node) module.exports = api; else root.Games = api;
 })(this);

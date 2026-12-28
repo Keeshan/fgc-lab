@@ -54,7 +54,107 @@ function dress() {
 function gameName(id) {
   if (id === game.id) return game.name;
   const { data } = Store.create(storage, M.empty(), undefined, { id });
-  return (Games.changes(id, data.gameRules) || {}).name || Games.built[id].game.name;
+  const own = (data.gameRules || {}).name;
+  return (typeof own === 'string' && own.trim() && own.length <= 100 && own) || window.PackFiles.titles[id];
+}
+// ---- fetching what isn't here yet. One message at a time, and only the latest request is acted on.
+let fetching = 0;
+const busy = (on) => { if (on) document.body.dataset.loading = '1'; else delete document.body.dataset.loading; };
+// Runs then() once get() has what it needs. here says it is already there, and then() runs at once.
+function withFiles(here, what, get, then, cancel = () => {}) {
+  const mine = ++fetching;
+  if (here) { busy(false); uncover(); return then(); }
+  busy(true);
+  cover([h('span', {}, `Loading ${what}\u2026`)]);
+  return get().then(() => {
+    if (mine !== fetching) return false;
+    busy(false);
+    uncover();
+    return then();
+  }, (error) => {
+    if (mine !== fetching) return false;
+    busy(false);
+    couldNot(error, what, () => withFiles(false, what, get, then, cancel));
+    cancel();
+    return false;
+  });
+}
+// A message of the app's own, over whatever is waiting for an answer, which comes back after it.
+let under = null, over = null;
+function cover(nodes) {
+  if (say.waiting !== over) under = say.waiting;
+  over = nodes;
+  hold(nodes);
+}
+function uncover() {
+  if (over && say.waiting === over) { say.waiting = under; unsay(); }
+  under = over = null;
+}
+function couldNot(error, what, again) {
+  const close = button('\u2715', uncover, { 'aria-label': 'Close' });
+  cover(error.reload
+    ? [h('span', {}, 'A new version of the app is out. Reload to carry on.'), button('Reload', () => location.reload()), close]
+    : [h('span', {}, `Couldn\u2019t load ${what}. Check your connection.`), button('Try again', again), close]);
+}
+// The whole of a game that comes with the app, for what works across it.
+// A game of your own needs the rules of the ones it may follow.
+const rulesHere = () => Object.keys(Games.built).every((id) => Games.built[id]);
+const fetchRules = () => Promise.all(Object.keys(Games.built).map((id) => Games.get(id, Games.wanted(id, []))));
+const withGame = (id, then) => {
+  const theirs = Games.preloaded(id);
+  return withFiles(theirs ? Games.whole(id) : rulesHere(), window.PackFiles.titles[id] || 'the game’s rules', () => theirs ? Games.all(id) : fetchRules(), () => {
+    if (theirs && game && game.id === id && !game.file) readMoves();
+    return then();
+  });
+};
+const storedText = (id) => { try { return (storage.getItem(Store.keyOf(id)) || '') + (storage.getItem(Store.prefOf(id)) || ''); } catch (e) { return ''; } };
+// What entering a game needs: its rules, the characters on screen and those your saved data names.
+async function fetchFor(id) {
+  // A game of your own follows the rules of one that comes with the app, or takes its sidesteps.
+  if (!Games.preloaded(id)) return fetchRules();
+  // Another tab may save while the files are on their way, and name more.
+  let was;
+  do { was = storedText(id); await fetchNamed(id); } while (storedText(id) !== was);
+}
+async function fetchNamed(id) {
+  if (id === Games.FIRST) { try { Store.adopt(storage); } catch (e) { /* no storage */ } }
+  let raw = '', seen = '', data = {};
+  try { raw = storage.getItem(Store.keyOf(id)) || ''; seen = storage.getItem(Store.prefOf(id)) || ''; } catch (e) { /* no storage */ }
+  try { data = JSON.parse(raw).data || {}; } catch (e) { /* none, or it can't be read */ }
+  // Data in an older layout may point at any of them.
+  if (data.version !== undefined && !Split.isDoc(data)) return Games.all(id);
+  let who = '';
+  try { who = JSON.parse(seen).who || ''; } catch (e) { /* no view yet */ }
+  const settings = data.settings || {};
+  return Games.need(id, raw + seen + JSON.stringify(example), (defaults) => [settings.me || defaults.me, settings.them || defaults.them, who]);
+}
+// Set from when another tab saves until what it saved has been read: nothing is written over it.
+let reading = false, rereading = '';
+const READING = 'Loading a change saved in another tab.';
+// On its own, so that nothing you pick meanwhile cancels it. After a failure it is tried again.
+function reread() {
+  if (!reading || rereading === game.id) return;
+  const id = game.id;
+  rereading = id;
+  uncover();
+  fetchFor(exists(id) ? id : Games.FIRST).then(() => {
+    rereading = '';
+    if (!reading || game.id !== id) return;
+    reading = false;
+    uncover();
+    if (screen === 'edit' || edited()) return;
+    enter(id);
+    render();
+  }, (error) => {
+    rereading = '';
+    if (reading && game.id === id) couldNot(error, 'the change saved in another tab', reread);
+  });
+}
+// Whether a write has to wait. Asking starts the fetch again if it failed.
+function waiting() {
+  if (!reading) return '';
+  reread();
+  return READING;
 }
 // Everything that belongs to one game is set here, so nothing of one shows in another.
 function enter(id) {
@@ -75,7 +175,8 @@ function enter(id) {
   const repo = Games.preloaded(own) && Games.built[own];
   const kept = repo && repo.yours ? repo.data : M.empty();
   const sample = !first ? kept : repo.yours ? Split.withExample(kept, example) : example;
-  store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own) });
+  store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own),
+    hold: waiting });
   if (first && !window.Sample) {
     const left = Split.withoutStarter(store.data);
     if (left !== store.data) store.use(left);
@@ -96,7 +197,13 @@ function enter(id) {
   $('note').replaceChildren();
   showMatchup();
 }
-const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); };
+// Fetches what the game needs first. Resolves to false where it can't be had, and nothing is changed.
+const switchTo = async (id) => {
+  const here = exists(id) ? id : Games.FIRST;
+  const get = () => fetchFor(here);
+  const go = () => { reading = false; Store.choose(storage, id); screen = ''; ui = {}; leavePractice(); enter(id); render(); return true; };
+  return withFiles(false, window.PackFiles.titles[here] || 'the game', get, go, () => { if (game) render(); });
+};
 const { h, button, bar, card, tag, select, textarea, field, remove } = window.UI;
 const shows = (key) => L.shows(current(), key);
 const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine')];
@@ -127,12 +234,14 @@ const say = (msg, undo) => {
 const undoable = (msg, act) => {
   const before = store.snapshot();
   if (act() === false) return;
-  say(msg, () => {
-    store.restore(before);
+  const back = () => {
+    const refused = store.restore(before);
+    if (refused) return say(refused, back);
     showMatchup();
     unsay();
     render();
-  });
+  };
+  say(msg, back);
 };
 const change = (fn) => { say(store.change(fn)); render(); };
 const remember = () => store.setView(view);
