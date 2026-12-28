@@ -1582,7 +1582,7 @@ test('R271 R272 R274 the built page holds the version, and every file with its h
   fs2.rmSync(dir, { recursive: true });
 });
 test('R280 a game file holding marks or results stops the release', () => {
-  for (const [file, text] of [['js/packs/tekken8/characters/law.js', '{"beatenBy": {}}'], ['js/packs/tekken8/game.js', '"settings": {}'], ['js/packs/tekken8/matchups/jin/vs-law.js', '{}']]) {
+  for (const [file, text] of [['js/packs/tekken8/characters/law.js', '{"beatenBy": {}}'], ['js/packs/tekken8/game.js', '"settings": {}'], ...['myNote', 'combo', 'key', 'advice', 'title', 'fields'].map((k) => ['js/packs/tekken8/characters/law.js', `{"${k}": "mine"}`]), ['js/packs/tekken8/characters/law.js', '{"notes": [{}]}'], ['js/packs/tekken8/matchups/jin/vs-law.js', '{}']]) {
     const dir = copyApp();
     fs2.mkdirSync(path2.dirname(path2.join(dir, 'src', file)), { recursive: true });
     fs2.appendFileSync(path2.join(dir, 'src', file), '\n' + text);
