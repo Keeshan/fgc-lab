@@ -7,9 +7,9 @@ The small **i** at the top says what the app is and why it exists.
 
 ## Practice
 
-**Defence** starts with nothing ticked every time you arrive. The first screen shows only their moves, with a search box. **Change moves** takes you back with your ticks still there.
+**Defence** shows their moves, with a search box. Your ticks are kept for each matchup until you untick them, and **Clear all** removes them, with Undo. **Change moves** takes you back to the list.
 
-**Start practice** shows what they do beside what you answer, with how to do it in plain words. Every move reads the same on every screen: name, command, then hit levels, startup, on block, on hit and damage hit by hit. Messages show over the top of the screen and the legend stays there. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
+**Start practice** shows what they do beside what you answer, with how to do it in plain words. Every move reads the same on every screen: name, command, then hit levels, startup, on block, on hit and damage hit by hit. Messages show over the top of the screen. Tap their move to see all its data. **More**, under the cards, has how to practice, tips, notes and word meanings.
 
 **Change answer** lists the app's answers with why, or lets you write your own. **Use the app's answer** takes you back. Your own answer comes first, then what you found by checking, then the app's answer. The app's answers come from the move data and common fighting-game principles, not from any player or coach. Reach isn't judged, and **Unverified** marks what the data doesn't say.
 
@@ -53,7 +53,7 @@ Their rules can be changed (**Rules**); only what differs is kept, and **Back to
 | **SSL**, **SSR**, **SS** | sidesteppable left, right or either way |
 | **I** | interruptible. The number is the slowest move that works: 10 is i10 or faster |
 
-Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). An icon with a dot rests on Wavu's word: you haven't tested it yet. Hit levels show as the game's letters (h, m, l, t, sm, sp). The legend stays at the top of the screen.
+Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). An icon with a dot rests on Wavu's word: you haven't tested it yet. Hit levels show as the game's letters (h, m, l, t, sm, sp). Tap or hover an icon to see what it means.
 
 ## Reset
 

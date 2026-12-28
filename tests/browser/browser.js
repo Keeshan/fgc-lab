@@ -78,6 +78,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   const tick = (p, command) => p.locator('.move.choose', { has: p.locator(`.input:text-is("${command}")`) }).first().locator('input').check();
   const practise = async (...commands) => {
     await tab('Practice');
+    if (await page.locator('.clearall').count()) await page.click('.clearall');
     for (const c of commands) await tick(page, c);
     await page.click('.go button');
   };
@@ -122,28 +123,40 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   ok('R110 named FGC Lab, marked unofficial');
   // ---- practice-flow: choose their moves, then answer them.
   await change();
-  await tick(page, '1,1,1');
-  await tab('Moves');
-  await tab('Practice');
   const ticked = () => page.locator('.choose input:checked').count();
-  assert.equal(await ticked(), 0);
+  const clearAll = async () => { if (await page.locator('.clearall').count()) await page.click('.clearall'); await page.locator('#note').evaluate((el) => { el.hidden = true; }); };
+  await clearAll();
+  assert.equal(await page.locator('.clearall').count(), 0);
   assert.ok(await page.locator('.go button').isDisabled());
   await tick(page, '1,1,1');
   await tick(page, '4,3>4');
+  await tab('Moves');
+  await tab('Practice');
+  assert.equal(await ticked(), 2);
   await pick('Opponent', 'King');
+  assert.equal(await ticked(), 0, 'another pair has its own');
   await pick('Opponent', 'Law');
-  assert.equal(await ticked(), 0);
-  await tick(page, '1,1,1');
+  assert.equal(await ticked(), 2);
+  await page.click('.go button');
   await page.reload();
   await ready();
-  assert.equal(await ticked(), 0);
-  await tick(page, '1,1,1');
-  await tick(page, '4,3>4');
-  await page.click('.go button');
-  await change();
+  assert.equal(await page.locator('.drill').count(), 0, 'it opens on the list');
   assert.equal(await ticked(), 2);
-  ok('R227 nothing is ticked on arrival, and Change moves keeps your ticks');
-
+  assert.match(await page.locator('.go button').innerText(), /Start practice \(2\)/);
+  ok('R299 R300 ticks are kept for each pair, and the app opens on the list');
+  const withTicks = await save();
+  await page.fill('input[type=search]', 'furious');
+  await page.click('.clearall');
+  await page.fill('input[type=search]', '');
+  assert.equal(await ticked(), 0, 'hidden moves are cleared too');
+  await page.click('#note >> text=Undo');
+  assert.equal(await ticked(), 2);
+  await page.click('.clearall');
+  await load(withTicks.name, withTicks.text);
+  await tab('Practice');
+  assert.equal(await ticked(), 2);
+  ok('R301 R302 Clear all with Undo, and ticks come back with Open');
+  await page.locator('#note').evaluate((el) => { el.hidden = true; });
   assert.ok(await page.locator('input[type=search]').isVisible());
   assert.equal(await page.locator('#main .answer, #main details, #main .session, #main input.all, .legend:visible, .icon-btn, button.chip:text-is("Punishable")').count(), 0);
   await hasNot(/How to practice|Glossary|Matchup rules|Lessons|Guard it|Beating|Select all|Suggested|session/i);
@@ -258,8 +271,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await page.click('.go button');
   const claw = drill('df+1,2');
   assert.equal(await page.locator('.banner').count(), 0);
-  assert.match(await page.locator('header .legend').innerText(), /h high · m mid|m mid/);
-  assert.equal(await page.locator('header .legend .mk').count(), 0);
+  assert.equal(await page.locator('.legend').count(), 0);
   await alt(claw).click();
   assert.deepEqual(await lines(claw).locator('b').allInnerTexts(), ['Duck 2nd hit', 'Sidestep']);
   assert.equal(await pressed(claw, 'Duck 2nd hit: not known'), 'true');
@@ -272,8 +284,17 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.ok(await page.locator('#note').isHidden(), 'no message for a result');
   assert.match(await claw.innerText(), /duck 2nd[\s\S]*you checked/i);
   assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^m h D L i1/);
-  const legend = page.locator('header .legend');
-  assert.match(await legend.innerText(), /Duckable[\s\S]*left[\s\S]*h high · m mid/);
+  await claw.locator('.theirs .mk.duck').click();
+  assert.match(await page.locator('.wordtip').innerText(), /Duckable[\s\S]*crouch under this hit[\s\S]*Open the glossary/);
+  await page.keyboard.press('Escape');
+  await claw.locator('.theirs .mk.sidestep').hover();
+  assert.match(await page.locator('.wordtip').innerText(), /Sidesteppable: left/);
+  await page.mouse.move(0, 0);
+  await page.locator('.wordtip').waitFor({ state: 'detached' });
+  await claw.locator('.theirs .mk.duck').focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await page.locator('.wordtip').isVisible());
+  await page.keyboard.press('Escape');
   await tapOn(claw, 'Sidestep: right');
   assert.match((await claw.locator('.theirs .facts').innerText()).replace(/\s+/g, ' '), /^m h D B /);
   await tapOn(claw, 'Sidestep: left');
@@ -351,7 +372,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.notEqual(await low.locator('.yours .input').innerText(), other);
   await low.locator('button.shut').click();
   ok('R254 R257 your punishes are listed to pick from, and the one that works is the answer');
-  // A message lies over the top and pushes nothing; every icon on screen has its line in the legend.
+  // A message lies over the top and pushes nothing; every icon on screen says what it means.
   const top = async () => (await low.boundingBox()).y;
   await low.locator('button:text-is("Change answer ›")').click();
   await page.locator('.sheet .option input').nth(1).click();
@@ -361,13 +382,11 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.ok(Math.abs(await top() - shown) < 1, 'the card is where it was with no message');
   await page.locator('#note').evaluate((el) => { el.hidden = false; });
   await page.click('#note >> text=Undo');
-  const explained = await page.evaluate(() => {
-    const names = (at) => new Set([...document.querySelectorAll(at)].filter((e) => e.checkVisibility()).map((e) => [...e.classList].find((c) => ['duck', 'sidestep', 'interrupt'].includes(c)) + e.textContent));
-    const legend = names('#legend .mk');
-    return [...names('#main .mk')].every((n) => legend.has(n));
-  });
-  assert.ok(explained && await page.locator('#main .mk').count() > 0, 'no unexplained icon');
-  ok('R250 R258 a message shifts nothing, and the legend explains every icon on screen');
+  assert.ok(await page.locator('#main .mk').count() > 0);
+  assert.ok(await page.locator('#main .mk').evaluateAll((all) => all.every((e) => e.dataset.title && e.dataset.text && (e.classList.contains('tipper') || e.closest('button, a, summary, label')))), 'no unexplained icon');
+  // R306: an icon inside a button leaves the tap to the button.
+  assert.ok(await page.locator('#main .mk').evaluateAll((all) => all.every((e) => !e.closest('button, a, summary, label') || !e.classList.contains('tipper'))));
+  ok('R250 R304 R305 a message shifts nothing, there is no legend, and every icon explains itself');
   // A question outlives a tap on a result and a short message.
   await page.evaluate(() => ask('An update?', [['Later', () => {}]]));
   if (!(await low.locator('button.shut').count())) await alt(low).click();
@@ -384,19 +403,6 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await low.locator('button:has-text("Ruled out")').click();
   await tapOn(low, `Restore ${ruled}`);
   ok('R262 a message waiting for you stays through a result and comes back after a short one');
-  // The legend never gets shorter while you practise, so nothing under it moves.
-  await page.setViewportSize({ width: 320, height: 640 });
-  const tall = () => page.locator('#legend').evaluate((el) => el.offsetHeight);
-  const short = await tall();
-  await page.evaluate(() => { $('legend').append(h('span', { class: 'wide' }, 'x'.repeat(60))); holdHeight($('legend')); });
-  const grown = await tall();
-  assert.ok(grown > short);
-  await page.evaluate(() => drawLegend());
-  assert.equal(await tall(), grown);
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.evaluate(() => drawLegend());
-  assert.ok(await tall() < grown, 'another width starts again');
-  ok('R265 the legend keeps its height while you practise');
   // Your own ✗ takes Wavu’s icon away in Practice. Moves names nobody, so it keeps it.
   const stepped = { level: 'm', notes: '* Whiffs vs SSR from start', tags: 'stp:SSR', tried: 'sidestep Jin 1=no;jab Jin 1=no' };
   assert.deepEqual(await page.evaluate((g) => [hitMarks({ ...g, me: 'Jin' }, 1).length, hitMarks({ ...g, me: 'Paul' }, 1).length, hitMarks(g, 1).length], stepped), [0, 1, 1]);
@@ -616,10 +622,10 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await has(/Wait him out/);
   ok('R107 what you type is in the backup, and can be undone');
 
-  // A backup made by the old app: its ticks are kept, though no longer shown.
+  // A backup made by the old app: its ticks are kept, and show again (R299).
   await load('old.json', fs.readFileSync(__dirname + '/../fixtures/old-backup.json', 'utf8'));
   await tab('Practice');
-  assert.equal(await page.locator('.choose input:checked').count(), 0);
+  assert.ok(await page.locator('.choose input:checked').count() > 0);
   const moved = await mineNow();
   assert.ok(moved.focus.includes('f:Claudio:Jin:4,STB.2'));
   assert.match(JSON.stringify(moved), /hop, then jab/);
@@ -1322,6 +1328,26 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     assert.equal(await p.locator(`.drill[data-id="${id}"] .turn`).count(), 0, 'it makes way for the alternatives');
     await fresh.close();
     ok('R290 to R293 your turn after a block, with words you can tap');
+  }
+
+  {
+    const bad = await browser.newContext({ offline: true });
+    const q = await bad.newPage();
+    await q.addInitScript((key) => localStorage.setItem(key, 'not data'), require('../../src/js/core/store.js').KEY);
+    await q.goto('file://' + path.resolve(__dirname, '../../src/index.html'));
+    await q.locator('body[data-ready]').waitFor();
+    await q.locator('.move.choose input').first().check();
+    assert.match(await q.locator('.go button').innerText(), /Start practice \(1\)/);
+    await q.click('.go button');
+    assert.equal(await q.locator('.drill').count(), 1);
+    await q.click('button:text-is("‹ Change moves")');
+    await q.click('.clearall');
+    assert.equal(await q.locator('.choose input:checked').count(), 0);
+    await q.click('#note >> text=Undo');
+    assert.equal(await q.locator('.choose input:checked').count(), 1);
+    assert.equal(await q.evaluate((key) => localStorage.getItem(key), require('../../src/js/core/store.js').KEY), 'not data');
+    await bad.close();
+    ok('R303 ticking works for the visit where saved data can’t be read');
   }
 
   for (const f of [...fs.readdirSync(path.resolve(__dirname, '../../src/js/screens')).map((n) => 'js/screens/' + n), 'index.html']) assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, '../../src', f), 'utf8'), /showModal|<dialog|window\.(alert|confirm|prompt)/);
