@@ -1,8 +1,8 @@
 // Keeps one version of the app for use with no internet. scripts/site.py fills in the version and the files.
-const VERSION = "v2.1.0";
+const VERSION = "v2.2.0";
 const FILES = {
- "css/app.css": "f0cefe7e81a8d293a5b79ca80c9bb7f716517d89594cd6df3dfe0b78bcc3907a",
- "index.html": "5238e355086db5206d57ced8945d071db3aa27755b4b2ee2b1803ca849106084",
+ "css/app.css": "ca2a85c97a26732dc0b766256437abf1d91bd756d97aa607d9be90be3f876d5a",
+ "index.html": "43fe64fb8e47652f9607f6d5268a862c55516a31398e18ea34ee319ee83ad2be",
  "js/advice/common/answers.js": "cf5227d16f6f6d3ecd27c2fc4b8de75147438691a513c77cda4c11cd02219eba",
  "js/advice/common/checks.js": "a53329c164642d3685be8a1a389a33685b62f823adf2be496a1face6019b45c6",
  "js/advice/common/rules.js": "b2bc65595fbd59e9a35bb71d8eca44055954b7c0b79c1a6d3063cd6e9d03f476",
@@ -12,7 +12,7 @@ const FILES = {
  "js/advice/tekken8/cards.js": "267daa7e555de5132b2b1a4388816054bb0b3a20ed2a555ae400bd3a5f58bf02",
  "js/advice/tekken8/offence.js": "09d1152d1a2e041dc175fe643b3175043167e38b04cfdbc8975b15aa6840b9e4",
  "js/advice/tekken8/ready.js": "635031b52f6612b4aed622badc435224f9194bf6a336241f8c5c86a98aaae1ab",
- "js/advice/tekken8/suggest.js": "cd2a10d952fdd56ff67291fc1a0a7af6c79f40ff24509563c09c81112db23674",
+ "js/advice/tekken8/suggest.js": "f3500dfdccf83530cca876b7afe42d6d14efea1551df5095ba165619d792ce8d",
  "js/core/catalog.js": "73c92a5eb5f67cc203b3e9c9e172a02768ee23131a0d46bad842f872adbc0586",
  "js/core/games.js": "9a957f8cb3cd853defef3272e386838ebe5208fc0bb0a6e1cc91ff069c1efde1",
  "js/core/import.js": "821f0f3945102dc3e17a50a824196efa94d130e9559fca0633f7e5b7b5d3c61c",
@@ -100,7 +100,7 @@ const FILES = {
  "js/packs/tekken8/characters/zafina.js": "ea4d77367eae44f432bbe919f0972f22d54a32f9320f593a1ec44b2f0a4d52e8",
  "js/packs/tekken8/game.js": "db48da53d97056e8af5e5791a194f63899558ed6faa82560e2414531b839cca2",
  "js/screens/about.js": "1dc04feba9f3d1d4d67726e30800ea412e6204c42996bb5e56e2bd0d8508064d",
- "js/screens/advice.js": "a4ad18817eb00381510bd1db1f5fa71cb5e932c4bacc36ba6b0a782f823abcaa",
+ "js/screens/advice.js": "ff5ab1631fa0a98fdf5da1ea9976f93617b700cb29fe6254393a67b8eab96ec7",
  "js/screens/boot.js": "41c1af34a8386876cf476274c4c676841a100f99804abac6dea431ae046af658",
  "js/screens/checking.js": "b0d5d50b8353ba786781dad4236264fea50a9e4298e14515cd3ce4c3e1af0792",
  "js/screens/edit.js": "073fc81c31435f0c811e996e84808b03cbab94be6aa9c7a77cb179db8c901c30",
@@ -110,15 +110,15 @@ const FILES = {
  "js/screens/open.js": "29841d968224b7daaf75429f336483fcd4003c639b9e1290f361b6a1132d1c85",
  "js/screens/packs.js": "07943751ed97ffcf17dd35ebbc697a0753849b3ce4e826ebecf947dc4eabaafe",
  "js/screens/pick.js": "b7d0ba9b0760013745398303eecbdb62723454f4ff24698c956c291f3c6a5e22",
- "js/screens/practice.js": "e388e9f8a99b1dfd353fa3db92da9015e1f642b8be028c692462f2d49ba3525f",
- "js/screens/render.js": "92a887a519e08741f2687b1d8954382b4a090ca788c5c0274bbd6f77f34475ff",
+ "js/screens/practice.js": "6e19043ebdbcf7bf1392d31afad3dcc5a6b80ec003a7f8fc2f92331ba4ff2d77",
+ "js/screens/render.js": "e87134d684ea7bb313b6ebcb0ecda632590566475bdd7b4a164ebbe144de2799",
  "js/screens/rows.js": "51dbecbdd23558d2ac6b14ebac70f9fec47c9a4b48f830d40487dde05a2e36e2",
  "js/screens/settings.js": "eed0c8a395c28efeacd412b3db885b241b43162c209393b7a5883a648293044d",
- "js/screens/start.js": "ebf5987c62a5f7823fc8d26694461bd1e58bebd0acdcd7d81c3cedf57b0f4fdf",
- "js/ui/layout.js": "4cd8423a4ff9f41b50173ca98730018735bbf316f40dc0f5b4f4acec9e386c1c",
- "js/ui/terms.js": "45165df542432c6ede9e75ffbb01435ee5e36ed8a9fc9b42e115e3e228ffe5ab",
+ "js/screens/start.js": "f342fdaa7f7e16a7afeb8f7b6f73c36915252c64a2809bb551f6a261f4edcb2e",
+ "js/ui/layout.js": "efef1f04a8b09ce8b45d703857801eb7c6d0218edaa7302541bd5a636e2cdbbc",
+ "js/ui/terms.js": "3c25aa3d7c8e4add4a9dad93d73e545cbeb478dd7bc110a5223a0d4a0ec3fb43",
  "js/ui/ui.js": "a449f665d4e79f99f4c2a9db05ba1823dbe333e422f2a864e19d68bb663c4233",
- "js/version.js": "3973b1ddb9ad0b996ef1a43b09f0ae3eaff5d6522ac31a58cbd0714bc825292c"
+ "js/version.js": "bc30e014ecbc304bcc1298ab3b9ed394ee03254d963d0b53d2b9be4522ebf65f"
 };
 const CACHE = 'fgc-lab-' + VERSION;
 const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');

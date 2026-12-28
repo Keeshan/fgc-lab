@@ -114,6 +114,16 @@ const works = (found) => {
   return found.said.from === 'you' ? 'Your choice'
     : [marked('duck') && 'Duck works', marked('sidestep') && 'Sidestep works', marked('interrupt') && 'Jab works', punished && 'Punish works'].filter(Boolean).join(', ');
 };
+// Where the answer is only to block and their move leaves you ahead.
+function yourTurn({ said, g, m }) {
+  if (!S.turn || said.from !== 'app' || said.input || !/^(Block it|Block, watching for the low|Stand and hold back(, watching for the low)?)$/.test(said.text)) return null;
+  const theirJab = framesOf(view.them).find((r) => r[0] === '1');
+  const next = S.turn(framesOf(view.me), g, +((/\d+/.exec((theirJab || [])[4] || '') || [])[0] || 10));
+  return next && h('div', { class: 'turn' }, h('b', {}, `Then it is your turn (+${next.plus})`),
+    next.moves.map((x) => h('div', {}, moveBlock(x.name, x.input, x.level.startsWith('t') ? { ...rowData(x.row), block: '' } : rowData(x.row), false),
+      h('div', { class: 'small' }, x.why))),
+    h('div', { class: 'small dim' }, 'Not guaranteed: they can still duck, step or block'));
+}
 function answerCard(found) {
   const { m, g, said, checks } = found, known = mineByCommand();
   const ok = works(found), open = unfolded.has(m.id);
@@ -140,7 +150,7 @@ function answerCard(found) {
       checks.length && !open ? button(isTested(found) ? 'Tested ✓ · Change results' : 'Alternatives ⌄', () => { unfolded.add(m.id); render(); },
         { class: isTested(found) ? 'alt tested' : 'alt' }) : null,
       button('Change answer ›', () => { sheet = { type: 'answer', id: m.id }; render(); }, { class: 'link' })),
-    open ? alternatives(found) : null);
+    open ? alternatives(found) : yourTurn(found));
   el.dataset.id = m.id;
   return el;
 }

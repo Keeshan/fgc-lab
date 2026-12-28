@@ -62,7 +62,12 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .lines { white-space: pre-line; }
 .word { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
 .term { scroll-margin-top: 220px; }
-.term:not(.here) button { display: none; }
+.term.here { background: var(--card); padding-left: 8px; padding-right: 8px; }
+.wordtip { position: absolute; z-index: 30; width: min(280px, calc(100vw - 16px)); padding: 10px 12px; border-radius: 10px; background: #eceef2; color: #14161c; font-size: 14px; box-shadow: 0 6px 18px #000a; }
+.wordtip > * { display: block; }
+.wordtip button.link { color: #1d4ed8; margin-top: 6px; }
+.turn { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 10px; padding: 10px; margin: 8px 0; }
+.turn > div { margin-top: 8px; }
 .tip { padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .tip > * { display: block; }
 .tip span { color: var(--dim); font-size: 14px; }
@@ -349,3 +354,8 @@ body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
 .sheet.about { max-height: 90vh; overflow: auto; }
 .sheet.about p, .sheet.about li { font-size: 14px; line-height: 1.4; }
 .sheet.about ol { padding-left: 20px; }
+/* The command sits right above its name, so the two read as one move. */
+.move.choose label { grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; align-content: center; }
+.move.choose label > :first-child { grid-row: 1 / span 2; grid-column: 1; }
+.move.choose label > .input { grid-row: 1; grid-column: 2; justify-self: start; }
+.move.choose label > .what-theirs { grid-row: 2; grid-column: 2; }
