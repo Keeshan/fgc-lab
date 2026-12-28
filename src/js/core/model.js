@@ -191,6 +191,7 @@
     }
     data.off = (data.off || []).map((k) => k.split('|').map((part, i) => i && part === old ? next : part).join('|'));
     reid(data);
+    retick(data, (by, vs, input) => [by === old ? next : by, vs === old ? next : vs, input]);
   }
   // A move from the game data is known by whose it is, against whom and its command, so ticks follow a rename.
   function reid(data) {
@@ -205,6 +206,13 @@
     for (const set of data.sets || []) { rekey(set, now); set.ids = set.ids.map(now); }
     for (const [old, id] of ids) if (data.progress[old] !== undefined) { data.progress[id] = data.progress[old]; delete data.progress[old]; }
   }
+  // A ticked game move is only an ID in focus, so a rename rewrites it there too.
+  function retick(data, turn) {
+    data.focus = [...new Set(data.focus.map((id) => {
+      const f = /^f:([^:]*):([^:]*):(.+)$/.exec(id);
+      return f ? ['f', ...turn(f[1], f[2], f[3])].join(':') : id;
+    }))];
+  }
   function renameMove(data, who, old, next) {
     const same = (s) => command(s || '') === command(old);
     for (const m of data.moves) if (m.by === who && same(m.input)) m.input = next;
@@ -215,6 +223,7 @@
     }
     data.off = (data.off || []).map((k) => { const p = k.split('|'); return p.length === 4 && p[2] === who && p[3] === command(old) ? [p[0], p[1], p[2], command(next)].join('|') : k; });
     reid(data);
+    retick(data, (by, vs, input) => [by, vs, by === who && command(input) === command(old) ? next : input]);
   }
   function removeMove(data, id) {
     data.moves = data.moves.filter((m) => m.id !== id);

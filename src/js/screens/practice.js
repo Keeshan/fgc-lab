@@ -1,5 +1,6 @@
 // The Practice screen: choose their moves, then answer them.
-// ---- ticks, and the cards you have open, last only as long as the practice you are in
+// ---- your ticks are kept in your data (focus). The cards you have open last only as long as the practice you are in.
+// `ticks` is what the screen draws: read from your data, or on its own where your data can't be read.
 let ticks = new Set(), sheet = null;
 const unfolded = new Set(), picks = new Map(), hitAt = new Map(), wide = new Set(), outOpen = new Set();
 // Called on the way to any other screen, tab, character or game.
@@ -19,7 +20,17 @@ const hasOffence = () => game.rules.rulebook === 'tekken8';
 const kindNow = () => hasOffence() && view.kind === 'offence' ? 'offence' : 'defence';
 const kindSwitch = () => hasOffence() ? h('div', { class: 'row kinds', role: 'group', 'aria-label': 'Type of practice' },
   [['defence', 'Defence'], ['offence', 'Offence']].map(([k, label]) => button(label, () => { view.kind = k; leavePractice(); redraw(); }, { class: 'chip', 'aria-pressed': String(kindNow() === k) }))) : null;
+function setTicks(ids, on) {
+  if (store.locked) { for (const id of ids) if (on) ticks.add(id); else ticks.delete(id); render(); return; }
+  change((d) => { d.focus = d.focus.filter((id) => !ids.includes(id)); if (on) d.focus.push(...ids); });
+}
+// Every tick of the matchup on screen goes, shown or not. Undo puts back only those.
+function clearTicks(ids) {
+  setTicks(ids, false);
+  say('Ticks cleared', () => { unsay(); setTicks(ids, true); });
+}
 function practiceTab() {
+  if (!store.locked) ticks = new Set(current().focus);
   const { me, them } = view, moves = opponent(), chosen = moves.filter((m) => !m.unconfirmed && ticks.has(m.id));
   const side = (key, label, caption) => h('div', { class: 'side ' + key }, h('small', {}, caption), chooser(key, label, view[key], (c) => {
     view[key] = c;
@@ -44,16 +55,17 @@ function practiceTab() {
   const box = h('input', { type: 'search', placeholder: `Search ${them}’s moves`, 'aria-label': `Search ${them}’s moves`, value: search.practice,
     oninput: (e) => { search.practice = e.target.value; fill(); } });
   const count = chosen.length;
+  const ticked = moves.filter((m) => ticks.has(m.id)).map((m) => m.id);
   const go = button(count ? `Start practice (${count}) ›` : '1. Tick the moves that hit you', () => { view.run = true; redraw(); window.scrollTo(0, 0); });
   go.disabled = !count;
-  return { controls: [matchupRow, kindSwitch(), h('div', { class: 'row' }, box), moves.length ? h('div', { class: 'banner go' }, go) : null], body: [list] };
+  return { controls: [matchupRow, kindSwitch(), h('div', { class: 'row' }, box, ticked.length ? button('Clear all', () => clearTicks(ticked), { class: 'link clearall' }) : null), moves.length ? h('div', { class: 'banner go' }, go) : null], body: [list] };
 }
 // One of their moves to tick: its name and command, and nothing about answering it.
 function choiceRow(m) {
   const cuts = cutsOf.get(m);
   const name = cutName.has(m) ? '↳ ' + cutName.get(m) : m.name || '';
   const tickIt = h('input', { type: 'checkbox', checked: ticks.has(m.id), 'aria-label': 'Practice ' + (m.name || m.input),
-    onchange: (e) => { if (e.target.checked) ticks.add(m.id); else ticks.delete(m.id); render(); } });
+    onchange: (e) => setTicks([m.id], e.target.checked) });
   return h('div', { class: 'move choose' + (cutName.has(m) ? ' cut' : '') },
     h('label', {}, m.unconfirmed ? h('span', { class: 'tick' }) : tickIt,
       h('span', { class: 'what-theirs' }, name ? h('b', {}, name) : null, tag(m.unconfirmed, 'Unconfirmed', 'unconfirmed')),

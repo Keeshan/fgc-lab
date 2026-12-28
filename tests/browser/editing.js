@@ -55,7 +55,7 @@ const { chromium } = require('playwright');
   ok('R216 a duck from Wavu’s note alone is yours once you pick it');
   await tab('Moves');
   assert.ok(await p.locator('.move .facts .mk.duck.wavu').count() > 0);
-  assert.match(await p.locator('header .legend').innerText(), /not tested yet/);
+  assert.match(await p.locator('.move .facts .mk.duck.wavu').first().getAttribute('data-text'), /Not tested yet/);
   await tab('Practice');
   await p.locator('.move.choose', { has: p.locator('.input:text-is("f,F+3,1")') }).first().locator('input').check();
   await p.click('.go button');
@@ -79,7 +79,8 @@ const { chromium } = require('playwright');
   await choice(card, 'Sidesteppable: right').click();
   await choice(card, 'Interruptible').click();
   await card.getByLabel('Interrupt with').selectOption('11');
-  assert.equal(await p.locator('.legend:visible').count(), 1, 'edit');
+  assert.equal(await p.locator('.legend').count(), 0, 'edit');
+  assert.match(await card.locator('.hitpick').innerText(), /Duckable[\s\S]*Sidesteppable: left[\s\S]*Interruptible/);
   await card.locator('button:text-is("+ Add field")').click();
   await card.getByLabel('Field name').fill('Weakness');
   await card.getByLabel('Field value').fill('low parry');
@@ -87,14 +88,6 @@ const { chromium } = require('playwright');
   await done();
   assert.deepEqual(await icons(), ['hDRI11']);
   ok('R215 R216 R218 icons under the hit, several at once, and a faded D made yours');
-
-  // R217: one legend wherever icons can appear.
-  for (const name of ['Practice', 'Moves']) {
-    if (name === 'Practice') await practise(); else await tab(name);
-    assert.equal(await p.locator('.legend:visible').count(), 1, name);
-  }
-  await tab('Practice');
-  ok('R217 one legend on Practice and Moves');
 
   // R223 R224: tapping a chosen icon takes it off, and Cancel drops what you did.
   const unstep = async () => { await tap(card, 4); await choice(card, 'Sidesteppable: right').click(); };

@@ -85,24 +85,56 @@
   // On screen: every glossary word opens its meaning beside it. The whole list is a page of its own.
   let open = null;
   function close() { if (open) open.remove(); open = null; }
-  function tip(word, i) {
+  const tip = (word, i) => pop(word, shown[i][0], shown[i][1], i);
+  function pop(word, title, meaning, i) {
     const { h, button } = root.UI;
     close();
-    open = h('div', { class: 'wordtip', role: 'tooltip' }, h('b', {}, shown[i][0]), h('span', {}, shown[i][1]),
+    open = h('div', { class: 'wordtip', role: 'tooltip' }, h('b', {}, title), h('span', {}, meaning),
       // Not where leaving would lose what you are changing.
       api.canOpen() ? button('Open the glossary', () => { close(); api.page(i); }, { class: 'link' }) : null);
+    open.from = word;
     document.body.append(open);
     const at = word.getBoundingClientRect(), wide = document.documentElement.clientWidth;
     open.style.top = `${at.bottom + window.scrollY + 6}px`;
     open.style.left = `${Math.max(8, Math.min(at.left, wide - open.offsetWidth - 8))}px`;
   }
   if (typeof document !== 'undefined') {
-    document.addEventListener('click', (e) => { if (open && !e.target.closest('.wordtip, a.word')) close(); });
+    document.addEventListener('click', (e) => { if (open && !e.target.closest('.wordtip, a.word, .mk.tipper')) close(); });
+    // An icon opens its meaning on a tap, Enter or a mouse over it; one opened by the mouse closes when it leaves.
+    const show = (mk) => {
+      const i = shown.findIndex((t) => t[0] === mk.dataset.title.split(':')[0]);
+      pop(mk, mk.dataset.title, mk.dataset.text, i < 0 ? undefined : i);
+    };
+    let leaving = 0;
+    document.addEventListener('click', (e) => { const mk = e.target.closest('.mk.tipper'); if (mk) show(mk); });
+    document.addEventListener('keydown', (e) => {
+      const mk = (e.key === 'Enter' || e.key === ' ') && e.target.closest('.mk.tipper');
+      if (mk) { e.preventDefault(); show(mk); }
+    });
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const mk = e.target.closest('.mk[data-title]');
+      if (mk || e.target.closest('.wordtip')) clearTimeout(leaving);
+      if (mk && !(open && open.from === mk)) { show(mk); open.hovered = true; }
+    });
+    document.addEventListener('pointerout', (e) => {
+      if (e.pointerType !== 'mouse' || !e.target.closest('.mk[data-title], .wordtip')) return;
+      clearTimeout(leaving);
+      leaving = setTimeout(() => { if (open && open.hovered) close(); }, 300);
+    });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
   // Names of moves, commands and controls are left as they are.
   const SKIP = 'button, a, summary, select, textarea, label, h1, .terms, .tag, .input, .mv > b, .wordtip';
+  // Where an icon is a button or sits inside one, a tap stays the button's.
+  const PRESSES = 'button, a, summary, label';
   function link(node) {
+    for (const mk of node.querySelectorAll('.mk[data-title]')) {
+      if (mk.closest(PRESSES)) continue;
+      mk.classList.add('tipper');
+      mk.setAttribute('role', 'button');
+      mk.tabIndex = 0;
+    }
     const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT,
       { acceptNode: (n) => n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const texts = [];

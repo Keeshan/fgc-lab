@@ -154,7 +154,21 @@ function hitMarks(g, n) {
   else if (said.jabs[n] && !failed('jab')) out.push({ action: 'interrupt', icon: 'I', name: speeds(said.jabs[n]), speed: String(said.jabs[n]), wavu: true });
   return out;
 }
-const icon = (m) => h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name }, m.icon);
+// An icon says what it means when tapped or hovered (ui/terms.js).
+const MEANS = { duck: ['Duckable', 'You can crouch under this hit.'], interrupt: ['Interruptible', 'You can hit them before this hit comes out'] };
+const meaning = (m) => {
+  if (m.action === 'sidestep') {
+    const side = m.name.split(': ')[1] || '';
+    return [`Sidesteppable: ${side}`, side === 'either' || side === 'either way' ? 'You can step either way out of the way of this hit.' : `You can step ${side} out of the way of this hit.`];
+  }
+  const [title, text] = MEANS[m.action];
+  return [title, m.action === 'interrupt' ? `${text}${m.speed ? `, with a move of i${m.speed} or faster` : ''}.` : text];
+};
+const icon = (m) => {
+  const [title, text] = meaning(m);
+  return h('span', { class: `mk ${m.action}${m.wavu ? ' wavu' : ''}`, role: 'img', 'aria-label': m.name,
+    'data-title': title, 'data-text': m.wavu ? `${text} Not tested yet: this comes from Wavu.` : text }, m.icon);
+};
 const levelsOf = (level) => (level || '').split(',').map((l) => l.trim()).filter(Boolean);
 const levelChip = (l, text = l) => h('span', { class: 'level' + (/^l|[^t]l$/.test(l) ? ' low' : '') }, text);
 // Outside Edit, sidesteps are a single letter.
@@ -171,38 +185,6 @@ const moveOf = (c, input) => framesOf(c).find((r) => r[0] === input);
 const asGiven = (r) => ({ level: r[2], notes: r[8], ...(r[14] || {}) });
 const chipsOf = (c, input, level) => { const r = moveOf(c, input); return chips(level, r && asGiven(r)); };
 const lastIcons = (c, input) => { const r = moveOf(c, input); return r ? hitMarks(asGiven(r), levelsOf(r[2]).length).map(icon) : []; };
-// What the letters and icons on screen mean, said once. Nothing to explain where there are none.
-const LETTERED = [['h', 'high'], ['m', 'mid'], ['l', 'low'], ['t', 'throw'], ['sm', 'special mid'], ['sp', 'special'], ['oh', 'overhead']];
-function drawLegend() {
-  const legend = $('legend');
-  const shown = [...$('main').querySelectorAll('.mk')].filter((e) => e.checkVisibility());
-  const written = new Set([...$('main').querySelectorAll('.level')].filter((e) => e.checkVisibility()).map((e) => e.textContent.toLowerCase().replace(/[^a-z]/g, '')));
-  const letters = LETTERED.filter(([code]) => written.has(code)).map(([code, word]) => `${code} ${word}`).join(' · ');
-  legend.hidden = !shown.length && !letters;
-  legend.replaceChildren();
-  const line = (marks, text) => h('span', {}, marks.map(icon), ' ', text);
-  const has = (action, text) => shown.some((e) => e.classList.contains(action) && (!text || e.textContent === text));
-  const sides = Object.values(SIDES || {}).flatMap(([text, short]) => [short, LETTERS[short]].filter((s) => s && has('sidestep', s)).map((s) => [text, s]));
-  const untested = shown.some((e) => e.classList.contains('wavu'));
-  legend.append(...[
-    has('duck') ? line([{ action: 'duck', icon: 'D', name: 'Duckable' }], 'Duckable') : null,
-    sides.map(([text, short]) => line([{ action: 'sidestep', icon: short, name: `Sidesteppable: ${text.toLowerCase()}` }], `Sidesteppable: ${text.toLowerCase()}`)),
-    has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
-    untested ? h('span', {}, h('span', { class: 'dot' }), ' not tested yet') : null,
-    letters ? h('span', {}, letters) : null].flat().filter(Boolean));
-  window.Terms.link(legend);
-  holdHeight(legend);
-}
-// While you practise, the legend keeps the tallest it has been, so that a tap never moves the card.
-// Another matchup, other moves or another screen width start again.
-function holdHeight(legend) {
-  const practice = document.body.classList.contains('running') ? `${view.me} ${view.them} ${window.innerWidth}` : '';
-  legend.style.minHeight = '';
-  if (practice !== holdHeight.practice) Object.assign(holdHeight, { practice, tall: 0 });
-  if (!practice) return;
-  holdHeight.tall = Math.max(holdHeight.tall, legend.offsetHeight);
-  legend.style.minHeight = `${holdHeight.tall}px`;
-}
 // Your moves by command, so a move named anywhere on your side opens where it is.
 const mineByCommand = () => M.byCommand(framesOf(view.me), (r) => r[0]);
 function peek(known, input, ...label) {

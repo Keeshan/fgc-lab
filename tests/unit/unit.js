@@ -1634,3 +1634,12 @@ test('R278 R282 nothing of the Windows app or the folder is left in the app', ()
   }
   for (const gone of ['src-tauri', 'app']) assert.ok(!fs2.existsSync(path2.join(__dirname, '../..', gone)), gone);
 });
+
+test('R299 a ticked game move keeps its tick when its command or character is renamed', () => {
+  const M = require('../../src/js/core/model.js');
+  const data = { ...M.empty(), focus: ['f:Bo:Al:1,2', 'f:Al:Bo:1,2', 'mine'] };
+  M.renameMove(data, 'Bo', '1,2', '1,3');
+  assert.deepEqual(data.focus, ['f:Bo:Al:1,3', 'f:Al:Bo:1,2', 'mine']);
+  M.renameCharacter(data, 'Al', 'Cy');
+  assert.deepEqual(data.focus, ['f:Bo:Cy:1,3', 'f:Cy:Bo:1,2', 'mine']);
+});
