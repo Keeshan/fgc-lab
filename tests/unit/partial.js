@@ -61,6 +61,10 @@ test('R311 pre-ID data is not read in part', () => {
 test('R311 the index lists every character file under the name inside it', () => {
   const files = Object.keys(PackFiles.files).filter((p) => p.includes('/characters/'));
   assert.ok(files.length > 70);
+  // A character file in the folder but not in the list would never be fetched.
+  const fs = require('fs'), at = __dirname + '/../../src/js/packs/';
+  const there = ['tekken8', 'sf6'].flatMap((id) => fs.readdirSync(at + id + '/characters').map((f) => `${id}/characters/${f}`));
+  assert.deepStrictEqual(files.slice().sort(), there.sort());
   assert.deepStrictEqual(Object.keys(PackFiles.names).sort(), files.sort());
   for (const p of files) assert.equal(PackFiles.names[p], PackFiles.files[p].name, p);
   for (const id of ['tekken8', 'sf6']) assert.equal(PackFiles.titles[id], PackFiles.files[id + '/game.js'].screen.name);

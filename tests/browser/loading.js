@@ -99,6 +99,25 @@ const root = path.resolve(__dirname, '../..');
   ok('R310 Save without notes fetches the rest and saves what the whole game would');
   await t.context.close();
 
+  t = await open();
+  held = [];
+  await t.context.route(/packs\/sf6\/game\.js/, (route) => held.push(route));
+  const was = await t.p.locator('#main').innerText();
+  await t.p.selectOption('#game', 'sf6');
+  assert.equal(await note(t.p).innerText(), 'Loading Street Fighter 6…');
+  assert.equal(await t.p.locator('#main').innerText(), was);
+  await t.p.waitForTimeout(200);
+  await held[0].continue();
+  await settled(t.p);
+  await t.p.waitForFunction(() => document.getElementById('game').value === 'sf6');
+  assert.equal(characters(t.asked).length, 4);
+  ok('R309 picking a game shows Loading, then fetches its rules and two characters');
+  await t.p.click('#more'); await t.p.click('#edit');
+  await t.p.locator('.edittabs').waitFor();
+  assert.equal(t.asked.filter((f) => f.startsWith('sf6/characters/')).length, Object.keys(Games.built.sf6.moves.characters).length);
+  ok('R310 Edit fetches the rest of the game first');
+  await t.context.close();
+
   // Saved data that names characters who are not on screen.
   const paul = Games.built.tekken8.moves.characters.find((c) => c.name === 'Paul').moves.find((m) => m.input);
   const saved = JSON.stringify({ data: require('../../src/js/core/split.js').write({ ...require('../../src/js/core/model.js').empty(),
