@@ -1,4 +1,4 @@
-// The web page as a release builds it, served over http: the i, the version, use with no internet and new versions.
+// The web page as a release builds it, served over http: the i, the version, new versions and the removal of the old offline copy.
 const assert = require('assert'), fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const { execFileSync } = require('child_process');
 const { chromium, devices } = require('playwright');
@@ -9,13 +9,12 @@ const root = path.resolve(__dirname, '../..');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'web-'));
   const release = (version) => execFileSync('python3', ['-B', path.join(root, 'scripts/site.py'), '--root', root, '--version', version, '--out', dir]);
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
-  let down = false, spoiled = '';
   const server = http.createServer((req, res) => {
     const name = decodeURIComponent(req.url.split('?')[0]).replace(/^\/fgc-lab\//, '') || 'index.html';
     const file = path.join(dir, name);
-    if (down || !file.startsWith(dir) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(down ? 503 : 404); return res.end(); }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
-    res.end(name === spoiled ? 'broken' : fs.readFileSync(file));
+    if (!file.startsWith(dir) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'max-age=600' });
+    res.end(fs.readFileSync(file));
   });
   await new Promise((done) => server.listen(0, done));
   const url = `http://localhost:${server.address().port}/fgc-lab/`;
@@ -30,7 +29,6 @@ const root = path.resolve(__dirname, '../..');
     return p;
   };
   const version = async (p) => { await p.click('#more'); const shown = await p.locator('#version').innerText(); await p.click('#more'); return shown; };
-  const kept = (p) => p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   let p = await open();
 
   assert.equal(await p.locator('.sheet').count(), 0, 'nothing is said until you ask');
@@ -75,44 +73,32 @@ const root = path.resolve(__dirname, '../..');
   await p.click('#more');
   ok('R281 after a change the dot shows and the menu says where it is');
 
-  await kept(p);
-  down = true;
-  await context.setOffline(true);
+  // A browser left with the copy v2.2.0 kept: its worker answers from the store until it is removed.
+  const old = `const CACHE = 'fgc-lab-v2.2.0';
+self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['index.html', 'js/version.js']))));
+self.addEventListener('fetch', (e) => e.respondWith(caches.open(CACHE).then(async (c) => (await c.match(e.request, { ignoreSearch: true })) || fetch(e.request))));`;
+  const removal = fs.readFileSync(path.join(dir, 'sw.js'));
+  fs.writeFileSync(path.join(dir, 'sw.js'), old);
+  await p.evaluate(() => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready));
   await p.reload();
   await p.locator('body[data-ready]').waitFor();
-  await p.click('#tab-moves');
-  assert.ok(await p.locator('#main').innerText().then((t) => t.length > 200));
-  await p.selectOption('#game', 'sf6');
-  await p.click('#tab-practice');
-  assert.ok(await p.locator('#main').innerText().then((t) => t.length > 200));
-  ok('R273 after one visit it opens and works with no internet');
-  await context.setOffline(false);
-  down = false;
-
-  // A release with a file that isn't the one built is not taken: the old copy stays whole.
   release('v9.1.0');
-  spoiled = 'js/screens/about.js';
+  assert.ok(removal.length > 0);
   await p.reload();
   await p.locator('body[data-ready]').waitFor();
-  await p.evaluate(() => navigator.serviceWorker.ready.then((r) => r.update()).catch(() => {}));
-  await p.waitForTimeout(1500);
-  assert.deepEqual(await p.evaluate(() => caches.keys().then((k) => k.filter((x) => x.endsWith('v9.0.0')))), ['fgc-lab-v9.0.0']);
-  assert.equal(await version(p), 'Version v9.0.0');
-  ok('R274 a release that arrives broken is not used');
-
-  spoiled = '';
-  await p.evaluate(() => navigator.serviceWorker.ready.then((r) => r.update()));
-  await p.waitForFunction(() => navigator.serviceWorker.getRegistration().then((r) => !!r.waiting));
+  await p.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration()) && !(await caches.keys()).length);
   await p.reload();
   await p.locator('body[data-ready]').waitFor();
-  assert.equal(await version(p), 'Version v9.0.0', 'an open page is not changed under you');
-  await p.close();
-  const spare = await context.newPage();
-  await spare.waitForTimeout(1500);
-  p = await open();
   assert.equal(await version(p), 'Version v9.1.0');
-  assert.deepEqual(await p.evaluate(() => caches.keys()), ['fgc-lab-v9.1.0']);
-  ok('R274 a new release is used from the next opening, and the old copy goes');
+  assert.ok(await p.locator('#more.dot').count(), 'your changes are still there');
+  ok('R297 an old offline copy removes itself and your data stays');
+
+  release('v9.2.0');
+  await p.reload();
+  await p.locator('body[data-ready]').waitFor();
+  assert.equal(await version(p), 'Version v9.2.0');
+  assert.equal(await p.evaluate(() => navigator.serviceWorker.getRegistrations().then((r) => r.length)), 0);
+  ok('R296 a release shows on reload, and no copy is kept');
 
   assert.deepEqual(errors, []);
   await browser.close();
