@@ -12,7 +12,7 @@ const ready = (async () => {
   render();
   document.body.dataset.ready = '1';
 })();
-// Served as a web page, the app keeps itself for use with no internet. From a downloaded copy there is nothing to keep.
+// Earlier versions kept an offline copy. A browser that still has one is asked to fetch sw.js, which removes it.
 if (navigator.serviceWorker && window.isSecureContext && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('sw.js').catch(() => { /* it still works while connected */ });
+  navigator.serviceWorker.getRegistration().then((old) => old && old.update()).catch(() => { /* next visit */ });
 }

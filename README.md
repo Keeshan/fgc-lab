@@ -10,7 +10,7 @@ Unofficial fan tool, not affiliated with Bandai Namco or Capcom.
 
 ## Get it
 
-Open **[keeshan.github.io/fgc-lab](https://keeshan.github.io/fgc-lab/)** on a computer or phone. There is nothing to install, and after the first visit it works with no internet. What you change stays in that browser: **•••**, **Save** keeps a copy.
+Open **[keeshan.github.io/fgc-lab](https://keeshan.github.io/fgc-lab/)** on a computer or phone. There is nothing to install; it needs internet to open. What you change stays in that browser: **•••**, **Save** keeps a copy.
 
 Or download the source and open `src/index.html`.
 

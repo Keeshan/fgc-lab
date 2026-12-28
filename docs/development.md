@@ -13,7 +13,7 @@ Plain JavaScript, HTML and CSS. No build step: open `src/index.html`.
 | `src/js/screens/` | what you see |
 | `src/js/ui/` | small pieces the screens are made of |
 | `src/js/packs/` | the games |
-| `src/sw.js` | keeps the page for use with no internet |
+| `src/sw.js` | removes the offline copy earlier versions kept |
 | `scripts/` | the web page build, data imports, a one-page build |
 | `tests/` | `unit/`, `browser/`, `fixtures/` |
 

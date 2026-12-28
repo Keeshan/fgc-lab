@@ -12,6 +12,6 @@
   }
   // Written while the page is still being read, so each file is there before the scripts that need it.
   const load = (names) => document.write(names.filter((n) => /^[a-z0-9-]+\/[a-z0-9\/-]+\.js$/.test(n))
-    .map((n) => `<script src="js/packs/${n}"><\/script>`).join(''));
+    .map((n) => `<script src="js/packs/${n}${/^v\d/.test(root.APP_VERSION) ? '?v=' + root.APP_VERSION : ''}"><\/script>`).join(''));
   root.PackFiles = { files, add, load };
 })(this);

@@ -1607,18 +1607,15 @@ test('R269 marks still in the layout before the matchup files are deleted too', 
 
 // ---- the web page
 const site = (dir, version = 'v9.0.0') => execFileSync('python3', ['-B', path2.join(__dirname, '../../scripts/site.py'), '--root', dir, '--version', version, '--out', path2.join(dir, 'out')], { encoding: 'utf8', stdio: 'pipe' });
-test('R271 R272 R274 the built page holds the version, and every file with its hash', () => {
+test('R271 R272 R298 the built page holds the version, in the address of every script and style', () => {
   const dir = copyApp();
   site(dir);
-  const out = (f) => fs2.readFileSync(path2.join(dir, 'out', f));
-  assert.match(out('js/version.js').toString(), /APP_VERSION = "v9\.0\.0"/);
-  const worker = out('sw.js').toString();
-  assert.match(worker, /const VERSION = "v9\.0\.0";/);
-  const kept = JSON.parse(/const FILES = (\{[\s\S]*?\n\});/.exec(worker)[1]);
-  for (const f of ['index.html', 'js/version.js', 'js/screens/about.js', 'js/packs/tekken8/game.js']) {
-    assert.equal(kept[f], require('crypto').createHash('sha256').update(out(f)).digest('hex'), f);
-  }
-  assert.ok(!('sw.js' in kept) && fs2.existsSync(path2.join(dir, 'out/.nojekyll')));
+  const out = (f) => fs2.readFileSync(path2.join(dir, 'out', f)).toString();
+  assert.match(out('js/version.js'), /APP_VERSION = "v9\.0\.0"/);
+  const named = out('index.html').match(/(?:src|href)="(?:js|css)\/[^"]+"/g);
+  assert.ok(named.length > 10 && named.every((n) => n.endsWith('?v=v9.0.0"')), named);
+  assert.doesNotMatch(out('sw.js'), /addEventListener\('fetch'/);
+  assert.ok(fs2.existsSync(path2.join(dir, 'out/.nojekyll')));
   fs2.rmSync(dir, { recursive: true });
 });
 test('R280 a game file holding marks or results stops the release', () => {

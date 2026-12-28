@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Builds the web page from src/: writes the version, and gives sw.js the files to keep and their hashes.
+"""Builds the web page from src/: writes the version, and puts it in the address of every script and style.
 
   python3 scripts/site.py --version v2.0.0 --out dist
 
 It fails where a game file in src/ holds anyone's marks, results or answers, so that nothing of yours is published.
 """
 import argparse
-import hashlib
 import json
 import pathlib
 import re
@@ -35,14 +34,12 @@ def main():
             if '/matchups/' in name or name.endswith('/unplaced.js') or found:
                 sys.exit(f'{name} holds someone’s own practice{f" ({found[1] or found[2]})" if found else ""}: not published.')
     files['js/version.js'] = f'window.APP_VERSION = {json.dumps(a.version)};\n'.encode()
-    worker = files.pop('sw.js').decode('utf-8')
-    kept = {n: hashlib.sha256(d).hexdigest() for n, d in files.items()}
-    for was, now in (("const VERSION = 'dev';", f'const VERSION = {json.dumps(a.version)};'),
-                     ('const FILES = {};', f'const FILES = {json.dumps(kept, indent=1)};')):
-        if worker.count(was) != 1:
-            sys.exit(f'sw.js has no line: {was}')
-        worker = worker.replace(was, now)
-    files['sw.js'] = worker.encode()
+    # A newer page asks for its files by another address, so the browser can't answer with an older stored one.
+    page = files['index.html'].decode('utf-8')
+    page, found = re.subn(r'((?:src|href)="(?:js|css)/[^"?]+)"', rf'\1?v={a.version}"', page)
+    if not found:
+        sys.exit('index.html names no script or style')
+    files['index.html'] = page.encode()
     # Pages would otherwise run the files through Jekyll, which leaves some out.
     files['.nojekyll'] = b''
     for name, data in files.items():
