@@ -372,6 +372,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   // A question outlives a tap on a result and a short message.
   await page.evaluate(() => ask('An update?', [['Later', () => {}]]));
   if (!(await low.locator('button.shut').count())) await alt(low).click();
+  const ruled = await low.locator('.punishers label:has(input:checked) .input').innerText();
   await tapOn(low, 'Punish: does not work');
   assert.match(await page.locator('#note').innerText(), /An update\?/, 'a result leaves the question up');
   await low.locator('button:text-is("Change answer ›")').click();
@@ -381,7 +382,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   assert.match(await page.locator('#note').innerText(), /An update\?/, 'and it comes back after a short message');
   await page.click('#note >> text=Later');
   assert.ok(await page.locator('#note').isHidden());
-  await tapOn(low, 'Punish: not known');
+  await low.locator('button:has-text("Ruled out")').click();
+  await tapOn(low, `Restore ${ruled}`);
   ok('R262 a message waiting for you stays through a result and comes back after a short one');
   // The legend never gets shorter while you practise, so nothing under it moves.
   await page.setViewportSize({ width: 320, height: 640 });
