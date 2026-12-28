@@ -35,6 +35,21 @@ const root = path.resolve(__dirname, '../..');
 
   assert.equal(await p.locator('.sheet').count(), 0, 'nothing is said until you ask');
   assert.equal(await p.locator('#disk, #update, #send').count(), 0);
+  const centre = async (at) => { const r = await p.locator(at).boundingBox(); return { ...r, mid: r.y + r.height / 2 }; };
+  const poc = await centre('#poc'), name = await centre('.brand b');
+  assert.equal(await p.locator('#poc').innerText(), 'POC');
+  assert.ok(Math.abs(poc.mid - name.mid) <= 2, 'level with the name');
+  assert.ok(poc.x < 20 && poc.x + poc.width < name.x && poc.height <= 13, 'small, at the left, clear of the name');
+  const size = p.viewportSize();
+  for (const width of [320, 360, 480, 540, 1280]) {
+    await p.setViewportSize({ width, height: size.height });
+    const tag = await centre('#poc'), title = await centre('.brand b'), i = await centre('#info'), words = await centre('.brand span');
+    assert.ok(Math.abs(tag.mid - title.mid) <= 2, `level at ${width}`);
+    assert.ok(tag.x + tag.width < Math.min(title.x, words.x), `clear of the words at ${width}`);
+    assert.ok(Math.max(title.x + title.width, words.x + words.width) <= i.x || words.y >= i.y + i.height, `clear of the i at ${width}`);
+  }
+  await p.setViewportSize(size);
+  ok('R283 a small POC tag sits at the left, level with the app name');
   await p.click('#info');
   const said = await p.locator('.sheet.about').innerText();
   for (const text of ['Find what beats your opponent’s moves.', 'Tick the moves that hit you', 'The problem:', 'architecture governance', 'cloud sessions', 'View the code', 'Version v9.0.0']) assert.ok(said.includes(text), text);
