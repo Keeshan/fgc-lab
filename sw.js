@@ -1,8 +1,8 @@
 // Keeps one version of the app for use with no internet. scripts/site.py fills in the version and the files.
-const VERSION = "v2.0.0";
+const VERSION = "v2.0.1";
 const FILES = {
- "css/app.css": "002b5d9c77a2c35f760160f9ca8ed77c24476c3c68baba508160226d06fdc584",
- "index.html": "1ca2ab9a8a39b2a34438acf302568e802494c3b4deeeb74d8822775f43d4c51a",
+ "css/app.css": "b01c880d2fc5e4b2b5d30a154707c190b831d32004289234bbdf9ac12eacbce7",
+ "index.html": "5238e355086db5206d57ced8945d071db3aa27755b4b2ee2b1803ca849106084",
  "js/advice/common/answers.js": "cf5227d16f6f6d3ecd27c2fc4b8de75147438691a513c77cda4c11cd02219eba",
  "js/advice/common/checks.js": "04e1ba6c6fc12fe7529536bc8e10395e6dd46140aee215b33cedd77b1fbc3d6a",
  "js/advice/common/rules.js": "b2bc65595fbd59e9a35bb71d8eca44055954b7c0b79c1a6d3063cd6e9d03f476",
@@ -118,7 +118,7 @@ const FILES = {
  "js/ui/layout.js": "4cd8423a4ff9f41b50173ca98730018735bbf316f40dc0f5b4f4acec9e386c1c",
  "js/ui/terms.js": "45165df542432c6ede9e75ffbb01435ee5e36ed8a9fc9b42e115e3e228ffe5ab",
  "js/ui/ui.js": "a449f665d4e79f99f4c2a9db05ba1823dbe333e422f2a864e19d68bb663c4233",
- "js/version.js": "0fd9f7fc83988db6c929a3760c6cc86a2dc1aeccf7fae4bf5b88d44921fef295"
+ "js/version.js": "6120b4a06811cbd8652788451715ccf284ecf2842baffe1d920e7b0fe351c60b"
 };
 const CACHE = 'fgc-lab-' + VERSION;
 const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
