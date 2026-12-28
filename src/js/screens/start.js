@@ -1,6 +1,6 @@
 // The game on screen, what belongs to it, and the helpers every screen uses.
 // The screens are classic scripts that share one scope: index.html loads them in order.
-const M = window.Model, I = window.Importer, L = window.Layout, Games = window.Games, Store = window.Store, Files = window.Files, Sync = window.Sync, Split = window.Split, R = window.Rules, Editor = window.Editor;
+const M = window.Model, I = window.Importer, L = window.Layout, Games = window.Games, Store = window.Store, Split = window.Split, R = window.Rules, Editor = window.Editor;
 // The game on screen: its pack, its rules, how its list is shown, its move rows and your data for it.
 let game, S, C, rows, store, view, SIDES, TIP, GROUPS;
 const { name: appName, tagline } = Model.APP;
@@ -24,36 +24,13 @@ const loaded = () => shelf.list().filter((p) => !window.Pack.check(p) && !Games.
 const exists = (id) => Games.preloaded(id) || loaded().some((p) => p.id === id);
 // The screen for changing the game or its advice rules, when one is up, and what is being typed there.
 let screen = '', ui = {};
-// The folder the games are kept in, or null. state: off (not read yet), on, or wrong (not the app's).
-let folder = null, sync = null;
-// Each game as it stands in that folder: { id, pack, data, screen, state, path }.
-const disk = new Map();
-let fileStore = null;
-// The games you removed, and whether to offer the folder.
-let removed = [], offering = true;
-// Said once per start: characters an update left alone, and old files that couldn't be read.
-const warnings = new Set();
-// The Windows app, which needs no folder picking.
-const hosted = window.__TAURI__ && window.__TAURI__.core;
 // The app comes with no notes of anyone's. The tests hand it a matchup to work with.
 const example = window.Sample || M.empty();
-// Set while the browser's copy of a game is also in its files, so the files win.
-const IN_FILES = 'matchup-in-files:', BEFORE = 'matchup-before-files:', ASIDE = 'matchup-set-aside:';
-const note = (key, value) => { try { if (value === null) storage.removeItem(key); else storage.setItem(key, value); return true; } catch (e) { return false; } };
-const stored = (key) => { try { return storage.getItem(key); } catch (e) { return null; } };
-// Copies set aside under a key. Another is added beside them, never over one. False when it couldn't be kept.
-const copies = (key) => {
-  const held = stored(key);
-  if (!held) return [];
-  try { const { copies: list } = JSON.parse(held); return Array.isArray(list) ? list : [held]; } catch (e) { return [held]; }
-};
-const keepCopy = (key, text) => { const held = copies(key); return held.includes(text) || note(key, JSON.stringify({ copies: [...held, text] })); };
-const ready_ = (d) => d.state === 'saved' || d.state === 'saving';
 // The game's pack as it is now: what is stored points to its moves by ID.
-const packOf = (id) => (disk.get(id) || {}).pack || (Games.preloaded(id) ? Games.built[id].moves : shelf.get(id));
+const packOf = (id) => Games.preloaded(id) ? Games.built[id].moves : shelf.get(id);
 // Data saved against older game data is brought up to date.
 const upgrade = (id) => (d) => {
-  const pack = (disk.get(id) || {}).pack || (Games.preloaded(id) ? Games.built[id].moves : loaded().find((p) => p.id === id));
+  const pack = Games.preloaded(id) ? Games.built[id].moves : loaded().find((p) => p.id === id);
   if (!pack) return;
   const rows = window.Pack.rows(pack);
   M.recase(d, rows);
@@ -76,14 +53,13 @@ function dress() {
 // What a game is called: you may have renamed one that comes with the app.
 function gameName(id) {
   if (id === game.id) return game.name;
-  const d = disk.get(id), data = d && d.data || Store.create(storage, M.empty(), undefined, { id }).data;
+  const { data } = Store.create(storage, M.empty(), undefined, { id });
   return (Games.changes(id, data.gameRules) || {}).name || Games.built[id].game.name;
 }
 // Everything that belongs to one game is set here, so nothing of one shows in another.
 function enter(id) {
-  // A game in the folder is the game. Otherwise one of yours is the copy the browser holds.
-  const d = disk.get(id);
-  const file = (d && d.pack) || (Games.preloaded(id) ? null : loaded().find((p) => p.id === id));
+  // One of yours is the copy the browser holds.
+  const file = Games.preloaded(id) ? null : loaded().find((p) => p.id === id);
   game = Games.of(file || Games.preloaded(id) ? id : Games.FIRST, file);
   base = game;
   const rulebook = game.rules.rulebook;
@@ -95,17 +71,12 @@ function enter(id) {
   GROUPS = game.groups || M.GROUPS;
   window.Terms.use(game.terms);
   const first = game.id === Games.FIRST, own = game.id;
-  // Before you write anything of your own, what the repo holds is shown. With the folder, only the files are.
+  // Before you write anything of your own, what the repo holds is shown.
   const repo = Games.preloaded(own) && Games.built[own];
   const kept = repo && repo.yours ? repo.data : M.empty();
-  const sample = folder ? M.empty() : !first ? kept : repo.yours ? Split.withExample(kept, example) : example;
-  store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own),
-    hold: () => held(), saved: () => changed(own) });
-  // What the files hold is your data, a change still waiting to be written included.
-  const now = disk.get(own);
-  if (folder && now && now.data && now.state !== 'nocopy') store.use(now.data);
-  // In the browser only: where there are files, they are yours as they stand.
-  if (first && !window.Sample && !hosted && !folder && stored(IN_FILES + own) === null) {
+  const sample = !first ? kept : repo.yours ? Split.withExample(kept, example) : example;
+  store = Store.create(storage, sample, upgrade(own), { id: own, pack: Games.preloaded(own) ? undefined : game.file, moves: () => packOf(own) });
+  if (first && !window.Sample) {
     const left = Split.withoutStarter(store.data);
     if (left !== store.data) store.use(left);
   }
@@ -154,13 +125,9 @@ const say = (msg, undo) => {
 };
 // Do it at once, and offer the way back, instead of asking first.
 const undoable = (msg, act) => {
-  if (held()) return say(held());
-  const before = store.snapshot(), id = game.id, pack = disk.has(id) && disk.get(id).pack;
+  const before = store.snapshot();
   if (act() === false) return;
   say(msg, () => {
-    const d = disk.get(id);
-    // A corrected value went into the game itself, so the game goes back as well.
-    if (d && pack && d.pack !== pack && id === game.id) { d.pack = pack; readMoves(pack); }
     store.restore(before);
     showMatchup();
     unsay();

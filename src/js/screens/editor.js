@@ -1,4 +1,4 @@
-// Pieces of Edit, Settings and Open: characters and game rules, advice rules, and the folder.
+// Pieces of Edit, Settings: characters and game rules, and advice rules.
 // Text always goes in as text.
 (function (root) {
   const M = root.Model, R = root.Rules, Games = root.Games;
@@ -224,8 +224,6 @@
       h('div', { class: 'small dim' }, `${GROUP[r.group]}. When: ${whenText(r)}. Do: ${doText(r)}.`), own.has(r.id) ? null : h('div', { class: 'small dim' }, 'Came with the game'), switches(r.id),
       actions(button('Edit', () => open(r, r.id), { 'aria-label': 'Edit ' + r.name }),
         button('Copy', () => open({ ...r, name: (r.name || r.because) + ' (copy)' }, 'r-' + M.uid()), { 'aria-label': 'Copy ' + r.name }),
-        own.has(r.id) && ctx.links.game ? button('Put in the game file', () => ctx.savePack((pack) => { pack.advice = [...(pack.advice || []).filter((x) => x.id !== r.id), M.clone(r)]; },
-          'Rule moved into the game file.', (d) => { d.rules = (d.rules || []).filter((x) => x.id !== r.id); }), { 'aria-label': 'Put in the game file: ' + r.name }) : null,
         own.has(r.id) ? button('Delete', () => ctx.saveData((d) => { d.rules = d.rules.filter((x) => x.id !== r.id); }, 'Rule deleted.'), { 'aria-label': 'Delete ' + r.name }) : null)));
     const hidden = R.listed(g.rules.rulebook).filter((r) => !R.listed(g.rules.rulebook, g.rules.mechanics).some((x) => x.id === r.id)).map((r) => r.name);
     // Rules switched off for one move, or for another matchup.
@@ -243,28 +241,5 @@
       elsewhere.length ? [h('h2', {}, 'Switched off elsewhere'), elsewhere] : null] };
   }
 
-  // ---- the files on your disk
-  function files(ctx) {
-    const { game: g, folder } = ctx, title = h('h1', {}, 'Your folder');
-    if (!ctx.canWrite && !ctx.hosted) {
-      return { controls: [title], body: [h('p', {}, 'This browser can’t write to files on your disk. Chrome and Edge on a computer can.'),
-        h('p', {}, 'Here, use Save under •••.')] };
-    }
-    const about = [h('h2', {}, `Files for ${g.name}`),
-      h('p', { class: 'small' }, `Everything is in the app’s js/packs/${g.id}/ folder: one file per character, one per matchup, and the game’s rules and your settings.`),
-      h('p', { class: 'small' }, 'Your notes are in those files. Anyone who has them can read your notes.')];
-    if (ctx.hosted) return { controls: [title], body: [h('p', {}, 'This app reads and writes the app folder beside it.'), ...about] };
-    if (!folder) {
-      return { controls: [title], body: [
-        h('p', {}, 'Pick the repo, or the app folder in it, once. Every change is then written to its file straight away.'),
-        actions(button('Choose the app folder', ctx.chooseFolder, { class: 'primary' })), ...about] };
-    }
-    return { controls: [title], body: [
-      h('p', {}, `Using the folder ${folder.name}.${folder.state === 'on' ? '' : ' It is not connected.'}`),
-      actions(folder.state === 'on' ? null : button('Reconnect', ctx.reconnectFolder, { class: 'primary' }),
-        button('Choose another folder', ctx.chooseFolder), button('Stop using the folder', ctx.stopFolder)),
-      ...about] };
-  }
-
-  root.Editor = { characters, rulesOfGame, builtInRules, rules, files };
+  root.Editor = { characters, rulesOfGame, builtInRules, rules };
 })(this);

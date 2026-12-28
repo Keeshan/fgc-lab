@@ -1,5 +1,7 @@
 # Using FGC Lab
 
+The small **i** at the top says what the app is and why it exists.
+
 - **Practice:** pick you and your opponent, tick the moves that hit you, then tap **Start practice**.
 - **Moves:** one character's full move list with frame data.
 
@@ -24,13 +26,11 @@ A line with nothing from you starts at what the data says, and says so until you
 | Under **•••** | Does |
 |---|---|
 | **New** | a game pack of your own, empty or copied from another |
-| **Open** | a game pack or a saved file, or the folder your games are kept in |
+| **Open** | a game pack or a file you saved |
 | **Save** | **With my notes** (everything: moves, your play, practice, settings; Open brings it back) or **Without my notes** (moves and rules only, safe to share) |
 | **Edit** | the one editor, with **Save** and **Cancel** |
 | **Settings** | **Advice** (rules, react frames, reaction guide, practice tip), **Look** (colours, themes, what shows) |
 | **Reset** | puts the app back as it came and keeps nothing of yours, after asking (see [Reset](#reset)) |
-| **Update** | Windows app only: gets the latest from GitHub (see [Windows app](windows-app.md)) |
-| **Send to GitHub** | Windows app only: gathers your changes for you to upload (see [Windows app](windows-app.md)) |
 | **Delete** | removes a game pack you made or opened, with Undo and its backup |
 
 ## Edit
@@ -39,11 +39,11 @@ A line with nothing from you starts at what the data says, and says so until you
 - **Matchup:** you against one opponent. Your answer, follow-ups, group, punish pick, how to beat it, tips, groups, pasted notes and lines it couldn't place. The move's own facts are read only here.
 - **Characters** and **Rules:** add, rename and remove characters; set the game's name, button and stance names, hit levels and mechanics.
 
-One move is open at a time. Nothing is kept until **Save**, which can be undone. Saved changes go to the browser, or to the app folder where one is in use.
+One move is open at a time. Nothing is kept until **Save**, which can be undone. Saved changes go to the browser.
 
-Tekken 8 and Street Fighter 6 come with the app. Without the app folder their numbers, names and values can be corrected, but their commands and characters can't: make a copy (**Characters**, **Make a copy**, or **New**).
+Tekken 8 and Street Fighter 6 come with the app. Their numbers, names and values can be corrected, but their commands and characters can't: make a copy (**Characters**, **Make a copy**, or **New**).
 
-Their rules can be changed (**Rules**); only what differs is kept, in `game.js` with the folder, and **Back to the original rules** removes it. A level's name is how moves are marked, so renaming or removing one leaves their advice reading the old mark, and the tab says so. How a level is blocked sets the "Block" line. Unticking a mechanic stops the ready-made advice that needs it, after asking.
+Their rules can be changed (**Rules**); only what differs is kept, and **Back to the original rules** removes it. A level's name is how moves are marked, so renaming or removing one leaves their advice reading the old mark, and the tab says so. How a level is blocked sets the "Block" line. Unticking a mechanic stops the ready-made advice that needs it, after asking.
 
 ## Hit icons
 
@@ -57,7 +57,7 @@ Outside **Edit** the sidestep icons are **L**, **R** and **B** (either way). An 
 
 ## Reset
 
-**•••**, **Reset** deletes your notes, answers, marks, added fields, settings and game packs, with no backup. In the Windows app it downloads a fresh copy first (latest release, files from `main`), and files you added go too, sent to GitHub or not. Nothing is deleted unless the download is complete and the new app opens. In a browser it clears only what the browser holds: files on disk are not changed.
+**•••**, **Reset** deletes your notes, answers, marks, added fields, settings and game packs from this browser, with no backup. Files you saved are not changed.
 
 ## Games and packs
 
@@ -89,4 +89,4 @@ After a duck the app names a follow-up. Set your own follow-up per move in **Edi
 
 ## Saving a copy
 
-Changes are kept in the browser. **Save** names the file by matchup and date. In Safari, set **Settings, General, File download location** to **Ask for each download** to choose the folder.
+Changes are kept in the browser, which can delete them. **Save** names the file by matchup and date. In Safari, set **Settings, General, File download location** to **Ask for each download** to choose the folder.

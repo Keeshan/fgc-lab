@@ -125,8 +125,8 @@ test('STD-001 STD-002 no remote addresses and no secrets in the app', () => {
   const app = __dirname + '/../../src/';
   const scripts = fs.readdirSync(app + 'js', { recursive: true }).filter((f) => f.endsWith('.js') && !/packs[\\/].*[\\/](characters|matchups)/.test(f)).map((f) => 'js/' + f);
   for (const f of ['index.html', 'css/app.css', ...scripts]) {
-    // The Windows app's own channel to itself is the one address allowed.
-    const text = fs.readFileSync(app + f, 'utf8').replace('connect-src ipc: http://ipc.localhost;', '');
+    // The one address is a link a person taps, to the public code. Nothing is fetched from it.
+    const text = fs.readFileSync(app + f, 'utf8').replace("href: 'https://github.com/Keeshan/fgc-lab'", '');
     assert.doesNotMatch(text, /https?:\/\/|fetch\(|XMLHttpRequest/, f);
     assert.doesNotMatch(text, /AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*KEY|(password|api[_-]?key|secret)\s*[:=]\s*['"]/i, f);
   }
@@ -958,20 +958,9 @@ test('review F19 every preloaded game has ready rules for a slow move and a miss
 });
 
 // ---- the games as folders of small files
-const Split = require('../../src/js/core/split.js'), Sync = require('../../src/js/core/sync.js');
+const Split = require('../../src/js/core/split.js');
 const fs2 = require('fs'), os2 = require('os'), path2 = require('path'), { execFileSync } = require('child_process');
 const APP = path2.join(__dirname, '../../src');
-// The four file calls over a real folder, as app/ is reached.
-function folderAt(root) {
-  const at = (p) => path2.join(root, p);
-  return {
-    list: async (p) => fs2.existsSync(at(p)) ? fs2.readdirSync(at(p), { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
-      .map((e) => path2.relative(root, path2.join(e.parentPath || e.path, e.name)).split(path2.sep).join('/')).sort() : [],
-    read: async (p) => fs2.existsSync(at(p)) ? fs2.readFileSync(at(p), 'utf8') : null,
-    write: async (p, text) => { fs2.mkdirSync(path2.dirname(at(p)), { recursive: true }); fs2.writeFileSync(at(p), text); },
-    remove: async (p) => fs2.rmSync(at(p), { force: true }),
-  };
-}
 const copyApp = () => { const dir = fs2.mkdtempSync(path2.join(os2.tmpdir(), 'app-')); fs2.cpSync(APP, path2.join(dir, 'src'), { recursive: true }); return dir; };
 const everyFile = (dir) => Object.fromEntries(fs2.readdirSync(dir, { recursive: true }).filter((f) => fs2.statSync(path2.join(dir, f)).isFile()).sort()
   .map((f) => [f, fs2.readFileSync(path2.join(dir, f), 'utf8')]));
@@ -984,26 +973,6 @@ test('R129 the shipped files are written exactly as the app writes them, and hol
       assert.equal(Split.text(`${id}/${name}`, value, pack.source.name), fs2.readFileSync(path2.join(APP, 'js/packs', id, name), 'utf8'), name);
     }
   }
-});
-test('R129 R130 a first answer makes one matchup file, and a corrected value replaces the one in the move', async () => {
-  const dir = copyApp(), sync = Sync.create(folderAt(path2.join(dir, 'src')), { listed: ['tekken8', 'sf6'] });
-  const { pack, data, screen } = await sync.load('tekken8');
-  data.notes.push({ id: 'n1', kind: 'tips', me: 'Jin', them: 'Law', text: 'mine' });
-  assert.equal((await sync.save('tekken8', pack, data, screen)).state, 'saved');
-  assert.deepEqual(sync.changed(), ['js/packs/files.js', 'js/packs/tekken8/matchups/jin/vs-law.js']);
-  const law = pack.characters.find((c) => c.name === 'Law'), move = law.moves.find((m) => m.startup && !m.follows);
-  data.frames = { Law: { [M.command(move.input)]: { startup: 'i99' } } };
-  const fixed = Split.join(Split.split(pack, data, screen));
-  assert.equal(fixed.pack.characters.find((c) => c.name === 'Law').moves.find((m) => m.input === move.input).startup, 'i99');
-  assert.equal(fixed.data.frames, undefined);
-  fs2.rmSync(dir, { recursive: true });
-});
-test('R133 an older copy is carried in with nothing lost, and what differed is listed', () => {
-  const { moves: pack, data } = Games.built.tekken8;
-  const other = { ...M.empty(), notes: [{ id: 'o1', kind: 'tips', me: 'Jin', them: 'Law', text: 'from the browser' }], focus: ['x'] };
-  const carried = Sync.carry(pack, data, [{ data: other }]);
-  assert.ok(carried.data.notes.some((n) => n.text === 'from the browser'));
-  assert.ok(carried.data.focus.includes('x'));
 });
 test('R134 a refresh leaves a character you edited byte for byte, and says so', () => {
   const dir = fs2.mkdtempSync(path2.join(os2.tmpdir(), 'pack-'));
@@ -1064,56 +1033,6 @@ test('review F7 anti-air and wake-up picks say what they cost, from the data onl
   assert.doesNotMatch(why(rows('Upper', '623P', { ...air, driveGain: '1000' }, '', 'special')), /Needs/);
 });
 
-test('R144 R145 the release zip holds everything in app/, your notes included', () => {
-  const dir = copyApp(), tool = path2.join(__dirname, '../../scripts/release.py'), out = path2.join(dir, 'out');
-  const notes = path2.join(dir, 'src/js/packs/tekken8/matchups/jin/vs-law.js');
-  fs2.mkdirSync(path2.dirname(notes), { recursive: true });
-  fs2.writeFileSync(notes, Split.text('tekken8/matchups/jin/vs-law.js', { me: 'Jin', them: 'Law', notes: [{ id: 'n', text: 'secretnote' }] }));
-  const shipped = path2.join(dir, 'src/js/packs/tekken8/game.js'), plain = fs2.readFileSync(shipped, 'utf8').replace(/\r\n/g, '\n');
-  fs2.writeFileSync(shipped, plain.replace(/\n\}\);\n$/, ',\n"settings":{"me":"Law"}\n});\n'));
-  fs2.mkdirSync(path2.join(dir, 'src/.app-data'), { recursive: true });
-  fs2.writeFileSync(path2.join(dir, 'src/.app-data/profile'), 'private');
-  fs2.writeFileSync(path2.join(dir, 'x.exe'), 'exe');
-  execFileSync('python3', ['-B', tool, '--root', dir, '--exe', path2.join(dir, 'x.exe'), '--exe-source', 'abc', '--version', 'v1', '--out', out]);
-  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab.zip'), path2.join(out, 'full/fgc-lab')]);
-  const held = everyFile(path2.join(out, 'full/fgc-lab'));
-  assert.ok(held['fgc-lab.exe'] && held['app/index.html'] && held['app/js/packs/sf6/game.js']);
-  assert.match(held['app/js/packs/tekken8/matchups/jin/vs-law.js'], /secretnote/);
-  assert.ok(!Object.keys(held).some((f) => f.includes('.app-data')));
-  // R171 R172: what the Update button compares with, and the checksum it verifies.
-  const crypto = require('crypto'), sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-  const manifest = JSON.parse(held['app/manifest.json']);
-  assert.deepEqual([manifest.version, manifest.exe], ['v1', 'abc']);
-  assert.deepEqual(manifest.bare, { 'js/packs/tekken8/game.js': sha(plain) });
-  assert.deepEqual(Object.keys(manifest.files).sort(), Object.keys(held).filter((f) => f.startsWith('app/') && f !== 'app/manifest.json').map((f) => f.slice(4)).sort());
-  for (const [f, sum] of Object.entries(manifest.files)) assert.equal(sha(held['app/' + f].replace(/\r\n/g, '\n')), sum, f);
-  assert.match(held['app/js/version.js'], /APP_VERSION = "v1"/);
-  const zip = path2.join(out, 'fgc-lab.zip');
-  assert.equal(fs2.readFileSync(zip + '.sha256', 'utf8').split(' ')[0], sha(fs2.readFileSync(zip)));
-  // An exe is taken from an earlier release only when built from the same source.
-  const reuse = (source) => execFileSync('python3', ['-B', tool, '--reuse', zip, '--exe-source', source, '--exe', path2.join(out, 'again.exe')], { stdio: 'pipe' });
-  reuse('abc');
-  assert.equal(fs2.readFileSync(path2.join(out, 'again.exe'), 'utf8'), 'exe');
-  assert.throws(() => reuse('other'));
-  // R171: the commit, shown with the version, and each file as git knows it, to tell what main has changed since.
-  const commit = 'abcdef0123456789abcdef0123456789abcdef01';
-  execFileSync('python3', ['-B', tool, '--root', dir, '--exe', path2.join(dir, 'x.exe'), '--exe-source', 'abc', '--version', 'v2', '--commit', commit, '--out', out]);
-  execFileSync('python3', ['-I', '-m', 'zipfile', '-e', path2.join(out, 'fgc-lab.zip'), path2.join(out, 'two/fgc-lab')]);
-  const two = everyFile(path2.join(out, 'two/fgc-lab')), second = JSON.parse(two['app/manifest.json']);
-  assert.equal(second.commit, commit);
-  assert.match(two['app/js/version.js'], /APP_VERSION = "v2 · abcdef0"/);
-  assert.equal(second.blobs['index.html'], execFileSync('git', ['hash-object', '--no-filters', path2.join(dir, 'src/index.html')], { encoding: 'utf8' }).trim());
-  assert.ok(!('js/version.js' in second.blobs));
-  fs2.rmSync(dir, { recursive: true });
-});
-test('R172 a game.js holding your settings is the shipped one once they are cut off, as the updater does it', () => {
-  const shipped = fs2.readFileSync(path2.join(APP, 'js/packs/tekken8/game.js'), 'utf8').replace(/\r\n/g, '\n');
-  const { moves: pack, data, game: screen } = Games.built.tekken8;
-  const mine = Split.text('tekken8/game.js', Split.split(pack, { ...data, me: 'Law', react: 20 }, screen)['game.js'], pack.source.name);
-  const at = mine.lastIndexOf(',\n"settings":');
-  assert.ok(at > 0 && mine.endsWith('\n});\n'));
-  assert.equal(mine.slice(0, at) + '\n});\n', shipped);
-});
 
 // Capitals mean a direction or button is held: they make two different moves.
 const twins = [['uf+4', 'plain'], ['UF+4', 'held'], ['df+3', 'only one']].map(([input, name]) => [input, name, 'm', '10', 'i12', '-12', '', '', '', '', '', '', '', [], {}]);
@@ -1644,4 +1563,37 @@ test('R269 marks still in the layout before the matchup files are deleted too', 
   files['settings.js'] = { version: M.VERSION };
   files['matchups/jin/vs-law.js'] = { me: 'Jin', them: 'Law', frames: { '1,1,1': { beatenBy: { sidestep: [{ side: 'left', hits: [3] }], duck: [{ hits: [2] }] }, tried: 'jab=no' } } };
   assert.deepEqual(Split.join(M.clone(files)).data.frames.Law['1,1,1'], { beatenBy: { duck: [{ hits: [2] }] } });
+});
+
+// ---- the web page
+const site = (dir, version = 'v9.0.0') => execFileSync('python3', ['-B', path2.join(__dirname, '../../scripts/site.py'), '--root', dir, '--version', version, '--out', path2.join(dir, 'out')], { encoding: 'utf8', stdio: 'pipe' });
+test('R271 R272 R274 the built page holds the version, and every file with its hash', () => {
+  const dir = copyApp();
+  site(dir);
+  const out = (f) => fs2.readFileSync(path2.join(dir, 'out', f));
+  assert.match(out('js/version.js').toString(), /APP_VERSION = "v9\.0\.0"/);
+  const worker = out('sw.js').toString();
+  assert.match(worker, /const VERSION = "v9\.0\.0";/);
+  const kept = JSON.parse(/const FILES = (\{[\s\S]*?\n\});/.exec(worker)[1]);
+  for (const f of ['index.html', 'js/version.js', 'js/screens/about.js', 'js/packs/tekken8/game.js']) {
+    assert.equal(kept[f], require('crypto').createHash('sha256').update(out(f)).digest('hex'), f);
+  }
+  assert.ok(!('sw.js' in kept) && fs2.existsSync(path2.join(dir, 'out/.nojekyll')));
+  fs2.rmSync(dir, { recursive: true });
+});
+test('R280 a game file holding marks or results stops the release', () => {
+  for (const [file, text] of [['js/packs/tekken8/characters/law.js', '{"beatenBy": {}}'], ['js/packs/tekken8/game.js', '"settings": {}'], ['js/packs/tekken8/matchups/jin/vs-law.js', '{}']]) {
+    const dir = copyApp();
+    fs2.mkdirSync(path2.dirname(path2.join(dir, 'src', file)), { recursive: true });
+    fs2.appendFileSync(path2.join(dir, 'src', file), '\n' + text);
+    assert.throws(() => site(dir), /not published/, file);
+    fs2.rmSync(dir, { recursive: true });
+  }
+});
+test('R278 R282 nothing of the Windows app or the folder is left in the app', () => {
+  const app = path2.join(__dirname, '../../src');
+  for (const f of fs2.readdirSync(app, { recursive: true }).filter((x) => /\.(js|html)$/.test(x) && !x.includes('packs'))) {
+    assert.doesNotMatch(fs2.readFileSync(path2.join(app, f), 'utf8'), /__TAURI__|showDirectoryPicker|Send to GitHub/, f);
+  }
+  for (const gone of ['src-tauri', 'app']) assert.ok(!fs2.existsSync(path2.join(__dirname, '../..', gone)), gone);
 });

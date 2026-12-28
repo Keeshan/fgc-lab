@@ -1,37 +1,14 @@
 // Keeping a game's pack.
 const refusedPack = () => 'Not saved: storage is full or blocked.' + Store.freeUp(storage);
-// Keeps a game's pack: in its files where the folder is connected, and in the browser for one of yours.
+// Keeps one of your games' packs in the browser.
 async function keepPack(pack) {
   const before = packOf(pack.id);
   if (before && before !== pack) Split.retire(before, pack); else Split.ids(pack);
-  if (removed.includes(pack.id)) await keepRemoved(removed.filter((x) => x !== pack.id));
   if (!Games.preloaded(pack.id)) await shelf.put(pack);
-  if (!folder || folder.state !== 'on') return;
-  let d = disk.get(pack.id);
-  if (!d) {
-    const there = await sync.load(pack.id);
-    d = { id: pack.id, data: there && !there.error ? there.data : M.empty(), screen: there && there.screen, state: 'saved' };
-    disk.set(pack.id, d);
-  }
-  d.pack = pack;
-  flush(d);
-}
-// A pack about to replace a game's files: what they held is set aside first, and the characters it changes
-// are named. Throws where the copy can be kept neither here nor as a download.
-async function keepReplaced(pack) {
-  if (!folder || folder.state !== 'on') return '';
-  const d = disk.get(pack.id), was = d ? d.pack : ((await sync.load(pack.id)) || {}).pack;
-  const changed = ((was || {}).characters || []).filter((c) => !Split.same(c, pack.characters.find((x) => x.name === c.name) || null)).map((c) => c.name);
-  if (!changed.length) return '';
-  const text = JSON.stringify({ game: pack.id, pack: was });
-  if (!keepCopy(ASIDE + pack.id, text)) await saveFile(`set-aside-${pack.id}.json`, text);
-  return ` Replaced: ${changed.join(', ')}. What the files held is set aside.`;
 }
 // Saves a change to the game on screen, with Undo. also(data) carries your notes along.
 async function savePack(change_, message, also) {
-  const id = game.id, d = disk.get(id);
-  if (held()) return say(held());
-  const before = d ? d.pack : shelf.get(id), next = M.clone(before), notes = store.snapshot();
+  const before = shelf.get(game.id), next = M.clone(before), notes = store.snapshot();
   change_(next);
   const problem = window.Pack.check(next) || (JSON.stringify(next).length > Games.MAX_PACK ? 'That makes the game too large to keep.' : '');
   if (problem) return say(problem);
@@ -44,3 +21,48 @@ async function savePack(change_, message, also) {
     reenter();
   });
 }
+
+// A new pack of your own, picked and open for editing.
+async function addGame(pack, message) {
+  try { await shelf.put(pack); } catch (e) { return say(refusedPack()); }
+  await keepPack(pack);
+  await switchTo(pack.id);
+  render();
+  startEditing('characters');
+  say(shelf.database ? message : `${message} ${NO_DATABASE}`);
+}
+function freeId(base) {
+  let id = base;
+  for (let n = 2; exists(id); n++) id = `${base}-${n}`;
+  return id;
+}
+// Empty, or a copy of a game. The game on screen takes your advice rules with it.
+function newGame(name, from) {
+  if (!name) return say('Give the game a name.');
+  if (!from) return addGame(Games.blank(freeId('my-' + M.uid()), name), `Made ${name}.`);
+  let source = from === game.id ? game : Games.of(from, loaded().find((p) => p.id === from));
+  if (from !== game.id && Games.preloaded(from)) source = Games.dressed(source, Store.create(storage, M.empty(), undefined, { id: from }).data.gameRules);
+  const pack = Games.toPack(source, null, from === game.id ? store.data.rules : []);
+  pack.id = freeId(pack.id);
+  pack.name = name;
+  return addGame(pack, `Made ${name}. Your notes stay with ${source.name}.`);
+}
+function copyGame() {
+  const pack = Games.toPack(game, null, store.data.rules);
+  pack.id = freeId(pack.id);
+  return addGame(pack, `Made ${pack.name}. Your notes stay with ${game.name}.`);
+}
+// What the pieces in editor.js work on. In Edit a change goes to the drafts; in Settings it is kept at once.
+const editorContext = () => {
+  const editing = screen === 'edit';
+  return {
+    game, ui, data: current(), rules: adviceRules(), builtIn: Games.preloaded(game.id), me: view.me, them: view.them, fields: game.fields || [],
+    characters: Object.keys(rows), movesOf: (c) => framesOf(c), render, say, pack: draftPack,
+    savePack: editing ? editPack : savePack,
+    saveData: (fn, message) => undoable(message, () => change(fn)),
+    // Game rules are written into the draft pack as you change them.
+    setPack: (fn) => { fn(draftPack); readMoves(draftPack); },
+    // A preloaded game's rules are kept with your data; the screens follow them as you type.
+    setRules: (changed) => { if (changed) draft.gameRules = changed; else delete draft.gameRules; dress(); $('editing').textContent = `Edit ${game.name}`; },
+  };
+};

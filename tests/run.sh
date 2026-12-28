@@ -14,3 +14,4 @@ node --test tests/unit/unit.js
 node tests/browser/browser.js
 node tests/browser/review.js
 node tests/browser/editing.js
+node tests/browser/web.js

@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Builds the web page from src/: writes the version, and gives sw.js the files to keep and their hashes.
+
+  python3 scripts/site.py --version v2.0.0 --out dist
+
+It fails where a game file in src/ holds anyone's marks, results or answers, so that nothing of yours is published.
+"""
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+# What only someone's own practice puts in a game file.
+YOURS = re.compile(r'"(beatenBy|tried|checked|answer|answers|punish|punish_[^"]*|after_[^"]*|tips|settings)"\s*:')
+
+
+def main():
+    args = argparse.ArgumentParser()
+    args.add_argument('--version', required=True)
+    args.add_argument('--out', required=True)
+    args.add_argument('--root', default=str(ROOT))
+    a = args.parse_args()
+    src, out = pathlib.Path(a.root) / 'src', pathlib.Path(a.out)
+    files = {p.relative_to(src).as_posix(): p.read_bytes() for p in sorted(src.rglob('*'))
+             if p.is_file() and not any(part.startswith('.') for part in p.relative_to(src).parts)}
+    for name, data in files.items():
+        if name.startswith('js/packs/') and name != 'js/packs/files.js':
+            found = YOURS.search(data.decode('utf-8'))
+            if '/matchups/' in name or name.endswith('/unplaced.js') or found:
+                sys.exit(f'{name} holds someone’s own practice{f" ({found[1]})" if found else ""}: not published.')
+    files['js/version.js'] = f'window.APP_VERSION = {json.dumps(a.version)};\n'.encode()
+    worker = files.pop('sw.js').decode('utf-8')
+    kept = {n: hashlib.sha256(d).hexdigest() for n, d in files.items()}
+    for was, now in (("const VERSION = 'dev';", f'const VERSION = {json.dumps(a.version)};'),
+                     ('const FILES = {};', f'const FILES = {json.dumps(kept, indent=1)};')):
+        if worker.count(was) != 1:
+            sys.exit(f'sw.js has no line: {was}')
+        worker = worker.replace(was, now)
+    files['sw.js'] = worker.encode()
+    # Pages would otherwise run the files through Jekyll, which leaves some out.
+    files['.nojekyll'] = b''
+    for name, data in files.items():
+        path = out / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    print(f'{len(files)} files in {out}')
+
+
+if __name__ == '__main__':
+    main()
