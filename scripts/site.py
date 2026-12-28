@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # What only someone's own practice puts in a game file.
 YOURS = re.compile(r'"(beatenBy|tried|checked|answer|answers|punish|punish_[^"]*|after_[^"]*|tips|settings)"\s*:')
 # The same in a character file, where only you add these. A move's "notes" are the wiki's text; a list of them is yours.
-IN_CHARACTER = re.compile(r'"(myNote|combo|key|advice|title|fields)"\s*:|"(notes)"\s*:\s*\[')
+IN_CHARACTER = re.compile(r'"(myNote|combo|key|advice|title|fields|number)"\s*:|"(notes)"\s*:\s*\[')
 
 
 def main():
