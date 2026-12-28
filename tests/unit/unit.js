@@ -1400,7 +1400,7 @@ test('R254 the punish line is on the best one you found to work, else the best t
   const at = (tried, pick) => C.checks({ level: 'l', tags: 'hom', me: 'Jin', entry: { tried }, punishable: true, punishes: ['a', 'b', 'c'], pick })[0];
   assert.equal(at().command, 'a');
   assert.equal(at('punish Jin c=yes;punish Jin b=yes').command, 'b');
-  assert.equal(at('punish Jin a=no').command, 'a');
+  assert.equal(at('punish Jin a=no').command, 'b', 'R284: ruled out');
   assert.equal(at('punish Jin b=yes', 'c').command, 'c');
   assert.deepEqual(at().commands, ['a', 'b', 'c']);
 });
@@ -1435,6 +1435,15 @@ test('R261 a punish that whiffs is off this move’s list until brought back, an
   assert.equal(said(''), 'Block it, then a');
   assert.equal(said('punish Jin a=whiffs'), 'Block it, then b');
   assert.equal(said('punish Jin a=whiffs;punish Jin b=whiffs'), 'Block it');
+});
+test('R284 R286 R287 punishes marked no or whiffs are ruled out, and ones that worked come first', () => {
+  const C = require('../../src/js/advice/common/checks.js');
+  const line = (tried, pick) => C.checks({ level: 'l', tags: 'hom', me: 'Jin', entry: { tried }, punishable: true, punishes: ['a', 'b', 'c', 'd'], pick })[0];
+  const some = line('punish Jin a=no;punish Jin b=whiffs;punish Jin d=yes');
+  assert.deepEqual([some.commands, some.hidden, some.command], [['d', 'c'], ['a', 'b'], 'd']);
+  assert.equal(line('punish Jin a=no', 'a').command, 'b', 'one you were looking at is not picked once ruled out');
+  const none = line('punish Jin a=no;punish Jin b=no;punish Jin c=whiffs;punish Jin d=no');
+  assert.deepEqual([none.commands, none.command, none.yours], [[], undefined, 'no']);
 });
 test('R253 a duck starts from what the notes say: duckable, jails or unknown', () => {
   const C = require('../../src/js/advice/common/checks.js');

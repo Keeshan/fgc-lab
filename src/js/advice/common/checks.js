@@ -93,11 +93,12 @@
       .filter((l) => (l.hit > 1 && (data.jabs[l.hit] || (l.hit === 2 && open))) || mine(l)));
     if (punishable && punishes.length) {
       const key = (c) => `punish ${me} ${c}`;
-      // One that whiffs can't reach after this move: it is not offered again until you bring it back.
-      const commands = punishes.filter((c) => tried.get(key(c)) !== 'whiffs'), hidden = punishes.filter((c) => !commands.includes(c));
-      // The one you are looking at, else the best you found to work, else the best there is.
-      const command = commands.includes(pick) ? pick : commands.find((c) => tried.get(key(c)) === 'yes') || commands[0];
-      // With none left that reaches, the line is answered: none does.
+      // One that didn't work, or whiffs, is ruled out for this move until you restore it.
+      const out_ = (c) => ['no', 'whiffs'].includes(tried.get(key(c))), worked = (c) => tried.get(key(c)) === 'yes';
+      const commands = punishes.filter((c) => !out_(c)).sort((a, b) => worked(b) - worked(a)), hidden = punishes.filter(out_);
+      // The one you are looking at, else the first: what worked comes first.
+      const command = commands.includes(pick) ? pick : commands[0];
+      // With none left to try, the line is answered.
       out.push({ kind: 'punish', command, commands, hidden, key: command && key(command), yours: command ? tried.get(key(command)) : 'no', data: 'yes', why: 'frame data says it works' });
     }
     return out;

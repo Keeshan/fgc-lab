@@ -327,8 +327,11 @@ body.sheeting:has(#note:not([hidden])) .sheet { top: 60px; }
 .punishers .mv > .input { color: var(--them); }
 .punishers > button.link { display: block; min-height: 40px; margin-top: 4px; }
 .taps button.whiffs { border-color: var(--them); color: var(--them); }
-.hidden-punish { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; font-size: 13px; color: var(--dim); }
-.hidden-punish button.link { flex: none; min-height: 36px; }
+.punishers .mark { margin-left: auto; font-weight: 700; color: var(--dim); white-space: nowrap; }
+.punishers .mark.works { color: var(--green); }
+.ruled-out { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 6px; }
+.ruled-out .mv { opacity: .55; }
+.ruled-out button.link { flex: none; min-height: 36px; border: 0; background: none; color: var(--blue); text-decoration: underline; }
 .alts button.shut { width: 100%; margin-top: 10px; }
 .sheet h3.mv .input { display: block; }
 .quad .mv > .input { text-align: center; }
