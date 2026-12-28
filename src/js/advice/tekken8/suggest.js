@@ -281,6 +281,31 @@
     return group * 1000 + (frames === null ? 999 : frames);
   }
 
-  const api = { marked: marks, duckable, ducking, reason, evade, stop, punishable, stops, doThis, learnRank, REACT, suggest, damage, crush, homing, loose, followups, COMMON, refs, grounded };
+  // After a blocked move that leaves you ahead but can't be punished: what you might try next.
+  // A little ahead, a safe quick mid. Further ahead, your hardest safe mid and a low. A throw either way.
+  // `rows` are your character's, `jab` the startup of theirs. Nothing here is guaranteed.
+  function turn(rows, { level, block }, jab) {
+    const last = levels(level).pop() || '';
+    const figures = ((block || '').split(',').pop().match(/[+-]?\d+/g) || []).map(Number);
+    if (!figures.length || figures.some((n) => n > -1 || n < -9)) return null;
+    if (/l$/i.test(String(level || '').split(',').pop().trim()) || levels(level).some(isThrow) || !last) return null;
+    const plus = -Math.max(...figures), far = plus >= 5;
+    const figure = (s) => (String(s || '').split(',').pop().match(/[+-]?\d+/g) || []).map(Number);
+    const mine = rows.map((r) => ({ input: r[0], name: r[1], row: r, level: String(r[2] || '').trim().toLowerCase(),
+      damage: damage(r[3] || ''), frames: startup(r[4]), block: figure(r[5]).length ? Math.min(...figure(r[5])) : null, tags: r[9] || '' }))
+      .filter((m) => /^([udfb]{1,2}\+)?[1-4](\+[1-4])*$/i.test(m.input) && !/(^| )(h[sbe]?|ra)(:| |$)/.test(m.tags.replace(/(^| )he(:\S*)?/g, ''))
+        && m.damage > 0 && m.frames !== null && m.frames < plus + jab);
+    const safe = mine.filter((m) => m.level === 'm' && m.block !== null && m.block >= -9);
+    const mid = safe.sort(far ? (a, b) => b.damage - a.damage || a.frames - b.frames : (a, b) => b.block - a.block || a.frames - b.frames)[0];
+    const low = far && mine.filter((m) => m.level === 'l' && m.block !== null).sort((a, b) => b.damage - a.damage || a.frames - b.frames)[0];
+    // A c after their figure: they are left crouching, where a throw misses.
+    const toss = !/\dc/.test((block || '').split(',').pop()) && mine.find((m) => m.input === '1+3' && m.level.startsWith('t'));
+    const moves = [mid && { ...mid, why: far ? 'hardest safe mid' : 'safe poke' },
+      low && { ...low, why: low.block <= -10 ? 'low, but punishable if blocked' : 'low' },
+      toss && { ...toss, why: 'if they keep blocking' }].filter(Boolean);
+    return moves.length ? { plus, moves } : null;
+  }
+
+  const api = { turn, marked: marks, duckable, ducking, reason, evade, stop, punishable, stops, doThis, learnRank, REACT, suggest, damage, crush, homing, loose, followups, COMMON, refs, grounded };
   if (typeof module !== 'undefined') module.exports = api; else root.Suggest = api;
 })(this);

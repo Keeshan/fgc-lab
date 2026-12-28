@@ -1,6 +1,7 @@
 // Drawing the screen that is up, and the menu.
 const TABS = { practice: practiceTab, moves: movesTab };
 function render() {
+  window.Terms.close();
   dress();
   const backup = store.dirty();
   $('status').textContent = backup ? 'Your changes are only in this browser. Save a copy.' : store.file ? 'Backed up to ' + store.file : 'Changes are kept on this device';
@@ -23,7 +24,13 @@ function render() {
   // Where the notes about larger storage matter: once there is a game of your own.
   $('shelf').textContent = !shelf.database && loaded().length ? NO_DATABASE : '';
   let { controls, body } = screen ? SCREENS[screen]() : (TABS[view.tab] || practiceTab)();
-  if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => { screen = ''; ui = {}; render(); }, { class: 'end' }))];
+  if (screen && !editing) controls = [h('div', { class: 'row screenhead' }, ...controls, button('Done', () => {
+    const back = screen === 'glossary' && glossaryScreen.from;
+    screen = back ? back.screen : '';
+    ui = back ? back.ui : {};
+    render();
+    if (back) window.scrollTo(0, back.scroll);
+  }, { class: 'end' }))];
   else if (!screen && !known().length) body = [h('p', {}, 'This game has no characters yet.'), h('div', { class: 'row' }, button('Add characters and moves', () => startEditing('characters'), { class: 'primary' }))];
   document.body.classList.toggle('running', !screen && view.tab === 'practice' && !!view.run);
   document.body.classList.toggle('sheeting', !!sheet);
@@ -38,7 +45,8 @@ function render() {
   drawLegend();
   saveBar();
   L.paint(current(), document.documentElement.style);
-  if (!screen) { linkWords($('main')); linkWords($('controls')); }
+  linkWords($('main'));
+  linkWords($('controls'));
 }
 // Save and Cancel, in Edit.
 function saveBar() {
@@ -51,7 +59,24 @@ for (const type of ['input', 'change']) $('main').addEventListener(type, saveBar
 for (const type of ['input', 'change', 'click']) document.addEventListener(type, drawLegend);
 $('main').addEventListener('toggle', drawLegend, true);
 window.addEventListener('resize', drawLegend);
-const SCREENS = { edit: editScreen, settings: settingsScreen, new: newScreen };
+const SCREENS = { edit: editScreen, settings: settingsScreen, new: newScreen, glossary: glossaryScreen };
+// The glossary page. It leaves practice as it is, and Done puts you back where you were.
+function glossaryScreen() {
+  return { controls: [h('b', {}, 'Glossary')], body: [h('div', { class: 'terms' }, window.Terms.entries(ui.term))] };
+}
+function openGlossary(term) {
+  menu(false);
+  if (screen !== 'glossary') glossaryScreen.from = { screen, ui, scroll: window.scrollY };
+  screen = 'glossary';
+  ui = { term };
+  render();
+  window.scrollTo(0, 0);
+  const here = $('main').querySelector('.term.here');
+  if (here) here.scrollIntoView({ block: 'center' });
+}
+window.Terms.page = openGlossary;
+window.Terms.canOpen = () => screen !== 'edit';
+$('glossary').addEventListener('click', () => openGlossary());
 const menu = (open) => {
   $('menu').hidden = !open;
   $('more').setAttribute('aria-expanded', String(open));

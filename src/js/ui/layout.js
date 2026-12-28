@@ -3,7 +3,6 @@
   const DEFAULT = [];
   const GROUPS = [
     ['Already open', [['top.combos', 'Combos and punishes']]],
-    ['Everywhere', [['all.links', 'Underline glossary words']]],
   ];
   // Text colours you can change: [saved name, the CSS colour it sets, label, default].
   const COLORS = [['text', '--text', 'Main text', '#ffffff'], ['dim', '--dim', 'Quieter text', '#aab2c5'],

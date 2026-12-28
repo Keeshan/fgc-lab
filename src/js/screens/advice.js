@@ -190,6 +190,7 @@ function drawLegend() {
     has('interrupt') ? line([{ action: 'interrupt', icon: 'I', name: 'Interruptible' }], 'Interruptible (10 = i10 or faster)') : null,
     untested ? h('span', {}, h('span', { class: 'dot' }), ' not tested yet') : null,
     letters ? h('span', {}, letters) : null].flat().filter(Boolean));
+  window.Terms.link(legend);
   holdHeight(legend);
 }
 // While you practise, the legend keeps the tallest it has been, so that a tap never moves the card.
@@ -210,7 +211,7 @@ function peek(known, input, ...label) {
   const name = r[1], notes = r[8];
   const box = h('div', { class: 'peek', hidden: true });
   // Filled when first opened: most are never looked at.
-  const fill = () => box.append(moveBlock(name, input, { ...rowData(r), notes, ...(r[14] || {}) }));
+  const fill = () => { box.append(moveBlock(name, input, { ...rowData(r), notes, ...(r[14] || {}) })); window.Terms.link(box); };
   const link = button(label, () => {
     if (!box.firstChild) fill();
     box.hidden = !box.hidden;
