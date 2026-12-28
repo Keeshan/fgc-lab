@@ -1436,6 +1436,36 @@ test('R261 a punish that whiffs is off this move’s list until brought back, an
   assert.equal(said('punish Jin a=whiffs'), 'Block it, then b');
   assert.equal(said('punish Jin a=whiffs;punish Jin b=whiffs'), 'Block it');
 });
+test('R290 R291 your turn: a safe quick mid a little ahead, a harder mid and a low further ahead, a throw', () => {
+  const S = require('../../src/js/advice/tekken8/suggest.js');
+  const row = (input, level, startup, block, damage, tags) => [input, 'n ' + input, level, damage, startup, block, '', '', '', tags || ''];
+  const rows = [row('df+1', 'm', 'i13~14', '-3', '10'), row('f+4', 'm', 'i16-17', '-8', '21'), row('d+4', 'L', 'i16~17', '-12', '11'),
+    row('1+3', 't', 'i12~14', '+0', '35'), row('2+3', 'm', 'i12', '+1', '40', 'hb'), row('df+2', 'm', 'i12', '-12', '50'), row('1,2', 'm,m', 'i10', '+1', '30'), row('ws4', 'm', 'i11', '+1', '30')];
+  const at = (block, level = 'm') => S.turn(rows, { level, block }, 10);
+  const of = (x) => x.moves.map((m) => m.input).join(' ');
+  assert.equal(at('-4').plus, 4);
+  assert.equal(of(at('-4')), 'df+1 1+3');
+  assert.equal(of(at('-7')), 'f+4 d+4 1+3');
+  assert.equal(at('-8~-7').plus, 7);
+  assert.equal(at('-7').moves[1].why, 'low, but punishable if blocked');
+  for (const none of ['-12~-7', '-3~+2', '+1', '-10', '']) assert.equal(at(none), null, none);
+  assert.equal(at('-7', 'm, l'), null);
+  assert.equal(at('-7', 't'), null);
+  assert.equal(at('-1'), null, 'nothing beats their jab');
+});
+test('R294 every letter after a frame figure and every move property has a glossary entry', () => {
+  const Terms = require('../../src/js/ui/terms.js');
+  const fs = require('fs'), dir = __dirname + '/../../src/js/packs/tekken8/characters/';
+  const said = new Set();
+  const had = global.PackFiles;
+  global.PackFiles = { add: (n, v) => { for (const m of v.moves) for (const f of [m.block, m.hit]) for (const x of String(f || '').matchAll(/[+-]\d+([a-z]+)/g)) for (const c of x[1]) said.add(c); } };
+  for (const f of fs.readdirSync(dir)) eval(fs.readFileSync(dir + f, 'utf8'));
+  global.PackFiles = had;
+  said.delete('f'); // one move reads -8f, which is not a notation letter
+  for (const c of said) assert.ok(Terms.split('+2' + c).some(Array.isArray), c);
+  for (const label of ['Heat engager', 'Heat smash', 'Heat burst', 'Rage art', 'Homing', 'Power crush', 'High crush', 'Low crush', 'Tornado', 'Balcony break',
+    'Floor break', 'Wall crush', 'Chip damage', 'on block -3', 'hit +2', 'damage', 'i13']) assert.ok(Terms.split(label).some(Array.isArray), label);
+});
 test('R284 R286 R287 punishes marked no or whiffs are ruled out, and ones that worked come first', () => {
   const C = require('../../src/js/advice/common/checks.js');
   const line = (tried, pick) => C.checks({ level: 'l', tags: 'hom', me: 'Jin', entry: { tried }, punishable: true, punishes: ['a', 'b', 'c', 'd'], pick })[0];

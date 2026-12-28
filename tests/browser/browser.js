@@ -94,8 +94,7 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
 
   assert.deepEqual(await page.locator('nav button').allInnerTexts(), ['Practice', 'Moves']);
   assert.equal(await page.locator('header select[aria-label="Show"]').count(), 0);
-  assert.equal(await page.locator('a.word').count(), 0);
-  assert.deepEqual(await page.locator('#menu > button').evaluateAll((els) => els.filter((e) => !e.hidden).map((e) => e.id)), ['new', 'open', 'save', 'edit', 'settings', 'start-over']);
+  assert.deepEqual(await page.locator('#menu > button').evaluateAll((els) => els.filter((e) => !e.hidden).map((e) => e.id)), ['new', 'open', 'save', 'edit', 'glossary', 'settings', 'start-over']);
   for (const [name, selected] of [['Moves', 'Moves'], ['Practice', 'Matchup']]) {
     await page.click(`nav >> button:text-is("${name}")`);
     assert.equal(await page.locator('#main textarea, #main .pencil').count(), 0, name + ' only shows');
@@ -443,11 +442,13 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
 
   const look = async () => { await settings(); await open('Look'); };
   await look();
-  for (const box of await page.locator('.look label').filter({ hasNotText: /How to practice|Beating|Combos/ }).locator('input[type=checkbox]').all()) await box.check();
+  const combos = () => page.locator('.look label', { hasText: 'Combos and punishes' }).locator('input');
+  await combos().check();
   await page.reload();
   await page.locator('body[data-ready]').waitFor();
   await look();
-  assert.ok(await page.locator('.look label', { hasText: 'Underline glossary words' }).locator('input').isChecked());
+  assert.ok(await combos().isChecked());
+  await combos().uncheck();
   await leave();
   warned = 0;
   ok('R65 your layout is saved with your data');
@@ -687,7 +688,16 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await has(/★/);
   await openMore();
   await page.locator('a.word >> visible=true').first().click();
-  await has(/Glossary[\s\S]*Back to where you were/);
+  assert.ok(await page.locator('.wordtip').isVisible(), 'R293: a tooltip with the meaning');
+  await page.locator('.wordtip button').click();
+  await has(/Directions[\s\S]*Buttons/);
+  assert.equal(await page.locator('.wordtip').count(), 0);
+  assert.equal(await page.locator('.term.here').count(), 1, 'R295: the glossary page, at that word');
+  await page.click('#controls >> button:text-is("Done")');
+  await page.click('#more');
+  await page.click('#glossary');
+  assert.ok(await page.locator('#main .term').count() > 30);
+  await page.click('#controls >> button:text-is("Done")');
   ok('R56 to R58 glossary links and key moves');
 
 
@@ -792,8 +802,8 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
   await tab('Practice');
   const side = async (sel) => page.locator('.list .move').first().locator(sel).boundingBox();
   const [named, input] = [await side('.what-theirs'), await side('.input')];
-  assert.ok(input.x > named.x + named.width - 4 && input.y < named.y + named.height);
-  ok('wide screens: one line per move');
+  assert.ok(Math.abs(input.x - named.x) < 2 && input.y + input.height <= named.y + 2, 'R288: the command sits right above its name');
+  ok('R288 the command and name of a move read as one');
   for (const width of [320, 375, 430]) {
     await page.setViewportSize({ width, height: 700 });
     for (const name of ['Moves', 'Practice']) {
@@ -1280,6 +1290,27 @@ const opened = (text) => require('../../src/js/core/split.js').read(JSON.parse(t
     assert.match(await p.locator('#main').innerText(), /my own words/);
     await context.close();
     ok('R177 R178 no notes ship, practice still answers, and an unchanged starter note goes');
+  }
+
+  {
+    const fresh = await browser.newContext(), p = await fresh.newPage();
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto('file://' + path.resolve(__dirname, '../../src/index.html'));
+    await p.locator('body[data-ready]').waitFor();
+    for (let i = 0; i < 60; i++) await p.locator('.move.choose input').nth(i).check();
+    await p.click('.go button');
+    const turns = p.locator('.drill .turn');
+    assert.ok(await turns.count() > 0, 'R290: some cards say what to try next');
+    assert.match(await turns.first().innerText(), /^Then it is your turn \(\+[1-9]\)[\s\S]*Not guaranteed/);
+    await turns.first().locator('a.word').first().click();
+    assert.ok(await p.locator('.wordtip').isVisible(), 'R293');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('.wordtip').count(), 0);
+    const ahead = p.locator('.drill:has(.turn)').first(), id = await ahead.getAttribute('data-id');
+    await ahead.locator('button.alt').click();
+    assert.equal(await p.locator(`.drill[data-id="${id}"] .turn`).count(), 0, 'it makes way for the alternatives');
+    await fresh.close();
+    ok('R290 to R293 your turn after a block, with words you can tap');
   }
 
   for (const f of [...fs.readdirSync(path.resolve(__dirname, '../../src/js/screens')).map((n) => 'js/screens/' + n), 'index.html']) assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, '../../src', f), 'utf8'), /showModal|<dialog|window\.(alert|confirm|prompt)/);

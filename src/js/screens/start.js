@@ -100,8 +100,8 @@ const switchTo = (id) => { Store.choose(storage, id); screen = ''; ui = {}; leav
 const { h, button, bar, card, tag, select, textarea, field, remove } = window.UI;
 const shows = (key) => L.shows(current(), key);
 const tags = (x) => [tag(x.unconfirmed, 'Unconfirmed', 'unconfirmed'), tag(x.mine, 'Mine', 'mine')];
-// Glossary words are underlined under Why, or everywhere if you ask.
-const linkWords = (node) => (shows('all.links') ? [node] : node.querySelectorAll('.why')).forEach(window.Terms.link);
+// Glossary words are underlined wherever they are written.
+const linkWords = (node) => window.Terms.link(node);
 // No pop-ups: messages and editing are part of the page.
 // kind: 'practice' for an Undo of something done in practice, which saving a result takes away.
 const show = (nodes, kind = '') => {

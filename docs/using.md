@@ -90,3 +90,7 @@ After a duck the app names a follow-up. Set your own follow-up per move in **Edi
 ## Saving a copy
 
 Changes are kept in the browser, which can delete them. **Save** names the file by matchup and date. In Safari, set **Settings, General, File download location** to **Ask for each download** to choose the folder.
+
+**Your turn.** Where the answer is only to block and their move leaves you ahead, the card suggests what to try: a quick safe mid, or further ahead your hardest safe mid and a low, plus your throw. It is worked out from frame data and is not guaranteed.
+
+**Glossary.** Words with a dotted underline open their meaning beside them. The whole list is under ••• then Glossary.
